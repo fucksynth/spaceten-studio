@@ -1,0 +1,469 @@
+//! Обратный ход: из кода профиля, собранного этой программой, снова получаются настройки и виджеты.
+//! Варианты подбираются сборкой: берём тот, который даёт такие же правила. Что не узнали, остаётся кодом.
+
+use crate::theme::{self, Notes, V};
+use crate::{art, collect, fetch, widgets};
+use serde_json::{json, Map, Value};
+use std::collections::HashSet;
+
+/// Правила в едином виде: сайт и каталог пишут одно и то же немного по-разному.
+fn rules(code: &str) -> Vec<String> {
+    let Some(d) = collect::adapt(code) else { return vec![] };
+    let css = collect::fill(&d, &Value::Null, "css");
+    let (mut out, mut cur, mut depth, mut quote) = (vec![], String::new(), 0, None);
+    for c in css.chars() {
+        cur.push(c);
+        match (quote, c) {
+            (Some(q), c) if q == c => quote = None,
+            (Some(_), _) => {}
+            (None, '"' | '\'') => quote = Some(c),
+            (None, '{') => depth += 1,
+            (None, '}') => {
+                depth -= 1;
+                if depth <= 0 {
+                    depth = 0;
+                    out.push(std::mem::take(&mut cur).split_whitespace().collect::<Vec<_>>().join(" ").replace(";}", "}").replace("} }", "}}"));
+                }
+            }
+            _ => {}
+        }
+    }
+    out
+}
+
+fn between<'a>(s: &'a str, a: &str, b: &str) -> Option<&'a str> {
+    let s = &s[s.find(a)? + a.len()..];
+    Some(&s[..s.find(b)?])
+}
+
+fn plain(s: &str) -> String {
+    s.replace("<br>", "\n").replace("&quot;", "\"").replace("&#39;", "'").replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
+}
+
+/// Первый цвет в строке и его плотность в процентах.
+fn color(s: &str) -> Option<(String, i64)> {
+    let s = s.replace("%23", "#").replace("%28", "(").replace("%29", ")").replace("%2C", ",");
+    let hash = s.match_indices('#').map(|x| x.0).find(|i| s.get(*i..*i + 7).is_some_and(|h| art::rgb(h).is_some()));
+    let func = s.find("rgba(");
+    if func.is_some_and(|f| hash.is_none_or(|h| f < h)) {
+        let p: Vec<&str> = between(&s, "rgba(", ")")?.split(',').map(str::trim).collect();
+        let n = |i: usize| p.get(i)?.parse::<u8>().ok();
+        return Some((art::hex((n(0)?, n(1)?, n(2)?)), (p.get(3)?.parse::<f32>().ok()? * 100.0).round() as i64));
+    }
+    hash.map(|h| (s[h..h + 7].to_lowercase(), 100))
+}
+
+fn number(s: &str) -> Option<i64> {
+    let d: String = s.trim().chars().take_while(|c| c.is_ascii_digit() || *c == '-').collect();
+    d.parse().ok()
+}
+
+const CHOICES: &[(&str, &[&str])] = &[
+    ("header_mode", &["theme", "site"]),
+    ("nav_style", &["bar", "pills", "center"]),
+    ("columns", &["classic", "swap", "single"]),
+    ("card_style", &["flat", "glass", "neon", "bevel", "dashed", "paper", "none"]),
+    ("head_style", &["solid", "gradient", "glass", "outline", "underline", "win", "terminal", "center"]),
+    ("name_fx", &["none", "accent", "gradient", "rainbow", "neon", "glitch", "retro"]),
+    ("avatar_shape", &["square", "round", "circle", "blob", "hex", "star", "heart"]),
+    ("avatar_frame", &["none", "solid", "gradient", "neon", "polaroid"]),
+    ("avatar_anim", &["none", "spin", "float", "pulse", "glitch", "hue"]),
+    ("icons", &["none", "tint", "mono", "dark", "light"]),
+    ("hover_fx", &["none", "lift", "glow", "tilt"]),
+    ("pattern", &["none", "dots", "grid", "stripes", "checks", "stars", "hearts", "crosses"]),
+    ("cursor", &["none", "arrow", "pixel", "heart", "star", "sword", "cross", "url"]),
+];
+const FLAGS: &[&str] = &["hide_url", "hide_blog", "head_upper", "friends_same", "scanlines", "vignette"];
+
+fn code(t: &Map<String, Value>) -> Vec<String> {
+    rules(theme::build(&Value::Object(t.clone()))["code"].as_str().unwrap_or(""))
+}
+
+fn score(t: &Map<String, Value>, target: &HashSet<String>) -> i64 {
+    code(t).iter().map(|r| if target.contains(r) { 1 } else { -1 }).sum()
+}
+
+/// Настройки, из которых собирался этот код. None, если он сделан не здесь.
+pub fn read(body: &str, about: &str, meet: &str) -> Option<Value> {
+    let list = rules(body);
+    let root = list.iter().rfind(|r| r.starts_with("html{--at:"))?;
+    let target: HashSet<String> = list.iter().cloned().collect();
+    let var = |k: &str| between(root, &format!("--{k}:"), ";").or_else(|| between(root, &format!("--{k}:"), "}")).unwrap_or("");
+    let rule = |start: &str| list.iter().rfind(|r| r.starts_with(start)).map(String::as_str).unwrap_or("");
+    let mut t = Map::new();
+    macro_rules! set {
+        ($k:expr, $v:expr) => {
+            t.insert($k.into(), json!($v))
+        };
+    }
+    for (k, v) in [("text", "tx"), ("link", "ln"), ("hover", "lh"), ("accent", "ac"), ("accent2", "a2"), ("head_text", "ht"), ("border", "bc")] {
+        set!(k, color(var(v))?.0);
+    }
+    for (k, v) in [("panel", "pn"), ("card", "cd")] {
+        let (c, a) = color(var(v))?;
+        set!(k, c);
+        set!(format!("{k}_a"), a);
+    }
+    for (k, v) in [("radius", "rd"), ("blur", "bl"), ("width", "w"), ("head_size", "hs"), ("head_space", "hl"), ("name_size", "ns"), ("avatar_size", "av")] {
+        set!(k, number(var(v))?);
+    }
+    set!("font_size", (number(var("fs"))? * 5 + 3) / 4);
+    set!("glow", between(var("gl"), "0 0 ", "px").and_then(number).unwrap_or(0));
+    set!("border_w", number(var("bd")).unwrap_or(0));
+    set!("border_style", var("bd").split(' ').nth(1).unwrap_or("solid"));
+    for (k, v) in [("font_body", "fb"), ("font_head", "fh")] {
+        let f = var(v);
+        let name = fetch::SYSTEM_FONTS.iter().find(|x| x.1.replace(['"', '\'', ' '], "") == f.replace(['"', '\'', ' '], "")).map(|x| x.0).or_else(|| between(f, "\"", "\"")).or_else(|| between(f, "'", "'"));
+        set!(k, name.unwrap_or("Verdana"));
+    }
+
+    // фон
+    let bg = rule("body{background-color:");
+    set!("bg1", color(bg)?.0);
+    set!("bg_mode", "color");
+    let image = between(bg, "background-image:", ";background-size").unwrap_or("");
+    if let Some(g) = image.rfind("linear-gradient(").map(|i| &image[i + 16..]).filter(|g| g.split("deg").next().and_then(|n| n.parse::<i64>().ok()).is_some() && g.matches("rgb").count() + g.matches('#').count() == 3) {
+        set!("bg_mode", "gradient");
+        set!("bg_angle", number(g)?);
+        let mut rest = g;
+        for k in ["bg1", "bg2", "bg3"] {
+            let at = rest.find(['#', 'r'])?;
+            set!(k, color(&rest[at..])?.0);
+            rest = &rest[at + 4..];
+        }
+        set!("bg_move", bg.contains("300% 300%"));
+    } else if let Some(u) = image.rfind("url(\"https:").and_then(|i| between(&image[i..], "url(\"", "\"")) {
+        set!("bg_mode", "image");
+        set!("bg_image", u);
+        let size = between(bg, "background-size:", ";").unwrap_or("").rsplit(',').next().unwrap_or("");
+        set!("bg_fit", if size == "auto" { "tile" } else if size == "contain" { "contain" } else { "cover" });
+        set!("bg_dim", image.find("linear-gradient(rgba(0,0,0,").and_then(|i| color(&image[i..])).map(|c| c.1).unwrap_or(0));
+    }
+    if let Some((c, a)) = color(image) {
+        set!("pattern_color", c);
+        set!("pattern_a", a);
+        let size = between(bg, "background-size:", "px").and_then(number).or_else(|| between(image, "repeating-linear-gradient(", ")").and_then(|_| number(image[..image.find("px)")?].rsplit(' ').next()?)));
+        set!("pattern_size", size.unwrap_or(40));
+    }
+
+    // картинки и цвета внутри правил
+    if let Some(u) = list.iter().filter(|r| r.starts_with(".site-header{background:")).find_map(|r| between(r, "url(\"", "\"")) {
+        set!("header_image", u);
+    }
+    let banner = rule(".st-profile-page>.profile::before");
+    if let Some(u) = between(banner, "url(\"", "\"") {
+        set!("banner_image", u);
+        set!("banner_h", between(banner, "height:", "px").and_then(number).unwrap_or(150));
+    }
+    let cur = rule("body,body *{cursor:");
+    if let Some(u) = between(cur, "url(\"", "\"").filter(|u| u.starts_with("https:")) {
+        set!("cursor_url", u);
+    } else if let Some(c) = cur.find("fill=").and_then(|i| color(&cur[i..])) {
+        set!("cursor_color", c.0);
+    }
+
+    for (k, all) in CHOICES {
+        let best = all.iter().rev().max_by_key(|v| {
+            let mut x = t.clone();
+            x.insert(k.to_string(), json!(v));
+            score(&x, &target)
+        });
+        set!(*k, best?);
+    }
+    for k in FLAGS {
+        let mut x = t.clone();
+        x.insert(k.to_string(), json!(true));
+        set!(*k, score(&x, &target) > score(&t, &target));
+    }
+    effects(&mut t, body, rule("html::before{background-image:"));
+    // код похож на наш только названиями — пусть остаётся цельной темой
+    let made = code(&t);
+    if made.iter().filter(|r| target.contains(*r)).count() * 3 < made.len() * 2 {
+        return None;
+    }
+
+    let mut w = vec![];
+    let html = collect::split_styles(body).1;
+    let (mut stickers, mut rest) = (vec![], vec![]);
+    for n in nodes(&html) {
+        match sticker(&n) {
+            Some(s) => stickers.push(s),
+            None => rest.push(n),
+        }
+    }
+    let mut base = String::new();
+    for (slot, html) in [("about", about.to_string()), ("meet", meet.to_string()), ("code", rest.join("\n"))] {
+        slot_widgets(slot, &html, &mut w, &mut base);
+    }
+    let raw = w.iter().any(|x| x["kind"] == "html" && x["text"].as_str().is_some_and(|s| s.contains("class=\"sw")));
+    set!("stickers", stickers);
+    set!("widgets", w);
+    set!("live_base", base);
+
+    // чужие добавки не теряем
+    let made: HashSet<String> = code(&t).into_iter().collect();
+    let own = |r: &str| r.starts_with("html{--") || r.starts_with(".gh") || r.starts_with("@keyframes s-") || r.starts_with("html::") || (!raw && r.starts_with(".sw"));
+    let mut seen = HashSet::new();
+    let extra: Vec<&str> = list.iter().map(String::as_str).filter(|r| !made.contains(*r) && !own(r) && seen.insert(*r)).collect();
+    set!("custom_css", extra.join("\n"));
+    Some(Value::Object(t))
+}
+
+fn effects(t: &mut Map<String, Value>, body: &str, before: &str) {
+    t.insert("fx".into(), json!("none"));
+    if before.is_empty() {
+        return;
+    }
+    let col = color(before).map(|c| c.0).unwrap_or_else(|| "#ffffff".into());
+    let glyph = between(before, "%3Ctext", "%3C/text").and_then(|s| s.rsplit("%3E").next()).filter(|g| !g.is_empty() && g.chars().count() <= 4).unwrap_or("★").to_string();
+    let secs = between(before, "animation:s-p0 ", "s").unwrap_or("").to_string();
+    for kind in ["snow", "rain", "stars", "bubbles", "petals", "hearts", "fireflies", "pixels", "matrix", "glyph"] {
+        for d in 1..=10 {
+            if !art::particles(kind, &col, d, 5, &glyph).first().is_some_and(|l| body.contains(&l.image)) {
+                continue;
+            }
+            let speed = (1..=10).find(|s| art::particles(kind, &col, d, *s, &glyph).first().is_some_and(|l| format!("{:.1}", l.secs) == secs)).unwrap_or(5);
+            for (k, v) in [("fx", json!(kind)), ("fx_color", json!(col)), ("fx_density", json!(d)), ("fx_speed", json!(speed)), ("fx_glyph", json!(glyph)), ("fx_front", json!(body.contains("z-index:5;pointer-events:none")))] {
+                t.insert(k.into(), v);
+            }
+            return;
+        }
+    }
+}
+
+/// Куски верхнего уровня: каждый тег вместе со всем, что внутри.
+fn nodes(html: &str) -> Vec<String> {
+    let (mut out, mut start, mut depth, mut i) = (vec![], 0, 0i32, 0);
+    let push = |out: &mut Vec<String>, s: &str| {
+        if !s.trim().is_empty() {
+            out.push(s.trim().to_string());
+        }
+    };
+    while let Some(a) = html[i..].find('<').map(|a| a + i) {
+        let Some(e) = html[a..].find('>').map(|e| a + e + 1) else { break };
+        let tag = &html[a + 1..e - 1];
+        let name: String = tag.trim_start_matches('/').chars().take_while(|c| c.is_ascii_alphanumeric()).collect::<String>().to_lowercase();
+        let void = ["img", "br", "hr", "wbr"].contains(&name.as_str());
+        if tag.starts_with('/') {
+            depth -= 1;
+        } else {
+            if depth <= 0 {
+                push(&mut out, &html[start..a]);
+                start = a;
+                depth = 0;
+            }
+            depth += !void as i32;
+        }
+        if depth <= 0 {
+            push(&mut out, &html[start..e]);
+            start = e;
+            depth = 0;
+        }
+        i = e;
+    }
+    push(&mut out, &html[start..]);
+    out
+}
+
+fn sticker(n: &str) -> Option<Value> {
+    if !n.starts_with("<img class=\"stk\"") {
+        return None;
+    }
+    let st = format!("{};", between(n, "style=\"", "\"")?);
+    let get = |k: &str| between(&st, k, ";").and_then(number);
+    let anim = ["float", "spin", "sway"].into_iter().find(|a| st.contains(&format!("s-{a} "))).unwrap_or("none");
+    let side = if st.contains("right:") { "right" } else { "left" };
+    Some(json!({"url": plain(between(n, "src=\"", "\"")?), "side": side, "offset": get(&format!("{side}:"))?, "top": get("top:")?, "size": get("width:")?, "rot": get("rotate:").unwrap_or(0), "anim": anim}))
+}
+
+fn slot_widgets(slot: &str, html: &str, out: &mut Vec<Value>, base: &mut String) {
+    let list = nodes(html);
+    let mut raw: Vec<String> = vec![];
+    let mut i = 0;
+    while i < list.len() {
+        // у полки и текста без рамки заголовок стоит отдельным куском
+        let pair = list[i].starts_with("<div class=\"st\">").then(|| list.get(i + 1).map(|n| format!("{}{n}", list[i]))).flatten();
+        let (found, step) = match pair.and_then(|p| widget(&p, base)) {
+            Some(w) => (Some(w), 2),
+            None => (widget(&list[i], base), 1),
+        };
+        match found {
+            Some(mut w) => {
+                flush(slot, &mut raw, out);
+                w["slot"] = json!(slot);
+                out.push(w);
+            }
+            None => raw.push(list[i].clone()),
+        }
+        i += step;
+    }
+    flush(slot, &mut raw, out);
+}
+
+fn flush(slot: &str, raw: &mut Vec<String>, out: &mut Vec<Value>) {
+    if !raw.is_empty() {
+        out.push(json!({"kind": "html", "slot": slot, "text": raw.join("\n")}));
+        raw.clear();
+    }
+}
+
+fn widget(n: &str, base: &mut String) -> Option<Value> {
+    let title = between(n, "<div class=\"st\">", "</div>").map(plain).unwrap_or_default();
+    let id = |a: &str| between(n, a, "\"").map(|s| plain(s.split(['/', '?']).next().unwrap_or("")));
+    let card = |kind: &str, q: String, data: Result<Value, String>| Some(json!({"kind": kind, "q": q, "title": title, "data": data.ok()?, "live": false}));
+
+    if let Some((b, r)) = between(n, "src=\"", "\"").filter(|_| n.contains("width=\"460\"")).and_then(|s| s.split_once("/live/")) {
+        let (kind, rest) = r.split_once('/')?;
+        let q = rest.split(".svg").next()?.to_string();
+        let data = match kind {
+            "github" => fetch::github(&q),
+            "telegram" => fetch::telegram(&q),
+            "discord" => fetch::discord(&q),
+            "steam" => fetch::steam(&q),
+            _ => return None,
+        };
+        *base = b.to_string();
+        let mut w = card(kind, q, data)?;
+        w["live"] = json!(true);
+        w["heat"] = json!(true);
+        w["post"] = json!(true);
+        w["count"] = json!(3);
+        return Some(w);
+    }
+    if n.starts_with("<div class=\"sw mu ") {
+        return music(n);
+    }
+    if n.starts_with("<div class=\"sw\">") && n.contains("<div class=\"rw\">") {
+        if n.contains("· GitHub</div>") {
+            let q = id("href=\"https://github.com/")?;
+            let mut w = card("github", q.clone(), fetch::github(&q))?;
+            w["heat"] = json!(n.contains("<div class=\"gh"));
+            w["count"] = json!(n.matches("<div class=\"rp\">").count());
+            return Some(w);
+        }
+        if let Some(q) = id("class=\"bt\" href=\"https://t.me/") {
+            let mut w = card("telegram", q.clone(), fetch::telegram(&q))?;
+            w["post"] = json!(n.contains("<div class=\"ps\">"));
+            return Some(w);
+        }
+        if let Some(q) = id("class=\"bt\" href=\"https://discord.gg/") {
+            return card("discord", q.clone(), fetch::discord(&q));
+        }
+        if n.contains("<div class=\"sm\">Steam · ") {
+            let q = plain(between(n, "href=\"", "\"")?);
+            return card("steam", q.clone(), fetch::steam(&q));
+        }
+    }
+
+    let each = |a: &str, b: &str| -> Vec<String> { n.split(a).skip(1).filter_map(|s| s.split(b).next()).map(String::from).collect() };
+    let w = if n.contains("<div class=\"lk\">") {
+        let items: Vec<Value> = each("<a href=\"", "</a>").iter().filter_map(|s| {
+            let (url, r) = s.split_once("\">")?;
+            let icon = between(r, "cdn.simpleicons.org/", "/").unwrap_or("");
+            Some(json!({"url": plain(url), "icon": icon, "label": plain(r.rsplit('>').next()?)}))
+        }).collect();
+        json!({"kind": "links", "title": title, "items": items})
+    } else if n.contains("<div class=\"sw shelf\">") {
+        let items: Vec<Value> = each("<a href=\"", "</a>").iter().filter_map(|s| {
+            let (href, url) = (plain(s.split('"').next()?), plain(between(s, "src=\"", "\"")?));
+            let mut x = json!({"url": url, "label": plain(between(s, "<span>", "</span>")?)});
+            if href != url {
+                x["href"] = json!(href);
+            }
+            Some(x)
+        }).collect();
+        json!({"kind": "shelf", "title": title, "items": items})
+    } else if n.contains("<div class=\"gl\">") {
+        json!({"kind": "gallery", "title": title, "items": each("src=\"", "\"").iter().map(|u| json!({"url": plain(u)})).collect::<Vec<_>>()})
+    } else if n.contains("<div class=\"br\">") {
+        let items: Vec<Value> = each("<div class=\"br\">", "</i>").iter().filter_map(|s| Some(json!({"label": plain(between(s, "<span>", "</span>")?), "value": number(between(s, "<b>", "%")?)?}))).collect();
+        json!({"kind": "bars", "title": title, "items": items})
+    } else if n.starts_with("<div class=\"sw tg\">") {
+        json!({"kind": "tags", "title": title, "text": each("<span>", "</span>").iter().map(|s| plain(s)).collect::<Vec<_>>().join(", ")})
+    } else if n.starts_with("<div class=\"sw qt\">") {
+        json!({"kind": "quote", "text": plain(between(n, "<div class=\"sw qt\">", "<div class=\"sm\">")?), "title": plain(between(n, "<div class=\"sm\">", "</div>")?)})
+    } else if n.starts_with("<div class=\"sw mq\">") {
+        json!({"kind": "marquee", "speed": number(between(n, "scrollamount=\"", "\"")?)?, "text": plain(between(n, "\">", "</marquee>")?.rsplit("\">").next()?)})
+    } else if n.starts_with("<details class=\"sw sp\">") {
+        json!({"kind": "spoiler", "title": plain(between(n, "<summary>", "</summary>")?), "text": plain(between(n, "</summary>", "</details>")?)})
+    } else {
+        let r = n.strip_prefix("<div class=\"sw\">");
+        let body = r.unwrap_or(n).trim_end_matches("</div>");
+        let body = if title.is_empty() { body } else { body.split_once("</div>").map_or("", |x| x.1) };
+        json!({"kind": "text", "title": title, "text": plain(body.trim_start_matches("<div>")), "plain": r.is_none()})
+    };
+    // верим разбору, только если из него выходит тот же самый кусок
+    let t = json!({"widgets": [w]});
+    let made = widgets::render(&V(&t), &mut Notes::new(), "#ffffff", "#000000", "#000000").about;
+    let icons = |s: &str| s.split("cdn.simpleicons.org/").enumerate().map(|(i, p)| if i == 0 { p.to_string() } else { p.split_once('"').map_or(String::new(), |(a, b)| format!("{}\"{b}", a.split('/').next().unwrap_or(""))) }).collect::<String>();
+    (icons(&made) == icons(n)).then(|| w)
+}
+
+fn music(n: &str) -> Option<Value> {
+    let src = plain(n.rsplit("<iframe").next()?.split("src=\"").nth(1)?.split('"').next()?);
+    let e = fetch::embed(&src)?;
+    let skin = between(n, "<div class=\"sw mu ", "\"")?;
+    let (mut title, mut artist) = (between(n, "<div class=\"tt\">", "</div>").map(plain).unwrap_or_default(), between(n, "<div class=\"sm\">", "</div>").map(plain).unwrap_or_default());
+    if let "amp" | "term" = skin {
+        let line = if skin == "amp" { between(n, "<div>♪ ", " ♪</div>").map(plain)? } else { title.trim_start_matches("♪ ").to_string() };
+        (artist, title) = line.split_once(" — ").map(|(a, b)| (a.to_string(), b.to_string())).unwrap_or((String::new(), line));
+    }
+    let mode = if n.contains("<iframe width=\"0\"") { "hidden" } else if n.contains("<details>") { "drawer" } else { "open" };
+    let cover = n.split("<img class=\"cv\"").nth(1).and_then(|s| between(s, "src=\"", "\"")).map(plain).unwrap_or_default();
+    Some(json!({"kind": "music", "url": e.page, "title": title, "artist": artist, "cover": cover, "skin": skin, "mode": mode, "autoplay": src.contains("autoplay=1") && mode != "hidden", "repeat": src.contains("loop=1")}))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Тема → код → тема → код: второй код должен совпасть с первым.
+    #[test]
+    fn round_trip() {
+        let sets: Vec<Value> = serde_json::from_str(include_str!("../web/presets.json")).unwrap();
+        let items = json!([
+            {"kind": "text", "title": "о себе", "text": "привет & <пока>\nвторая строка"}, {"kind": "text", "text": "без рамки", "plain": true, "title": "т"},
+            {"kind": "links", "title": "я", "items": [{"label": "telegram", "url": "https://t.me/telegram", "icon": "telegram"}, {"label": "сайт", "url": "https://example.com/?a=1&b=2", "icon": ""}]},
+            {"kind": "bars", "title": "статы", "items": [{"label": "сон", "value": 20}, {"label": "кофе", "value": 95}]},
+            {"kind": "tags", "text": "игры, музыка", "title": ""}, {"kind": "quote", "text": "слова", "title": "автор"}, {"kind": "marquee", "text": "★ привет ★", "speed": 7},
+            {"kind": "spoiler", "title": "жми", "text": "внутри"}, {"kind": "gallery", "title": "", "items": [{"url": "https://example.com/a.png"}]},
+            {"kind": "shelf", "title": "любимое", "items": [{"url": "https://example.com/b.png", "label": "раз"}]},
+            {"kind": "music", "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ", "title": "песня", "artist": "кто-то", "cover": "https://example.com/c.jpg", "skin": "amp", "mode": "drawer", "repeat": true, "autoplay": true},
+            {"kind": "music", "slot": "meet", "url": "https://open.spotify.com/track/4PTG3Z6ehGkBFwjybzWkR8", "title": "песня", "artist": "кто-то", "cover": "", "skin": "vinyl", "mode": "open"},
+        ]);
+        for s in sets {
+            let name = s["name"].clone();
+            let mut t = s["set"].clone();
+            // без сети: шрифты берём системные
+            t["font_body"] = json!("Georgia");
+            t["font_head"] = json!("Impact");
+            t["widgets"] = items.clone();
+            t["stickers"] = json!([{"url": "https://example.com/s.png", "side": "right", "offset": 3, "top": 20, "size": 140, "rot": 15, "anim": "float"}]);
+            t["custom_css"] = json!(".profile h4{letter-spacing:3px}");
+            let a = theme::build(&t);
+            let g = |v: &Value, k: &str| v[k].as_str().unwrap_or("").to_string();
+            let r = read(&g(&a, "code"), &g(&a, "about"), &g(&a, "meet")).unwrap_or_else(|| panic!("{name}: не узнал"));
+            assert!(!r["widgets"].as_array().unwrap().iter().any(|w| w["kind"] == "html"), "{name}: {}", r["widgets"]);
+            let b = theme::build(&r);
+            for k in ["about", "meet"] {
+                assert_eq!(g(&a, k), g(&b, k), "{name} {k}");
+            }
+            let (x, y) = (rules(&g(&a, "code")), rules(&g(&b, "code")));
+            let only = |p: &[String], q: &[String]| p.iter().filter(|r| !q.contains(r)).cloned().collect::<Vec<_>>();
+            assert!(only(&x, &y).is_empty() && only(&y, &x).is_empty(), "{name}\nпропало: {:#?}\nлишнее: {:#?}", only(&x, &y), only(&y, &x));
+        }
+    }
+
+    /// Код с настоящего сайта: SPACETEN_SAMPLE=файл с полями html_css_code, about, meet.
+    #[test]
+    fn sample() {
+        let Ok(p) = std::env::var("SPACETEN_SAMPLE") else { return };
+        let v: Value = serde_json::from_str(&std::fs::read_to_string(p).unwrap()).unwrap();
+        let s = |k: &str| v[k].as_str().unwrap();
+        let mut r = read(s("html_css_code"), s("about"), s("meet")).unwrap();
+        for w in r["widgets"].as_array_mut().unwrap() {
+            w["data"] = Value::Null;
+        }
+        println!("{r:#}");
+    }
+}

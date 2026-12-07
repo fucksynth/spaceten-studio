@@ -29,7 +29,7 @@ there's nothing to install.
 1. **themes**: tap any of them. some are ours, some are made by people on the site
 2. **widgets**: throw in a player, your socials, whatever. drop a link or a nick
    and the app pulls in the rest
-3. **looks**: tweak colors, background and fonts if you feel like it
+3. **style**: tweak colors, background and fonts if you feel like it
 4. hit **upload to profile**
 
 changed your mind? "put it back" is in the same place.
@@ -49,14 +49,22 @@ changed your mind? "put it back" is in the same place.
 the site has a ton of limits: it cuts some things and hides others. the app knows
 them and tells you right away when something won't fit.
 
+already have a theme on your profile? once you add the account, the app loads it and
+you can keep tweaking from there. if it was made here, it comes back as regular widgets
+and settings.
+
+got several accounts? add them all and switch between them in the top bar. language,
+light or dark theme and the rest live in **settings**.
+
 ## about signing in
 
-uploading opens the regular spaceten login page in a separate window.
+adding an account opens the regular spaceten login page in a separate window.
 
 - you type the password and the captcha on the site itself, the app never sees or
   stores them
 - cookies stay on your computer inside the window engine and go nowhere except
-  spaceten itself
+  spaceten itself. every account has its own folder
+- removing an account from the list also signs it out on the site
 - only the theme fields change: `html/css code`, `about me` and
   `who i'd like to meet`. the app shows which ones and asks before uploading
 - your old profile is saved on your computer before every upload

@@ -53,6 +53,9 @@ pub fn link_url(s: &str) -> Option<String> {
 
 pub struct Notes(Vec<Value>);
 impl Notes {
+    pub fn new() -> Self {
+        Notes(vec![])
+    }
     pub fn bad(&mut self, t: impl Into<String>) {
         self.0.push(json!({"level": "bad", "text": t.into()}));
     }
@@ -118,7 +121,7 @@ fn keyframes(css: &str) -> String {
 
 pub fn build(v: &Value) -> Value {
     let t = V(v);
-    let mut notes = Notes(vec![]);
+    let mut notes = Notes::new();
     let ac = t.c("accent", "#5b8cff");
     let a2 = t.c("accent2", "#2b4bd8");
     let tx = t.c("text", "#1b2430");

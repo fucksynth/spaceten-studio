@@ -9,7 +9,7 @@
   const DEF = { bg_mode: "color", bg1: "#dfe9f7", bg2: "#ffffff", bg3: "#c9dcf5", bg_angle: 160, bg_move: false, bg_image: "", bg_fit: "cover", bg_dim: 0, pattern: "none", pattern_color: "#ffffff", pattern_a: 30, pattern_size: 40, text: "#1b2430", link: "#1d4ed8", hover: "#0b8f5a", accent: "#4f8ff0", accent2: "#1d4ed8", head_text: "#ffffff", border: "#4f8ff0", panel: "#ffffff", panel_a: 92, card: "#ffffff", card_a: 80, width: 810, radius: 10, border_w: 1, border_style: "solid", glow: 0, blur: 0, columns: "classic", hide_url: false, hide_blog: false, header_mode: "theme", header_image: "", nav_style: "bar", banner_image: "", banner_h: 150, card_style: "flat", head_style: "solid", head_upper: false, head_size: 110, head_space: 0, font_body: "Verdana", font_head: "Verdana", font_size: 100, name_fx: "none", name_size: 26, avatar_shape: "square", avatar_size: 160, avatar_frame: "none", avatar_anim: "none", friends_same: false, fx: "none", fx_color: "#ffffff", fx_density: 4, fx_speed: 5, fx_glyph: "★", fx_front: false, scanlines: false, vignette: false, cursor: "none", cursor_color: "#4f8ff0", cursor_url: "", icons: "none", hover_fx: "none", stickers: [], widgets: [], custom_css: "", live_base: "" };
   const FONTS = ["Verdana", "Tahoma", "Arial", "Comic Sans MS", "Georgia", "Courier New", "Impact", "Nunito", "Rubik", "Comfortaa", "Exo 2", "Russo One", "Press Start 2P", "Pixelify Sans", "JetBrains Mono", "Caveat", "Pacifico", "Lobster", "Marck Script", "Old Standard TT", "Cormorant Garamond", "PT Serif", "Ruslan Display", "Rubik Glitch", "Rubik Wet Paint", "Rubik Bubbles", "Rubik Vinyl", "Unbounded", "Oswald", "Neucha", "Tektur", "Golos Text"];
   const O = s => s.split("|").map(x => x.split("="));
-  const lang = localStorage.lang || (navigator.language.startsWith("ru") ? "ru" : "en");
+  const lang = P.lang === "auto" ? (navigator.language.startsWith("ru") ? "ru" : "en") : P.lang;
   const t = s => lang === "en" ? EN[s] ?? s : s;
   const part = s => s.split(": ").map(x => { const m = x.match(/^(.*?)( \d+)?$/); return EN[x] ? t(x) : t(m[1]) + (m[2] || ""); }).join(": ");
 
@@ -75,6 +75,7 @@
     back.push(snap); if (back.length > 80) back.shift();
     fwd.length = 0; snap = s;
     try { localStorage.theme = s; } catch {}
+    stash();
     hist();
   }
   const hist = () => { $("undo").disabled = !back.length; $("redo").disabled = !fwd.length; };
@@ -83,6 +84,7 @@
     if (!from.length) return;
     to.push(snap); snap = from.pop(); T = norm(JSON.parse(snap));
     try { localStorage.theme = snap; } catch {}
+    stash();
     hist(); draw(); build();
   }
   async function build() {
@@ -100,7 +102,7 @@
     $("meter").textContent = `${t("место в профиле")}: ${Math.round(Math.max(...built.stats.map(s => s.len / s.max)) * 100)}%`;
     $("meter").title = built.stats.map(s => `${s.label}: ${s.len} / ${s.max}`).join("\n");
   }
-  const show = () => { if (ready && built) $("frame").contentWindow.postMessage({ type: "render", code: built.code, about: built.about, meet: built.meet, person, en: lang === "en" }, location.origin); };
+  const show = () => { if (ready && built) $("frame").contentWindow.postMessage({ type: "render", code: built.code, about: built.about, meet: built.meet, person, en: lang === "en", calm: P.calm }, location.origin); };
   addEventListener("message", e => { if (e.origin === location.origin && e.data.type === "ready") { ready = true; show(); } });
 
   function fit() {
@@ -228,7 +230,7 @@
   const PAGES = {
     themes(p) {
       p.append(el("p", { className: "hint" }, t("ткни в любую тему, справа сразу видно, как будет. потом всё можно поменять")));
-      p.append(el("div", { className: "go" }, el("button", { onclick: random }, t("случайная")), el("button", { onclick: () => style({}) }, t("с нуля"))));
+      p.append(el("div", { className: "go" }, ...(mine() ? [el("button", { onclick: async e => { e.target.disabled = true; try { if (!await wear()) toast(t("в профиле пока нет темы")); } catch (x) { toast(x.message); } draw(); } }, t("моя из профиля"))] : []), el("button", { onclick: random }, t("случайная")), el("button", { onclick: () => style({}) }, t("с нуля"))));
       p.append(...presets.map(x => strip(x.set, t(x.name), () => style(x.set))));
       p.append(el("h3", {}, t("от людей с сайта")));
       shelf(p, "theme");
@@ -251,6 +253,27 @@
       }));
       p.append(row(t("стикер"), t("картинка сбоку страницы"), null, sticker), el("h3", {}, t("от людей с сайта")));
       shelf(p, "widget");
+    },
+    set(p) {
+      const pref = (f, after) => field(new Proxy({}, { get: (_, k) => P[k], set: (_, k, v) => { P[k] = v; localStorage.prefs = JSON.stringify(P); const s = stash(); after && after(v, s); return true; } }), f);
+      p.append(el("h3", {}, t("программа")),
+        pref(["lang", "язык", "s", O("auto=как в системе|ru=русский|en=english")], (_, s) => s.then(() => { keep(); location.reload(); })),
+        pref(["ui", "тема", "s", O("auto=как в системе|light=светлая|dark=тёмная")], look),
+        pref(["zoom", "размер интерфейса", "s", O("90=помельче|100=обычный|115=покрупнее|130=крупный")], look),
+        pref(["upd", "искать обновления", "b"], v => v && news()));
+      const nick = el("input", { value: localStorage.nick || "", placeholder: acc.list.length ? t("мой аккаунт") : t("ник"), onchange: e => { const v = e.target.value.trim().replace(/^@/, ""); v ? localStorage.nick = v : localStorage.removeItem("nick"); stash(); load(); } });
+      p.append(el("h3", {}, t("предпросмотр")),
+        el("label", { className: "f" }, el("span", {}, t("чей профиль")), nick),
+        pref(["calm", "без анимаций", "b"], show),
+        el("p", { className: "hint" }, t("анимации выключаются только тут, в профиле всё будет двигаться")));
+      if (app) p.append(el("h3", {}, t("аккаунты")), ...people(draw));
+      p.append(el("h3", {}, t("файлы")),
+        row(t("сохранить тему в файл"), "", null, save),
+        row(t("открыть тему из файла"), "", null, () => $("file").click()),
+        row(t("забрать код"), "", null, code));
+      if (app) p.append(row(t("папка с копиями профиля"), "", null, () => site("folder").catch(e => toast(e.message))));
+      p.append(row(t("сбросить настройки"), "", null, async () => { keep(); localStorage.removeItem("prefs"); localStorage.removeItem("nick"); await stash(); location.reload(); }));
+      p.append(el("p", { className: "hint" }, "spaceten studio " + version + " · ", el("a", { href: REPO, target: "_blank", rel: "noopener" }, "github")));
     },
     look(p) {
       const i = T.widgets.findIndex(isTheme);
@@ -283,7 +306,7 @@
   }
 
   function draw() {
-    $("tabs").replaceChildren(...[["themes", "темы"], ["wid", "виджеты"], ["look", "внешний вид"]].map(([id, name]) => el("button", { className: id === tab ? "on" : "", onclick: () => { tab = id; draw(); $("panel").scrollTop = 0; } }, t(name))));
+    $("tabs").replaceChildren(...[["themes", "темы"], ["wid", "виджеты"], ["look", "стиль"], ["set", "настройки"]].map(([id, name]) => el("button", { className: id === tab ? "on" : "", onclick: () => { tab = id; draw(); $("panel").scrollTop = 0; } }, t(name))));
     const p = $("panel"), y = p.scrollTop;
     p.replaceChildren();
     PAGES[tab](p);
@@ -309,43 +332,96 @@
   let turn = 0;
   const say = (text, ...acts) => {
     $("say").textContent = text;
+    $("list").replaceChildren();
     $("acts").replaceChildren(...acts.map(([n, f, key]) => el("button", { className: key ? "key" : "", onclick: f }, t(n))));
     if (!$("site").open) $("site").showModal();
   };
   const shut = () => { turn++; $("site").close(); };
-  const fail = e => say(e.message, ["ещё раз", put], ["закрыть", shut]);
-  async function put() {
+  const fail = (e, again = put) => say(e.message, ["ещё раз", again], ["закрыть", shut]);
+  const KEYS = ["theme", "prefs", "nick", "clean"];
+  const stash = async () => {
+    localStorage.saved = Date.now();
+    if (app) await site("save", Object.fromEntries([...KEYS, "saved"].map(k => [k, localStorage[k] ?? null]))).catch(() => {});
+  };
+  const restore = async () => {
+    const s = await site("load").catch(() => null);
+    if (!s || !(+s.saved > (+localStorage.saved || 0))) return false;
+    for (const k of KEYS) s[k] == null ? localStorage.removeItem(k) : localStorage[k] = s[k];
+    localStorage.saved = s.saved;
+    location.reload();
+    return true;
+  };
+  let acc = { active: "", list: [] }, app = false, version = "";
+  const REPO = "https://github.com/fucksynth/spaceten-studio";
+  const mine = () => acc.list.find(a => a.slot === acc.active);
+  const setAcc = a => { acc = a; app = true; $("who").hidden = false; $("who").textContent = mine() ? mine().nick : t("войти"); if (tab === "set" || tab === "themes") draw(); };
+  const fresh = () => { keep(); return snap === localStorage.clean || snap === JSON.stringify(norm(null)); };
+  const wear = async () => {
+    const c = await site("current"), raw = ["about", "meet"].filter(k => c[k]).map(k => ({ kind: "html", slot: k, text: c[k] }));
+    if (!c.theme && !c.tpl) return false;
+    T = norm(c.theme || { widgets: [{ kind: "tpl", slot: "code", data: c.tpl, values: {} }, ...raw] });
+    openW = -1;
+    keep();
+    localStorage.clean = snap;
+    stash();
+    changed(true);
+    return true;
+  };
+  const tryOn = async () => {
+    if (!mine()) return;
+    if (!fresh()) return toast(t("твою работу не трогаю. тема профиля ждёт в разделе «темы»"));
+    try { await wear(); } catch (e) { toast(e.message); }
+  };
+  const people = then => {
+    const act = (a, b) => async e => { e.stopPropagation(); e.currentTarget.disabled = true; try { setAcc(await site(a, b)); load(); if (a === "use") tryOn(); } catch (x) { toast(x.message); } then(); };
+    return [...acc.list.map(a => el("div", { className: "h acc" + (a.slot === acc.active ? " on" : "") },
+      a.avatar ? el("img", { src: a.avatar, alt: "" }) : el("div", { className: "no" }),
+      el("b", { onclick: act("use", { slot: a.slot }) }, a.nick),
+      a.slot === acc.active ? el("small", {}, t("выбран")) : el("button", { onclick: act("use", { slot: a.slot }) }, t("выбрать")),
+      el("button", { title: t("выйти и убрать из списка"), onclick: act("remove", { slot: a.slot }) }, "×"))),
+      el("button", { className: "plus", onclick: async () => { try { if (await sign("add")) { shut(); then(); tryOn(); } } catch (e) { fail(e, accs); } } }, t("+ добавить аккаунт"))];
+  };
+  const accs = () => { turn++; say(acc.list.length ? t("аккаунты") : t("аккаунтов пока нет. добавь свой, и тему можно будет залить одной кнопкой"), ["закрыть", shut]); $("list").replaceChildren(...people(() => $("list").childElementCount && accs())); };
+  $("who").onclick = accs;
+  async function sign(how) {
     const my = ++turn, off = () => my !== turn;
-    try {
-      say(t("смотрю, зашёл ли ты…"), ["отмена", shut]);
-      let me = await site("login");
-      if (off()) return;
-      if (!me.nick) {
-        say(t("зайди в свой аккаунт в соседнем окне. пароль вводишь на самом сайте, программа его не видит"), ["отмена", () => { shut(); site("cancel").catch(() => {}); }]);
-        while (!me.nick) {
-          await new Promise(r => setTimeout(r, 1500));
-          if (off()) return;
-          me = await site("wait");
-          if (off()) return;
-          if (me.closed) return shut();
-        }
+    say(t("секунду…"), ["отмена", shut]);
+    let me = await site(how);
+    if (off()) return null;
+    if (!me.nick) {
+      say(t("зайди в свой аккаунт в соседнем окне. пароль вводишь на самом сайте, программа его не видит"), ["отмена", () => { shut(); site("cancel").catch(() => {}); }]);
+      while (!me.nick) {
+        await new Promise(r => setTimeout(r, 1500));
+        if (off()) return null;
+        me = await site("wait");
+        if (off()) return null;
+        if (me.closed) return shut(), null;
       }
-      const nick = me.nick, theme = clone(T), more = [];
+    }
+    setAcc(await site("accounts"));
+    load();
+    return off() ? null : me;
+  }
+  async function put() {
+    try {
+      const me = await sign("login");
+      if (!me) return;
+      const my = turn, nick = me.nick, theme = clone(T), more = [];
       if (me.backup) more.push(["вернуть как было", () => revert(nick)]);
-      more.push(["другой аккаунт", async () => { try { await site("logout"); put(); } catch (e) { fail(e); } }]);
+      more.push(["другой аккаунт", accs]);
       say(t("сравниваю с профилем…"), ["отмена", shut]);
       const { fields } = await site("plan", { theme });
-      if (off()) return;
+      if (my !== turn) return;
       if (!fields.length) return say(`${nick}: ${t("эта тема уже стоит")}`, ...more, ["закрыть", shut]);
       const list = fields.map(f => `${f.label}: ${t(f.clear ? "старые виджеты уберутся" : f.old ? "заменится" : "заполнится")}`).join("\n");
       say(`${t("залить тему в профиль")} ${nick}?\n\n${list}\n\n${t("старое сохранится на компе, вернуть можно в любой момент")}`, ["залить", async () => {
         say(t("заливаю…"));
-        try { done(await site("upload", { theme, nick }), t("готово, тема уже в профиле")); } catch (e) { fail(e); }
+        try { const r = await site("upload", { theme, nick }); localStorage.clean = JSON.stringify(theme); stash(); done(r, t("готово, тема уже в профиле")); } catch (e) { fail(e); }
       }, true], ...more, ["отмена", shut]);
-    } catch (e) { if (!off()) fail(e); }
+    } catch (e) { fail(e); }
   }
   const done = (me, text) => {
-    $("nick").value = me.nick; load();
+    load();
     say(text, ["открыть профиль", () => window.open(me.url, "_blank", "noopener")], ["закрыть", shut]);
   };
   const revert = nick => say(`${nick}: ${t("вернуть профиль как был до заливки? тема останется в редакторе")}`, ["вернуть", async () => {
@@ -354,30 +430,85 @@
   }, true], ["отмена", shut]);
   $("put").onclick = put;
   $("site").oncancel = e => { e.preventDefault(); const b = [...$("acts").children].at(-1); if (b) b.click(); };
-  site("state").catch(() => { $("put").textContent = t("забрать код"); $("put").onclick = code; $("code").hidden = true; }).then(() => $("put").hidden = false);
 
   addEventListener("click", e => { if (!$("menu").contains(e.target)) $("menu").open = false; });
   addEventListener("blur", () => $("menu").open = false);
-  $("save").onclick = () => { $("menu").open = false; const a = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(T, null, 1)], { type: "application/json" })), download: "spaceten-theme.json" }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+  const save = () => { $("menu").open = false; const a = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(T, null, 1)], { type: "application/json" })), download: "spaceten-theme.json" }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+  $("save").onclick = save;
   $("open").onclick = () => { $("menu").open = false; $("file").click(); };
   $("file").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; try { T = norm(JSON.parse(await f.text())); openW = -1; changed(true); } catch { toast(t("это не файл темы")); } };
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.textContent));
-  $("nick").placeholder = t("ник");
-  $("lang").textContent = lang === "en" ? "русский" : "english";
-  $("lang").onclick = () => { keep(); localStorage.lang = lang === "en" ? "ru" : "en"; location.reload(); };
   $("undo").onclick = () => step(back, fwd);
   $("redo").onclick = () => step(fwd, back);
   async function load() {
-    const q = $("nick").value.trim();
-    if (!q) { person = null; localStorage.removeItem("nick"); return show(); }
-    try { person = await api("/api/profile?q=" + encodeURIComponent(q)); localStorage.nick = q; show(); } catch (e) { toast(t("профиль") + ": " + e.message); }
+    const q = localStorage.nick || mine()?.nick;
+    if (!q) { person = null; return show(); }
+    try { person = await api("/api/profile?q=" + encodeURIComponent(q)); } catch (e) { person = null; toast(t("профиль") + ": " + e.message); }
+    show();
   }
-  $("nick").onchange = load;
-  $("nick").value = localStorage.nick || "";
+  const look = () => {
+    paint();
+    fit();
+    if (app) site("theme", { ui: P.ui }).catch(() => {});
+  };
+  const news = () => api("/api/update").then(v => { $("news").hidden = !v; if (v) { $("news").textContent = `${t("вышла версия")} ${v}`; $("news").href = REPO + "/releases/latest"; } }, () => {});
   document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { view = b.dataset.v; document.querySelectorAll("[data-v]").forEach(x => x.classList.toggle("on", x === b)); fit(); });
   document.body.append(el("datalist", { id: "fonts" }, ...FONTS.map(f => el("option", { value: f }))));
-  draw(); hist(); build(); fit();
-  if ($("nick").value) load();
-  Promise.allSettled([fetch("/api/presets").then(r => r.json()).then(x => presets = x), api("/api/catalog").then(x => catalog = x)]).then(draw);
+  draw(); hist(); fit();
+
+  let job, signed = false;
+  const STEPS = [
+    ["запускаю редактор", async () => { version = await api("/api/version"); await build(); if (!built) throw new Error(t("не собралась тема")); return version; }],
+    ["готовые темы", async () => { presets = await (await fetch("/api/presets")).json(); return presets.length; }],
+    ["темы и виджеты с сайта", async note => {
+      catalog = await api("/api/catalog");
+      const all = [...catalog.items];
+      let n = 0, bad = 0;
+      const total = all.length;
+      await Promise.all(Array.from({ length: 5 }, async () => { for (let i; i = all.shift();) { await api("/api/catalog/item?id=" + i.id).catch(() => bad++); note(`${++n} / ${total}`); } }));
+      if (bad) throw new Error(`${t("не скачалось")}: ${bad}`);
+      return total;
+    }],
+    ["стили профиля", async () => { if (!(await (await fetch("/site-base.css")).text())) throw new Error(t("сайт их не отдал")); return t("есть"); }],
+    ["связь со spaceten", async () => { const ms = await api("/api/ping"); return ms + " " + t("мс"); }],
+    ["аккаунт", () => job = (async () => {
+      let a;
+      try { a = await site("accounts"); } catch { $("put").textContent = t("забрать код"); $("put").onclick = code; $("code").hidden = true; return t("вход работает только в окне программы"); }
+      setAcc(a);
+      site("theme", { ui: P.ui }).catch(() => {});
+      if (!a.list.length) return t("пока не добавлен");
+      const me = await site("check");
+      if (me.nick) setAcc(await site("accounts"));
+      signed = !!me.nick;
+      return me.nick || `${mine().nick}: ${t("нужно войти заново")}`;
+    })()],
+    ["тема профиля", async () => {
+      await job.catch(() => {});
+      if (!signed) return t("сначала аккаунт");
+      if (!fresh()) return t("оставил твою работу");
+      return await wear() ? t("надел") : t("в профиле пока нет темы");
+    }]
+  ];
+  async function boot() {
+    if (await restore()) return;
+    let ok = 0, bad = 0;
+    $("steps").replaceChildren();
+    $("skip").replaceChildren();
+    $("line").style.width = 0;
+    await Promise.all(STEPS.map(async ([name, run]) => {
+      const st = el("small", {}, "…"), r = el("div", {}, el("span", {}, t(name)), st);
+      $("steps").append(r);
+      try {
+        st.textContent = await Promise.race([run(x => st.textContent = x), new Promise((_, no) => setTimeout(() => no(new Error(t("слишком долго"))), 40000))]);
+      } catch (e) { bad++; r.className = "bad"; st.textContent = e.message; }
+      $("line").style.width = ++ok / STEPS.length * 100 + "%";
+    }));
+    $("put").hidden = false;
+    draw(); load();
+    if (P.upd) news();
+    if (!bad) return $("boot").remove();
+    $("skip").append(el("button", { onclick: boot }, t("ещё раз")), el("button", { className: "key", onclick: () => $("boot").remove() }, t("всё равно войти")));
+  }
+  boot();
 })();

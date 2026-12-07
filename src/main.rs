@@ -21,6 +21,8 @@ mod art;
 mod collect;
 mod fetch;
 mod icon;
+#[cfg(feature = "window")]
+mod reverse;
 mod theme;
 mod widgets;
 #[cfg(feature = "window")]
@@ -28,6 +30,7 @@ mod window;
 
 use serde_json::{json, Value};
 use std::io::Read;
+use std::path::PathBuf;
 use std::sync::Arc;
 use tiny_http::{Header, Method, Request, Response, Server};
 
@@ -99,6 +102,54 @@ fn reply(rq: Request, r: Result<Value, String>) {
         Err(e) => json!({"ok": false, "error": e}),
     };
     send(rq, 200, "application/json; charset=utf-8", "no-store", v.to_string().into_bytes());
+}
+
+/// Папка программы: аккаунты, копии профилей, скачанный каталог.
+pub fn data_dir() -> PathBuf {
+    let var = |k: &str| std::env::var_os(k).map(PathBuf::from);
+    let home = || var("HOME").unwrap_or_default();
+    let base = if cfg!(windows) {
+        var("LOCALAPPDATA").unwrap_or_else(std::env::temp_dir)
+    } else if cfg!(target_os = "macos") {
+        home().join("Library/Application Support")
+    } else {
+        var("XDG_DATA_HOME").unwrap_or_else(|| home().join(".local/share"))
+    };
+    base.join("spaceten-studio")
+}
+
+/// Каталог лежит на диске и качается заново, только когда изменился. Без сети работает последняя копия.
+fn catalog(file: &str) -> Result<Value, String> {
+    let src = catalog_src();
+    if !src.starts_with("https://") {
+        return collect::read(&src, file);
+    }
+    let dir = data_dir().join("catalog");
+    let saved = || collect::read(&dir.to_string_lossy(), file);
+    let keep = |v: &Value| {
+        let p = dir.join(file);
+        let _ = p.parent().map(std::fs::create_dir_all);
+        let _ = std::fs::write(p, v.to_string());
+    };
+    if file != "index.json" {
+        return saved().or_else(|_| collect::read(&src, file).inspect(keep));
+    }
+    match collect::read(&src, file) {
+        Ok(v) => {
+            if saved().ok().as_ref() != Some(&v) {
+                let _ = std::fs::remove_dir_all(dir.join("items"));
+                keep(&v);
+            }
+            Ok(v)
+        }
+        Err(e) => saved().map_err(|_| e),
+    }
+}
+
+#[cfg(feature = "window")]
+pub fn open_dir(p: &std::path::Path) {
+    let app = if cfg!(windows) { "explorer" } else if cfg!(target_os = "macos") { "open" } else { "xdg-open" };
+    let _ = std::process::Command::new(app).arg(p).spawn();
 }
 
 pub fn open_url(url: &str) {
@@ -200,11 +251,11 @@ fn handle(mut rq: Request) {
         "/" if get => send(rq, 200, html, "no-store", INDEX.into()),
         "/preview" if get => send(rq, 200, html, "no-store", PREVIEW.into()),
         "/preview.js" if get => send(rq, 200, "text/javascript; charset=utf-8", "no-store", PREVIEW_JS.into()),
-        "/api/catalog" if get => reply(rq, collect::read(&catalog_src(), "index.json")),
+        "/api/catalog" if get => reply(rq, catalog("index.json")),
         "/api/catalog/item" if get => {
             let id = arg("id");
             let ok = id.len() == 36 && id.chars().all(|c| c.is_ascii_hexdigit() || c == '-');
-            reply(rq, if ok { collect::read(&catalog_src(), &format!("items/{id}.json")) } else { Err(tr!("нет такого шаблона", "no such template").into()) })
+            reply(rq, if ok { catalog(&format!("items/{id}.json")) } else { Err(tr!("нет такого шаблона", "no such template").into()) })
         }
         "/app.js" if get => send(rq, 200, "text/javascript; charset=utf-8", "no-store", APP.into()),
         "/lang.js" if get => send(rq, 200, "text/javascript; charset=utf-8", "no-store", LANG.into()),
@@ -212,6 +263,9 @@ fn handle(mut rq: Request) {
         "/site-base.css" if get => send(rq, 200, css, "no-store", fetch::site_css("base").into()),
         "/site-mobile.css" if get => send(rq, 200, css, "no-store", fetch::site_css("mobile").into()),
         "/api/presets" if get => send(rq, 200, js, "no-store", PRESETS.into()),
+        "/api/ping" if get => reply(rq, fetch::ping()),
+        "/api/version" if get => reply(rq, Ok(json!(env!("CARGO_PKG_VERSION")))),
+        "/api/update" if get => reply(rq, fetch::update(env!("CARGO_PKG_VERSION"))),
         "/api/music" if get => reply(rq, fetch::music(&arg("q"))),
         "/api/github" if get => reply(rq, fetch::github(&arg("q"))),
         "/api/telegram" if get => reply(rq, fetch::telegram(&arg("q"))),

@@ -505,7 +505,7 @@ fn attrs(s: &str) -> Vec<(String, String)> {
     out
 }
 
-fn split_styles(body: &str) -> (Vec<String>, String) {
+pub fn split_styles(body: &str) -> (Vec<String>, String) {
     let has_tag = body.as_bytes().windows(2).any(|w| w[0] == b'<' && (w[1].is_ascii_alphabetic() || w[1] == b'/'));
     if !has_tag {
         return (vec![body.to_string()], String::new());

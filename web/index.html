@@ -6,8 +6,16 @@
 <title>spaceten studio</title>
 <link rel="icon" href="/icon.svg">
 <link rel="stylesheet" href="/app.css">
+<script src="/lang.js"></script>
 </head>
 <body>
+<div id="boot"><div>
+  <img src="/icon.svg" width="64" height="64" alt="">
+  <p>spaceten studio</p>
+  <div id="steps"></div>
+  <div id="rail"><i id="line"></i></div>
+  <div id="skip" class="go"></div>
+</div></div>
 <aside>
   <nav id="tabs"></nav>
   <section id="panel"></section>
@@ -18,15 +26,15 @@
     <button data-v="pc" data-t class="on">комп</button>
     <button data-v="phone" data-t>телефон</button>
     <span id="notes"></span>
+    <a id="news" target="_blank" rel="noopener" hidden></a>
     <button id="undo" data-t disabled>назад</button>
     <button id="redo" data-t disabled>вперёд</button>
     <details id="menu"><summary data-t>ещё</summary><div>
-      <label><span data-t>примерить на профиль</span><input id="nick"></label>
       <button id="save" data-t>сохранить в файл</button>
       <button id="open" data-t>открыть файл</button>
       <button id="code" data-t>забрать код</button>
-      <button id="lang"></button>
     </div></details>
+    <button id="who" hidden></button>
     <button id="put" data-t class="key" hidden>залить в профиль</button>
     <input id="file" type="file" accept=".json" hidden>
   </div>
@@ -40,10 +48,10 @@
 </dialog>
 <dialog id="site">
   <p id="say"></p>
+  <div id="list"></div>
   <div id="acts" class="go"></div>
 </dialog>
 <div id="toast" role="status"></div>
-<script src="/lang.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

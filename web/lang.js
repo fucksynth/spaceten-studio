@@ -1,7 +1,18 @@
+const P = { lang: "auto", ui: "auto", zoom: "100", calm: false, upd: true };
+try { Object.assign(P, JSON.parse(localStorage.prefs || "{}")); } catch {}
+const night = matchMedia("(prefers-color-scheme: dark)");
+const paint = () => {
+  const r = document.documentElement;
+  r.dataset.ui = P.ui === "auto" ? (night.matches ? "dark" : "light") : P.ui;
+  r.style.setProperty("--z", P.zoom / 100);
+};
+night.onchange = paint;
+paint();
+
 const EN = {
-  "темы": "themes", "виджеты": "widgets", "внешний вид": "looks",
+  "темы": "themes", "виджеты": "widgets", "стиль": "style", "настройки": "settings",
   "комп": "desktop", "телефон": "phone", "назад": "undo", "вперёд": "redo", "ещё": "more",
-  "примерить на профиль": "try on a profile", "ник": "nick", "сохранить в файл": "save to file", "открыть файл": "open file", "забрать код": "grab the code", "залить в профиль": "upload to profile",
+  "ник": "nick", "сохранить в файл": "save to file", "открыть файл": "open file", "забрать код": "grab the code", "залить в профиль": "upload to profile",
   "вставь каждый кусок в поле с таким же названием вот тут:": "paste each piece into the field with the same name over here:", "закрыть": "close",
   "место в профиле": "profile space used", "программа не отвечает, перезапусти её": "the app isn't responding, restart it",
   "ткни в любую тему, справа сразу видно, как будет. потом всё можно поменять": "tap any theme and see it on the right. you can tweak everything later",
@@ -15,7 +26,6 @@ const EN = {
   "ещё настройки": "more settings", "+ ещё": "+ one more", "загружаю…": "loading…", "удалить": "delete", "выше": "up", "ниже": "down", "показать": "show", "скрыть": "hide", "снять": "take off",
   "сделал": "by", "кто-то с сайта": "someone on the site", "шрифт автора": "author's font", "вернуть как у автора": "reset to the original",
   "скопировать": "copy", "скопировано": "copied", "это не файл темы": "that's not a theme file", "профиль": "profile",
-  "смотрю, зашёл ли ты…": "checking if you're signed in…",
   "зайди в свой аккаунт в соседнем окне. пароль вводишь на самом сайте, программа его не видит": "sign in to your account in the other window. you type the password on the site itself, the app never sees it",
   "отмена": "cancel", "ещё раз": "try again", "вернуть как было": "put it back", "другой аккаунт": "another account", "сравниваю с профилем…": "comparing with your profile…", "эта тема уже стоит": "this theme is already on",
   "старые виджеты уберутся": "old widgets go away", "заменится": "gets replaced", "заполнится": "gets filled in", "залить тему в профиль": "upload the theme to",
@@ -29,7 +39,7 @@ const EN = {
   "имя и ава": "name and avatar", "имя": "name", "обычное": "plain", "радуга": "rainbow", "неон": "neon", "глитч": "glitch", "ретро": "retro", "форма авы": "avatar shape", "квадрат": "square", "скруглённая": "rounded", "круг": "circle", "капля": "blob", "шестиугольник": "hexagon", "звезда": "star", "сердце": "heart", "размер авы": "avatar size", "рамка авы": "avatar frame", "без рамки": "no frame", "кольцо": "ring", "полароид": "polaroid", "размер имени": "name size", "движение авы": "avatar motion", "стоит на месте": "stays still", "крутится": "spins", "парит": "floats", "дышит": "breathes", "глитчит": "glitches", "меняет цвет": "shifts colors", "друзья такой же формы": "same shape for friends",
   "вид блоков": "block style", "ровные": "flat", "стекло": "glass", "объёмные": "bevel", "пунктир": "dashed", "бумага": "paper", "без подложки": "no panel", "заливка": "solid", "глянец": "glossy", "контур": "outline", "подчёркнутые": "underlined", "окошко": "window", "консоль": "terminal", "по центру": "centered", "скругление": "corner radius", "свечение": "glow", "толщина рамки": "border width", "рамка": "border", "сплошная": "solid", "штрихи": "dashes", "двойная": "double", "объёмная": "ridge", "выпуклая": "raised", "заголовки капсом": "headings in caps", "размер заголовков": "heading size", "между букв": "letter spacing", "размытие под стеклом": "blur behind glass", "значки": "icons", "цветные": "colorful", "в цвет темы": "theme color", "серые": "grey", "чёрные": "black", "белые": "white", "блок под мышкой": "block on hover", "ничего": "nothing", "приподнимается": "lifts up", "светится": "glows", "наклоняется": "tilts",
   "страница и шапка": "page and header", "ширина": "width", "колонки": "columns", "как обычно": "as usual", "поменять местами": "swapped", "в одну": "just one", "баннер (ссылка на картинку)": "banner (picture link)", "высота баннера": "banner height", "шапка сайта": "site header", "обычная": "default", "картинка шапки": "header picture", "меню": "menu", "полоса": "bar", "кнопки": "buttons", "убрать адрес": "hide the url box", "убрать блог": "hide the blog",
-  "эффекты и курсор": "effects and cursor", "что летает": "what's flying", "снег": "snow", "дождь": "rain", "пузыри": "bubbles", "лепестки": "petals", "светлячки": "fireflies", "пиксели": "pixels", "матрица": "matrix", "свой символ": "your own symbol", "символ": "symbol", "курсор": "cursor", "обычный": "default", "стрелка": "arrow", "пиксельный": "pixel", "меч": "sword", "крест": "cross", "своя картинка": "your own picture", "цвет курсора": "cursor color", "картинка курсора": "cursor picture", "сколько": "how much", "скорость": "speed", "поверх страницы": "over the page", "полосы старого экрана": "old screen lines", "тёмные края": "dark edges", "свой css": "your own css",
+  "эффекты и курсор": "effects and cursor", "что летает": "what's flying", "снег": "snow", "дождь": "rain", "пузыри": "bubbles", "лепестки": "petals", "светлячки": "fireflies", "пиксели": "pixels", "матрица": "matrix", "свой символ": "your own symbol", "символ": "symbol", "курсор": "cursor", "стрелка": "arrow", "пиксельный": "pixel", "меч": "sword", "крест": "cross", "своя картинка": "your own picture", "цвет курсора": "cursor color", "картинка курсора": "cursor picture", "сколько": "how much", "скорость": "speed", "поверх страницы": "over the page", "полосы старого экрана": "old screen lines", "тёмные края": "dark edges", "свой css": "your own css",
   "сторона": "side", "слева": "left", "справа": "right", "отступ сверху": "from the top", "движение": "motion", "качается": "sways", "отступ от края": "from the edge", "поворот": "rotation",
 
   "где показать": "where to show", "внизу страницы": "bottom of the page", "обновлять само": "auto-update", "заголовок": "title",
@@ -52,5 +62,13 @@ const EN = {
 
   "терминал": "terminal", "сакура": "sakura", "окна 98": "windows 98", "готика": "goth", "фарфор": "porcelain", "закат": "sunset", "осень": "autumn", "снежная ночь": "snowy night", "приставка": "console", "чистый лист": "clean slate",
 
-  "аватарка": "avatar", "друзья": "friends", "комментарии": "comments", "блок контактов": "contact box", "о себе": "about me", "онлайн": "online", "настроение": "mood", "адрес": "url box", "таблицы": "tables", "таблица": "table", "названия": "names", "значения": "values", "шапка": "header", "подвал": "footer", "страница": "page", "оформление": "styling", "фон страницы": "page background", "заголовки слева": "left headings", "заголовки справа": "right headings", "текст заголовков справа": "right heading text", "трек": "track", "ссылка": "link"
+  "аватарка": "avatar", "друзья": "friends", "комментарии": "comments", "блок контактов": "contact box", "о себе": "about me", "онлайн": "online", "настроение": "mood", "адрес": "url box", "таблицы": "tables", "таблица": "table", "названия": "names", "значения": "values", "шапка": "header", "подвал": "footer", "страница": "page", "оформление": "styling", "фон страницы": "page background", "заголовки слева": "left headings", "заголовки справа": "right headings", "текст заголовков справа": "right heading text", "трек": "track", "ссылка": "link",
+
+  "программа": "app", "язык": "language", "как в системе": "same as system", "светлая": "light", "тёмная": "dark", "размер интерфейса": "interface size", "помельче": "smaller", "обычный": "default", "покрупнее": "bigger", "крупный": "huge", "искать обновления": "look for updates", "вышла версия": "new version:",
+  "предпросмотр": "preview", "чей профиль": "whose profile", "мой аккаунт": "my account", "без анимаций": "no animations", "анимации выключаются только тут, в профиле всё будет двигаться": "animations are off only here, they'll still move on your profile",
+  "файлы": "files", "сохранить тему в файл": "save the theme to a file", "открыть тему из файла": "open a theme from a file", "папка с копиями профиля": "folder with profile copies", "сбросить настройки": "reset settings",
+  "моя из профиля": "mine from the profile", "в профиле пока нет темы": "no theme on the profile yet", "твою работу не трогаю. тема профиля ждёт в разделе «темы»": "keeping your work as is. your profile theme is waiting in \"themes\"", "тема профиля": "profile theme", "сначала аккаунт": "account first", "оставил твою работу": "kept your work", "надел": "put it on",
+  "аккаунты": "accounts", "войти": "sign in", "выбран": "in use", "выбрать": "use", "выйти и убрать из списка": "sign out and remove from the list", "+ добавить аккаунт": "+ add an account", "секунду…": "one sec…",
+  "аккаунтов пока нет. добавь свой, и тему можно будет залить одной кнопкой": "no accounts yet. add yours and you can upload themes with one button",
+  "запускаю редактор": "starting the editor", "не собралась тема": "the theme didn't build", "готовые темы": "ready themes", "темы и виджеты с сайта": "themes and widgets from the site", "не скачалось": "didn't download", "стили профиля": "profile styles", "сайт их не отдал": "the site didn't give them", "есть": "got them", "связь со spaceten": "connecting to spaceten", "мс": "ms", "аккаунт": "account", "вход работает только в окне программы": "signing in only works in the app window", "пока не добавлен": "not added yet", "нужно войти заново": "needs to sign in again", "слишком долго": "taking too long", "всё равно войти": "go in anyway"
 };

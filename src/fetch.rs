@@ -412,3 +412,18 @@ pub fn site_css(which: &str) -> String {
     });
     v.ok().and_then(|v| v[which].as_str().map(String::from)).unwrap_or_default()
 }
+
+/// Отвечает ли соцсеть.
+pub fn ping() -> R<Value> {
+    let t = Instant::now();
+    get_json(&format!("{SITE}/api/v1/people?limit=1"))?;
+    Ok(json!(t.elapsed().as_millis() as u64))
+}
+
+/// Вышла ли версия новее этой.
+pub fn update(now: &str) -> R<Value> {
+    let v = cached("update", 3600, || get_json("https://api.github.com/repos/fucksynth/spaceten-studio/releases/latest"))?;
+    let num = |s: &str| s.trim_start_matches('v').split('.').map(|x| x.parse().unwrap_or(0)).collect::<Vec<u32>>();
+    let tag = v["tag_name"].as_str().unwrap_or("");
+    Ok(if num(tag) > num(now) { json!(tag.trim_start_matches('v')) } else { Value::Null })
+}

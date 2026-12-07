@@ -11,7 +11,8 @@
   const s1 = document.createElement("style");
   const fonts = document.createElement("style");
   document.head.append(fonts);
-  root.append(s0, s1, html);
+  const still = document.createElement("style");
+  root.append(s0, s1, still, html);
 
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
   const face = (h, t) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='160' height='160' fill='hsl(${h} 55% 62%)'/><circle cx='80' cy='64' r='30' fill='hsl(${h} 60% 85%)'/><path d='M24 160c0-38 25-56 56-56s56 18 56 56z' fill='hsl(${h} 60% 85%)'/><text x='80' y='74' text-anchor='middle' font-size='28' font-family='Arial'>${t}</text></svg>`);
@@ -93,6 +94,7 @@
   const last = {};
   function render(d) {
     en = !!d.en;
+    still.textContent = d.calm ? "*,*::before,*::after{animation:none!important;transition:none!important}" : "";
     const p = d.person || demo(), key = JSON.stringify(p) + en;
     if (last.person !== key) { body.innerHTML = skeleton(p); last.person = key; last.about = last.meet = last.code = null; }
     if (last.code !== d.code || last.about !== d.about || last.meet !== d.meet) {
