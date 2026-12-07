@@ -161,6 +161,20 @@ fn days(d: &Value) -> Vec<(u8, u8, u8)> {
     d["days"].as_array().map(|a| a.iter().map(|x| (n(&x[0]).min(6), n(&x[1]), n(&x[2]).min(4))).collect()).unwrap_or_default()
 }
 
+/// Дата «2026-12-31»: подпись и секунды с 1970 года.
+fn date(s: &str) -> Option<(String, i64)> {
+    let p: Vec<i64> = s.split('-').filter_map(|x| x.parse().ok()).collect();
+    let &[y, m, d] = p.as_slice() else { return None };
+    if !(1970..=2200).contains(&y) || !(1..=12).contains(&m) || !(1..=31).contains(&d) {
+        return None;
+    }
+    let (yy, mm) = if m > 2 { (y, m - 3) } else { (y - 1, m + 9) };
+    let days = 365 * yy + yy / 4 - yy / 100 + yy / 400 + (153 * mm + 2) / 5 + d - 1 - 719_468;
+    let names = tr!("января февраля марта апреля мая июня июля августа сентября октября ноября декабря", "january february march april may june july august september october november december");
+    let name = names.split(' ').nth(m as usize - 1)?;
+    Some((if crate::en() { format!("{name} {d}, {y}") } else { format!("{d} {name} {y}") }, days * 86_400))
+}
+
 pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out {
     let mut o = Out { about: String::new(), meet: String::new(), code: String::new(), css: String::new() };
     let mut css: Vec<String> = vec![];
@@ -257,7 +271,46 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
                     format!("<div class=\"sw\">{title}{h}</div>")
                 }
             }
-            "github" | "telegram" | "discord" | "steam" => {
+            "lastfm" if d["user"].is_string() => {
+                need(&mut css, ".fm img{display:block;width:100%;height:auto}\n");
+                let src = format!("{}?user={}&count={}&width=460&radius=0&bg_color={}&text_color={}&artist_color={}&meta_color={}&accent_color={}", fetch::LASTFM, ds("user"), w.n("count", 1, 10, 3), &panel[1..], &tx[1..], &tx[1..], &tx[1..], &ac[1..]);
+                format!("<div class=\"sw fm\">{title}{}</div>", a(&format!("https://www.last.fm/user/{}", ds("user")), "", &format!("<img alt=\"last.fm\" src=\"{}\">", esc(&src))))
+            }
+            "twitch" if d["user"].is_string() => {
+                let url = format!("https://www.twitch.tv/{}", ds("user"));
+                let mut h = format!("<div class=\"rw\">{}<div class=\"gr\"><b>{}</b><div class=\"sm\">Twitch</div></div></div>", pic(ds("avatar")), esc(ds("title")));
+                if !ds("about").is_empty() {
+                    h += &format!("<div>{}</div>", esc(ds("about")));
+                }
+                if w.b("prev") {
+                    need(&mut css, ".sw .tv{display:block;width:100%;height:auto;margin-top:9px;border-radius:calc(var(--rd)/2)}\n");
+                    h += &a(&url, "", &format!("<img class=\"tv\" alt=\"\" src=\"https://static-cdn.jtvnw.net/previews-ttv/live_user_{}-440x248.jpg\">", ds("user")));
+                }
+                format!("<div class=\"sw\">{title}{h}{}</div>", a(&url, "bt", tr!("открыть канал", "open the channel")))
+            }
+            "anime" if d["user"].is_string() => {
+                need(&mut css, ".an .al{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}\n.an .al a{width:calc(33.3% - 6px);font-size:90%;overflow:hidden}\n.an .al img{display:block;width:100%!important;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:calc(var(--rd)/2)}\n");
+                let show = if w.s("show") == "now" { "now" } else { "fav" };
+                let list: String = d[show].as_array().into_iter().flatten().take(w.n("count", 0, 12, 6) as usize).filter_map(|x| {
+                    let x = V(x);
+                    Some(a(x.s("href"), "", &format!("<img alt=\"\" src=\"{}\"><span>{}</span>", esc(&img_url(x.s("url"))?), esc(x.s("label")))))
+                }).collect();
+                if list.is_empty() && w.n("count", 0, 12, 6) > 0 {
+                    notes.warn(if show == "now" { tr!("аниме: в «смотрю» пусто, выбери «любимое»", "anime: nothing in \"watching\", pick \"favorites\"") } else { tr!("аниме: в любимом пусто, выбери «смотрю сейчас»", "anime: no favorites there, pick \"watching now\"") });
+                }
+                let list = if list.is_empty() { list } else { format!("<div class=\"al\">{list}</div>") };
+                let head = format!("<div class=\"rw\">{}<div class=\"gr\"><b>{}</b><div class=\"sm\">{}</div>", pic(ds("avatar")), a(ds("url"), "", &esc(ds("user"))), esc(ds("site")));
+                tf!("<div class=\"sw an {show}\">{title}{head}<div class=\"sm\">просмотрено: {}</div></div></div>{list}</div>", "<div class=\"sw an {show}\">{title}{head}<div class=\"sm\">watched: {}</div></div></div>{list}</div>", num(&d["done"]))
+            }
+            "date" => {
+                let Some((day, at)) = date(w.s("date")) else {
+                    notes.warn(tr!("отсчёт: выбери дату", "countdown: pick a date"));
+                    continue;
+                };
+                need(&mut css, ".dt{text-align:center}\n.dt b{display:block;font:700 150% var(--fh);color:var(--at)}\n.dt img{display:inline-block;width:auto;height:26px;margin-top:8px}\n");
+                format!("<div class=\"sw dt\">{title}<b>{day}</b><img alt=\"\" src=\"https://img.shields.io/date/{at}?label=&amp;style=flat-square&amp;color={}\"></div>", &ac[1..])
+            }
+            "github" | "telegram" | "discord" | "steam" | "lastfm" | "twitch" | "anime" => {
                 if !w.s("q").is_empty() {
                     notes.warn(tr!("одна карточка пустая: впиши в неё ник или ссылку", "one card is empty: give it a nick or a link"));
                 }

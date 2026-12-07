@@ -1,12 +1,12 @@
 [package]
 name = "spaceten-studio"
-version = "0.3.0"
+version = "0.4.0"
 edition = "2021"
 
 [features]
 default = ["window"]
 # своё окно и заливка темы; без него остаются редактор в браузере и сборщик каталога
-window = ["dep:tao", "dep:wry"]
+window = ["dep:tao", "dep:wry", "dep:sha2"]
 
 [dependencies]
 tao = { version = "=0.31.1", optional = true }
@@ -16,6 +16,7 @@ serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 ureq = { version = "2", default-features = false, features = ["native-tls", "json"] }
 native-tls = "=0.2.14"
+sha2 = { version = "0.10", optional = true }
 base64 = "0.22"
 
 [profile.release]

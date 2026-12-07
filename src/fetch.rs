@@ -10,7 +10,21 @@ use std::sync::{Arc, Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
 const UA: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36";
-const SITE: &str = "https://144.31.192.138";
+/// Другие адреса задаются только при сборке: так вход, заливка и обновление проверяются на копии.
+pub const SITE: &str = match option_env!("SPACETEN_SITE") {
+    Some(s) => s,
+    None => "https://144.31.192.138",
+};
+const RELEASE: &str = match option_env!("SPACETEN_RELEASE") {
+    Some(s) => s,
+    None => "https://api.github.com/repos/fucksynth/spaceten-studio/releases/latest",
+};
+#[cfg(feature = "window")]
+const FILES: &str = match option_env!("SPACETEN_FILES") {
+    Some(s) => s,
+    None => "https://github.com/fucksynth/spaceten-studio/releases/download/",
+};
+pub const LASTFM: &str = "https://lastfm-recently-played.jeffreyca.workers.dev/svg";
 type R<T> = Result<T, String>;
 
 fn agent() -> &'static ureq::Agent {
@@ -200,6 +214,83 @@ pub fn steam(user: &str) -> R<Value> {
     })
 }
 
+/// Свежие треки рисует открытый сервис: сама last.fm без ключа данные не отдаёт.
+pub fn lastfm(user: &str) -> R<Value> {
+    let u = handle(user, "-_")?;
+    cached(&format!("fm:{u}"), 600, || {
+        let s = text(&format!("{LASTFM}?user={u}&count=1"))?;
+        if !s.contains("<svg") || !s.to_lowercase().contains(&format!("- {}</title>", u.to_lowercase())) {
+            return Err(tr!("такого ника на last.fm нет или список закрыт", "no such nick on last.fm, or the list is private").into());
+        }
+        Ok(json!({"user": u}))
+    })
+}
+
+pub fn twitch(user: &str) -> R<Value> {
+    let u = handle(user, "_")?.to_lowercase();
+    cached(&format!("tw:{u}"), 600, || {
+        let h = text(&format!("https://www.twitch.tv/{u}"))?;
+        let og = |k: &str| between(&h, &format!("property=\"og:{k}\" content=\""), "\"").map(plain).unwrap_or_default();
+        let title = og("title").trim_end_matches(" - Twitch").to_string();
+        let avatar = og("image");
+        if !avatar.contains("profile_image") && !avatar.contains("user-default-pictures") {
+            return Err(tr!("такого канала нет", "no such channel").into());
+        }
+        // хвост одинаковый у всех каналов
+        let about = og("description").split(" — ").next().unwrap_or("").to_string();
+        let about = if about.contains("streams live on Twitch") { String::new() } else { about };
+        Ok(json!({"user": u, "title": title, "about": cut(&about, 140), "avatar": avatar}))
+    })
+}
+
+fn shikimori(u: &str) -> R<Value> {
+    const S: &str = "https://shikimori.io";
+    let p = get_json(&format!("{S}/api/users/{u}?is_nickname=1"))?;
+    let id = p["id"].as_i64().ok_or(tr!("такого профиля нет", "no such profile"))?;
+    let one = |a: &Value, img: &str| {
+        let name = a["russian"].as_str().filter(|s| !s.is_empty() && !crate::en()).or(a["name"].as_str()).unwrap_or("");
+        (img.starts_with("/system/")).then(|| json!({"label": cut(name, 50), "url": format!("{S}{}", img.split('?').next().unwrap_or("")), "href": format!("{S}/animes/{}", a["id"])}))
+    };
+    let fav = get_json(&format!("{S}/api/users/{id}/favourites")).unwrap_or_default();
+    let now = get_json(&format!("{S}/api/users/{id}/anime_rates?limit=12&status=watching")).unwrap_or_default();
+    let fav: Vec<Value> = fav["animes"].as_array().into_iter().flatten().filter_map(|a| one(a, &a["image"].as_str()?.replace("/x64/", "/preview/"))).take(12).collect();
+    let now: Vec<Value> = now.as_array().into_iter().flatten().filter_map(|r| one(&r["anime"], r["anime"]["image"]["preview"].as_str()?)).take(12).collect();
+    let done = p["stats"]["statuses"]["anime"].as_array().into_iter().flatten().find(|s| s["name"] == "completed").map(|s| s["size"].clone()).unwrap_or(json!(0));
+    Ok(json!({"site": "Shikimori", "user": p["nickname"], "url": format!("{S}/{}", p["nickname"].as_str().unwrap_or(u)), "avatar": p["image"]["x160"], "done": done, "fav": fav, "now": now}))
+}
+
+fn anilist(u: &str) -> R<Value> {
+    let list = "nodes{title{romaji english} siteUrl coverImage{large}}";
+    let q = format!("query($n:String){{User(name:$n){{name siteUrl avatar{{large}} statistics{{anime{{statuses{{status count}}}}}} favourites{{anime(perPage:12){{{list}}}}}}} MediaListCollection(userName:$n,type:ANIME,status:CURRENT){{lists{{entries{{media{{title{{romaji english}} siteUrl coverImage{{large}}}}}}}}}}}}");
+    let r = agent().post("https://graphql.anilist.co").send_json(json!({"query": q, "variables": {"n": u}})).map_err(|e| match e {
+        ureq::Error::Status(404, _) => tr!("такого профиля нет", "no such profile").to_string(),
+        _ => tr!("anilist не отвечает, попробуй чуть позже", "anilist isn't answering, try a bit later").to_string(),
+    })?;
+    let d: Value = r.into_json().map_err(|_| tr!("сервис ответил чем-то странным", "the service replied with something weird").to_string())?;
+    let p = &d["data"]["User"];
+    let one = |a: &Value| Some(json!({"label": cut(a["title"]["english"].as_str().or(a["title"]["romaji"].as_str())?, 50), "url": a["coverImage"]["large"].as_str()?, "href": a["siteUrl"]}));
+    let fav: Vec<Value> = p["favourites"]["anime"]["nodes"].as_array().into_iter().flatten().filter_map(one).collect();
+    let now: Vec<Value> = d["data"]["MediaListCollection"]["lists"].as_array().into_iter().flatten().flat_map(|l| l["entries"].as_array().into_iter().flatten()).filter_map(|e| one(&e["media"])).take(12).collect();
+    let done = p["statistics"]["anime"]["statuses"].as_array().into_iter().flatten().find(|s| s["status"] == "COMPLETED").map(|s| s["count"].clone()).unwrap_or(json!(0));
+    let name = p["name"].as_str().ok_or(tr!("такого профиля нет", "no such profile"))?;
+    Ok(json!({"site": "AniList", "user": name, "url": format!("https://anilist.co/user/{name}"), "avatar": p["avatar"]["large"], "done": done, "fav": fav, "now": now}))
+}
+
+/// По ссылке ясно, какой это сайт. С голым ником пробуем оба.
+pub fn anime(q: &str) -> R<Value> {
+    let link = q.to_lowercase();
+    let u = handle(q.trim().trim_end_matches('/').trim_end_matches("/list/anime").trim_end_matches("/animelist"), "-_.")?;
+    cached(&format!("an:{}:{link}", crate::en()), 900, || {
+        if link.contains("anilist.co") {
+            anilist(&u)
+        } else if link.contains("shikimori.") {
+            shikimori(&u)
+        } else {
+            shikimori(&u).or_else(|_| anilist(&u))
+        }
+    })
+}
+
 pub struct Embed {
     pub src: String,
     pub page: String,
@@ -342,13 +433,48 @@ pub fn font(family: &str) -> R<String> {
 pub fn profile(user: &str) -> R<Value> {
     let u = handle(user, "-_.")?;
     let p = get_json(&format!("{SITE}/api/v1/people/{u}"))?;
-    let pick = ["username", "display_name", "avatar_id", "status", "mood", "intro", "identity_label", "friend_count", "about", "meet", "interests_general", "interests_music", "interests_movies", "interests_television", "interests_books", "interests_heroes"];
+    let id = p["id"].as_str().unwrap_or("").to_string();
+    let list = |path: String| get_json(&format!("{SITE}/api/v1{path}")).ok().filter(Value::is_array).unwrap_or(json!([]));
+    let (friends, comments, blogs) = std::thread::scope(|s| {
+        let f = s.spawn(|| list(format!("/people/{id}/friends?limit=8")));
+        let c = s.spawn(|| list(format!("/people/{id}/comments?limit=5")));
+        let b = list(format!("/entries?kind=blog&compact=true&author={id}"));
+        (f.join().unwrap_or_default(), c.join().unwrap_or_default(), b)
+    });
+    let some = |v: &Value, n: usize, keys: &[&str]| -> Value { v.as_array().into_iter().flatten().take(n).map(|x| keys.iter().map(|k| (k.to_string(), x[*k].clone())).collect::<serde_json::Map<_, _>>()).collect::<Vec<_>>().into() };
+    let pick = ["comment_count", "links", "username", "display_name", "avatar_id", "status", "mood", "intro", "identity_label", "friend_count", "about", "meet", "interests_general", "interests_music", "interests_movies", "interests_television", "interests_books", "interests_heroes"];
     let mut o = serde_json::Map::new();
     for k in pick {
         o.insert(k.into(), p[k].clone());
     }
+    o.insert("friends".into(), some(&friends, 8, &["display_name", "avatar_id"]));
+    o.insert("comments".into(), some(&comments, 5, &["display_name", "avatar_id", "body", "created_at"]));
+    o.insert("blogs".into(), some(&blogs, 5, &["title"]));
     o.insert("has_code".into(), json!(p["html_css_code"].as_str().is_some_and(|s| !s.is_empty())));
     Ok(Value::Object(o))
+}
+
+/// Стиль чужого профиля: цвета, фон, рамки, шрифт. Тексты, виджеты и баннеры остаются у хозяина.
+pub fn like(user: &str) -> R<Value> {
+    let u = handle(user, "-_.")?;
+    let p = get_json(&format!("{SITE}/api/v1/people/{u}"))?;
+    if p["private"] == json!(true) {
+        return Err(tr!("этот профиль закрыт", "that profile is private").into());
+    }
+    let code = p["html_css_code"].as_str().unwrap_or("");
+    if code.trim().is_empty() {
+        return Err(tr!("у этого профиля нет своей темы", "that profile has no theme of its own").into());
+    }
+    let mut t = match crate::reverse::read(code, "", "") {
+        Some(t) => t,
+        None => crate::collect::look(code).ok_or(tr!("стиль этого профиля не разобрать, слишком хитрый код", "can't make out that profile's style, the code is too tricky"))?,
+    };
+    if let Some(m) = t.as_object_mut() {
+        for k in ["widgets", "stickers", "custom_css", "live_base", "banner_image", "header_image"] {
+            m.remove(k);
+        }
+    }
+    Ok(t)
 }
 
 /// Строка JavaScript, начиная с кавычки.
@@ -422,8 +548,28 @@ pub fn ping() -> R<Value> {
 
 /// Вышла ли версия новее этой.
 pub fn update(now: &str) -> R<Value> {
-    let v = cached("update", 3600, || get_json("https://api.github.com/repos/fucksynth/spaceten-studio/releases/latest"))?;
+    let v = cached("update", 3600, || get_json(RELEASE))?;
     let num = |s: &str| s.trim_start_matches('v').split('.').map(|x| x.parse().unwrap_or(0)).collect::<Vec<u32>>();
     let tag = v["tag_name"].as_str().unwrap_or("");
     Ok(if num(tag) > num(now) { json!(tag.trim_start_matches('v')) } else { Value::Null })
+}
+
+/// Файл последней версии для этой системы. Сверяется с отпечатком, который выдал GitHub.
+#[cfg(feature = "window")]
+pub fn download() -> R<Vec<u8>> {
+    use sha2::Digest;
+    let name = if cfg!(windows) { "spaceten-studio.exe" } else if cfg!(target_os = "macos") { "spaceten-studio-macos" } else { "spaceten-studio-linux" };
+    let v = get_json(RELEASE)?;
+    let a = v["assets"].as_array().into_iter().flatten().find(|a| a["name"] == name).ok_or(tr!("файла для твоей системы в этой версии нет", "this version has no file for your system"))?;
+    let url = a["browser_download_url"].as_str().filter(|u| u.starts_with(FILES)).ok_or(tr!("ссылка на файл какая-то левая, качать не буду", "the file link looks off, not downloading it"))?;
+    let want = a["digest"].as_str().and_then(|d| d.strip_prefix("sha256:")).ok_or(tr!("у файла нет отпечатка, ставить не буду", "the file has no fingerprint, not installing it"))?;
+    let lost = |_| tr!("не докачалось, попробуй ещё раз", "the download broke off, try again").to_string();
+    let r = agent().get(url).timeout(Duration::from_secs(600)).call().map_err(|e| lost(e.to_string()))?;
+    let mut b = vec![];
+    r.into_reader().take(200_000_000).read_to_end(&mut b).map_err(|e| lost(e.to_string()))?;
+    let got: String = sha2::Sha256::digest(&b).iter().map(|x| format!("{x:02x}")).collect();
+    if !got.eq_ignore_ascii_case(want) {
+        return Err(tr!("файл скачался битым, попробуй ещё раз", "the file came through broken, try again").into());
+    }
+    Ok(b)
 }

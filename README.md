@@ -42,6 +42,10 @@ changed your mind? "put it back" is in the same place.
   mixcloud and apple music
 - cards for github (with the year graph), a telegram channel, a discord server
   and steam
+- last.fm, twitch, an anime list from shikimori or anilist, and a countdown. tracks, the
+  stream picture and the countdown update on their own
+- "i want theirs": type someone's nick and grab their colors, background and font
+- the preview shows your real profile: friends, comments, blog
 - socials, cover shelf, gallery, bars, tags, quotes, marquee, spoilers, stickers
 - snow, rain, petals, matrix and custom cursors
 - your own css and html if you know your stuff
@@ -52,6 +56,8 @@ them and tells you right away when something won't fit.
 already have a theme on your profile? once you add the account, the app loads it and
 you can keep tweaking from there. if it was made here, it comes back as regular widgets
 and settings.
+
+new version out? the app tells you and updates itself in one click.
 
 got several accounts? add them all and switch between them in the top bar. language,
 light or dark theme and the rest live in **settings**.
@@ -71,6 +77,10 @@ adding an account opens the regular spaceten login page in a separate window.
 
 don't feel like signing in? no worries: "more" → "grab the code", then paste it
 yourself.
+
+the last.fm card and the countdown are pictures from other people's services
+([one](https://github.com/JeffreyCA/lastfm-recently-played-readme),
+[two](https://shields.io)). if those go down, the pictures do too.
 
 ## catalog
 

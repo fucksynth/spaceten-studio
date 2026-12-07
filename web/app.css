@@ -104,3 +104,4 @@ summary:hover{text-decoration:underline;text-underline-offset:3px}
 #rail{height:1px;margin:16px 0;background:var(--ln)}
 #line{display:block;height:1px;width:0;background:var(--tx)}
 #skip{align-items:center;min-height:28px}
+.it button{flex:none}

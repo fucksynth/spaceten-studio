@@ -17,11 +17,7 @@ use wry::{PageLoadEvent, WebContext, WebView, WebViewBuilder};
 
 type R<T> = Result<T, String>;
 
-/// Другой адрес задаётся только при сборке: так заливка проверяется на копии сайта.
-const SITE: &str = match option_env!("SPACETEN_SITE") {
-    Some(s) => s,
-    None => "https://144.31.192.138",
-};
+use crate::fetch::SITE;
 const FIELDS: [(&str, &str, &str); 3] = [("code", "html_css_code", "html/css code"), ("about", "about", "about me"), ("meet", "meet", "who i'd like to meet")];
 const RQ: &str = r#"const rq=async(u,m="GET",b)=>{const h={};if(m!=="GET")h["X-SpaceTen-Request"]="1";if(b)h["Content-Type"]="application/json";const r=await fetch("/api/v1"+u,{method:m,credentials:"same-origin",cache:"no-store",headers:h,body:b&&JSON.stringify(b)});let d=null;try{d=await r.json()}catch{}return{status:r.status,data:d}};"#;
 
@@ -34,6 +30,7 @@ enum Msg {
     Login(String),
     Hide,
     Reset,
+    Quit,
 }
 
 struct Site {
@@ -253,6 +250,11 @@ pub fn api(action: &str, body: &str) -> R<Value> {
         "folder" => {
             let _ = std::fs::create_dir_all(dir());
             crate::open_dir(&dir());
+            return Ok(Value::Null);
+        }
+        "update" => {
+            upgrade()?;
+            tell(Msg::Quit);
             return Ok(Value::Null);
         }
         "theme" => {
@@ -485,6 +487,44 @@ fn site_window(target: &tao::event_loop::EventLoopWindowTarget<Msg>, icon: Optio
     Ok((w, v))
 }
 
+/// Новый файл встаёт на место старого и запускается. Старый переименован: запущенный файл windows удалить не даёт.
+fn upgrade() -> R<()> {
+    let body = crate::fetch::download()?;
+    let exe = std::env::current_exe().map_err(|e| e.to_string())?;
+    let (new, old) = (exe.with_extension("new"), exe.with_extension("old"));
+    let deny = |_| tr!("в эту папку не записать. перенеси программу в другую, например в загрузки", "can't write to this folder. move the app somewhere else, like downloads").to_string();
+    std::fs::write(&new, body).map_err(deny)?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(&new, std::fs::Permissions::from_mode(0o755)).map_err(deny)?;
+    }
+    let _ = std::fs::remove_file(&old);
+    std::fs::rename(&exe, &old).map_err(deny)?;
+    let args = std::env::args_os().skip(1).filter(|a| a != "--updated");
+    let run = std::fs::rename(&new, &exe).and_then(|_| std::process::Command::new(&exe).args(args).arg("--updated").spawn());
+    if run.is_err() {
+        let _ = std::fs::remove_file(&exe);
+        let _ = std::fs::rename(&old, &exe);
+        return Err(tr!("новая версия не запустилась, оставил старую", "the new version didn't start, kept the old one").into());
+    }
+    Ok(())
+}
+
+/// Ждёт, пока закроется прошлая версия, и убирает её файл.
+pub fn after_update(wait: bool) {
+    let Ok(old) = std::env::current_exe().map(|e| e.with_extension("old")) else { return };
+    for _ in 0..if wait { 60 } else { 1 } {
+        if !old.exists() || std::fs::remove_file(&old).is_ok() {
+            break;
+        }
+        std::thread::sleep(Duration::from_millis(250));
+    }
+    if wait {
+        std::thread::sleep(Duration::from_millis(700));
+    }
+}
+
 /// Возвращается, только если окно открыть не удалось.
 pub fn run(url: &str) -> String {
     if !engine() {
@@ -533,6 +573,10 @@ pub fn run(url: &str) -> String {
                             shown(false);
                             slot = s;
                         }
+                        return;
+                    }
+                    Msg::Quit => {
+                        *flow = ControlFlow::Exit;
                         return;
                     }
                     Msg::Forget(s) => {
@@ -591,7 +635,7 @@ pub fn run(url: &str) -> String {
                         x.queue.clear();
                         let _ = x.view.load_url(&format!("{SITE}/login"));
                     }
-                    Msg::Slot(_) | Msg::Forget(_) | Msg::Theme(_) => {}
+                    Msg::Slot(_) | Msg::Forget(_) | Msg::Theme(_) | Msg::Quit => {}
                 }
             }
             _ => {}

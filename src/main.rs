@@ -21,7 +21,6 @@ mod art;
 mod collect;
 mod fetch;
 mod icon;
-#[cfg(feature = "window")]
 mod reverse;
 mod theme;
 mod widgets;
@@ -29,10 +28,10 @@ mod widgets;
 mod window;
 
 use serde_json::{json, Value};
-use std::io::Read;
+use std::io::{Read, Write};
 use std::path::PathBuf;
 use std::sync::Arc;
-use tiny_http::{Header, Method, Request, Response, Server};
+use tiny_http::{Method, Request, Server};
 
 const INDEX: &str = include_str!("../web/index.html");
 const APP: &str = include_str!("../web/app.js");
@@ -85,15 +84,21 @@ fn decode(s: &str) -> String {
     String::from_utf8_lossy(&o).into_owned()
 }
 
+/// Соединение закрывается после каждого ответа. Если держать его открытым, tiny_http иногда ставит новый
+/// запрос в очередь за старым соединением, и тот висит, пока соединение не закроют.
 fn send(rq: Request, code: u16, ct: &str, cache: &str, body: Vec<u8>) {
-    let h = |k: &str, v: &str| Header::from_bytes(k.as_bytes(), v.as_bytes()).unwrap();
-    let r = Response::from_data(body)
-        .with_status_code(code)
-        .with_header(h("Content-Type", ct))
-        .with_header(h("Cache-Control", cache))
-        .with_header(h("X-Content-Type-Options", "nosniff"))
-        .with_header(h("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src https:; frame-src 'self' https:; object-src 'none'; base-uri 'none'"));
-    let _ = rq.respond(r);
+    let word = if code == 200 { "OK" } else { "Not Found" };
+    let head = format!("HTTP/1.1 {code} {word}
+Content-Type: {ct}
+Content-Length: {}
+Cache-Control: {cache}
+Connection: close
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src https:; frame-src 'self' https:; object-src 'none'; base-uri 'none'
+
+", body.len());
+    let mut w = rq.into_writer();
+    let _ = w.write_all(head.as_bytes()).and_then(|_| w.write_all(&body)).and_then(|_| w.flush());
 }
 
 fn reply(rq: Request, r: Result<Value, String>) {
@@ -271,6 +276,10 @@ fn handle(mut rq: Request) {
         "/api/telegram" if get => reply(rq, fetch::telegram(&arg("q"))),
         "/api/discord" if get => reply(rq, fetch::discord(&arg("q"))),
         "/api/steam" if get => reply(rq, fetch::steam(&arg("q"))),
+        "/api/lastfm" if get => reply(rq, fetch::lastfm(&arg("q"))),
+        "/api/twitch" if get => reply(rq, fetch::twitch(&arg("q"))),
+        "/api/anime" if get => reply(rq, fetch::anime(&arg("q"))),
+        "/api/like" if get => reply(rq, fetch::like(&arg("q"))),
         "/api/profile" if get => reply(rq, fetch::profile(&arg("q"))),
         "/icon.svg" if get => send(rq, 200, "image/svg+xml", "public, max-age=86400", icon::svg().into()),
         p if !get && p.starts_with("/api/site/") => {
@@ -305,6 +314,8 @@ fn main() {
         }
         return;
     }
+    #[cfg(feature = "window")]
+    window::after_update(args.iter().any(|a| a == "--updated"));
     let host = opt("--host").unwrap_or_else(|| "127.0.0.1".into());
     let want: u16 = opt("--port").and_then(|p| p.parse().ok()).unwrap_or(4510);
     let Some((server, port)) = (want..want.saturating_add(10)).find_map(|p| Server::http((host.as_str(), p)).ok().map(|s| (Arc::new(s), p))) else {

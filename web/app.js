@@ -35,6 +35,10 @@
     github: ["гитхаб", { q: "", title: "", heat: true, count: 3, live: false }, [["q", "ник", "t", "go"], ["heat", "график за год", "b"], ["count", "сколько проектов", "r", 0, 6], TITLE2, LIVE], "проекты и график за год", "впиши ник с github"],
     discord: ["дискорд", { q: "", title: "", live: false }, [["q", "инвайт", "t", "go"], TITLE2, LIVE], "карточка твоего сервера", "впиши ссылку-приглашение на сервер"],
     steam: ["стим", { q: "", title: "", live: false }, [["q", "профиль", "t", "go"], TITLE2, LIVE], "профиль и во что играешь", "впиши ссылку на профиль, он должен быть открытым"],
+    lastfm: ["last.fm", { q: "", title: "", count: 3 }, [["q", "ник", "t", "go"], ["count", "сколько треков", "r", 1, 10], TITLE2], "что ты сейчас слушаешь", "впиши ник с last.fm. треки обновляются сами, карточку рисует сторонний сервис"],
+    anime: ["аниме", { q: "", title: "", show: "fav", count: 6 }, [["q", "профиль", "t", "go"], ["show", "что показать", "s", O("fav=любимое|now=смотрю сейчас")], ["count", "сколько тайтлов", "r", 0, 12], TITLE2], "список с shikimori или anilist", "впиши ссылку на профиль shikimori или anilist"],
+    twitch: ["твич", { q: "", title: "", prev: true }, [["q", "канал", "t", "go"], ["prev", "картинка со стрима", "b"], TITLE2], "твой канал и стрим", "впиши ник или ссылку на канал. картинка со стрима меняется сама"],
+    date: ["отсчёт", { title: "новый год", date: new Date().getFullYear() + 1 + "-01-01" }, [["title", "до чего", "t"], ["date", "дата", "d"]], "сколько осталось до даты", "считает само, даже если программа закрыта. надпись всегда на английском, её рисует сторонний сервис"],
     text: ["текст", { title: "", text: "привет! это мой профиль", plain: false }, [TITLE, ["text", "текст", "a"], ["plain", "без рамки", "b"]], "расскажи о себе"],
     shelf: ["полка обложек", { title: "любимое", items: [{ url: "", label: "" }] }, [TITLE, ["items", "обложки", "i", [["url", "картинка https://…"], ["label", "подпись"]]]], "альбомы, фильмы, игры"],
     gallery: ["галерея", { title: "", items: [{ url: "" }] }, [TITLE, ["items", "картинки", "i", [["url", "картинка https://…"]]]], "твои картинки сеткой"],
@@ -131,6 +135,7 @@
     if (type === "s") { const s = el("select", { onchange: e => set(e.target.value, refresh) }, ...rest[0].map(([v, n]) => el("option", { value: v }, t(n)))); s.value = o[key] || rest[0][0][0]; return wrap(s); }
     if (type === "f") { const i = el("input", { value: o[key], onchange: e => set(e.target.value.trim() || "Verdana") }); i.setAttribute("list", "fonts"); i.onfocus = () => i.select(); return wrap(i); }
     if (type === "a") return wrap(el("textarea", { value: o[key] || "", rows: 4, oninput: e => set(e.target.value) }), true);
+    if (type === "d") return wrap(el("input", { type: "date", value: o[key] || "", min: "1970-01-01", max: "2200-12-31", onchange: e => e.target.value && set(e.target.value) }));
     if (type === "i") return items(o, key, rest[0]);
     const go = rest[0] === "go";
     return wrap(el("input", { value: o[key] || "", placeholder: type === "u" ? "https://…" : "", oninput: e => set(e.target.value), onchange: e => go ? pull(o, e.target) : refresh && draw() }), type === "u" || go);
@@ -231,6 +236,16 @@
     themes(p) {
       p.append(el("p", { className: "hint" }, t("ткни в любую тему, справа сразу видно, как будет. потом всё можно поменять")));
       p.append(el("div", { className: "go" }, ...(mine() ? [el("button", { onclick: async e => { e.target.disabled = true; try { if (!await wear()) toast(t("в профиле пока нет темы")); } catch (x) { toast(x.message); } draw(); } }, t("моя из профиля"))] : []), el("button", { onclick: random }, t("случайная")), el("button", { onclick: () => style({}) }, t("с нуля"))));
+      const who = el("input", { placeholder: t("ник или ссылка на профиль"), value: found.like || "", oninput: e => found.like = e.target.value, onkeydown: e => e.key === "Enter" && like(e) });
+      const like = async () => {
+        const q = who.value.trim();
+        if (!q) return who.focus();
+        go.disabled = true;
+        try { style(await api("/api/like?q=" + encodeURIComponent(q))); toast(t("готово. не зашло? жми «назад»")); } catch (e) { toast(e.message); }
+        go.disabled = false;
+      };
+      const go = el("button", { onclick: like }, t("взять стиль"));
+      p.append(el("h3", {}, t("хочу как у него")), el("div", { className: "it" }, who, go), el("p", { className: "hint" }, t("берёт цвета, фон, рамки и шрифт. тексты и виджеты останутся твои")), el("h3", {}, t("наши")));
       p.append(...presets.map(x => strip(x.set, t(x.name), () => style(x.set))));
       p.append(el("h3", {}, t("от людей с сайта")));
       shelf(p, "theme");
@@ -452,7 +467,14 @@
     fit();
     if (app) site("theme", { ui: P.ui }).catch(() => {});
   };
-  const news = () => api("/api/update").then(v => { $("news").hidden = !v; if (v) { $("news").textContent = `${t("вышла версия")} ${v}`; $("news").href = REPO + "/releases/latest"; } }, () => {});
+  const news = () => api("/api/update").then(v => { $("news").hidden = !v; if (v) { $("news").textContent = `${t("вышла версия")} ${v}`; $("news").onclick = () => upgrade(v); } }, () => {});
+  const page = () => window.open(REPO + "/releases/latest", "_blank", "noopener");
+  const upgrade = v => app ? say(`${t("вышла версия")} ${v}\n\n${t("программа сама скачает её и перезапустится. тема и аккаунты останутся")}`, ["обновить", async () => {
+    keep();
+    await stash();
+    say(t("качаю, это недолго…"));
+    try { await site("update"); say(t("перезапускаюсь…")); } catch (e) { say(e.message, ["ещё раз", () => upgrade(v)], ["скачать руками", page], ["закрыть", shut]); }
+  }, true], ["что нового", page], ["потом", shut]) : page();
   document.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { view = b.dataset.v; document.querySelectorAll("[data-v]").forEach(x => x.classList.toggle("on", x === b)); fit(); });
   document.body.append(el("datalist", { id: "fonts" }, ...FONTS.map(f => el("option", { value: f }))));
   draw(); hist(); fit();

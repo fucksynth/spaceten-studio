@@ -610,6 +610,15 @@ pub fn fill(data: &Value, values: &Value, part: &str) -> String {
 
 /// Цвета и шрифт темы в нашем формате. Без текстов, картинок, ссылок и имён.
 pub fn palette(body: &str) -> Option<Value> {
+    colors(body, true)
+}
+
+/// То же для одного профиля, на который хочется быть похожим: вместе с фоном и шрифтом, а пробелы заполняются сами.
+pub fn look(body: &str) -> Option<Value> {
+    colors(body, false)
+}
+
+fn colors(body: &str, strict: bool) -> Option<Value> {
     let (css, _) = split_styles(body);
     let mut vars: BTreeMap<String, String> = BTreeMap::new();
     let mut d: Vec<(String, String, String)> = vec![];
@@ -646,21 +655,54 @@ pub fn palette(body: &str) -> Option<Value> {
     };
     let var = |n: &str| vars.get(n).and_then(|v| col(v));
     let bg = ["background", "background-color", "background-image"];
-    let bg1 = find(&["body", "html", ":root"], &bg)?;
-    let text = find(&["body", "main", ".container", "p", "*"], &["color"])?;
-    let accent = find(&[".heading", ".profile .heading", ".profile .contact .heading", ".profile .table-section .heading", ".section-header"], &bg).or_else(|| var("--lighter-blue")).or_else(|| find(&["nav .links", ".links"], &bg))?;
+    let page = ["body", "html", ":root"];
+    let image = d.iter().rev().filter(|(s, p, v)| !strict && bg.contains(&p.as_str()) && v.contains("url(") && s.split(',').any(|x| page.contains(&x.trim()))).find_map(|(_, _, v)| crate::theme::img_url(v.split("url(").nth(1)?.split(')').next()?.trim().trim_matches(['"', '\''])));
+    let light = |h: &str| art::contrast(art::rgb(h).unwrap_or_default(), (0, 0, 0)) > 6.0;
+    let bg1 = find(&page, &bg).or_else(|| image.is_some().then(|| "#000000".to_string()));
+    let text = find(&["body", "main", ".container", "p", "*"], &["color"]);
+    let accent = find(&[".heading", ".profile .heading", ".profile .contact .heading", ".profile .table-section .heading", ".section-header"], &bg).or_else(|| var("--lighter-blue")).or_else(|| find(&["nav .links", ".links"], &bg));
+    let (bg1, text, accent) = if strict {
+        (bg1?, text?, accent?)
+    } else {
+        if bg1.is_none() && accent.is_none() {
+            return None;
+        }
+        let bg1 = bg1.unwrap_or_else(|| "#e5e5e5".into());
+        let text = text.unwrap_or_else(|| if light(&bg1) { "#111111" } else { "#eeeeee" }.into());
+        let accent = accent.or_else(|| find(&["a", "a:link", "main a", "p a", "h1", "h4"], &["color"])).unwrap_or_else(|| text.clone());
+        (bg1, text, accent)
+    };
     let panel = find(&["main", ".container", ".profile", "main.st-profile-page"], &bg).unwrap_or_else(|| bg1.clone());
     let link = find(&["a", "a:link", "main a", "p a"], &["color"]).unwrap_or_else(|| accent.clone());
     let c = |a: &str, b: &str| art::contrast(art::rgb(a).unwrap_or_default(), art::rgb(b).unwrap_or_default());
     // нечитаемые сочетания в каталог не берём
-    if c(&text, &panel) < 4.0 || c(&accent, &panel) < 1.15 {
+    let pale = c(&text, &panel) < 4.0;
+    if strict && (pale || c(&accent, &panel) < 1.15) {
         return None;
     }
+    let text = if pale { if light(&panel) { "#111111".into() } else { "#eeeeee".into() } } else { text };
     let link = if c(&link, &panel) < 3.0 { text.clone() } else { link };
+    // главный цвет не должен сливаться с подложкой: им нарисованы заголовки и кнопки
+    let accent = if c(&accent, &panel) < 1.3 { link.clone() } else { accent };
     let head = if c("#ffffff", &accent) >= c("#000000", &accent) { "#ffffff" } else { "#101010" };
     let accent2 = find(&["nav", "nav .top", "header", ".site-header"], &bg).or_else(|| var("--logo-blue")).unwrap_or_else(|| accent.clone());
     let radius = d.iter().filter(|x| x.1 == "border-radius").filter_map(|x| x.2.trim_end_matches("!important").trim().strip_suffix("px")?.parse::<i64>().ok()).filter(|r| *r <= 30).max().unwrap_or(0);
-    Some(json!({"bg_mode": "color", "bg1": bg1, "panel": panel, "card": panel, "text": text, "link": link, "hover": accent, "accent": accent, "accent2": accent2, "border": accent, "head_text": head, "radius": radius}))
+    let mut o = json!({"bg_mode": "color", "bg1": bg1, "panel": panel, "card": panel, "text": text, "link": link, "hover": accent, "accent": accent, "accent2": accent2, "border": accent, "head_text": head, "radius": radius});
+    if strict {
+        return Some(o);
+    }
+    if let Some(u) = image {
+        let all: String = d.iter().filter(|(s, p, _)| p.starts_with("background") && s.split(',').any(|x| page.contains(&x.trim()))).map(|x| x.2.as_str()).collect::<Vec<_>>().join(" ");
+        o["bg_mode"] = json!("image");
+        o["bg_image"] = json!(u);
+        o["bg_fit"] = json!(if all.contains("cover") { "cover" } else if all.contains("contain") { "contain" } else { "tile" });
+    }
+    let font = d.iter().rev().filter(|(s, p, _)| p == "font-family" && s.split(',').any(|x| ["body", "html", "*", "main", "p"].contains(&x.trim()))).find_map(|(_, _, v)| Some(v.split(',').next()?.replace("!important", "").trim().trim_matches(['"', '\'']).to_string()));
+    if let Some(f) = font.filter(|f| fetch::SYSTEM_FONTS.iter().any(|s| s.0 == f) || fetch::font(f).is_ok()) {
+        o["font_body"] = json!(f);
+        o["font_head"] = json!(f);
+    }
+    Some(o)
 }
 
 // ───────────── обход ─────────────

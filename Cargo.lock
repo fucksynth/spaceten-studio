@@ -2210,12 +2210,13 @@ dependencies = [
 
 [[package]]
 name = "spaceten-studio"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "base64",
  "native-tls",
  "serde",
  "serde_json",
+ "sha2",
  "tao",
  "tiny_http",
  "ureq",

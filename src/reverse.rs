@@ -333,6 +333,29 @@ fn widget(n: &str, base: &mut String) -> Option<Value> {
     if n.starts_with("<div class=\"sw mu ") {
         return music(n);
     }
+    if n.starts_with("<div class=\"sw fm\">") {
+        let q = between(n, "?user=", "&amp;")?.to_string();
+        let count = between(n, "count=", "&amp;").and_then(number).unwrap_or(3);
+        return Some(json!({"kind": "lastfm", "q": q, "title": title, "count": count, "data": {"user": q}}));
+    }
+    if n.starts_with("<div class=\"sw an ") {
+        let q = plain(between(n, "<b><a href=\"", "\"")?);
+        let mut w = card("anime", q.clone(), fetch::anime(&q))?;
+        w["show"] = json!(between(n, "<div class=\"sw an ", "\"")?);
+        w["count"] = json!(between(n, "<div class=\"al\">", "</div>").map_or(0, |l| l.matches("<img").count()));
+        return Some(w);
+    }
+    if n.starts_with("<div class=\"sw dt\">") {
+        let z = between(n, "img.shields.io/date/", "?").and_then(number)? / 86_400 + 719_468;
+        let era = z.div_euclid(146_097);
+        let doe = z.rem_euclid(146_097);
+        let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+        let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+        let mp = (5 * doy + 2) / 153;
+        let (d, m) = (doy - (153 * mp + 2) / 5 + 1, if mp < 10 { mp + 3 } else { mp - 9 });
+        let y = yoe + era * 400 + (m <= 2) as i64;
+        return Some(json!({"kind": "date", "title": title, "date": format!("{y:04}-{m:02}-{d:02}")}));
+    }
     if n.starts_with("<div class=\"sw\">") && n.contains("<div class=\"rw\">") {
         if n.contains("· GitHub</div>") {
             let q = id("href=\"https://github.com/")?;
@@ -348,6 +371,12 @@ fn widget(n: &str, base: &mut String) -> Option<Value> {
         }
         if let Some(q) = id("class=\"bt\" href=\"https://discord.gg/") {
             return card("discord", q.clone(), fetch::discord(&q));
+        }
+        if n.contains("<div class=\"sm\">Twitch</div>") {
+            let q = id("class=\"bt\" href=\"https://www.twitch.tv/")?;
+            let mut w = card("twitch", q.clone(), fetch::twitch(&q))?;
+            w["prev"] = json!(n.contains("class=\"tv\""));
+            return Some(w);
         }
         if n.contains("<div class=\"sm\">Steam · ") {
             let q = plain(between(n, "href=\"", "\"")?);
@@ -427,6 +456,7 @@ mod tests {
             {"kind": "bars", "title": "статы", "items": [{"label": "сон", "value": 20}, {"label": "кофе", "value": 95}]},
             {"kind": "tags", "text": "игры, музыка", "title": ""}, {"kind": "quote", "text": "слова", "title": "автор"}, {"kind": "marquee", "text": "★ привет ★", "speed": 7},
             {"kind": "spoiler", "title": "жми", "text": "внутри"}, {"kind": "gallery", "title": "", "items": [{"url": "https://example.com/a.png"}]},
+            {"kind": "lastfm", "q": "RJ", "title": "слушаю", "count": 4, "data": {"user": "RJ"}}, {"kind": "date", "title": "новый год", "date": "2027-01-01"}, {"kind": "date", "title": "", "date": "2028-02-29"},
             {"kind": "shelf", "title": "любимое", "items": [{"url": "https://example.com/b.png", "label": "раз"}]},
             {"kind": "music", "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ", "title": "песня", "artist": "кто-то", "cover": "https://example.com/c.jpg", "skin": "amp", "mode": "drawer", "repeat": true, "autoplay": true},
             {"kind": "music", "slot": "meet", "url": "https://open.spotify.com/track/4PTG3Z6ehGkBFwjybzWkR8", "title": "песня", "artist": "кто-то", "cover": "", "skin": "vinyl", "mode": "open"},
