@@ -4,19 +4,19 @@
   "fields": [
     {
       "key": "c1",
-      "label": "Меню",
+      "label": "меню",
       "type": "color",
       "value": "#808080"
     },
     {
       "key": "c2",
-      "label": "Заголовки слева",
+      "label": "заголовки слева",
       "type": "color",
       "value": "#ffffff"
     },
     {
       "key": "c3",
-      "label": "Таблица: названия",
+      "label": "таблица: названия",
       "type": "color",
       "value": "#ffedf1"
     },
@@ -28,127 +28,127 @@
     },
     {
       "key": "c5",
-      "label": "Меню: текст",
+      "label": "меню: текст",
       "type": "color",
       "value": "#000000"
     },
     {
       "key": "c6",
-      "label": "Имя: текст",
+      "label": "имя: текст",
       "type": "color",
       "value": "#ffe6ee"
     },
     {
       "key": "c7",
-      "label": "Имя: свечение",
+      "label": "имя: свечение",
       "type": "color",
       "value": "#c8c7d7"
     },
     {
       "key": "i1",
-      "label": "Курсор",
+      "label": "курсор",
       "type": "image",
       "value": "https://external-media.spacehey.net/media/sptzuCXJdedOSRxX9uOXDUjccyOM9Ez7SZZPmRarxzi0=/https://cur.cursors-4u.net/others/oth-4/oth305.cur"
     },
     {
       "key": "i2",
-      "label": "Страница: картинка",
+      "label": "страница: картинка",
       "type": "image",
       "value": "https://external-media.spacehey.net/media/s00XohxgE03MHe-SXzk3yYrxTOi-r3f-NuXTQxdLXsdk=/https://i.bandori.party/u/c/art/a/4893Kokoro-Tsurumaki-Power-Communicating-Through-Heart-BCebj6.png"
     },
     {
       "key": "i3",
-      "label": "Фон: картинка",
+      "label": "фон: картинка",
       "type": "image",
       "value": "https://external-media.spacehey.net/media/sDyGxQNlvd2s-SfIQdOyE4xSeZRLh3SURNApvzJSNn4Q=/https://i.pinimg.com/originals/90/9e/25/909e25893881b145777c4c02b69a788a.gif"
     },
     {
       "key": "i4",
-      "label": "Фон: картинка 2",
+      "label": "фон: картинка 2",
       "type": "image",
       "value": "https://external-media.spacehey.net/media/sa_b8P-H61X-UwYtAwP_lmP-GPwE_UbpKkbqtfn-rSYw=/https://i.pinimg.com/736x/63/10/4f/63104f2fe8d06c812b9e8f354dfbdaa2.jpg"
     },
     {
       "key": "i5",
-      "label": "Блок контактов: картинка",
+      "label": "блок контактов: картинка",
       "type": "image",
       "value": "https://external-media.spacehey.net/media/sGaMzIuFUBB_xYz-un2teHD1TczJIU3pgHHhvENz0izo=/https://i.postimg.cc/cLyZc82y/AEA6-FA5-D-606-A-4060-97-FC-851-B04-FCAAF7.png"
     },
     {
       "key": "i6",
-      "label": "Блок контактов: картинка 2",
+      "label": "блок контактов: картинка 2",
       "type": "image",
       "value": "https://external-media.spacehey.net/media/s0qcfc48afwzqMO7mfcnFeiVObuOzdfGS6WCzebu4JPk=/https://i.postimg.cc/mrTsvWTm/8-A82-BA5-B-85-FB-48-B0-B803-79-F0-E8-A867-C4.png"
     },
     {
       "key": "i7",
-      "label": "Блок контактов: картинка 3",
+      "label": "блок контактов: картинка 3",
       "type": "image",
       "value": "https://external-media.spacehey.net/media/sjhwTZorHD3CEwFPVlBO7TLkH59YjSpIrQXQWoSZ1SBM=/https://i.postimg.cc/Hn8Dwptk/CD5-A50-DB-D513-4-AED-829-F-4-D547-A727-C73.png"
     },
     {
       "key": "i8",
-      "label": "Блок контактов: картинка 4",
+      "label": "блок контактов: картинка 4",
       "type": "image",
       "value": "https://external-media.spacehey.net/media/sc7CeFfNN925B1ewuH6soJEIpQy2BDByfghsyR037m3Y=/https://i.postimg.cc/PxRnvLY7/DB2-FFB7-F-C618-4694-862-E-18-CC9-A3-DBD77.png"
     },
     {
       "key": "i9",
-      "label": "Блок контактов: картинка 5",
+      "label": "блок контактов: картинка 5",
       "type": "image",
       "value": "https://external-media.spacehey.net/media/sTt2oLKhTPh2MandcwwKYhhIxIhAGKSekHnvk70n3src=/https://i.postimg.cc/Z58ms5z9/EB9-B45-D2-DB96-4579-9-CB2-3-A8-C4-AB166-FE.png"
     },
     {
       "key": "i10",
-      "label": "Блок контактов: картинка 6",
+      "label": "блок контактов: картинка 6",
       "type": "image",
       "value": "https://external-media.spacehey.net/media/sTbAZ2NzRT_GnZHzTFGhiyeXAi65xftD-_A0Ofy9HiFQ=/https://i.postimg.cc/CMRzPkPz/181-F9479-CC69-4-E9-C-9221-326-B807-B3-DD5.png"
     },
     {
       "key": "i11",
-      "label": "Блок контактов: картинка 7",
+      "label": "блок контактов: картинка 7",
       "type": "image",
       "value": "https://external-media.spacehey.net/media/sVdzxbc4zA4EdIbppgP8ybDZ_uHDIEpO6N8AcjNOBt_A=/https://i.postimg.cc/rmmLpG0W/989-D7306-17-BA-43-C7-8-D67-8-DFD3-FBD1-D6-F.png"
     },
     {
       "key": "i12",
-      "label": "Картинки: картинка",
+      "label": "картинки: картинка",
       "type": "image",
       "value": "https://external-media.spacehey.net/media/sAD7gZvRbSYbMYyZ-JG7wPt2w7mSXTJIim6-5v5R1sqo=/https://64.media.tumblr.com/11a6ca1c7b8e031e63ee50aa3e0cb3e3/af073e08b54d3fda-26/s1280x1920/c5fb87ba2b1ccfd250e43cade52cad6cda6c6bbc.pnj"
     },
     {
       "key": "i13",
-      "label": "Онлайн: картинка",
+      "label": "онлайн: картинка",
       "type": "image",
       "value": "https://external-media.spacehey.net/media/sm9cYMtbFqcIITyUjrBquGhBhslpQ3J4-3E26Z2eelRU=/https://i.postimg.cc/c4xvdKrX/84ef1eb1.gif"
     },
     {
       "key": "i14",
-      "label": "Подвал: картинка",
+      "label": "подвал: картинка",
       "type": "image",
       "value": "https://external-media.spacehey.net/media/sjKb61I45E4oCg5ebdibejqJoG3g3e1niJc9h5h970Jw=/https://i.pinimg.com/1200x/3a/5e/a6/3a5ea627222a39024b1ef01d14c26cf6.jpg"
     },
     {
       "key": "i15",
-      "label": "Заголовки: картинка",
+      "label": "заголовки: картинка",
       "type": "image",
       "value": "https://external-media.spacehey.net/media/sGliQNGzMksLjqZ_MjLWVyxrbTgwzSLn8a35PKzWLBDI=/https://i.postimg.cc/cHhRHtKX/IMG_1039.png"
     },
     {
       "key": "i16",
-      "label": "Комментарии: картинка",
+      "label": "комментарии: картинка",
       "type": "image",
       "value": "https://external-media.spacehey.net/media/swj97S6pcwb8c8FvLjQI8xd0EDdVjUWr3UR-pNMxf608=/https://i.pinimg.com/736x/f0/13/7d/f0137ddb815719c41934b72e57851d9e.jpg"
     },
     {
       "key": "i17",
-      "label": "Комментарии: картинка 2",
+      "label": "комментарии: картинка 2",
       "type": "image",
       "value": "https://external-media.spacehey.net/media/sYgcqbBmmPyPmnrYDEVYMhnR-Uz9uWJoEFA_qVir6JeM=/https://i.pinimg.com/736x/f3/58/90/f3589009cb512ce19c949ac4946ee91e.jpg"
     },
     {
       "key": "i18",
-      "label": "Страница: картинка 2",
+      "label": "страница: картинка 2",
       "type": "image",
       "value": "https://external-media.spacehey.net/media/sPD9xCxMYYcvxPxHltCyBdiUX52MvIzMWxSGqmU6WeR8=/https://64.media.tumblr.com/9dfe9992a7fe8b33b574707ce2b943e7/5f3ae3c869e7ca9a-03/s250x400/a981485eb61951d58a99d20bba68b120e7794e1a.pnj"
     }

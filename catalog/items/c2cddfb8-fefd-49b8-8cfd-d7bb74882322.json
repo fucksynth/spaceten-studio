@@ -4,49 +4,49 @@
   "fields": [
     {
       "key": "c1",
-      "label": "Меню: рамка",
+      "label": "меню: рамка",
       "type": "color",
       "value": "#ffffff"
     },
     {
       "key": "c2",
-      "label": "Меню: свечение",
+      "label": "меню: свечение",
       "type": "color",
       "value": "#000000"
     },
     {
       "key": "c3",
-      "label": "Меню: текст",
+      "label": "меню: текст",
       "type": "color",
       "value": "#808080"
     },
     {
       "key": "c4",
-      "label": "Меню: текст 2",
+      "label": "меню: текст 2",
       "type": "color",
       "value": "#d3d3d3"
     },
     {
       "key": "i1",
-      "label": "Фон: картинка",
+      "label": "фон: картинка",
       "type": "image",
       "value": "https://i.pinimg.com/736x/c6/27/72/c6277230e6d9e97ef84755c170998417.jpg"
     },
     {
       "key": "i2",
-      "label": "Меню: картинка",
+      "label": "меню: картинка",
       "type": "image",
       "value": "https://i.pinimg.com/736x/5d/c1/7e/5dc17e76c8ce528cfd19960e52e80d87.jpg"
     },
     {
       "key": "i3",
-      "label": "Адрес: картинка",
+      "label": "адрес: картинка",
       "type": "image",
       "value": "https://external-media.spacehey.net/media/snohOeckOrkRvdP1fLVLxPsxXPm_HfEPCY2c4zwPmX04=/https://i.pinimg.com/564x/26/d8/4d/26d84da35168475464123cd893aa349f.jpg"
     },
     {
       "key": "i4",
-      "label": "Страница: картинка",
+      "label": "страница: картинка",
       "type": "image",
       "value": "https://i.pinimg.com/736x/85/6c/09/856c091f09a5d0f390080fb7fef24214.jpg"
     }

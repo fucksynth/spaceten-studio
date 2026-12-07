@@ -4,25 +4,25 @@
   "fields": [
     {
       "key": "c1",
-      "label": "Имя: свечение",
+      "label": "имя: свечение",
       "type": "color",
       "value": "#ffd1dc"
     },
     {
       "key": "c2",
-      "label": "Имя: свечение 2",
+      "label": "имя: свечение 2",
       "type": "color",
       "value": "#000000"
     },
     {
       "key": "c3",
-      "label": "Таблицы: текст",
+      "label": "таблицы: текст",
       "type": "color",
       "value": "#00ffef"
     },
     {
       "key": "c4",
-      "label": "Заголовки слева",
+      "label": "заголовки слева",
       "type": "color",
       "value": "#800080"
     },
@@ -34,13 +34,13 @@
     },
     {
       "key": "c6",
-      "label": "Блок контактов: свечение",
+      "label": "блок контактов: свечение",
       "type": "color",
       "value": "#39ff14"
     },
     {
       "key": "c7",
-      "label": "Таблицы: рамка",
+      "label": "таблицы: рамка",
       "type": "color",
       "value": "#c50576"
     },
@@ -52,25 +52,25 @@
     },
     {
       "key": "i1",
-      "label": "Фон: картинка",
+      "label": "фон: картинка",
       "type": "image",
       "value": "https://64.media.tumblr.com/fd9dea9bd9c3d403dff1ac61caca1091/tumblr_orpi2cL3QU1wpzpibo1_400.gifv"
     },
     {
       "key": "i2",
-      "label": "Страница: картинка",
+      "label": "страница: картинка",
       "type": "image",
       "value": "https://wallpapercave.com/wp/wp7153946.jpg"
     },
     {
       "key": "i3",
-      "label": "Блок контактов: картинка",
+      "label": "блок контактов: картинка",
       "type": "image",
       "value": "https://data.whicdn.com/images/349633308/original.gif"
     },
     {
       "key": "i4",
-      "label": "Меню: картинка",
+      "label": "меню: картинка",
       "type": "image",
       "value": "https://64.media.tumblr.com/b305a18f19862af6acf46fdad8949649/b5987e3961527536-94/s2048x3072/a25f22fd8a7d5c893f8edb36aab4fdc807234922.gif"
     },
@@ -82,25 +82,25 @@
     },
     {
       "key": "i6",
-      "label": "О себе: картинка",
+      "label": "о себе: картинка",
       "type": "image",
       "value": "https://i.pinimg.com/originals/70/ea/cb/70eacb83950c11dbaba19267eacc3496.gif"
     },
     {
       "key": "i7",
-      "label": "Страница: картинка 2",
+      "label": "страница: картинка 2",
       "type": "image",
       "value": "https://64.media.tumblr.com/d62f9c09497fe39ad002fb18c45bf61b/2c14b464e52d1596-fa/s400x600/db8362b0df0aae30ad31efa61ff058b9f1b91317.jpg"
     },
     {
       "key": "t1",
-      "label": "Текст",
+      "label": "текст",
       "type": "text",
       "value": "CODE BELOW GOES UNDER YOUR ABOUT ME PARAGRAPH"
     },
     {
       "key": "t2",
-      "label": "Текст 2",
+      "label": "текст 2",
       "type": "text",
       "value": "TO ADD YOUTUBE VIDEO CLICK SHARE, EMBED, COPY THEN PASTE HERE ONLY CHANGING THE WIDTH AND HEIGHT TO 350 AND 215 MAIN CODE - BODY MEANS THE FULL BACKGROUND - PROFILE MEANS ANYTHING WITHIN THE MIDDLE SECTION"
     }

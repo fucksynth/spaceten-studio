@@ -4,13 +4,13 @@
   "fields": [
     {
       "key": "l1",
-      "label": "Ссылка",
+      "label": "ссылка",
       "type": "link",
       "value": "https://alturl.com/p749b"
     },
     {
       "key": "i1",
-      "label": "Картинка",
+      "label": "картинка",
       "type": "image",
       "value": "https://autism.crd.co/assets/images/gallery03/45050ba7_original.gif?v=69d6a439"
     }

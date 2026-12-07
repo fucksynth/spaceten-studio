@@ -32,14 +32,14 @@ fn bytes(url: &str, max: u64) -> R<(String, Vec<u8>)> {
         q = q.set("X-Requested-With", "XMLHttpRequest");
     }
     let r = q.call().map_err(|e| match e {
-        ureq::Error::Status(404, _) => "не найдено".to_string(),
-        ureq::Error::Status(403 | 429, _) => "сервис временно ограничил запросы, попробуйте позже".to_string(),
-        ureq::Error::Status(c, _) => format!("сервис ответил ошибкой {c}"),
-        ureq::Error::Transport(_) => "нет связи с сервисом".to_string(),
+        ureq::Error::Status(404, _) => tr!("ничего не нашлось", "nothing found").to_string(),
+        ureq::Error::Status(403 | 429, _) => tr!("сервис просит притормозить, попробуй чуть позже", "the service says slow down, try a bit later").to_string(),
+        ureq::Error::Status(c, _) => tf!("сервис выдал ошибку {c}", "the service threw error {c}"),
+        ureq::Error::Transport(_) => tr!("до сервиса не достучаться, проверь инет", "can't reach the service, check your internet").to_string(),
     })?;
     let ct = r.content_type().to_string();
     let mut v = vec![];
-    r.into_reader().take(max).read_to_end(&mut v).map_err(|_| "обрыв связи".to_string())?;
+    r.into_reader().take(max).read_to_end(&mut v).map_err(|_| tr!("связь оборвалась", "connection dropped").to_string())?;
     Ok((ct, v))
 }
 
@@ -48,7 +48,7 @@ fn text(url: &str) -> R<String> {
 }
 
 pub fn get_json(url: &str) -> R<Value> {
-    serde_json::from_str(&text(url)?).map_err(|_| "непонятный ответ сервиса".to_string())
+    serde_json::from_str(&text(url)?).map_err(|_| tr!("сервис ответил чем-то странным", "the service replied with something weird").to_string())
 }
 
 /// Картинка целиком внутри строки: нужна живым карточкам.
@@ -105,7 +105,7 @@ pub fn handle(s: &str, extra: &str) -> R<String> {
     let s = s.split(['?', '#']).next().unwrap_or("");
     let h = s.rsplit('/').next().unwrap_or("").trim_start_matches('@');
     if h.is_empty() || h.len() > 64 || !h.chars().all(|c| c.is_ascii_alphanumeric() || extra.contains(c)) {
-        return Err("проверьте ник или ссылку".into());
+        return Err(tr!("проверь ник или ссылку", "check the nick or the link").into());
     }
     Ok(h.to_string())
 }
@@ -158,7 +158,7 @@ pub fn telegram(chan: &str) -> R<Value> {
         let src = if feed { &h } else { &h2 };
         let title = between(src, "og:title\" content=\"", "\"").map(plain).unwrap_or_default();
         if title.is_empty() || title.starts_with("Telegram: Contact") || title.starts_with("Telegram: View") {
-            return Err("канал не найден или закрыт".into());
+            return Err(tr!("канала нет или он закрытый", "no such channel, or it's private").into());
         }
         let about = between(src, "og:description\" content=\"", "\"").map(plain).unwrap_or_default();
         let subs = if feed {
@@ -176,7 +176,7 @@ pub fn discord(code: &str) -> R<Value> {
     cached(&format!("dc:{c}"), 600, || {
         let d = get_json(&format!("https://discord.com/api/v10/invites/{c}?with_counts=true"))?;
         let g = &d["guild"];
-        let name = g["name"].as_str().ok_or("приглашение не на сервер")?;
+        let name = g["name"].as_str().ok_or(tr!("это инвайт не на сервер", "this invite isn't for a server"))?;
         let icon = match (g["id"].as_str(), g["icon"].as_str()) {
             (Some(i), Some(h)) => format!("https://cdn.discordapp.com/icons/{i}/{h}.png?size=128"),
             _ => String::new(),
@@ -193,7 +193,7 @@ pub fn steam(user: &str) -> R<Value> {
         let tag = |t: &str, s: &str| between(s, &format!("<{t}><![CDATA["), "]]>").or_else(|| between(s, &format!("<{t}>"), "<")).unwrap_or("").to_string();
         let name = tag("steamID", &x);
         if name.is_empty() {
-            return Err("профиль не найден".into());
+            return Err(tr!("такого профиля нет", "no such profile").into());
         }
         let games: Vec<Value> = x.split("<mostPlayedGame>").skip(1).take(3).map(|g| json!({"name": tag("gameName", g), "url": tag("gameLink", g).replacen("http://", "https://", 1), "icon": tag("gameLogo", g).replacen("http://", "https://", 1), "hours": tag("hoursOnRecord", g)})).collect();
         Ok(json!({"user": u, "title": plain(&name), "state": plain(&tag("stateMessage", &x).replace("<br/>", " ")), "avatar": tag("avatarFull", &x).replacen("http://", "https://", 1), "url": format!("https://steamcommunity.com/{kind}/{u}"), "games": games}))
@@ -255,7 +255,7 @@ pub fn embed(url: &str) -> Option<Embed> {
 }
 
 pub fn music(url: &str) -> R<Value> {
-    let e = embed(url).ok_or("подходят ссылки YouTube, Spotify, SoundCloud, Deezer, Mixcloud и Apple Music")?;
+    let e = embed(url).ok_or(tr!("подойдут ссылки с youtube, spotify, soundcloud, deezer, mixcloud и apple music", "links from youtube, spotify, soundcloud, deezer, mixcloud and apple music work"))?;
     cached(&format!("mu:{}", e.src), 3600, || {
         let enc: String = e.page.bytes().map(|b| if b.is_ascii_alphanumeric() || b"-_.".contains(&b) { (b as char).to_string() } else { format!("%{b:02X}") }).collect();
         let api = match e.service {
@@ -310,11 +310,11 @@ pub const SYSTEM_FONTS: &[(&str, &str)] = &[
 pub fn font(family: &str) -> R<String> {
     let f = family.trim();
     if f.is_empty() || f.len() > 50 || !f.chars().all(|c| c.is_ascii_alphanumeric() || c == ' ') {
-        return Err("название шрифта пишется латиницей, как на Google Fonts".into());
+        return Err(tr!("название шрифта пиши латиницей, как на google fonts", "type the font name the way google fonts spells it").into());
     }
     let v = cached(&format!("ft:{f}"), 86_400, || {
         let q = f.replace(' ', "+");
-        let css = text(&format!("https://fonts.googleapis.com/css2?family={q}:wght@400;700&display=swap")).or_else(|_| text(&format!("https://fonts.googleapis.com/css2?family={q}&display=swap"))).map_err(|_| format!("шрифт «{f}» не найден на Google Fonts"))?;
+        let css = text(&format!("https://fonts.googleapis.com/css2?family={q}:wght@400;700&display=swap")).or_else(|_| text(&format!("https://fonts.googleapis.com/css2?family={q}&display=swap"))).map_err(|_| tf!("шрифта «{f}» нет на google fonts", "google fonts has no \"{f}\""))?;
         let mut faces: Vec<(String, String, String)> = vec![];
         for part in css.split("/* ").skip(1) {
             let subset = part.split(" */").next().unwrap_or("");
@@ -329,7 +329,7 @@ pub fn font(family: &str) -> R<String> {
             }
         }
         if faces.is_empty() {
-            return Err(format!("у шрифта «{f}» нет подходящих файлов"));
+            return Err(tf!("у шрифта «{f}» нет нужных файлов", "\"{f}\" has no usable files"));
         }
         let cyr = css.contains("/* cyrillic */");
         let out: String = faces.iter().map(|(s, w, r)| format!("@font-face{{font-family:\"{f}\";font-weight:{w};font-display:swap;src:url({s}) format(\"woff2\");unicode-range:{r}}}\n")).collect();
@@ -408,7 +408,7 @@ pub fn site_css(which: &str) -> String {
             let _ = std::fs::write(&file, v.to_string());
             Ok(v)
         }
-        None => std::fs::read_to_string(&file).ok().and_then(|s| serde_json::from_str(&s).ok()).ok_or_else(|| "нет стилей сайта".to_string()),
+        None => std::fs::read_to_string(&file).ok().and_then(|s| serde_json::from_str(&s).ok()).ok_or_else(|| tr!("стили сайта не загрузились", "site styles didn't load").to_string()),
     });
     v.ok().and_then(|v| v[which].as_str().map(String::from)).unwrap_or_default()
 }

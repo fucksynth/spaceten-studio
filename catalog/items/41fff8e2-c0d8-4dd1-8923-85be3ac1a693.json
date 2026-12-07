@@ -4,19 +4,19 @@
   "fields": [
     {
       "key": "i1",
-      "label": "Курсор",
+      "label": "курсор",
       "type": "image",
       "value": "https://cdn.cursors-4u.net/previews/world-of-warcraft-wow-flight-path-d47939d2-32.webp"
     },
     {
       "key": "l1",
-      "label": "Ссылка",
+      "label": "ссылка",
       "type": "link",
       "value": "https://www.cursors-4u.com/cursor/2008/12/17/cool-blue-outer-glow-pointer.html"
     },
     {
       "key": "i2",
-      "label": "Картинка",
+      "label": "картинка",
       "type": "image",
       "value": "https://cur.cursors-4u.net/cursor.png"
     }

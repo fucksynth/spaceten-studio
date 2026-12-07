@@ -4,7 +4,7 @@
   "fields": [
     {
       "key": "c1",
-      "label": "Фон",
+      "label": "фон",
       "type": "color",
       "value": "#eef1f5"
     },
@@ -22,7 +22,7 @@
     },
     {
       "key": "c4",
-      "label": "Текст",
+      "label": "текст",
       "type": "color",
       "value": "#181a1f"
     },
@@ -58,31 +58,31 @@
     },
     {
       "key": "c11",
-      "label": "Меню: фон",
+      "label": "меню: фон",
       "type": "color",
       "value": "#e2e8f0"
     },
     {
       "key": "c12",
-      "label": "Меню: текст",
+      "label": "меню: текст",
       "type": "color",
       "value": "#000000"
     },
     {
       "key": "c13",
-      "label": "Меню: фон 2",
+      "label": "меню: фон 2",
       "type": "color",
       "value": "#ffffff"
     },
     {
       "key": "c15",
-      "label": "Заголовки: фон",
+      "label": "заголовки: фон",
       "type": "color",
       "value": "#dce3ec"
     },
     {
       "key": "c16",
-      "label": "Заголовки: рамка",
+      "label": "заголовки: рамка",
       "type": "color",
       "value": "#8a96a6"
     }

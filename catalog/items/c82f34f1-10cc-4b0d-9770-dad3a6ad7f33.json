@@ -28,85 +28,85 @@
     },
     {
       "key": "c5",
-      "label": "Фон страницы",
+      "label": "фон страницы",
       "type": "color",
       "value": "#dff4ff"
     },
     {
       "key": "c6",
-      "label": "Фон страницы 2",
+      "label": "фон страницы 2",
       "type": "color",
       "value": "#9fdcf5"
     },
     {
       "key": "c10",
-      "label": "Меню: фон",
+      "label": "меню: фон",
       "type": "color",
       "value": "#3aa8d1"
     },
     {
       "key": "c11",
-      "label": "Меню: текст",
+      "label": "меню: текст",
       "type": "color",
       "value": "#073a4f"
     },
     {
       "key": "c12",
-      "label": "Меню: свечение",
+      "label": "меню: свечение",
       "type": "color",
       "value": "#003c5a"
     },
     {
       "key": "c13",
-      "label": "Меню: свечение 2",
+      "label": "меню: свечение 2",
       "type": "color",
       "value": "#78c8e6"
     },
     {
       "key": "c22",
-      "label": "Аватарка: фон",
+      "label": "аватарка: фон",
       "type": "color",
       "value": "#ffb4dc"
     },
     {
       "key": "c31",
-      "label": "Ссылки: текст",
+      "label": "ссылки: текст",
       "type": "color",
       "value": "#0a5f80"
     },
     {
       "key": "c37",
-      "label": "Блок контактов: свечение",
+      "label": "блок контактов: свечение",
       "type": "color",
       "value": "#005a82"
     },
     {
       "key": "c38",
-      "label": "Картинки: рамка",
+      "label": "картинки: рамка",
       "type": "color",
       "value": "#000000"
     },
     {
       "key": "i1",
-      "label": "Фон: картинка",
+      "label": "фон: картинка",
       "type": "image",
       "value": "https://i.pinimg.com/originals/9a/c2/d5/9ac2d5530d86b63e6cfc48461f575767.png"
     },
     {
       "key": "i2",
-      "label": "Страница: картинка",
+      "label": "страница: картинка",
       "type": "image",
       "value": "https://i.pinimg.com/originals/37/c0/53/37c053c502b0252d5addd3a17d75b023.png"
     },
     {
       "key": "i3",
-      "label": "Курсор",
+      "label": "курсор",
       "type": "image",
       "value": "https://cur.cursors-4u.net/nature/nat-6/nat509.cur"
     },
     {
       "key": "i4",
-      "label": "Фон: картинка 2",
+      "label": "фон: картинка 2",
       "type": "image",
       "value": "https://i.ytimg.com/vi/lWLNKSxvl1M/maxresdefault.jpg"
     }

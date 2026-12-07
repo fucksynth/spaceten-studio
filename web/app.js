@@ -9,36 +9,41 @@
   const DEF = { bg_mode: "color", bg1: "#dfe9f7", bg2: "#ffffff", bg3: "#c9dcf5", bg_angle: 160, bg_move: false, bg_image: "", bg_fit: "cover", bg_dim: 0, pattern: "none", pattern_color: "#ffffff", pattern_a: 30, pattern_size: 40, text: "#1b2430", link: "#1d4ed8", hover: "#0b8f5a", accent: "#4f8ff0", accent2: "#1d4ed8", head_text: "#ffffff", border: "#4f8ff0", panel: "#ffffff", panel_a: 92, card: "#ffffff", card_a: 80, width: 810, radius: 10, border_w: 1, border_style: "solid", glow: 0, blur: 0, columns: "classic", hide_url: false, hide_blog: false, header_mode: "theme", header_image: "", nav_style: "bar", banner_image: "", banner_h: 150, card_style: "flat", head_style: "solid", head_upper: false, head_size: 110, head_space: 0, font_body: "Verdana", font_head: "Verdana", font_size: 100, name_fx: "none", name_size: 26, avatar_shape: "square", avatar_size: 160, avatar_frame: "none", avatar_anim: "none", friends_same: false, fx: "none", fx_color: "#ffffff", fx_density: 4, fx_speed: 5, fx_glyph: "★", fx_front: false, scanlines: false, vignette: false, cursor: "none", cursor_color: "#4f8ff0", cursor_url: "", icons: "none", hover_fx: "none", stickers: [], widgets: [], custom_css: "", live_base: "" };
   const FONTS = ["Verdana", "Tahoma", "Arial", "Comic Sans MS", "Georgia", "Courier New", "Impact", "Nunito", "Rubik", "Comfortaa", "Exo 2", "Russo One", "Press Start 2P", "Pixelify Sans", "JetBrains Mono", "Caveat", "Pacifico", "Lobster", "Marck Script", "Old Standard TT", "Cormorant Garamond", "PT Serif", "Ruslan Display", "Rubik Glitch", "Rubik Wet Paint", "Rubik Bubbles", "Rubik Vinyl", "Unbounded", "Oswald", "Neucha", "Tektur", "Golos Text"];
   const O = s => s.split("|").map(x => x.split("="));
+  const lang = localStorage.lang || (navigator.language.startsWith("ru") ? "ru" : "en");
+  const t = s => lang === "en" ? EN[s] ?? s : s;
+  const part = s => s.split(": ").map(x => { const m = x.match(/^(.*?)( \d+)?$/); return EN[x] ? t(x) : t(m[1]) + (m[2] || ""); }).join(": ");
+
   const TABS = [
-    ["ready", "Готовые"], ["cat", "Каталог"], ["wid", "Виджеты"],
-    ["color", "Цвета", [["text", "Текст", "c"], ["link", "Ссылки", "c"], ["hover", "Ссылка под мышью", "c"], ["accent", "Главный цвет", "c"], ["accent2", "Второй цвет", "c"], ["head_text", "Текст заголовков", "c"], ["border", "Рамки", "c"], ["panel", "Подложка", "c"], ["panel_a", "Плотность подложки", "r", 0, 100], ["card", "Блоки", "c"], ["card_a", "Плотность блоков", "r", 0, 100]]],
-    ["bg", "Фон", [["bg_mode", "Вид", "s", O("color=Цвет|gradient=Переход цветов|image=Картинка")], ["bg1", "Цвет", "c"], ["bg2", "Цвет 2", "c", t => t.bg_mode === "gradient"], ["bg3", "Цвет 3", "c", t => t.bg_mode === "gradient"], ["bg_angle", "Угол", "r", 0, 360, t => t.bg_mode === "gradient"], ["bg_move", "Переливается", "b", t => t.bg_mode === "gradient"], ["bg_image", "Ссылка на картинку", "u", t => t.bg_mode === "image"], ["bg_fit", "Размер", "s", O("cover=На весь экран|tile=Плиткой|contain=Целиком"), t => t.bg_mode === "image"], ["bg_dim", "Затемнить", "r", 0, 95, t => t.bg_mode === "image"], ["pattern", "Узор", "s", O("none=Нет|dots=Точки|grid=Сетка|stripes=Полосы|checks=Клетка|stars=Звёзды|hearts=Сердца|crosses=Кресты")], ["pattern_color", "Цвет узора", "c", t => t.pattern !== "none"], ["pattern_a", "Заметность", "r", 0, 100, t => t.pattern !== "none"], ["pattern_size", "Размер узора", "r", 8, 160, t => t.pattern !== "none"]]],
-    ["page", "Страница", [["width", "Ширина", "r", 640, 1200], ["columns", "Колонки", "s", O("classic=Как обычно|swap=Поменять местами|single=В одну")], ["radius", "Скругление", "r", 0, 40], ["border_w", "Толщина рамки", "r", 0, 8], ["border_style", "Рамка", "s", O("solid=Сплошная|dashed=Штрихи|dotted=Точки|double=Двойная|ridge=Объёмная|outset=Выпуклая")], ["glow", "Свечение", "r", 0, 60], ["blur", "Размытие за стеклом", "r", 0, 30], ["header_mode", "Шапка сайта", "s", O("theme=В цвет темы|site=Обычная")], ["header_image", "Картинка шапки", "u", t => t.header_mode === "theme"], ["nav_style", "Меню", "s", O("bar=Полоса|pills=Кнопки|center=По центру"), t => t.header_mode === "theme"], ["banner_image", "Баннер (ссылка)", "u"], ["banner_h", "Высота баннера", "r", 60, 400, t => t.banner_image], ["hide_url", "Убрать адрес", "b"], ["hide_blog", "Убрать записи блога", "b"]]],
-    ["blocks", "Блоки", [["card_style", "Вид блоков", "s", O("flat=Ровные|glass=Стекло|neon=Неон|bevel=Объёмные|dashed=Пунктир|paper=Бумага|none=Без подложки")], ["head_style", "Заголовки", "s", O("solid=Заливка|gradient=Переход|glass=Глянец|outline=Контур|underline=Подчёркнутые|win=Окно|terminal=Консоль|center=По центру")], ["head_upper", "Заглавными", "b"], ["head_size", "Размер заголовков", "r", 80, 180], ["head_space", "Между букв", "r", 0, 8], ["icons", "Значки", "s", O("none=Цветные|tint=В цвет темы|mono=Серые|dark=Чёрные|light=Белые")], ["hover_fx", "Под мышью", "s", O("none=Ничего|lift=Приподнять|glow=Подсветить|tilt=Наклонить")]]],
-    ["font", "Шрифты", [["font_body", "Основной", "f"], ["font_head", "Заголовки", "f"], ["font_size", "Размер текста", "r", 75, 140]], "Подойдёт любое название с Google Fonts, просто впишите его."],
-    ["ava", "Имя и фото", [["name_fx", "Имя", "s", O("none=Обычное|accent=Главный цвет|gradient=Переход|rainbow=Радуга|neon=Неон|glitch=Помехи|retro=Объём")], ["name_size", "Размер имени", "r", 14, 64], ["avatar_shape", "Форма фото", "s", O("square=Квадрат|round=Скруглённая|circle=Круг|blob=Капля|hex=Шестиугольник|star=Звезда|heart=Сердце")], ["avatar_size", "Размер фото", "r", 90, 240], ["avatar_frame", "Рамка фото", "s", O("none=Нет|solid=Кольцо|gradient=Переход|neon=Неон|polaroid=Полароид")], ["avatar_anim", "Движение", "s", O("none=Нет|spin=Крутится|float=Парит|pulse=Дышит|glitch=Помехи|hue=Меняет цвет")], ["friends_same", "Друзья такой же формы", "b"]]],
-    ["fx", "Эффекты", [["fx", "Частицы", "s", O("none=Нет|snow=Снег|rain=Дождь|stars=Звёзды|bubbles=Пузыри|petals=Лепестки|hearts=Сердечки|fireflies=Светлячки|pixels=Пиксели|matrix=Матрица|glyph=Свой символ")], ["fx_glyph", "Символ", "t", t => t.fx === "glyph"], ["fx_color", "Цвет", "c", t => t.fx !== "none"], ["fx_density", "Сколько", "r", 1, 10, t => t.fx !== "none"], ["fx_speed", "Скорость", "r", 1, 10, t => t.fx !== "none"], ["fx_front", "Поверх страницы", "b", t => t.fx !== "none"], ["scanlines", "Полосы экрана", "b"], ["vignette", "Тёмные края", "b"], ["cursor", "Курсор", "s", O("none=Обычный|arrow=Стрелка|pixel=Пиксельный|heart=Сердце|star=Звезда|sword=Меч|cross=Крест|url=Своя картинка")], ["cursor_color", "Цвет курсора", "c", t => !["none", "url"].includes(t.cursor)], ["cursor_url", "Картинка курсора", "u", t => t.cursor === "url"]]],
-    ["stick", "Наклейки"], ["css", "Свой CSS"]
+    ["color", "цвета", [["text", "текст", "c"], ["link", "ссылки", "c"], ["accent", "главный цвет", "c"], ["accent2", "второй цвет", "c"], ["panel", "подложка", "c"], ["card", "блоки", "c"], ["hover", "ссылка под мышкой", "c"], ["head_text", "текст заголовков", "c"], ["border", "рамки", "c"], ["panel_a", "плотность подложки", "r", 0, 100], ["card_a", "плотность блоков", "r", 0, 100]]],
+    ["bg", "фон", [["bg_mode", "какой", "s", O("color=цвет|gradient=градиент|image=картинка")], ["bg1", "цвет", "c"], ["bg2", "цвет 2", "c", t => t.bg_mode === "gradient"], ["bg3", "цвет 3", "c", t => t.bg_mode === "gradient"], ["bg_move", "переливается", "b", t => t.bg_mode === "gradient"], ["bg_image", "ссылка на картинку", "u", t => t.bg_mode === "image"], ["bg_dim", "затемнить", "r", 0, 95, t => t.bg_mode === "image"], ["pattern", "узор", "s", O("none=без узора|dots=точки|grid=сетка|stripes=полосы|checks=клетка|stars=звёзды|hearts=сердечки|crosses=кресты")], ["bg_angle", "угол", "r", 0, 360, t => t.bg_mode === "gradient"], ["bg_fit", "размер", "s", O("cover=на весь экран|tile=плиткой|contain=целиком"), t => t.bg_mode === "image"], ["pattern_color", "цвет узора", "c", t => t.pattern !== "none"], ["pattern_a", "заметность узора", "r", 0, 100, t => t.pattern !== "none"], ["pattern_size", "размер узора", "r", 8, 160, t => t.pattern !== "none"]]],
+    ["font", "шрифты", [["font_body", "основной", "f"], ["font_head", "заголовки", "f"], ["font_size", "размер текста", "r", 75, 140]], "подойдёт любой шрифт с google fonts, просто впиши название"],
+    ["ava", "имя и ава", [["name_fx", "имя", "s", O("none=обычное|accent=главный цвет|gradient=градиент|rainbow=радуга|neon=неон|glitch=глитч|retro=ретро")], ["avatar_shape", "форма авы", "s", O("square=квадрат|round=скруглённая|circle=круг|blob=капля|hex=шестиугольник|star=звезда|heart=сердце")], ["avatar_size", "размер авы", "r", 90, 240], ["avatar_frame", "рамка авы", "s", O("none=без рамки|solid=кольцо|gradient=градиент|neon=неон|polaroid=полароид")], ["name_size", "размер имени", "r", 14, 64], ["avatar_anim", "движение авы", "s", O("none=стоит на месте|spin=крутится|float=парит|pulse=дышит|glitch=глитчит|hue=меняет цвет")], ["friends_same", "друзья такой же формы", "b"]]],
+    ["blocks", "блоки", [["card_style", "вид блоков", "s", O("flat=ровные|glass=стекло|neon=неон|bevel=объёмные|dashed=пунктир|paper=бумага|none=без подложки")], ["head_style", "заголовки", "s", O("solid=заливка|gradient=градиент|glass=глянец|outline=контур|underline=подчёркнутые|win=окошко|terminal=консоль|center=по центру")], ["radius", "скругление", "r", 0, 40], ["glow", "свечение", "r", 0, 60], ["border_w", "толщина рамки", "r", 0, 8], ["border_style", "рамка", "s", O("solid=сплошная|dashed=штрихи|dotted=точки|double=двойная|ridge=объёмная|outset=выпуклая")], ["head_upper", "заголовки капсом", "b"], ["head_size", "размер заголовков", "r", 80, 180], ["head_space", "между букв", "r", 0, 8], ["blur", "размытие под стеклом", "r", 0, 30], ["icons", "значки", "s", O("none=цветные|tint=в цвет темы|mono=серые|dark=чёрные|light=белые")], ["hover_fx", "блок под мышкой", "s", O("none=ничего|lift=приподнимается|glow=светится|tilt=наклоняется")]]],
+    ["page", "страница и шапка", [["width", "ширина", "r", 640, 1200], ["columns", "колонки", "s", O("classic=как обычно|swap=поменять местами|single=в одну")], ["banner_image", "баннер (ссылка на картинку)", "u"], ["banner_h", "высота баннера", "r", 60, 400, t => t.banner_image], ["header_mode", "шапка сайта", "s", O("theme=в цвет темы|site=обычная")], ["header_image", "картинка шапки", "u", t => t.header_mode === "theme"], ["nav_style", "меню", "s", O("bar=полоса|pills=кнопки|center=по центру"), t => t.header_mode === "theme"], ["hide_url", "убрать адрес", "b"], ["hide_blog", "убрать блог", "b"]]],
+    ["fx", "эффекты и курсор", [["fx", "что летает", "s", O("none=ничего|snow=снег|rain=дождь|stars=звёзды|bubbles=пузыри|petals=лепестки|hearts=сердечки|fireflies=светлячки|pixels=пиксели|matrix=матрица|glyph=свой символ")], ["fx_glyph", "символ", "t", t => t.fx === "glyph"], ["fx_color", "цвет", "c", t => t.fx !== "none"], ["cursor", "курсор", "s", O("none=обычный|arrow=стрелка|pixel=пиксельный|heart=сердце|star=звезда|sword=меч|cross=крест|url=своя картинка")], ["cursor_color", "цвет курсора", "c", t => !["none", "url"].includes(t.cursor)], ["cursor_url", "картинка курсора", "u", t => t.cursor === "url"], ["fx_density", "сколько", "r", 1, 10, t => t.fx !== "none"], ["fx_speed", "скорость", "r", 1, 10, t => t.fx !== "none"], ["fx_front", "поверх страницы", "b", t => t.fx !== "none"], ["scanlines", "полосы старого экрана", "b"], ["vignette", "тёмные края", "b"]]],
+    ["css", "свой css"]
   ];
-  const SLOT = ["slot", "Где показать", "s", O("about=About me|meet=Who I'd like to meet")];
-  const SLOT3 = ["slot", "Где показать", "s", O("about=About me|meet=Who I'd like to meet|code=Внизу страницы")];
-  const LIVE = ["live", "Обновлять само", "b"];
+  const RARE = new Set("hover head_text border panel_a card_a bg_angle bg_fit pattern_color pattern_a pattern_size name_size avatar_anim friends_same border_w border_style head_upper head_size head_space blur icons hover_fx header_mode header_image nav_style hide_url hide_blog fx_density fx_speed fx_front scanlines vignette slot live plain artist cover autoplay repeat fonts offset rot".split(" "));
+  const SLOT = ["slot", "где показать", "s", O("about=about me|meet=who i'd like to meet")];
+  const SLOT3 = ["slot", "где показать", "s", O("about=about me|meet=who i'd like to meet|code=внизу страницы")];
+  const LIVE = ["live", "обновлять само", "b"];
+  const TITLE = ["title", "заголовок", "t"], TITLE2 = ["title", "заголовок", "t", "rare"];
   const KINDS = {
-    music: ["Плеер", { url: "", title: "", artist: "", cover: "", skin: "vinyl", mode: "open", autoplay: false, repeat: true }, [["url", "Ссылка на трек", "u"], ["@music", "Найти трек", "go"], ["skin", "Вид", "s", O("vinyl=Пластинка|amp=Плеер 2000-х|tape=Кассета|pod=Карманный плеер|glas=Стекло|aero=Аэро|term=Консоль")], ["mode", "Как играет", "s", O("open=Плеер на виду|drawer=По кнопке|hidden=Фоном (только YouTube)")], ["title", "Название", "t"], ["artist", "Исполнитель", "t"], ["cover", "Обложка", "u"], ["autoplay", "Включать сразу", "b"], ["repeat", "По кругу", "b"]], "YouTube, Spotify, SoundCloud, Deezer, Mixcloud, Apple Music. Официальные клипы YouTube на spaceten часто не играют: если справа «Видео недоступно», возьмите трек с канала «… - Topic» или из Spotify."],
-    github: ["GitHub", { q: "", title: "", heat: true, count: 3, live: false }, [["q", "Ник", "t"], ["@github", "Загрузить", "go"], ["title", "Заголовок", "t"], ["heat", "График за год", "b"], ["count", "Репозиториев", "r", 0, 6], LIVE]],
-    telegram: ["Telegram", { q: "", title: "", post: true, live: false }, [["q", "Канал", "t"], ["@telegram", "Загрузить", "go"], ["title", "Заголовок", "t"], ["post", "Последний пост", "b"], LIVE]],
-    discord: ["Discord", { q: "", title: "", live: false }, [["q", "Приглашение", "t"], ["@discord", "Загрузить", "go"], ["title", "Заголовок", "t"], LIVE]],
-    steam: ["Steam", { q: "", title: "", live: false }, [["q", "Профиль", "t"], ["@steam", "Загрузить", "go"], ["title", "Заголовок", "t"], LIVE]],
-    links: ["Соцсети", { title: "", items: [{ label: "Telegram", url: "", icon: "telegram" }] }, [["title", "Заголовок", "t"], ["items", "Ссылки", "i", [["label", "название"], ["url", "https://…"], ["icon", "значок"]]]], "Значок — название сервиса латиницей: telegram, github, tiktok, vk."],
-    text: ["Текст", { title: "", text: "Привет! Это мой профиль.", plain: false }, [["title", "Заголовок", "t"], ["text", "Текст", "a"], ["plain", "Без рамки", "b"]]],
-    shelf: ["Полка обложек", { title: "Любимое", items: [{ url: "", label: "" }] }, [["title", "Заголовок", "t"], ["items", "Обложки", "i", [["url", "картинка https://…"], ["label", "подпись"]]]]],
-    gallery: ["Галерея", { title: "", items: [{ url: "" }] }, [["title", "Заголовок", "t"], ["items", "Картинки", "i", [["url", "картинка https://…"]]]]],
-    bars: ["Шкалы", { title: "Статы", items: [{ label: "Сон", value: 20 }, { label: "Кофе", value: 95 }] }, [["title", "Заголовок", "t"], ["items", "Шкалы", "i", [["label", "название"], ["value", "%", "number"]]]]],
-    tags: ["Метки", { title: "", text: "игры, музыка, аниме" }, [["title", "Заголовок", "t"], ["text", "Через запятую", "a"]]],
-    quote: ["Цитата", { text: "", title: "" }, [["text", "Цитата", "a"], ["title", "Автор", "t"]]],
-    marquee: ["Бегущая строка", { text: "★ добро пожаловать ★", speed: 5 }, [["text", "Текст", "t"], ["speed", "Скорость", "r", 1, 20]]],
-    spoiler: ["Спойлер", { title: "Открыть", text: "" }, [["title", "Надпись", "t"], ["text", "Что внутри", "a"]]],
-    html: ["Свой HTML", { text: "" }, [["text", "Код", "a"]]]
+    music: ["плеер", { url: "", title: "", artist: "", cover: "", skin: "vinyl", mode: "open", autoplay: false, repeat: true }, [["url", "ссылка на трек", "u", "go"], ["skin", "вид", "s", O("vinyl=пластинка|amp=плеер из 2000-х|tape=кассета|pod=карманный|glas=стекло|aero=аэро|term=консоль")], ["mode", "как играет", "s", O("open=плеер на виду|drawer=по кнопке|hidden=фоном (только youtube)")], ["title", "название", "t", "rare"], ["artist", "исполнитель", "t"], ["cover", "обложка", "u"], ["autoplay", "включать сразу", "b"], ["repeat", "по кругу", "b"]], "музыка в профиле", "кинь ссылку с youtube, spotify, soundcloud, deezer, mixcloud или apple music. клипы с youtube на spaceten часто не играют: если справа «видео недоступно», возьми трек с канала «… - topic» или из spotify"],
+    links: ["соцсети", { title: "", items: [{ label: "telegram", url: "", icon: "telegram" }] }, [TITLE, ["items", "ссылки", "i", [["label", "название"], ["url", "https://…"], ["icon", "значок"]]]], "кнопки на твои странички", "значок — это название сервиса латиницей: telegram, github, tiktok, vk"],
+    telegram: ["телеграм-канал", { q: "", title: "", post: true, live: false }, [["q", "канал", "t", "go"], ["post", "последний пост", "b"], TITLE2, LIVE], "подписчики и свежий пост", "впиши @канал или ссылку"],
+    github: ["гитхаб", { q: "", title: "", heat: true, count: 3, live: false }, [["q", "ник", "t", "go"], ["heat", "график за год", "b"], ["count", "сколько проектов", "r", 0, 6], TITLE2, LIVE], "проекты и график за год", "впиши ник с github"],
+    discord: ["дискорд", { q: "", title: "", live: false }, [["q", "инвайт", "t", "go"], TITLE2, LIVE], "карточка твоего сервера", "впиши ссылку-приглашение на сервер"],
+    steam: ["стим", { q: "", title: "", live: false }, [["q", "профиль", "t", "go"], TITLE2, LIVE], "профиль и во что играешь", "впиши ссылку на профиль, он должен быть открытым"],
+    text: ["текст", { title: "", text: "привет! это мой профиль", plain: false }, [TITLE, ["text", "текст", "a"], ["plain", "без рамки", "b"]], "расскажи о себе"],
+    shelf: ["полка обложек", { title: "любимое", items: [{ url: "", label: "" }] }, [TITLE, ["items", "обложки", "i", [["url", "картинка https://…"], ["label", "подпись"]]]], "альбомы, фильмы, игры"],
+    gallery: ["галерея", { title: "", items: [{ url: "" }] }, [TITLE, ["items", "картинки", "i", [["url", "картинка https://…"]]]], "твои картинки сеткой"],
+    bars: ["шкалы", { title: "статы", items: [{ label: "сон", value: 20 }, { label: "кофе", value: 95 }] }, [TITLE, ["items", "шкалы", "i", [["label", "название"], ["value", "%", "number"]]]], "статы как в игре"],
+    tags: ["теги", { title: "", text: "игры, музыка, аниме" }, [TITLE, ["text", "через запятую", "a"]], "интересы одним списком"],
+    quote: ["цитата", { text: "", title: "" }, [["text", "цитата", "a"], ["title", "автор", "t"]], "чьи-то мудрые слова"],
+    marquee: ["бегущая строка", { text: "★ добро пожаловать ★", speed: 5 }, [["text", "текст", "t"], ["speed", "скорость", "r", 1, 20]], "как на старых сайтах"],
+    spoiler: ["спойлер", { title: "открыть", text: "" }, [["title", "надпись", "t"], ["text", "что внутри", "a"]], "текст под кнопкой"],
+    html: ["свой html", { text: "" }, [["text", "код", "a"]], "если шаришь"]
   };
 
   const clone = o => JSON.parse(JSON.stringify(o));
@@ -48,13 +53,13 @@
     o.widgets = o.widgets.filter(w => w && (KINDS[w.kind] || (w.kind === "tpl" && w.data && Array.isArray(w.data.fields))));
     return o;
   };
-  let T, tab = "ready", built = null, person = null, ready = false, view = "pc", presets = [], catalog = null, openW = -1;
+  let T, tab = "themes", built = null, person = null, ready = false, view = "pc", presets = [], catalog = null, openW = -1, openS = "color";
   try { T = norm(JSON.parse(localStorage.theme || "null")); } catch { T = norm(null); }
   const back = [], fwd = [];
   let snap = JSON.stringify(T);
 
   const toast = s => { $("toast").textContent = s; $("toast").className = "on"; clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").className = "", 3200); };
-  const api = async (u, o) => { let r; try { r = await (await fetch(u, o)).json(); } catch { throw new Error("программа не отвечает: проверьте, что её окно открыто"); } if (!r.ok) throw new Error(r.error); return r.data; };
+  const api = async (u, o = {}) => { let r; try { r = await (await fetch(u, { ...o, headers: { ...o.headers, "X-Lang": lang } })).json(); } catch { throw new Error(t("программа не отвечает, перезапусти её")); } if (!r.ok) throw new Error(r.error); return r.data; };
 
   let timer, histTimer, seq = 0;
   function changed(redraw) {
@@ -92,9 +97,10 @@
     $("notes").textContent = worst ? worst.text : "";
     $("notes").title = built.notes.map(x => x.text).join("\n");
     $("notes").className = worst ? worst.level : "";
-    $("meter").textContent = built.stats.map(s => `${{ code: "Код", about: "About", meet: "Meet" }[s.id]} ${Math.round(s.len / s.max * 100)}%`).join(" · ");
+    $("meter").textContent = `${t("место в профиле")}: ${Math.round(Math.max(...built.stats.map(s => s.len / s.max)) * 100)}%`;
+    $("meter").title = built.stats.map(s => `${s.label}: ${s.len} / ${s.max}`).join("\n");
   }
-  const show = () => { if (ready && built) $("frame").contentWindow.postMessage({ type: "render", code: built.code, about: built.about, meet: built.meet, person }, location.origin); };
+  const show = () => { if (ready && built) $("frame").contentWindow.postMessage({ type: "render", code: built.code, about: built.about, meet: built.meet, person, en: lang === "en" }, location.origin); };
   addEventListener("message", e => { if (e.origin === location.origin && e.data.type === "ready") { ready = true; show(); } });
 
   function fit() {
@@ -105,67 +111,79 @@
   }
   new ResizeObserver(fit).observe($("stage"));
 
-  function field(o, f, after) {
+  function field(o, f) {
     const [key, label, type] = f, rest = f.slice(3);
     const cond = rest.find(x => typeof x === "function");
     if (cond && !cond(o)) return null;
-    const refresh = TABS.some(t => Array.isArray(t[2]) && t[2].includes(f) && t[2].some(x => x.some(y => typeof y === "function")));
+    const refresh = TABS.some(s => s[2] && s[2].includes(f) && s[2].some(x => x.some(y => typeof y === "function")));
     const set = (v, r) => { o[key] = v; changed(r); };
-    const wrap = (input, wide) => el("label", { className: "f" + (wide ? " wide" : "") }, el("span", {}, label), input);
+    const wrap = (input, wide) => el("label", { className: "f" + (wide ? " wide" : "") }, el("span", {}, part(label)), input);
     if (type === "c") {
       const hex = el("input", { value: o[key] || "#000000", maxLength: 7, spellcheck: false }), sw = el("input", { type: "color", value: o[key] || "#000000" });
       sw.oninput = () => { hex.value = sw.value; set(sw.value); };
       hex.oninput = () => { const v = (hex.value[0] === "#" ? "" : "#") + hex.value.trim(); if (/^#[0-9a-f]{6}$/i.test(v)) { sw.value = v; set(v.toLowerCase()); } };
       return wrap(el("div", { className: "r" }, sw, hex));
     }
-    if (type === "b") return wrap(el("input", { type: "checkbox", checked: !!o[key], onchange: e => set(e.target.checked) }));
+    if (type === "b") return wrap(el("input", { type: "checkbox", checked: !!o[key], onchange: e => set(e.target.checked, key === "live") }));
     if (type === "r") { const out = el("output", {}, String(o[key])); return wrap(el("div", { className: "r" }, el("input", { type: "range", min: rest[0], max: rest[1], value: o[key], oninput: e => { out.textContent = e.target.value; set(+e.target.value); } }), out)); }
-    if (type === "s") { const s = el("select", { onchange: e => set(e.target.value, refresh) }, ...rest[0].map(([v, t]) => el("option", { value: v }, t))); s.value = o[key] || rest[0][0][0]; return wrap(s); }
+    if (type === "s") { const s = el("select", { onchange: e => set(e.target.value, refresh) }, ...rest[0].map(([v, n]) => el("option", { value: v }, t(n)))); s.value = o[key] || rest[0][0][0]; return wrap(s); }
     if (type === "f") { const i = el("input", { value: o[key], onchange: e => set(e.target.value.trim() || "Verdana") }); i.setAttribute("list", "fonts"); i.onfocus = () => i.select(); return wrap(i); }
     if (type === "a") return wrap(el("textarea", { value: o[key] || "", rows: 4, oninput: e => set(e.target.value) }), true);
-    if (type === "go") return el("div", { className: "f" }, el("span"), el("button", { onclick: e => pull(o, key.slice(1), e.target, after) }, label));
-    if (type === "i") return items(o, key, label, rest[0]);
-    return wrap(el("input", { value: o[key] || "", placeholder: type === "u" ? "https://…" : "", oninput: e => set(e.target.value), onchange: () => refresh && draw() }), type === "u");
+    if (type === "i") return items(o, key, rest[0]);
+    const go = rest[0] === "go";
+    return wrap(el("input", { value: o[key] || "", placeholder: type === "u" ? "https://…" : "", oninput: e => set(e.target.value), onchange: e => go ? pull(o, e.target) : refresh && draw() }), type === "u" || go);
   }
-  function items(o, key, label, cols) {
+  function items(o, key, cols) {
     const box = el("div");
-    o[key].forEach((it, i) => box.append(el("div", { className: "it" }, ...cols.map(([k, ph, ty]) => el("input", { type: ty || "text", placeholder: ph, value: it[k] ?? "", oninput: e => { it[k] = ty ? +e.target.value : e.target.value; changed(); } })), el("button", { title: "Удалить", onclick: () => { o[key].splice(i, 1); changed(true); } }, "×"))));
-    box.append(el("div", { className: "it" }, el("button", { onclick: () => { o[key].push({}); changed(true); } }, "+ строка")));
+    o[key].forEach((it, i) => box.append(el("div", { className: "it" }, ...cols.map(([k, ph, ty]) => el("input", { type: ty || "text", placeholder: t(ph), value: it[k] ?? "", oninput: e => { it[k] = ty ? +e.target.value : e.target.value; changed(); } })), el("button", { title: t("удалить"), onclick: () => { o[key].splice(i, 1); changed(true); } }, "×"))));
+    box.append(el("div", { className: "it" }, el("button", { onclick: () => { o[key].push({}); changed(true); } }, t("+ ещё"))));
     return box;
   }
-  async function pull(w, kind, btn) {
-    const q = kind === "music" ? w.url : w.q;
-    if (!q) return toast("Сначала впишите ссылку или ник");
-    btn.disabled = true; const was = btn.textContent; btn.textContent = "Загружаю…";
+  const opened = new Set();
+  function fill(box, o, list, id) {
+    const rare = f => RARE.has(f[0]) || f[3] === "rare";
+    for (const f of list.filter(f => !rare(f))) { const n = field(o, f); if (n) box.append(n); }
+    const b = list.filter(rare).map(f => field(o, f)).filter(Boolean);
+    if (b.length) box.append(el("details", { className: "more", open: opened.has(id), ontoggle: e => opened[e.target.open ? "add" : "delete"](id) }, el("summary", {}, t("ещё настройки")), ...b));
+  }
+  async function pull(w, input) {
+    const music = w.kind === "music", now = () => (music ? w.url : w.q).trim(), q = now();
+    if (!q) return;
+    const tag = input.closest(".f").firstChild, was = tag.textContent;
+    tag.textContent = t("загружаю…");
     try {
-      const d = await api(`/api/${kind}?q=` + encodeURIComponent(q));
-      if (kind === "music") { w.title = d.title || w.title; w.artist = d.artist || ""; w.cover = d.cover || ""; } else w.data = d;
+      const d = await api(`/api/${w.kind}?q=` + encodeURIComponent(q));
+      if (now() !== q) return;
+      if (music) { w.title = d.title || ""; w.artist = d.artist || ""; w.cover = d.cover || ""; } else w.data = d;
       changed(true);
-    } catch (e) { toast(e.message); btn.disabled = false; btn.textContent = was; }
+    } catch (e) { tag.textContent = was; toast(e.message); }
   }
 
   const FT = { color: "c", image: "u", link: "u", music: "u", text: "t" };
+  const isTheme = w => w.kind === "tpl" && w.data.type === "theme";
   function widgetBox(w, i) {
-    const k = KINDS[w.kind], name = w.kind === "tpl" ? w.data.title : k[0] + (w.title ? ": " + w.title : "");
-    const move = d => { const j = i + d; if (j < 0 || j >= T.widgets.length) return; [T.widgets[i], T.widgets[j]] = [T.widgets[j], T.widgets[i]]; openW = openW === i ? j : openW; changed(true); };
+    const k = KINDS[w.kind], theme = isTheme(w), name = w.kind === "tpl" ? (theme ? t("тема") + ": " : "") + w.data.title : t(k[0]) + (w.title ? ": " + w.title : "");
+    const move = d => { let j = i + d; while (T.widgets[j] && isTheme(T.widgets[j])) j += d; if (!T.widgets[j]) return; [T.widgets[i], T.widgets[j]] = [T.widgets[j], T.widgets[i]]; openW = openW === i ? j : openW; changed(true); };
+    const btn = (s, tip, go) => el("button", { title: t(tip), onclick: go }, s);
     const box = el("div", { className: "w" + (w.off ? " off" : "") }, el("div", { className: "h" },
-      el("b", { onclick: () => { openW = openW === i ? -1 : i; draw(); } }, name),
-      el("button", { title: "Выше", onclick: () => move(-1) }, "↑"), el("button", { title: "Ниже", onclick: () => move(1) }, "↓"),
-      el("button", { onclick: () => { w.off = !w.off; changed(true); } }, w.off ? "вкл" : "выкл"),
-      el("button", { title: "Удалить", onclick: () => { T.widgets.splice(i, 1); openW = -1; changed(true);  } }, "×")));
+      el("b", { onclick: () => { openW = openW === i ? -1 : i; draw(); } }, (openW === i ? "− " : "+ ") + name),
+      ...(theme ? [] : [btn("↑", "выше", () => move(-1)), btn("↓", "ниже", () => move(1)), btn(t(w.off ? "показать" : "скрыть"), "", () => { w.off = !w.off; changed(true); })]),
+      btn(theme ? t("снять") : "×", theme ? "" : "удалить", () => { T.widgets.splice(i, 1); openW = -1; changed(true); })));
     if (openW !== i) return box;
     const b = el("div", { className: "b" });
     if (w.kind === "tpl") {
       w.values ||= {};
-      b.append(el("p", { className: "hint" }, "Автор: ", el("a", { href: w.data.source || "#", target: "_blank", rel: "noopener" }, w.data.author || "неизвестен")));
-      const vals = new Proxy(w.values, { get: (t, p) => p in t ? t[p] : w.data.fields.find(f => f.key === p)?.value });
+      b.append(el("p", { className: "hint" }, t("сделал") + " ", el("a", { href: w.data.source || "#", target: "_blank", rel: "noopener" }, w.data.author || t("кто-то с сайта"))));
+      const vals = new Proxy(w.values, { get: (o, p) => p in o ? o[p] : w.data.fields.find(f => f.key === p)?.value });
       for (const f of w.data.fields) b.append(field(vals, [f.key, f.label, FT[f.type] || "t"]));
-      if ((w.data.fonts || []).length) b.append(field(w, ["fonts", "Шрифт автора", "b"]));
-      if (w.data.html) b.append(field(w, SLOT3));
-      b.append(el("button", { onclick: () => { w.values = {}; changed(true); } }, "Вернуть как у автора"));
+      const extra = [];
+      if ((w.data.fonts || []).length) extra.push(["fonts", "шрифт автора", "b"]);
+      if (w.data.html) extra.push(SLOT3);
+      fill(b, w, extra, "w" + i);
+      b.append(el("button", { onclick: () => { w.values = {}; changed(true); } }, t("вернуть как у автора")));
     } else {
-      if (k[3]) b.append(el("p", { className: "hint" }, k[3]));
-      for (const f of [...k[2], SLOT]) { const n = field(w, f); if (n) b.append(n); }
+      if (k[4]) b.append(el("p", { className: "hint" }, t(k[4])));
+      fill(b, w, [...k[2], SLOT], "w" + i);
     }
     box.append(b);
     return box;
@@ -188,86 +206,172 @@
     style({ bg_mode: pick(["color", "gradient", "gradient"]), bg1: hsl(h, 45, dark ? 9 : 86), bg2: hsl(h2, 45, dark ? 20 : 94), bg3: hsl(h, 50, dark ? 14 : 80), bg_angle: R(360), pattern: pick(["none", "none", opt("bg", "pattern")]), pattern_color: hsl(h2, 60, 60), pattern_a: 18, pattern_size: 30 + R(60), panel: hsl(h, 35, dark ? 12 : 98), panel_a: 70 + R(30), card: hsl(h, 30, dark ? 17 : 99), card_a: 75, text: hsl(h, 25, dark ? 93 : 14), link: hsl(h2, 75, dark ? 76 : 34), hover: hsl(h, 80, dark ? 82 : 28), accent: hsl(h2, 62, 42), accent2: hsl(h, 60, 30), border: hsl(h2, 50, dark ? 50 : 62), head_text: "#ffffff", radius: pick([0, 4, 10, 16, 24]), card_style: opt("blocks", "card_style"), head_style: pick(["solid", "gradient", "glass", "win", "center"]), font_head: pick(FONTS), font_body: pick(["Verdana", "Nunito", "Rubik", "Comfortaa", "PT Serif", "Golos Text"]), avatar_shape: opt("ava", "avatar_shape"), avatar_frame: opt("ava", "avatar_frame"), name_fx: opt("ava", "name_fx"), fx: pick(["none", opt("fx", "fx")]), fx_color: hsl(h2, 80, dark ? 80 : 60), fx_density: 2 + R(4), glow: pick([0, 0, 12, 24]) });
   }
 
+  const group = (id, name, make) => {
+    const b = el("div", { className: "w" }, el("button", { className: "s", onclick: () => { openS = openS === id ? "" : id; draw(); } }, (openS === id ? "− " : "+ ") + t(name)));
+    if (openS === id) { const d = el("div", { className: "b" }); make(d); b.append(d); }
+    return b;
+  };
+  const found = {};
+  const shelf = (p, type) => {
+    if (!catalog) return void p.append(el("p", { className: "hint" }, t("каталог не загрузился, остальное работает и без него")));
+    const box = el("div"), q = el("input", { placeholder: t("поиск"), value: found[type] || "" });
+    const list = () => {
+      found[type] = q.value;
+      const s = q.value.toLowerCase(), a = catalog.items.filter(i => i.type === type && (!s || (i.title + " " + i.author + " " + (i.tags || []).join(" ")).toLowerCase().includes(s)));
+      box.replaceChildren(...a.map(i => row(i.title, i.author, [i.preview ? el("img", { src: i.preview, alt: "", loading: "lazy" }) : el("div", { className: "no" })], e => add(i, e.currentTarget))));
+      if (!a.length) box.replaceChildren(el("p", { className: "hint" }, t("ничего не нашлось")));
+    };
+    q.oninput = list; list();
+    p.append(q, box);
+  };
+  const sticker = () => { T.stickers.push({ url: "", side: T.stickers.length % 2 ? "right" : "left", offset: 2, top: 20, size: 160, rot: 0, anim: "float" }); tab = "look"; openS = "stick"; changed(true); $("panel").scrollTop = 1e6; };
   const PAGES = {
-    ready(p) {
-      p.append(el("div", { className: "go" }, el("button", { onclick: random }, "Случайная"), el("button", { onclick: () => style({}) }, "С нуля")));
-      p.append(...presets.map(x => strip(x.set, x.name, () => style(x.set))));
+    themes(p) {
+      p.append(el("p", { className: "hint" }, t("ткни в любую тему, справа сразу видно, как будет. потом всё можно поменять")));
+      p.append(el("div", { className: "go" }, el("button", { onclick: random }, t("случайная")), el("button", { onclick: () => style({}) }, t("с нуля"))));
+      p.append(...presets.map(x => strip(x.set, t(x.name), () => style(x.set))));
+      p.append(el("h3", {}, t("от людей с сайта")));
+      shelf(p, "theme");
       const pal = catalog && catalog.palettes || [];
-      if (pal.length) p.append(el("h3", {}, "Палитры с сайта"), ...pal.map((s, i) => strip(s, String(i + 1), () => style(s))));
-    },
-    cat(p) {
-      if (!catalog) return void p.append(el("p", { className: "hint" }, "Каталог не загрузился. Остальное работает и без него."));
-      const box = el("div"), q = el("input", { placeholder: "Поиск", value: PAGES.q || "" });
-      const kind = el("select", {}, ...[["", "Всё"], ["theme", "Темы"], ["widget", "Виджеты"]].map(([v, t]) => el("option", { value: v }, t)));
-      kind.value = PAGES.k || "";
-      const list = () => {
-        PAGES.q = q.value; PAGES.k = kind.value;
-        const s = q.value.toLowerCase(), a = catalog.items.filter(i => (!kind.value || i.type === kind.value) && (!s || (i.title + " " + i.author + " " + (i.tags || []).join(" ")).toLowerCase().includes(s)));
-        box.replaceChildren(...a.map(i => row(i.title, i.author, [i.preview ? el("img", { src: i.preview, alt: "", loading: "lazy" }) : el("div", { className: "no" })], e => add(i, e.currentTarget))));
-        if (!a.length) box.replaceChildren(el("p", { className: "hint" }, "Ничего не нашлось."));
-      };
-      q.oninput = list; kind.onchange = list; list();
-      p.append(el("div", { className: "it" }, q, kind), box, el("p", { className: "hint" }, `Обновлено ${catalog.updated.split("-").reverse().join(".")}`));
+      if (pal.length) p.append(el("h3", {}, t("только цвета")), ...pal.map((s, i) => strip(s, t("палитра") + " " + (i + 1), () => style(s))));
     },
     wid(p) {
-      const add = el("select", { onchange: e => { const k = e.target.value; T.widgets.push({ kind: k, slot: "about", ...clone(KINDS[k][1]) }); openW = T.widgets.length - 1; changed(true); } }, el("option", { value: "", disabled: true, selected: true }, "Добавить…"), ...Object.entries(KINDS).map(([k, v]) => el("option", { value: k }, v[0])));
-      p.append(add);
-      p.append(...T.widgets.map(widgetBox));
-      if (T.widgets.some(w => w.live)) p.append(el("h3", {}, "Чтобы карточки обновлялись сами, запустите программу на своём сервере с https. Без него вставляется снимок данных."), field(T, ["live_base", "Адрес сервера", "u"]));
+      const mine = T.widgets.map((w, i) => isTheme(w) ? null : widgetBox(w, i)).filter(Boolean);
+      if (mine.length) p.append(el("h3", {}, t("уже в профиле")), ...mine);
+      if (T.widgets.some(w => w.live)) p.append(el("p", { className: "hint" }, t("чтобы карточки обновлялись сами, программа должна крутиться на твоём сервере с https. без него цифры останутся сегодняшними")), field(T, ["live_base", "адрес сервера", "u"]));
+      p.append(el("h3", {}, t("добавить")));
+      for (const [k, v] of Object.entries(KINDS)) p.append(row(t(v[0]), t(v[3]), null, () => {
+        const d = clone(v[1]);
+        for (const x of ["title", "text"]) if (d[x]) d[x] = t(d[x]);
+        for (const i of d.items || []) if (i.label) i.label = t(i.label);
+        T.widgets.push({ kind: k, slot: "about", ...d });
+        openW = T.widgets.length - 1;
+        changed(true);
+        $("panel").querySelector(".b").scrollIntoView({ block: "center" });
+      }));
+      p.append(row(t("стикер"), t("картинка сбоку страницы"), null, sticker), el("h3", {}, t("от людей с сайта")));
+      shelf(p, "widget");
     },
-    stick(p) {
-      p.append(el("p", { className: "hint" }, "Картинки по бокам страницы. На телефоне скрыты."), el("div", { className: "go" }, el("button", { onclick: () => { T.stickers.push({ url: "", side: T.stickers.length % 2 ? "right" : "left", offset: 2, top: 20, size: 160, rot: 0, anim: "float" }); changed(true); } }, "+ Наклейка")));
-      T.stickers.forEach((s, i) => p.append(el("div", { className: "w" }, el("div", { className: "h" }, el("b", {}, "Наклейка " + (i + 1)), el("button", { title: "Удалить", onclick: () => { T.stickers.splice(i, 1); changed(true); } }, "×")), el("div", { className: "b" }, ...[["url", "Ссылка на картинку", "u"], ["side", "Сторона", "s", O("left=Слева|right=Справа")], ["offset", "От края", "r", 0, 60], ["top", "Сверху", "r", 0, 95], ["size", "Размер", "r", 20, 600], ["rot", "Поворот", "r", -180, 180], ["anim", "Движение", "s", O("none=Нет|float=Парит|sway=Качается|spin=Крутится")]].map(f => field(s, f))))));
-    },
-    css(p) {
-      p.append( el("label", { className: "f wide" }, el("textarea", { rows: 22, spellcheck: false, value: T.custom_css, oninput: e => { T.custom_css = e.target.value; changed(); } })));
+    look(p) {
+      const i = T.widgets.findIndex(isTheme);
+      if (i >= 0) p.append(widgetBox(T.widgets[i], i), el("p", { className: "hint" }, t("на тебе чужая тема, её цвета и картинки меняются прямо в ней. разделы ниже красят твои виджеты")));
+      const all = TABS.map(s => group(s[0], s[1], d => {
+        if (s[0] === "css") return d.append(el("label", { className: "f wide" }, el("textarea", { rows: 16, spellcheck: false, value: T.custom_css, oninput: e => { T.custom_css = e.target.value; changed(); } })));
+        if (s[3]) d.append(el("p", { className: "hint" }, t(s[3])));
+        fill(d, T, s[2], s[0]);
+      }));
+      p.append(...all.slice(0, -1), group("stick", "стикеры", d => {
+        d.append(el("p", { className: "hint" }, t("картинки по бокам страницы. на телефоне их не видно")));
+        T.stickers.forEach((s, i) => {
+          d.append(el("div", { className: "h" }, el("b", {}, t("стикер") + " " + (i + 1)), el("button", { title: t("удалить"), onclick: () => { T.stickers.splice(i, 1); changed(true); } }, "×")));
+          fill(d, s, [["url", "ссылка на картинку", "u"], ["side", "сторона", "s", O("left=слева|right=справа")], ["top", "отступ сверху", "r", 0, 95], ["size", "размер", "r", 20, 600], ["anim", "движение", "s", O("none=стоит на месте|float=парит|sway=качается|spin=крутится")], ["offset", "отступ от края", "r", 0, 60], ["rot", "поворот", "r", -180, 180]], "st" + i);
+        });
+        d.append(el("button", { onclick: sticker }, t("+ стикер")));
+      }), all.at(-1));
     }
   };
   async function add(i, btn) {
     btn.disabled = true;
     try {
-      const d = await api("/api/catalog/item?id=" + i.id);
-      if (d.type === "theme") T.widgets = T.widgets.filter(w => !(w.kind === "tpl" && w.data.type === "theme"));
-      T.widgets.push({ kind: "tpl", slot: d.type === "theme" ? "code" : "about", data: d, values: {} });
-      openW = T.widgets.length - 1; tab = "wid"; changed(true);
-      
+      const d = await api("/api/catalog/item?id=" + i.id), theme = d.type === "theme";
+      if (theme) T.widgets = T.widgets.filter(w => !isTheme(w));
+      T.widgets.push({ kind: "tpl", slot: theme ? "code" : "about", data: d, values: {} });
+      openW = T.widgets.length - 1;
+      changed(true);
+      if (!theme) $("panel").querySelector(".b")?.scrollIntoView({ block: "start" });
     } catch (e) { toast(e.message); btn.disabled = false; }
   }
 
   function draw() {
-    $("tabs").replaceChildren(...TABS.map(([id, name]) => el("button", { className: id === tab ? "on" : "", onclick: () => { tab = id; draw(); $("panel").scrollTop = 0; } }, name)));
-    const p = $("panel"), y = p.scrollTop, t = TABS.find(x => x[0] === tab);
+    $("tabs").replaceChildren(...[["themes", "темы"], ["wid", "виджеты"], ["look", "внешний вид"]].map(([id, name]) => el("button", { className: id === tab ? "on" : "", onclick: () => { tab = id; draw(); $("panel").scrollTop = 0; } }, t(name))));
+    const p = $("panel"), y = p.scrollTop;
     p.replaceChildren();
-    if (PAGES[tab]) PAGES[tab](p);
-    else {
-      if (t[3]) p.append(el("p", { className: "hint" }, t[3]));
-      if (T.widgets.some(w => w.kind === "tpl" && !w.off && w.data.type === "theme") && tab !== "fx") p.append(el("p", { className: "hint" }, "Надета тема из каталога: она настраивается во вкладке «Виджеты»."));
-      for (const f of t[2]) { const n = field(T, f); if (n) p.append(n); }
-    }
+    PAGES[tab](p);
     p.scrollTop = y;
   }
 
   const copy = async (s, btn) => {
     try { await navigator.clipboard.writeText(s); } catch { const a = btn.closest(".out").querySelector("textarea"); a.select(); document.execCommand("copy"); }
-    btn.textContent = "Скопировано"; setTimeout(() => btn.textContent = "Скопировать", 1800);
+    btn.textContent = t("скопировано"); setTimeout(() => btn.textContent = t("скопировать"), 1800);
   };
-  $("code").onclick = async () => {
+  const code = async () => {
+    $("menu").open = false;
     await build();
     if (!built) return;
     $("issues").replaceChildren(...built.notes.map(n => el("div", { className: "iss " + n.level }, n.text)));
-    $("fields").replaceChildren(...built.stats.filter(s => s.len).map(s => el("div", { className: "out" }, el("div", { className: "t" }, el("b", {}, s.label), el("small", {}, `${s.len} / ${s.max}`), el("button", { onclick: e => copy(built[s.id], e.target) }, "Скопировать")), el("textarea", { readOnly: true, value: built[s.id] }))));
+    $("fields").replaceChildren(...built.stats.filter(s => s.len).map(s => el("div", { className: "out" }, el("div", { className: "t" }, el("b", {}, s.label), el("small", {}, `${s.len} / ${s.max}`), el("button", { onclick: e => copy(built[s.id], e.target) }, t("скопировать"))), el("textarea", { readOnly: true, value: built[s.id] }))));
     $("out").showModal();
   };
+  $("code").onclick = code;
   $("close").onclick = () => $("out").close();
+
+  const site = (a, b) => api("/api/site/" + a, { method: "POST", headers: { "X-Studio": "1" }, body: JSON.stringify(b || {}) });
+  let turn = 0;
+  const say = (text, ...acts) => {
+    $("say").textContent = text;
+    $("acts").replaceChildren(...acts.map(([n, f, key]) => el("button", { className: key ? "key" : "", onclick: f }, t(n))));
+    if (!$("site").open) $("site").showModal();
+  };
+  const shut = () => { turn++; $("site").close(); };
+  const fail = e => say(e.message, ["ещё раз", put], ["закрыть", shut]);
+  async function put() {
+    const my = ++turn, off = () => my !== turn;
+    try {
+      say(t("смотрю, зашёл ли ты…"), ["отмена", shut]);
+      let me = await site("login");
+      if (off()) return;
+      if (!me.nick) {
+        say(t("зайди в свой аккаунт в соседнем окне. пароль вводишь на самом сайте, программа его не видит"), ["отмена", () => { shut(); site("cancel").catch(() => {}); }]);
+        while (!me.nick) {
+          await new Promise(r => setTimeout(r, 1500));
+          if (off()) return;
+          me = await site("wait");
+          if (off()) return;
+          if (me.closed) return shut();
+        }
+      }
+      const nick = me.nick, theme = clone(T), more = [];
+      if (me.backup) more.push(["вернуть как было", () => revert(nick)]);
+      more.push(["другой аккаунт", async () => { try { await site("logout"); put(); } catch (e) { fail(e); } }]);
+      say(t("сравниваю с профилем…"), ["отмена", shut]);
+      const { fields } = await site("plan", { theme });
+      if (off()) return;
+      if (!fields.length) return say(`${nick}: ${t("эта тема уже стоит")}`, ...more, ["закрыть", shut]);
+      const list = fields.map(f => `${f.label}: ${t(f.clear ? "старые виджеты уберутся" : f.old ? "заменится" : "заполнится")}`).join("\n");
+      say(`${t("залить тему в профиль")} ${nick}?\n\n${list}\n\n${t("старое сохранится на компе, вернуть можно в любой момент")}`, ["залить", async () => {
+        say(t("заливаю…"));
+        try { done(await site("upload", { theme, nick }), t("готово, тема уже в профиле")); } catch (e) { fail(e); }
+      }, true], ...more, ["отмена", shut]);
+    } catch (e) { if (!off()) fail(e); }
+  }
+  const done = (me, text) => {
+    $("nick").value = me.nick; load();
+    say(text, ["открыть профиль", () => window.open(me.url, "_blank", "noopener")], ["закрыть", shut]);
+  };
+  const revert = nick => say(`${nick}: ${t("вернуть профиль как был до заливки? тема останется в редакторе")}`, ["вернуть", async () => {
+    say(t("возвращаю…"));
+    try { done(await site("restore", { nick }), t("всё как было")); } catch (e) { fail(e); }
+  }, true], ["отмена", shut]);
+  $("put").onclick = put;
+  $("site").oncancel = e => { e.preventDefault(); const b = [...$("acts").children].at(-1); if (b) b.click(); };
+  site("state").catch(() => { $("put").textContent = t("забрать код"); $("put").onclick = code; $("code").hidden = true; }).then(() => $("put").hidden = false);
+
+  addEventListener("click", e => { if (!$("menu").contains(e.target)) $("menu").open = false; });
+  addEventListener("blur", () => $("menu").open = false);
+  $("save").onclick = () => { $("menu").open = false; const a = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(T, null, 1)], { type: "application/json" })), download: "spaceten-theme.json" }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+  $("open").onclick = () => { $("menu").open = false; $("file").click(); };
+  $("file").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; try { T = norm(JSON.parse(await f.text())); openW = -1; changed(true); } catch { toast(t("это не файл темы")); } };
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.textContent));
+  $("nick").placeholder = t("ник");
+  $("lang").textContent = lang === "en" ? "русский" : "english";
+  $("lang").onclick = () => { keep(); localStorage.lang = lang === "en" ? "ru" : "en"; location.reload(); };
   $("undo").onclick = () => step(back, fwd);
   $("redo").onclick = () => step(fwd, back);
-  $("save").onclick = () => { const a = el("a", { href: URL.createObjectURL(new Blob([JSON.stringify(T, null, 1)], { type: "application/json" })), download: "spaceten-theme.json" }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
-  $("open").onclick = () => $("file").click();
-  $("file").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; try { T = norm(JSON.parse(await f.text())); openW = -1; changed(true); } catch { toast("Это не файл темы"); } };
   async function load() {
     const q = $("nick").value.trim();
     if (!q) { person = null; localStorage.removeItem("nick"); return show(); }
-    try { person = await api("/api/profile?q=" + encodeURIComponent(q)); localStorage.nick = q; show(); } catch (e) { toast("Профиль: " + e.message); }
+    try { person = await api("/api/profile?q=" + encodeURIComponent(q)); localStorage.nick = q; show(); } catch (e) { toast(t("профиль") + ": " + e.message); }
   }
   $("nick").onchange = load;
   $("nick").value = localStorage.nick || "";

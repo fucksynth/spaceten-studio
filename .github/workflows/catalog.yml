@@ -12,11 +12,11 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: cargo build --release --locked
+      - run: cargo build --release --locked --no-default-features
       - run: ./target/release/spaceten-studio collect --out catalog --people 400
       - run: |
           git config user.name fucksynth
           git config user.email fucksynth@users.noreply.github.com
           git add catalog
-          git diff --cached --quiet || git commit -m "каталог: $(date +%d.%m.%Y)"
+          git diff --cached --quiet || git commit -m "каталог обновился / catalog refresh $(date +%F)"
           git push

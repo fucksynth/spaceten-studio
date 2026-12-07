@@ -4,85 +4,85 @@
   "fields": [
     {
       "key": "c1",
-      "label": "Фон страницы",
+      "label": "фон страницы",
       "type": "color",
       "value": "#050505"
     },
     {
       "key": "c2",
-      "label": "Фон страницы 2",
+      "label": "фон страницы 2",
       "type": "color",
       "value": "#ffffff"
     },
     {
       "key": "c3",
-      "label": "Таблицы: свечение",
+      "label": "таблицы: свечение",
       "type": "color",
       "value": "#000000"
     },
     {
       "key": "c4",
-      "label": "Ссылки: текст",
+      "label": "ссылки: текст",
       "type": "color",
       "value": "#e5e5e5"
     },
     {
       "key": "c5",
-      "label": "Меню: фон",
+      "label": "меню: фон",
       "type": "color",
       "value": "#343434"
     },
     {
       "key": "c6",
-      "label": "Меню: фон 2",
+      "label": "меню: фон 2",
       "type": "color",
       "value": "#151515"
     },
     {
       "key": "c7",
-      "label": "Меню: фон 3",
+      "label": "меню: фон 3",
       "type": "color",
       "value": "#040404"
     },
     {
       "key": "c8",
-      "label": "Меню: фон 4",
+      "label": "меню: фон 4",
       "type": "color",
       "value": "#1c1c1c"
     },
     {
       "key": "c9",
-      "label": "Друзья: фон",
+      "label": "друзья: фон",
       "type": "color",
       "value": "#303030"
     },
     {
       "key": "c10",
-      "label": "Друзья: фон 2",
+      "label": "друзья: фон 2",
       "type": "color",
       "value": "#101010"
     },
     {
       "key": "c11",
-      "label": "Друзья: фон 3",
+      "label": "друзья: фон 3",
       "type": "color",
       "value": "#161616"
     },
     {
       "key": "c12",
-      "label": "Заголовки: фон",
+      "label": "заголовки: фон",
       "type": "color",
       "value": "#424242"
     },
     {
       "key": "c13",
-      "label": "Заголовки: фон 2",
+      "label": "заголовки: фон 2",
       "type": "color",
       "value": "#1d1d1d"
     },
     {
       "key": "c14",
-      "label": "Заголовки: фон 3",
+      "label": "заголовки: фон 3",
       "type": "color",
       "value": "#070707"
     }

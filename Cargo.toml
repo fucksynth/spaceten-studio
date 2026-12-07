@@ -1,9 +1,16 @@
 [package]
 name = "spaceten-studio"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 
+[features]
+default = ["window"]
+# своё окно и заливка темы; без него остаются редактор в браузере и сборщик каталога
+window = ["dep:tao", "dep:wry"]
+
 [dependencies]
+tao = { version = "=0.31.1", optional = true }
+wry = { version = "=0.48.1", optional = true }
 tiny_http = { version = "0.12", default-features = false }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

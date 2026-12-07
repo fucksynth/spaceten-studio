@@ -111,7 +111,7 @@ fn a(href: &str, class: &str, body: &str) -> String {
 fn music(w: &V, notes: &mut Notes) -> Option<(String, &'static str)> {
     let Some(e) = fetch::embed(w.s("url")) else {
         if !w.s("url").is_empty() {
-            notes.bad("Плеер: ссылка не подходит. Нужен трек с YouTube, Spotify, SoundCloud, Deezer, Mixcloud или Apple Music.");
+            notes.bad(tr!("плеер: ссылка не та. нужен трек с youtube, spotify, soundcloud, deezer, mixcloud или apple music", "player: wrong link. it takes tracks from youtube, spotify, soundcloud, deezer, mixcloud or apple music"));
         }
         return None;
     };
@@ -120,7 +120,7 @@ fn music(w: &V, notes: &mut Notes) -> Option<(String, &'static str)> {
     let cover = img_url(w.s("cover")).map(|u| format!("<img class=\"cv\" alt=\"\" src=\"{}\">", esc(&u))).unwrap_or_else(|| "<span class=\"cv\"></span>".into());
     let mut mode = w.s("mode");
     if mode == "hidden" && e.yt.is_none() {
-        notes.warn(format!("{} не умеет играть фоном, показываю обычный плеер. Для фона возьмите ссылку с YouTube.", e.service));
+        notes.warn(tf!("{} не умеет играть фоном, поэтому плеер обычный. для фона кинь ссылку с youtube", "{} can't play in the background, so it's a regular player. use a youtube link for that", e.service));
         mode = "open";
     }
     let mut q = vec![];
@@ -135,10 +135,10 @@ fn music(w: &V, notes: &mut Notes) -> Option<(String, &'static str)> {
     let src = format!("{}{}{}", esc(&e.src), if q.is_empty() { "" } else { "?" }, q.join("&amp;"));
     let frame = match mode {
         "hidden" => format!("<iframe width=\"0\" height=\"0\" src=\"{src}\"></iframe>"),
-        "drawer" => format!("<details><summary>▶ Включить</summary><iframe height=\"{}\" src=\"{src}\"></iframe></details>", e.height),
+        "drawer" => tf!("<details><summary>▶ врубить</summary><iframe height=\"{}\" src=\"{src}\"></iframe></details>", "<details><summary>▶ play</summary><iframe height=\"{}\" src=\"{src}\"></iframe></details>", e.height),
         _ => format!("<iframe height=\"{}\" src=\"{src}\"></iframe>", e.height),
     };
-    let play = a(&e.page, "bt", "▶ Открыть трек");
+    let play = a(&e.page, "bt", tr!("▶ открыть трек", "▶ open track"));
     let play = if mode == "hidden" { play } else { String::new() };
     let eq = format!("<div class=\"eq\">{}</div>", "<i></i>".repeat(16));
     let info = format!("<div class=\"tt\">{tt}</div><div class=\"sm\">{ar}</div>");
@@ -173,7 +173,7 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
     let live_ok = img_url(&format!("{base}/x.svg")).is_some() && base.starts_with("https://");
     let colors = format!("bg={}&fg={}&ac={}", &panel[1..], &tx[1..], &ac[1..]);
     if !base.is_empty() && !live_ok {
-        notes.bad("Адрес сервера живых карточек должен начинаться с https:// и быть без порта: другие сайт не пропускает.");
+        notes.bad(tr!("адрес сервера должен быть с https:// и без порта, другие сайт не пускает", "the server address must start with https:// and have no port, the site blocks the rest"));
     }
 
     for (i, w) in t.list("widgets").iter().enumerate().take(40) {
@@ -185,10 +185,10 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
         let ds = |k: &str| d[k].as_str().unwrap_or("");
         let title = if w.s("title").is_empty() { String::new() } else { format!("<div class=\"st\">{}</div>", esc(&cut(w.s("title"), 80))) };
         let kind = w.s("kind");
-        let live = |id: &str, href: &str| a(href, "", &format!("<img alt=\"\" width=\"460\" src=\"{}\">", esc(&format!("{base}/live/{kind}/{id}.svg?{colors}"))));
+        let live = |id: &str, href: &str| a(href, "", &format!("<img alt=\"\" width=\"460\" src=\"{}\">", esc(&format!("{base}/live/{kind}/{id}.svg?{colors}{}", if crate::en() { "&l=en" } else { "" }))));
         let use_live = w.b("live") && live_ok;
         if w.b("live") && base.is_empty() && ["github", "telegram", "discord", "steam"].contains(&kind) {
-            notes.warn("Живая карточка включена, но адрес сервера не указан: пока вставлен снимок данных на сегодня.");
+            notes.warn(tr!("автообновление включено, а адреса сервера нет: пока цифры будут сегодняшние", "auto-update is on but there's no server address: the numbers stay as of today"));
         }
         let html = match kind {
             "music" => {
@@ -211,7 +211,7 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
                         css.push(format!(".gh{i}{{height:0;padding-bottom:13.2%;margin-top:9px;background:{} 0 0/100% auto no-repeat}}\n", art::uri(&art::heat(&dd, ac, tx))));
                         h += &format!("<div class=\"gh{i}\"></div>");
                     }
-                    h += &format!("<div class=\"nu\"><span><b>{}</b> репозиториев</span><span><b>{}</b> звёзд</span><span><b>{}</b> подписчиков</span></div>", num(&d["repos"]), num(&d["stars"]), num(&d["followers"]));
+                    h += &tf!("<div class=\"nu\"><span><b>{}</b> репозиториев</span><span><b>{}</b> звёзд</span><span><b>{}</b> подписчиков</span></div>", "<div class=\"nu\"><span><b>{}</b> repos</span><span><b>{}</b> stars</span><span><b>{}</b> followers</span></div>", num(&d["repos"]), num(&d["stars"]), num(&d["followers"]));
                     let n = w.n("count", 0, 6, 3) as usize;
                     for r in d["top"].as_array().into_iter().flatten().take(n) {
                         let g = |k: &str| r[k].as_str().unwrap_or("");
@@ -226,7 +226,7 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
                 if use_live {
                     live(ds("name"), &url)
                 } else {
-                    let subs = if ds("subs").is_empty() { String::new() } else { format!(" · {} подписчиков", esc(ds("subs"))) };
+                    let subs = if ds("subs").is_empty() { String::new() } else { tf!(" · {} подписчиков", " · {} followers", esc(ds("subs"))) };
                     let mut h = format!("<div class=\"rw\">{}<div class=\"gr\"><b>{}</b><div class=\"sm\">@{}{subs}</div></div></div>", pic(ds("avatar")), esc(ds("title")), esc(ds("name")));
                     if w.b("post") && !ds("post").is_empty() {
                         need(&mut css, ".sw .ps{margin-top:9px;padding:8px 11px;border-left:3px solid var(--ac);background:var(--c1)}\n");
@@ -234,7 +234,7 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
                     } else if !ds("about").is_empty() {
                         h += &format!("<div>{}</div>", esc(ds("about")));
                     }
-                    format!("<div class=\"sw\">{title}{h}{}</div>", a(&url, "bt", "Открыть в Telegram"))
+                    format!("<div class=\"sw\">{title}{h}{}</div>", a(&url, "bt", tr!("открыть в telegram", "open in telegram")))
                 }
             }
             "discord" if d["code"].is_string() => {
@@ -242,7 +242,7 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
                 if use_live {
                     live(ds("code"), &url)
                 } else {
-                    format!("<div class=\"sw\">{title}<div class=\"rw\">{}<div class=\"gr\"><b>{}</b><div class=\"sm\">{}</div><div class=\"nu\"><span><b>{}</b> в сети</span><span><b>{}</b> участников</span></div></div></div>{}</div>", pic(ds("avatar")), esc(ds("title")), esc(ds("about")), num(&d["online"]), num(&d["members"]), a(&url, "bt", "Зайти на сервер"))
+                    tf!("<div class=\"sw\">{title}<div class=\"rw\">{}<div class=\"gr\"><b>{}</b><div class=\"sm\">{}</div><div class=\"nu\"><span><b>{}</b> в сети</span><span><b>{}</b> участников</span></div></div></div>{}</div>", "<div class=\"sw\">{title}<div class=\"rw\">{}<div class=\"gr\"><b>{}</b><div class=\"sm\">{}</div><div class=\"nu\"><span><b>{}</b> online</span><span><b>{}</b> members</span></div></div></div>{}</div>", pic(ds("avatar")), esc(ds("title")), esc(ds("about")), num(&d["online"]), num(&d["members"]), a(&url, "bt", tr!("залететь на сервер", "join the server")))
                 }
             }
             "steam" if d["user"].is_string() => {
@@ -252,14 +252,14 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
                     let mut h = format!("<div class=\"rw\">{}<div class=\"gr\"><b>{}</b><div class=\"sm\">Steam · {}</div></div></div>", pic(ds("avatar")), a(ds("url"), "", &esc(ds("title"))), esc(ds("state")));
                     for g in d["games"].as_array().into_iter().flatten().take(3) {
                         let s = |k: &str| g[k].as_str().unwrap_or("");
-                        h += &format!("<div class=\"nu\">{} <span class=\"sm\">{} ч</span></div>", a(s("url"), "", &esc(s("name"))), esc(s("hours")));
+                        h += &tf!("<div class=\"nu\">{} <span class=\"sm\">{} ч</span></div>", "<div class=\"nu\">{} <span class=\"sm\">{} h</span></div>", a(s("url"), "", &esc(s("name"))), esc(s("hours")));
                     }
                     format!("<div class=\"sw\">{title}{h}</div>")
                 }
             }
             "github" | "telegram" | "discord" | "steam" => {
                 if !w.s("q").is_empty() {
-                    notes.warn("Есть карточка без данных: нажмите в ней «Загрузить».");
+                    notes.warn(tr!("одна карточка пустая: впиши в неё ник или ссылку", "one card is empty: give it a nick or a link"));
                 }
                 continue;
             }
@@ -337,14 +337,14 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
             }
             "spoiler" => {
                 need(&mut css, ".sp summary{cursor:pointer;font-weight:700;color:var(--at)}\n.sp[open] summary{margin-bottom:7px}\n");
-                format!("<details class=\"sw sp\"><summary>{}</summary>{}</details>", esc(if w.s("title").is_empty() { "Открыть" } else { w.s("title") }), esc(w.s("text")))
+                format!("<details class=\"sw sp\"><summary>{}</summary>{}</details>", esc(if w.s("title").is_empty() { tr!("открыть", "open") } else { w.s("title") }), esc(w.s("text")))
             }
             "html" => {
                 let h = w.s("text");
                 let low = h.to_lowercase();
                 for bad in ["<script", "<form", "<input", "<svg", "<video", "<audio", "<button", "<object", "<embed", "onclick="] {
                     if low.contains(bad) {
-                        notes.warn(format!("В своём HTML есть «{}»: сайт такое вырезает.", bad.trim_start_matches('<')));
+                        notes.warn(tf!("в твоём html есть «{}», сайт такое вырезает", "your html has \"{}\", the site cuts that out", bad.trim_start_matches('<')));
                     }
                 }
                 h.to_string()
@@ -385,23 +385,23 @@ pub fn live_card(kind: &str, id: &str) -> Result<Card<'static>, String> {
     Ok(match kind {
         "github" => {
             let d = fetch::github(id)?;
-            Card { tag: "GitHub", title: s(&d, "name"), sub: format!("@{}", s(&d, "login")), text: s(&d, "bio"), stats: vec![(num(&d["repos"]), "репозиториев".into()), (num(&d["stars"]), "звёзд".into()), (num(&d["followers"]), "подписчиков".into())], avatar: img(&d), days: days(&d) }
+            Card { tag: "GitHub", title: s(&d, "name"), sub: format!("@{}", s(&d, "login")), text: s(&d, "bio"), stats: vec![(num(&d["repos"]), tr!("репозиториев", "repos").into()), (num(&d["stars"]), tr!("звёзд", "stars").into()), (num(&d["followers"]), tr!("подписчиков", "followers").into())], avatar: img(&d), days: days(&d) }
         }
         "telegram" => {
             let d = fetch::telegram(id)?;
             let text = if s(&d, "post").is_empty() { s(&d, "about") } else { s(&d, "post") };
-            let stats = if s(&d, "subs").is_empty() { vec![] } else { vec![(s(&d, "subs"), "подписчиков".into())] };
+            let stats = if s(&d, "subs").is_empty() { vec![] } else { vec![(s(&d, "subs"), tr!("подписчиков", "followers").into())] };
             Card { tag: "Telegram", title: s(&d, "title"), sub: format!("@{}", s(&d, "name")), text, stats, avatar: img(&d), days: vec![] }
         }
         "discord" => {
             let d = fetch::discord(id)?;
-            Card { tag: "Discord", title: s(&d, "title"), sub: String::new(), text: s(&d, "about"), stats: vec![(num(&d["online"]), "в сети".into()), (num(&d["members"]), "участников".into())], avatar: img(&d), days: vec![] }
+            Card { tag: "Discord", title: s(&d, "title"), sub: String::new(), text: s(&d, "about"), stats: vec![(num(&d["online"]), tr!("в сети", "online").into()), (num(&d["members"]), tr!("участников", "members").into())], avatar: img(&d), days: vec![] }
         }
         "steam" => {
             let d = fetch::steam(id)?;
             let g: Vec<String> = d["games"].as_array().into_iter().flatten().map(|g| s(g, "name")).collect();
             Card { tag: "Steam", title: s(&d, "title"), sub: s(&d, "state"), text: g.join(" · "), stats: vec![], avatar: img(&d), days: vec![] }
         }
-        _ => return Err("нет такой карточки".into()),
+        _ => return Err(tr!("нет такой карточки", "no such card").into()),
     })
 }

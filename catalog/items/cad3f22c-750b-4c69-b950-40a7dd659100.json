@@ -52,25 +52,25 @@
     },
     {
       "key": "c9",
-      "label": "Фон страницы",
+      "label": "фон страницы",
       "type": "color",
       "value": "#1e0f28"
     },
     {
       "key": "c10",
-      "label": "Фон: свечение",
+      "label": "фон: свечение",
       "type": "color",
       "value": "#ffffff"
     },
     {
       "key": "c11",
-      "label": "Страница: свечение",
+      "label": "страница: свечение",
       "type": "color",
       "value": "#000000"
     },
     {
       "key": "c12",
-      "label": "Друзья: фон",
+      "label": "друзья: фон",
       "type": "color",
       "value": "#2d1937"
     }

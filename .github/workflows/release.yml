@@ -8,7 +8,8 @@ jobs:
   draft:
     runs-on: ubuntu-latest
     steps:
-      - run: gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --notes "" --draft
+      - uses: actions/checkout@v4
+      - run: gh release create "$TAG" --title "spaceten studio ${TAG#v}" --notes-file "docs/releases/${TAG#v}.md" --draft
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
@@ -23,6 +24,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev
       - run: cargo build --release --locked
       - run: cp target/release/${{ matrix.file }} ${{ matrix.name }} && gh release upload "$TAG" ${{ matrix.name }}
         shell: bash

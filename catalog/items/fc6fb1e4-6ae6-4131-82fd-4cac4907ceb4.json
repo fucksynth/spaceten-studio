@@ -4,7 +4,7 @@
   "fields": [
     {
       "key": "i1",
-      "label": "Фон: картинка",
+      "label": "фон: картинка",
       "type": "image",
       "value": "https://64.media.tumblr.com/61462a67de3c3c48674e503340ed5195/ac926009ba373921-41/s500x750/c99a9511ef6675c4e6482acedd1a8967b1f9e8c5.gifv"
     }

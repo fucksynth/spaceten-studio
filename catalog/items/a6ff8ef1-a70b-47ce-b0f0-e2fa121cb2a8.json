@@ -4,13 +4,13 @@
   "fields": [
     {
       "key": "c1",
-      "label": "Фон",
+      "label": "фон",
       "type": "color",
       "value": "#cbd5e1"
     },
     {
       "key": "c4",
-      "label": "Текст",
+      "label": "текст",
       "type": "color",
       "value": "#181a1f"
     },
@@ -40,49 +40,49 @@
     },
     {
       "key": "c10",
-      "label": "Фон страницы",
+      "label": "фон страницы",
       "type": "color",
       "value": "#ffffff"
     },
     {
       "key": "c11",
-      "label": "Фон страницы 2",
+      "label": "фон страницы 2",
       "type": "color",
       "value": "#94a3b8"
     },
     {
       "key": "c14",
-      "label": "Фон страницы 3",
+      "label": "фон страницы 3",
       "type": "color",
       "value": "#e2e8f0"
     },
     {
       "key": "c15",
-      "label": "Фон страницы 4",
+      "label": "фон страницы 4",
       "type": "color",
       "value": "#eef1f5"
     },
     {
       "key": "c16",
-      "label": "Меню: фон",
+      "label": "меню: фон",
       "type": "color",
       "value": "#dce3ec"
     },
     {
       "key": "c23",
-      "label": "Заголовки справа",
+      "label": "заголовки справа",
       "type": "color",
       "value": "#d5dfe5"
     },
     {
       "key": "c24",
-      "label": "Комментарии",
+      "label": "комментарии",
       "type": "color",
       "value": "#edf1f4"
     },
     {
       "key": "c25",
-      "label": "Текст заголовков справа",
+      "label": "текст заголовков справа",
       "type": "color",
       "value": "#b8c4cc"
     }

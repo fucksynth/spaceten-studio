@@ -10,7 +10,7 @@
     },
     {
       "key": "c2",
-      "label": "Текст",
+      "label": "текст",
       "type": "color",
       "value": "#ffc0cb"
     },
@@ -28,43 +28,43 @@
     },
     {
       "key": "c5",
-      "label": "Комментарии: рамка",
+      "label": "комментарии: рамка",
       "type": "color",
       "value": "#ff69b4"
     },
     {
       "key": "c6",
-      "label": "Меню: свечение",
+      "label": "меню: свечение",
       "type": "color",
       "value": "#f6e3e3"
     },
     {
       "key": "c7",
-      "label": "Меню: фон",
+      "label": "меню: фон",
       "type": "color",
       "value": "#000000"
     },
     {
       "key": "i1",
-      "label": "Курсор",
+      "label": "курсор",
       "type": "image",
       "value": "https://cur.cursors-4u.net/cursors/cur-7/cur668.cur"
     },
     {
       "key": "i2",
-      "label": "Курсор 2",
+      "label": "курсор 2",
       "type": "image",
       "value": "https://cur.cursors-4u.net/cursors/cur-7/cur671.cur"
     },
     {
       "key": "i3",
-      "label": "Тема: картинка",
+      "label": "тема: картинка",
       "type": "image",
       "value": "https://i.imgur.com/6zCbRs2.png"
     },
     {
       "key": "i4",
-      "label": "Онлайн: картинка",
+      "label": "онлайн: картинка",
       "type": "image",
       "value": "https://dl.glitter-graphics.com/pub/272/272679lz7b9hcea1.gif"
     }

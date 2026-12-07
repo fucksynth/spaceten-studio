@@ -4,13 +4,13 @@
   "fields": [
     {
       "key": "c1",
-      "label": "Фон страницы",
+      "label": "фон страницы",
       "type": "color",
       "value": "#bfe9ff"
     },
     {
       "key": "i1",
-      "label": "Фон: картинка",
+      "label": "фон: картинка",
       "type": "image",
       "value": "https://i.makeagif.com/media/12-06-2021/x9kVf3.gif"
     }

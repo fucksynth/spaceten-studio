@@ -10,37 +10,37 @@
     },
     {
       "key": "c2",
-      "label": "Ссылки",
+      "label": "ссылки",
       "type": "color",
       "value": "#808080"
     },
     {
       "key": "c3",
-      "label": "Имя: текст",
+      "label": "имя: текст",
       "type": "color",
       "value": "#ffffff"
     },
     {
       "key": "c4",
-      "label": "Имя: фон",
+      "label": "имя: фон",
       "type": "color",
       "value": "#000000"
     },
     {
       "key": "i1",
-      "label": "Курсор",
+      "label": "курсор",
       "type": "image",
       "value": "https://cur.cursors-4u.net/cursors/cur-11/cur1054.cur"
     },
     {
       "key": "i2",
-      "label": "Курсор 2",
+      "label": "курсор 2",
       "type": "image",
       "value": "https://cur.cursors-4u.net/cursors/cur-11/cur1049.cur"
     },
     {
       "key": "i3",
-      "label": "Тема: картинка",
+      "label": "тема: картинка",
       "type": "image",
       "value": "https://wallpapercave.com/wp/wp2686927.jpg"
     }

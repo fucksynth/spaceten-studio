@@ -4,13 +4,13 @@
   "fields": [
     {
       "key": "c1",
-      "label": "Картинки: рамка",
+      "label": "картинки: рамка",
       "type": "color",
       "value": "#ffffff"
     },
     {
       "key": "i1",
-      "label": "Картинка",
+      "label": "картинка",
       "type": "image",
       "value": "https://media1.tenor.com/m/vSgk0-jCCmEAAAAd/violet-evergarden.gif"
     }

@@ -231,32 +231,32 @@ fn takes_color(prop: &str) -> bool {
 fn place(sel: &str) -> String {
     let s = sel.to_lowercase();
     const P: &[(&str, &str)] = &[
-        ("heading", "Заголовки"), ("profile-pic", "Аватарка"), ("pfp", "Аватарка"), ("friend", "Друзья"), ("person", "Друзья"), ("comment", "Комментарии"), ("contact", "Блок контактов"), ("blurb", "О себе"), ("online", "Онлайн"), ("mood", "Настроение"), ("url-info", "Адрес"), ("table", "Таблицы"), ("td", "Таблицы"), ("nav", "Меню"), (".links", "Меню"), ("header", "Шапка"), ("search", "Поиск"), ("footer", "Подвал"), ("h1", "Имя"), ("main", "Страница"), ("container", "Страница"), (".profile", "Страница"), ("body", "Фон"), ("html", "Фон"), (":root", "Тема"), ("button", "Кнопки"), ("img", "Картинки"),
+        ("heading", "заголовки"), ("profile-pic", "аватарка"), ("pfp", "аватарка"), ("friend", "друзья"), ("person", "друзья"), ("comment", "комментарии"), ("contact", "блок контактов"), ("blurb", "о себе"), ("online", "онлайн"), ("mood", "настроение"), ("url-info", "адрес"), ("table", "таблицы"), ("td", "таблицы"), ("nav", "меню"), (".links", "меню"), ("header", "шапка"), ("search", "поиск"), ("footer", "подвал"), ("h1", "имя"), ("main", "страница"), ("container", "страница"), (".profile", "страница"), ("body", "фон"), ("html", "фон"), (":root", "тема"), ("button", "кнопки"), ("img", "картинки"),
     ];
     if let Some((_, l)) = P.iter().find(|(k, _)| s.contains(k)) {
         return l.to_string();
     }
     if s.split(',').any(|x| x.trim() == "a" || x.trim().starts_with("a:") || x.trim().ends_with(" a")) {
-        return "Ссылки".into();
+        return "ссылки".into();
     }
     let w: String = s.split([',', ' ', ':', '>']).find(|x| !x.is_empty()).unwrap_or("").chars().filter(|c| c.is_alphanumeric() || *c == '-').collect();
-    if w.is_empty() { "Оформление".into() } else { art::cut(&w.replace('-', " "), 22) }
+    if w.is_empty() { "оформление".into() } else { art::cut(&w.replace('-', " "), 22) }
 }
 
 fn label(sel: &str, prop: &str) -> String {
     if let Some(v) = prop.strip_prefix("--") {
         let known = match v.to_lowercase().as_str() {
-            "text" | "text-color" => "Текст",
-            "links" | "link" => "Ссылки",
-            "bg" | "background" | "background-color" => "Фон",
-            "lighter-blue" => "Заголовки слева",
-            "light-orange" => "Заголовки справа",
-            "dark-orange" => "Текст заголовков справа",
-            "even-lighter-blue" => "Таблица: названия",
-            "lightest-blue" => "Таблица: значения",
-            "logo-blue" => "Шапка",
-            "darker-blue" => "Меню",
-            "even-lighter-orange" => "Комментарии",
+            "text" | "text-color" => "текст",
+            "links" | "link" => "ссылки",
+            "bg" | "background" | "background-color" => "фон",
+            "lighter-blue" => "заголовки слева",
+            "light-orange" => "заголовки справа",
+            "dark-orange" => "текст заголовков справа",
+            "even-lighter-blue" => "таблица: названия",
+            "lightest-blue" => "таблица: значения",
+            "logo-blue" => "шапка",
+            "darker-blue" => "меню",
+            "even-lighter-orange" => "комментарии",
             _ => "",
         };
         return if known.is_empty() { art::cut(&v.replace(['-', '_'], " "), 26) } else { known.into() };
@@ -264,7 +264,7 @@ fn label(sel: &str, prop: &str) -> String {
     let p = prop.to_lowercase();
     let what = if p.contains("background") { "фон" } else if p.contains("border") || p.contains("outline") { "рамка" } else if p.contains("shadow") || p == "filter" { "свечение" } else { "текст" };
     let pl = place(sel);
-    if pl == "Фон" && what == "фон" { "Фон страницы".into() } else { format!("{pl}: {what}") }
+    if pl == "фон" && what == "фон" { "фон страницы".into() } else { format!("{pl}: {what}") }
 }
 
 // ───────────── адаптер шаблона ─────────────
@@ -344,7 +344,7 @@ fn css_template(css: &str, fl: &mut Fields, fonts: &mut Vec<String>) -> String {
                     Tok::Url(u) if u.starts_with("data:image/") || face => val.push_str(&format!("url(\"{}\")", u.replace('"', "%22"))),
                     Tok::Url(u) => match Some(if u.starts_with("//") { format!("https:{u}") } else { u }).filter(|u| !u.starts_with("http:")).and_then(|u| img_url(&u)) {
                         Some(u) => {
-                            let l = if p == "cursor" { "Курсор".to_string() } else { format!("{}: картинка", place(&sel)) };
+                            let l = if p == "cursor" { "курсор".to_string() } else { format!("{}: картинка", place(&sel)) };
                             let k = fl.add("image", 'i', &u, l, json!({}));
                             val.push_str(&format!("url(\"⟦{k}⟧\")"));
                         }
@@ -422,19 +422,19 @@ fn html_template(html: &str, fl: &mut Fields) -> String {
                 let src = get("src").replace("&;amp;;", "&").replace("&;", "&").replace("//?", "?");
                 if let Some(e) = fetch::embed(&src) {
                     let auto = src.contains("autoplay=1");
-                    let k = fl.add("music", 'm', &e.page, "Трек".into(), json!({"auto": auto, "loop": src.contains("loop=")}));
+                    let k = fl.add("music", 'm', &e.page, "трек".into(), json!({"auto": auto, "loop": src.contains("loop=")}));
                     o.push_str(&format!("<iframe{keep} src=\"⟦{k}⟧\"></iframe>"));
                 }
             }
             "img" => {
                 if let Some(u) = img_url(&get("src")) {
-                    let k = fl.add("image", 'i', &u, "Картинка".into(), json!({}));
+                    let k = fl.add("image", 'i', &u, "картинка".into(), json!({}));
                     o.push_str(&format!("<img{keep} src=\"⟦{k}⟧\">"));
                 }
             }
             "a" => match link_url(&get("href")) {
                 Some(u) => {
-                    let k = fl.add("link", 'l', &u, "Ссылка".into(), json!({}));
+                    let k = fl.add("link", 'l', &u, "ссылка".into(), json!({}));
                     o.push_str(&format!("<a{keep} href=\"⟦{k}⟧\">"));
                 }
                 None => o.push_str(&format!("<a{keep}>")),
@@ -455,7 +455,7 @@ fn push_text(o: &mut String, s: &str, fl: &mut Fields) {
         o.push(' ');
     }
     if t.chars().filter(|c| c.is_alphanumeric()).count() >= 2 {
-        let k = fl.add("text", 't', &t, "Текст".into(), json!({}));
+        let k = fl.add("text", 't', &t, "текст".into(), json!({}));
         o.push_str(&format!("⟦{k}⟧"));
     } else {
         o.push_str(&art::esc(&t));
@@ -678,7 +678,7 @@ fn today() -> String {
 
 fn save(p: &Path, v: &Value) -> Result<(), String> {
     let s = serde_json::to_string_pretty(v).map_err(|e| e.to_string())? + "\n";
-    std::fs::write(p, s).map_err(|e| format!("не записать {}: {e}", p.display()))
+    std::fs::write(p, s).map_err(|e| format!("can't write {}: {e}", p.display()))
 }
 
 pub fn run(out: &Path, people: usize) -> Result<(), String> {
@@ -696,7 +696,7 @@ pub fn run(out: &Path, people: usize) -> Result<(), String> {
         }
         std::thread::sleep(PAUSE);
     }
-    println!("Шаблонов в разделе: {}", list.len());
+    println!("templates on the site: {}", list.len());
     let mut items: Vec<Value> = vec![];
     let mut done = HashSet::new();
     for e in &list {
@@ -710,13 +710,13 @@ pub fn run(out: &Path, people: usize) -> Result<(), String> {
         let full = match fetch::get_json(&format!("{SITE}/api/v1/entries/{id}?kind=layout")) {
             Ok(f) => f,
             Err(er) => {
-                println!("  пропуск «{}»: {er}", s("title"));
+                println!("  skipped {:?}: {er}", s("title"));
                 continue;
             }
         };
         let body = format!("{}\n{}", full["body"].as_str().unwrap_or(""), full["theme_css"].as_str().unwrap_or(""));
         let Some(mut data) = adapt(&body) else {
-            println!("  пропуск «{}»: пустой код", s("title"));
+            println!("  skipped {:?}: empty code", s("title"));
             continue;
         };
         let m = &full["media"][0];
@@ -739,7 +739,7 @@ pub fn run(out: &Path, people: usize) -> Result<(), String> {
     // если сайт отдал подозрительно мало, старый каталог не трогаем
     let before = std::fs::read_to_string(out.join("index.json")).ok().and_then(|s| serde_json::from_str::<Value>(&s).ok()).and_then(|v| v["items"].as_array().map(|a| a.len())).unwrap_or(0);
     if items.is_empty() || items.len() * 2 < before {
-        return Err(format!("шаблонов пришло {}, а было {before}", items.len()));
+        return Err(format!("got {} templates, had {before}", items.len()));
     }
     // убираем то, что автор удалил с сайта
     let live: HashSet<String> = items.iter().filter_map(|i| i["id"].as_str().map(|s| format!("{s}.json"))).collect();
@@ -760,7 +760,7 @@ pub fn run(out: &Path, people: usize) -> Result<(), String> {
     let (n, p) = (items.len(), pals.len());
     idx.insert("items".into(), json!(items));
     save(&out.join("index.json"), &Value::Object(idx))?;
-    println!("Готово: виджетов и тем {n}, палитр {p}.");
+    println!("done: {n} themes and widgets, {p} palettes");
     Ok(())
 }
 
@@ -812,6 +812,6 @@ pub fn read(src: &str, file: &str) -> Result<Value, String> {
     if src.starts_with("https://") {
         return fetch::cached(&format!("cat:{src}/{file}"), 1800, || fetch::get_json(&format!("{}/{file}", src.trim_end_matches('/'))));
     }
-    let s = std::fs::read_to_string(Path::new(src).join(file)).map_err(|_| "каталог ещё не загружен".to_string())?;
-    serde_json::from_str(&s).map_err(|_| "каталог повреждён".into())
+    let s = std::fs::read_to_string(Path::new(src).join(file)).map_err(|_| tr!("каталог ещё не подъехал", "the catalog isn't here yet").to_string())?;
+    serde_json::from_str(&s).map_err(|_| tr!("каталог битый", "the catalog is broken").into())
 }

@@ -143,7 +143,7 @@ pub fn build(v: &Value) -> Value {
             Ok(face) => {
                 let (cyr, face) = face.split_at(1);
                 if cyr == "-" {
-                    notes.warn(format!("В шрифте «{f}» нет русских букв: русский текст покажется обычным шрифтом."));
+                    notes.warn(tf!("в шрифте «{f}» нет русских букв, русский текст будет обычным", "\"{f}\" has no cyrillic, russian text will use a regular font"));
                 }
                 if !css.contains(face) {
                     css += face;
@@ -151,7 +151,7 @@ pub fn build(v: &Value) -> Value {
                 format!("\"{f}\",Verdana,sans-serif")
             }
             Err(e) => {
-                notes.bad(format!("Шрифт не подключился: {e}."));
+                notes.bad(tf!("шрифт не завёлся: {e}", "the font didn't load: {e}"));
                 "Verdana,sans-serif".into()
             }
         }
@@ -276,7 +276,7 @@ pub fn build(v: &Value) -> Value {
             continue;
         }
         let Some(u) = img_url(s.s("url")) else {
-            notes.bad("Наклейка не покажется: нужна прямая ссылка на картинку, https://…");
+            notes.bad(tr!("стикер не покажется: нужна прямая ссылка на картинку, https://…", "the sticker won't show: it needs a direct image link, https://…"));
             continue;
         };
         let anim = match s.s("anim") {
@@ -306,7 +306,7 @@ pub fn build(v: &Value) -> Value {
 
     let custom = t.s("custom_css").replace("</", "<\\/");
     if custom.contains("@import") {
-        notes.warn("В вашем CSS есть @import: сайт его выбрасывает. Для шрифта впишите его название в раздел «Шрифты».");
+        notes.warn(tr!("в твоём css есть @import, сайт его вырежет. шрифт лучше впиши в разделе «шрифты»", "your css has @import and the site cuts it. put the font into \"fonts\" instead"));
     }
     let anim_src = format!("{css}{extra}");
     css += &keyframes(&anim_src);
@@ -320,17 +320,17 @@ pub fn build(v: &Value) -> Value {
     if foreign {
         // цвета чужой темы этой формулой не оценить
     } else if k < 3.0 {
-        notes.warn("Текст почти сливается с блоками. Сделайте цвет текста контрастнее.");
+        notes.warn(tr!("текст сливается с блоками, возьми цвет поконтрастнее", "text blends into the blocks, pick a stronger color"));
     } else if k < 4.5 {
-        notes.warn("Текст читается с трудом: добавьте контраста.");
+        notes.warn(tr!("текст читается так себе, добавь контраста", "text is kinda hard to read, add some contrast"));
     }
 
     let code = format!("<style>\n{css}</style>\n{extra}").trim_end().to_string();
     let rules = css.matches('{').count();
     if rules > 690 {
-        notes.bad("Слишком много правил CSS: сайт читает только первые 700.");
+        notes.bad(tr!("слишком много css: сайт прочитает только первые 700 правил", "too much css: the site only reads the first 700 rules"));
     }
-    let fields = [("code", "HTML/CSS Code", &code, 24_000, 800), ("about", "About me", &w.about, 6_000, 200), ("meet", "Who I'd like to meet", &w.meet, 6_000, 200)];
+    let fields = [("code", "html/css code", &code, 24_000, 800), ("about", "about me", &w.about, 6_000, 200), ("meet", "who i'd like to meet", &w.meet, 6_000, 200)];
     let mut out = serde_json::Map::new();
     let mut stats = vec![];
     for (id, label, body, max, lines) in fields {
@@ -338,14 +338,14 @@ pub fn build(v: &Value) -> Value {
         let len = body.encode_utf16().count();
         let ln = body.lines().count().max(1);
         if len > max || ln > lines {
-            notes.bad(format!("Поле «{label}» не влезает: {len} из {max} знаков. Уберите часть блоков или перенесите их в другое поле."));
+            notes.bad(tf!("«{label}» не влезает: {len} из {max} знаков. убери что-нибудь или перекинь в другое место", "\"{label}\" doesn't fit: {len} of {max} characters. drop something or move it elsewhere"));
         }
         let fr = body.matches("<iframe").count();
         if fr > 3 {
-            notes.bad(format!("В поле «{label}» {fr} плеера или больше, сайт покажет только первые 3."));
+            notes.bad(tf!("в «{label}» плееров: {fr}, а сайт покажет только 3", "\"{label}\" has {fr} players, the site shows only 3"));
         }
         if body.matches("<img").count() > 32 {
-            notes.bad(format!("В поле «{label}» больше 32 картинок, лишние сайт не покажет."));
+            notes.bad(tf!("в «{label}» больше 32 картинок, лишние сайт не покажет", "\"{label}\" has over 32 images, the site won't show the rest"));
         }
         stats.push(json!({"id": id, "label": label, "len": len, "max": max}));
         out.insert(id.into(), json!(body));
@@ -404,7 +404,7 @@ fn background(t: &V, css: &mut String, notes: &mut Notes, bg1: &str, bg2: &str, 
                     l.push((format!("url(\"{u}\")"), s.into(), p, r));
                 }
                 None if t.s("bg_image").is_empty() => {}
-                None => notes.bad("Фон не покажется: нужна прямая ссылка на картинку, https://…"),
+                None => notes.bad(tr!("фон не покажется: нужна прямая ссылка на картинку, https://…", "the background won't show: it needs a direct image link, https://…")),
             }
         }
         _ => {}
@@ -429,7 +429,7 @@ fn header(t: &V, css: &mut String, notes: &mut Notes, ac: &str, a2: &str) {
             Some(u) => *css += &format!(".site-header{{background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url(\"{u}\") center/cover}}\n"),
             None => {
                 if !t.s("header_image").is_empty() {
-                    notes.bad("Картинка шапки не покажется: нужна прямая ссылка, https://…");
+                    notes.bad(tr!("картинка шапки не покажется: нужна прямая ссылка, https://…", "the header image won't show: it needs a direct link, https://…"));
                 }
                 *css += &format!(".site-header{{background:linear-gradient({ac},{a2})}}\n");
             }
@@ -442,7 +442,7 @@ fn header(t: &V, css: &mut String, notes: &mut Notes, ac: &str, a2: &str) {
     }
     match img_url(t.s("banner_image")) {
         Some(u) => *css += &format!(".profile{{margin-top:0}}\n.st-profile-page>.profile::before{{content:\"\";display:block;height:{}px;margin:10px;border-radius:var(--rd);border:var(--bd);background:url(\"{u}\") center/cover}}\n@media(min-width:821px){{.st-profile-page>.profile::before{{display:table-caption}}}}\n", t.n("banner_h", 60, 400, 150)),
-        None if !t.s("banner_image").is_empty() => notes.bad("Баннер не покажется: нужна прямая ссылка на картинку, https://…"),
+        None if !t.s("banner_image").is_empty() => notes.bad(tr!("баннер не покажется: нужна прямая ссылка на картинку, https://…", "the banner won't show: it needs a direct image link, https://…")),
         None => {}
     }
 }
@@ -513,7 +513,7 @@ fn effects(t: &V, css: &mut String, notes: &mut Notes, ac: &str) {
     let cur = if t.s("cursor") == "url" {
         let u = img_url(t.s("cursor_url"));
         if u.is_none() && !t.s("cursor_url").is_empty() {
-            notes.bad("Курсор не покажется: нужна прямая ссылка на картинку, https://…");
+            notes.bad(tr!("курсор не покажется: нужна прямая ссылка на картинку, https://…", "the cursor won't show: it needs a direct image link, https://…"));
         }
         u.map(|u| format!("url(\"{u}\")"))
     } else {

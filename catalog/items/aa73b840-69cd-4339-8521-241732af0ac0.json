@@ -4,7 +4,7 @@
   "fields": [
     {
       "key": "c1",
-      "label": "Текст",
+      "label": "текст",
       "type": "color",
       "value": "#4a3b52"
     },
@@ -52,31 +52,31 @@
     },
     {
       "key": "c9",
-      "label": "Фон страницы",
+      "label": "фон страницы",
       "type": "color",
       "value": "#f7eaf5"
     },
     {
       "key": "c10",
-      "label": "Фон страницы 2",
+      "label": "фон страницы 2",
       "type": "color",
       "value": "#faebfa"
     },
     {
       "key": "c13",
-      "label": "Фон страницы 3",
+      "label": "фон страницы 3",
       "type": "color",
       "value": "#e6c8f0"
     },
     {
       "key": "c15",
-      "label": "Меню: фон",
+      "label": "меню: фон",
       "type": "color",
       "value": "#ffffff"
     },
     {
       "key": "c18",
-      "label": "Аватарка: рамка",
+      "label": "аватарка: рамка",
       "type": "color",
       "value": "#e8d0f0"
     },

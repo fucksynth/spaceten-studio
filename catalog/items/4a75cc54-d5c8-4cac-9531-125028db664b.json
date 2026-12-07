@@ -10,43 +10,43 @@
     },
     {
       "key": "c2",
-      "label": "Блок контактов: рамка",
+      "label": "блок контактов: рамка",
       "type": "color",
       "value": "#ffffff"
     },
     {
       "key": "c3",
-      "label": "Ссылки: текст",
+      "label": "ссылки: текст",
       "type": "color",
       "value": "#edc886"
     },
     {
       "key": "c4",
-      "label": "Друзья: текст",
+      "label": "друзья: текст",
       "type": "color",
       "value": "#ffcc00"
     },
     {
       "key": "c5",
-      "label": "Меню: фон",
+      "label": "меню: фон",
       "type": "color",
       "value": "#0b2b12"
     },
     {
       "key": "c6",
-      "label": "Меню: фон 2",
+      "label": "меню: фон 2",
       "type": "color",
       "value": "#a8a8a8"
     },
     {
       "key": "c7",
-      "label": "Меню: текст",
+      "label": "меню: текст",
       "type": "color",
       "value": "#000000"
     },
     {
       "key": "c8",
-      "label": "О себе: текст",
+      "label": "о себе: текст",
       "type": "color",
       "value": "#9adaa3"
     },
@@ -58,103 +58,103 @@
     },
     {
       "key": "c10",
-      "label": "Заголовки: фон",
+      "label": "заголовки: фон",
       "type": "color",
       "value": "#152c18"
     },
     {
       "key": "c11",
-      "label": "Таблицы: фон",
+      "label": "таблицы: фон",
       "type": "color",
       "value": "#426637"
     },
     {
       "key": "c12",
-      "label": "Таблицы: фон 2",
+      "label": "таблицы: фон 2",
       "type": "color",
       "value": "#06490e"
     },
     {
       "key": "c13",
-      "label": "Заголовки: фон 2",
+      "label": "заголовки: фон 2",
       "type": "color",
       "value": "#305200"
     },
     {
       "key": "i1",
-      "label": "Фон: картинка",
+      "label": "фон: картинка",
       "type": "image",
       "value": "https://64.media.tumblr.com/578ed7dbe9e1ab2f938d1cdb789a9de2/9aad0ce247ef6597-d9/s500x750/a03e154c2760904535590144a7a421ac056cf636.gifv"
     },
     {
       "key": "i2",
-      "label": "Страница: картинка",
+      "label": "страница: картинка",
       "type": "image",
       "value": "https://i.pinimg.com/originals/c6/92/11/c69211ae836eb9ea3dd5a887feeec6c0.jpg"
     },
     {
       "key": "i3",
-      "label": "Комментарии: картинка",
+      "label": "комментарии: картинка",
       "type": "image",
       "value": "https://i.pinimg.com/564x/ce/53/79/ce5379b84acc09e018ae4712e74718a2.jpg"
     },
     {
       "key": "i4",
-      "label": "Адрес: картинка",
+      "label": "адрес: картинка",
       "type": "image",
       "value": "https://i.imgur.com/B5x8xT3.gif"
     },
     {
       "key": "i5",
-      "label": "Комментарии: картинка 2",
+      "label": "комментарии: картинка 2",
       "type": "image",
       "value": "https://i.pinimg.com/564x/5c/31/1d/5c311dbe6c26c27753f37eef87792d24.jpg"
     },
     {
       "key": "i6",
-      "label": "Онлайн: картинка",
+      "label": "онлайн: картинка",
       "type": "image",
       "value": "https://i.postimg.cc/MGrJtnPJ/iHFK4Lf.png"
     },
     {
       "key": "i7",
-      "label": "Курсор",
+      "label": "курсор",
       "type": "image",
       "value": "https://cur.cursors-4u.net/nature/nat-6/nat509.cur"
     },
     {
       "key": "i8",
-      "label": "Фон: картинка 2",
+      "label": "фон: картинка 2",
       "type": "image",
       "value": "https://i.pinimg.com/originals/88/61/50/88615031268eedb69a9371a580057fbe.gif"
     },
     {
       "key": "i9",
-      "label": "Меню: картинка",
+      "label": "меню: картинка",
       "type": "image",
       "value": "https://i.postimg.cc/jSgHjT3S/RPoNeiR.png"
     },
     {
       "key": "i10",
-      "label": "Фон: картинка 3",
+      "label": "фон: картинка 3",
       "type": "image",
       "value": "https://i.postimg.cc/MH9TY6Qc/EG1LijB.png"
     },
     {
       "key": "t1",
-      "label": "Текст",
+      "label": "текст",
       "type": "text",
       "value": "This Layout was made by"
     },
     {
       "key": "l1",
-      "label": "Ссылка",
+      "label": "ссылка",
       "type": "link",
       "value": "https://spacehey.com/junpei"
     },
     {
       "key": "t2",
-      "label": "Текст 2",
+      "label": "текст 2",
       "type": "text",
       "value": "https://spacehey.com/junpei,"
     }

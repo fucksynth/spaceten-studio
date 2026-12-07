@@ -4,7 +4,7 @@
   "fields": [
     {
       "key": "i1",
-      "label": "Картинка",
+      "label": "картинка",
       "type": "image",
       "value": "https://i.postimg.cc/qMZbKPtb/Tumblr-l-2117239959221889.webp"
     }

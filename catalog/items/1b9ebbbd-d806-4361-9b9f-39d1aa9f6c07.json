@@ -4,7 +4,7 @@
   "fields": [
     {
       "key": "c1",
-      "label": "Кнопки: текст",
+      "label": "кнопки: текст",
       "type": "color",
       "value": "#ffffff"
     },
@@ -22,31 +22,31 @@
     },
     {
       "key": "c4",
-      "label": "О себе: свечение",
+      "label": "о себе: свечение",
       "type": "color",
       "value": "#301934"
     },
     {
       "key": "i1",
-      "label": "Фон: картинка",
+      "label": "фон: картинка",
       "type": "image",
       "value": "https://i.pinimg.com/564x/47/6c/0b/476c0b401012ea57c0fb793b396598db.jpg"
     },
     {
       "key": "i2",
-      "label": "Страница: картинка",
+      "label": "страница: картинка",
       "type": "image",
       "value": "https://i.pinimg.com/564x/b5/6e/b6/b56eb6f5026caa11060548947978595f.jpg"
     },
     {
       "key": "i3",
-      "label": "Онлайн: картинка",
+      "label": "онлайн: картинка",
       "type": "image",
       "value": "https://i.ibb.co/rZctnwP/onlinebw.gif"
     },
     {
       "key": "i4",
-      "label": "О себе: картинка",
+      "label": "о себе: картинка",
       "type": "image",
       "value": "https://64.media.tumblr.com/88e3658f27315f077a2c46698e1131af/81b88b2ec67f7892-fd/s400x600/48c8b4296cec9d7115b43ea84c36708ada9758f2.pnj"
     },
@@ -58,7 +58,7 @@
     },
     {
       "key": "i6",
-      "label": "Блок контактов: картинка",
+      "label": "блок контактов: картинка",
       "type": "image",
       "value": "https://media.discordapp.net/attachments/1026163393381531669/1244304039412240394/PinClipart.com_celtic-crosses-clipart_5451917.png?ex=66549ff1&is=66534e71&hm=15fdac0c1c5ebbfc3086195f62e83ac594453dbda9501890349da9610057b157&=&format=webp&quality=lossless&width=27&height=63"
     }

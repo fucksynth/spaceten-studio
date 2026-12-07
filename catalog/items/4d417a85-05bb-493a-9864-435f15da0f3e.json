@@ -4,7 +4,7 @@
   "fields": [
     {
       "key": "c1",
-      "label": "Фон страницы",
+      "label": "фон страницы",
       "type": "color",
       "value": "#007f7e"
     },
@@ -34,43 +34,43 @@
     },
     {
       "key": "c6",
-      "label": "Имя: текст",
+      "label": "имя: текст",
       "type": "color",
       "value": "#ffffff"
     },
     {
       "key": "c7",
-      "label": "Шапка",
+      "label": "шапка",
       "type": "color",
       "value": "#cfccc2"
     },
     {
       "key": "c8",
-      "label": "Меню",
+      "label": "меню",
       "type": "color",
       "value": "#0000ff"
     },
     {
       "key": "c9",
-      "label": "Текст заголовков справа",
+      "label": "текст заголовков справа",
       "type": "color",
       "value": "#dc2b31"
     },
     {
       "key": "c10",
-      "label": "Меню: фон",
+      "label": "меню: фон",
       "type": "color",
       "value": "#0c1058"
     },
     {
       "key": "c11",
-      "label": "Меню: фон 2",
+      "label": "меню: фон 2",
       "type": "color",
       "value": "#adcbe1"
     },
     {
       "key": "i1",
-      "label": "Меню: картинка",
+      "label": "меню: картинка",
       "type": "image",
       "value": "https://i.imgur.com/CKX2NUO.png"
     }

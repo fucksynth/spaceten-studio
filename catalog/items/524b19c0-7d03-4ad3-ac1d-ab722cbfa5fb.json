@@ -4,7 +4,7 @@
   "fields": [
     {
       "key": "c1",
-      "label": "Картинки: рамка",
+      "label": "картинки: рамка",
       "type": "color",
       "value": "#000000"
     },
@@ -16,85 +16,85 @@
     },
     {
       "key": "i1",
-      "label": "Картинка",
+      "label": "картинка",
       "type": "image",
       "value": "https://m.media-amazon.com/images/I/41UVKIoqAAL._UX358_FMwebp_QL85_.jpg"
     },
     {
       "key": "t1",
-      "label": "Текст",
+      "label": "текст",
       "type": "text",
       "value": "Mindless Self Indulgence - if"
     },
     {
       "key": "i2",
-      "label": "Картинка 2",
+      "label": "картинка 2",
       "type": "image",
       "value": "https://m.media-amazon.com/images/I/318knvQvxXL._QL70_FMwebp_.jpg"
     },
     {
       "key": "t2",
-      "label": "Текст 2",
+      "label": "текст 2",
       "type": "text",
       "value": "Muse - Origin of Symmetry"
     },
     {
       "key": "i3",
-      "label": "Картинка 3",
+      "label": "картинка 3",
       "type": "image",
       "value": "https://m.media-amazon.com/images/I/5100xIJNZ0L._SX300_SY300_QL70_FMwebp_.jpg"
     },
     {
       "key": "t3",
-      "label": "Текст 3",
+      "label": "текст 3",
       "type": "text",
       "value": "Radiohead - Kid A"
     },
     {
       "key": "i4",
-      "label": "Картинка 4",
+      "label": "картинка 4",
       "type": "image",
       "value": "https://m.media-amazon.com/images/I/61-XnN2xZ+L._SY300_SX300_QL70_FMwebp_.jpg"
     },
     {
       "key": "t4",
-      "label": "Текст 4",
+      "label": "текст 4",
       "type": "text",
       "value": "Radiohead - in Rainbows"
     },
     {
       "key": "i5",
-      "label": "Картинка 5",
+      "label": "картинка 5",
       "type": "image",
       "value": "https://m.media-amazon.com/images/I/51Ho1ZD8pLL._SY300_SX300_QL70_FMwebp_.jpg"
     },
     {
       "key": "t5",
-      "label": "Текст 5",
+      "label": "текст 5",
       "type": "text",
       "value": "Have A Nice Life - Deathconsciousness"
     },
     {
       "key": "i6",
-      "label": "Картинка 6",
+      "label": "картинка 6",
       "type": "image",
       "value": "https://m.media-amazon.com/images/I/51EL9icleuL._UX358_FMwebp_QL85_.jpg"
     },
     {
       "key": "t6",
-      "label": "Текст 6",
+      "label": "текст 6",
       "type": "text",
       "value": "Макулатура - пляж"
     },
     {
       "key": "i7",
-      "label": "Картинка 7",
+      "label": "картинка 7",
       "type": "image",
       "value": "https://m.media-amazon.com/images/I/41NOXJg9aAL._UX358_FMwebp_QL85_.jpg"
     },
     {
       "key": "t7",
-      "label": "Текст 7",
+      "label": "текст 7",
       "type": "text",
       "value": "McCafferty - Forest Life"
     }

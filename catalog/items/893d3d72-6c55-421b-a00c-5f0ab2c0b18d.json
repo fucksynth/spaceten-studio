@@ -4,25 +4,25 @@
   "fields": [
     {
       "key": "c1",
-      "label": "Фон страницы",
+      "label": "фон страницы",
       "type": "color",
       "value": "#000000"
     },
     {
       "key": "c2",
-      "label": "Страница: фон",
+      "label": "страница: фон",
       "type": "color",
       "value": "#403c3c"
     },
     {
       "key": "c3",
-      "label": "Страница: фон 2",
+      "label": "страница: фон 2",
       "type": "color",
       "value": "#2b2b2b"
     },
     {
       "key": "c4",
-      "label": "Страница: фон 3",
+      "label": "страница: фон 3",
       "type": "color",
       "value": "#282828"
     },
@@ -40,55 +40,55 @@
     },
     {
       "key": "c7",
-      "label": "Заголовки: текст",
+      "label": "заголовки: текст",
       "type": "color",
       "value": "#979797"
     },
     {
       "key": "c8",
-      "label": "Блок контактов: фон",
+      "label": "блок контактов: фон",
       "type": "color",
       "value": "#545454"
     },
     {
       "key": "c9",
-      "label": "Блок контактов: рамка",
+      "label": "блок контактов: рамка",
       "type": "color",
       "value": "#3d3d3d"
     },
     {
       "key": "c10",
-      "label": "Меню: фон",
+      "label": "меню: фон",
       "type": "color",
       "value": "#303030"
     },
     {
       "key": "c11",
-      "label": "Меню: фон 2",
+      "label": "меню: фон 2",
       "type": "color",
       "value": "#404040"
     },
     {
       "key": "c12",
-      "label": "Меню: фон 3",
+      "label": "меню: фон 3",
       "type": "color",
       "value": "#2d2d2d"
     },
     {
       "key": "c13",
-      "label": "Меню: рамка",
+      "label": "меню: рамка",
       "type": "color",
       "value": "#353535"
     },
     {
       "key": "t1",
-      "label": "Текст",
+      "label": "текст",
       "type": "text",
       "value": "hi"
     },
     {
       "key": "i1",
-      "label": "Картинка",
+      "label": "картинка",
       "type": "image",
       "value": "https://i.imgur.com/TXadVae.png"
     }

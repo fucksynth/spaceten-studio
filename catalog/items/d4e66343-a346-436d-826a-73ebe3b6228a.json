@@ -4,19 +4,19 @@
   "fields": [
     {
       "key": "c1",
-      "label": "Фон страницы",
+      "label": "фон страницы",
       "type": "color",
       "value": "#000000"
     },
     {
       "key": "c2",
-      "label": "Фон страницы 2",
+      "label": "фон страницы 2",
       "type": "color",
       "value": "#121010"
     },
     {
       "key": "c3",
-      "label": "Кнопки: текст",
+      "label": "кнопки: текст",
       "type": "color",
       "value": "#00ff00"
     }
