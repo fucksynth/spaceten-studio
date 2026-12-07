@@ -6,20 +6,43 @@ on:
 permissions:
   contents: write
 jobs:
-  draft:
-    runs-on: windows-latest
+  build:
+    strategy:
+      matrix:
+        include:
+          - { os: windows-latest, file: spaceten-studio.exe, name: spaceten-studio.exe, flags: "-C target-feature=+crt-static" }
+          - { os: ubuntu-latest, file: spaceten-studio, name: spaceten-studio-linux, flags: "" }
+          - { os: macos-latest, file: spaceten-studio, name: spaceten-studio-macos, flags: "" }
+    runs-on: ${{ matrix.os }}
     defaults:
       run:
         shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev
+      - run: cargo build --release --locked
+        env:
+          RUSTFLAGS: ${{ matrix.flags }}
+      - run: mkdir out && cp "target/release/${{ matrix.file }}" "out/${{ matrix.name }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: out/${{ matrix.name }}
+          if-no-files-found: error
+  draft:
+    needs: build
+    runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
       TAG: ${{ github.ref_name }}
     steps:
       - uses: actions/checkout@v4
-      - run: cargo build --release --locked
-        env:
-          RUSTFLAGS: -C target-feature=+crt-static
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
       - run: |
           git fetch --force origin "refs/tags/$TAG:refs/tags/$TAG"
           git for-each-ref --format='%(contents)' "refs/tags/$TAG" > "$RUNNER_TEMP/notes.txt"
-          gh release create "$TAG" target/release/spaceten-studio.exe --title "${TAG#v} beta" --notes-file "$RUNNER_TEMP/notes.txt" --draft
+          gh release create "$TAG" out/* --title "${TAG#v} beta" --notes-file "$RUNNER_TEMP/notes.txt" --draft
