@@ -1,5 +1,5 @@
-//! Цвета, безопасные строки и вся графика, которая рисуется кодом:
-//! частицы, узоры, курсоры, график активности.
+//! colors, safe strings and everything we draw with code:
+//! particles, patterns, cursors, the activity graph.
 
 pub fn esc(s: &str) -> String {
     let mut o = String::with_capacity(s.len());
@@ -18,7 +18,7 @@ pub fn esc(s: &str) -> String {
     o
 }
 
-/// То же самое, но для XML: без <br>.
+/// same thing but for xml, so no <br>
 pub fn xml(s: &str) -> String {
     esc(&s.replace(['\n', '\r', '\t'], " "))
 }
@@ -49,7 +49,7 @@ pub fn rgba(hex: &str, alpha: i64) -> String {
     format!("rgba({r},{g},{b},{:.2})", alpha.max(0) as f32 / 100.0)
 }
 
-/// Наложить цвет с прозрачностью на подложку.
+/// lays a see-through color over a backdrop
 pub fn over(top: &str, alpha: i64, under: &str) -> (u8, u8, u8) {
     let t = rgb(top).unwrap_or((0, 0, 0));
     let u = rgb(under).unwrap_or((255, 255, 255));
@@ -78,7 +78,7 @@ pub fn contrast(a: (u8, u8, u8), b: (u8, u8, u8)) -> f32 {
     (x.max(y) + 0.05) / (x.min(y) + 0.05)
 }
 
-/// SVG в виде url("data:…"), в форме, которую пропускает фильтр сайта.
+/// svg as url("data:…"), written the way the site's filter is fine with
 pub fn uri(svg: &str) -> String {
     let mut o = String::from("url(\"data:image/svg+xml,");
     for c in svg.chars() {
@@ -99,7 +99,7 @@ pub fn uri(svg: &str) -> String {
     o
 }
 
-fn svg(w: i32, h: i32, body: &str) -> String {
+pub fn svg(w: i32, h: i32, body: &str) -> String {
     format!("<svg xmlns='http://www.w3.org/2000/svg' width='{w}' height='{h}' viewBox='0 0 {w} {h}'>{body}</svg>")
 }
 
@@ -123,7 +123,7 @@ const HEART: &str = "M0 3C0-1-6-1-6 3S0 10 0 11 6 7 6 3 0-1 0 3z";
 
 pub struct Layer {
     pub image: String,
-    /// на сколько плиток сдвигаемся за один цикл
+    /// how many tiles we move per loop
     pub dx: i32,
     pub dy: i32,
     pub secs: f32,
@@ -133,7 +133,7 @@ pub struct Layer {
 pub const TILE_W: i32 = 300;
 pub const TILE_H: i32 = 600;
 
-/// Два слоя частиц: ближний и дальний.
+/// two layers of particles, near and far
 pub fn particles(kind: &str, color: &str, density: i64, speed: i64, glyph: &str) -> Vec<Layer> {
     let speed = speed.clamp(1, 10) as f32;
     let mut out = vec![];
@@ -146,7 +146,7 @@ pub fn particles(kind: &str, color: &str, density: i64, speed: i64, glyph: &str)
         let (w, h) = (TILE_W as f32, TILE_H as f32);
         for i in 0..n {
             let x = g.r(16.0, w - 16.0);
-            // ровнее по высоте, чтобы не было сгустков
+            // spread them out by height or they clump together
             let y = 16.0 + (h - 32.0) * ((i as f32 + g.r(0.1, 0.9)) / n as f32);
             let o = g.r(0.45, 1.0) * k;
             match kind {
@@ -193,7 +193,7 @@ pub fn particles(kind: &str, color: &str, density: i64, speed: i64, glyph: &str)
     out
 }
 
-/// Узор поверх фона: (картинка, размер плитки).
+/// pattern over the background: (picture, tile size)
 pub fn pattern(kind: &str, color: &str, size: i64) -> Option<(String, String)> {
     let s = size.clamp(8, 160);
     let px = format!("{s}px {s}px");
@@ -205,11 +205,18 @@ pub fn pattern(kind: &str, color: &str, size: i64) -> Option<(String, String)> {
         "stars" => (uri(&svg(40, 40, &format!("<path fill='{color}' d='M10 2q0 8 8 8-8 0-8 8 0-8-8-8 8 0 8-8M30 22q0 8 8 8-8 0-8 8 0-8-8-8 8 0 8-8'/>"))), px),
         "hearts" => (uri(&svg(40, 40, &format!("<g fill='{color}'><path transform='translate(10 5)' d='{HEART}'/><path transform='translate(30 25)' d='{HEART}'/></g>"))), px),
         "crosses" => (uri(&svg(40, 40, &format!("<path fill='{color}' d='M9 3h3v5h5v3h-5v9H9v-9H4V8h5zM29 23h3v5h5v3h-5v9h-3v-9h-5v-3h5z'/>"))), px),
+        "web" => {
+            let ring = |r: i32| {
+                let p = |k: i32| r * k / 100;
+                format!("M{r} 0Q{} {} {} {} {} {} {} {} {} {} {} {} {} {} 0 {r}", p(90), p(20), p(92), p(38), p(74), p(50), p(70), p(70), p(50), p(74), p(38), p(92), p(20), p(90))
+            };
+            (uri(&svg(120, 120, &format!("<path fill='none' stroke='{color}' d='M0 0h120M0 0l111 46M0 0l85 85M0 0l46 111M0 0v120{}{}{}{}'/>", ring(28), ring(54), ring(82), ring(112)))), px)
+        }
         _ => return None,
     })
 }
 
-/// Курсор: значение для cursor без запасного варианта.
+/// value for `cursor`, the fallback goes separately
 pub fn cursor(kind: &str, color: &str) -> Option<String> {
     let (body, x, y) = match kind {
         "arrow" => (format!("<path d='M3 2l21 12-9 2-4 9z' fill='{color}' stroke='white' stroke-width='2' stroke-linejoin='round'/>"), 3, 2),
@@ -227,7 +234,7 @@ pub fn heart_mask() -> String {
     uri("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92'><path d='M50 92C20 66 0 50 0 27 0 10 13 0 27 0c10 0 19 6 23 15C54 6 63 0 73 0c14 0 27 10 27 27 0 23-20 39-50 65z'/></svg>")
 }
 
-/// Год активности с GitHub: (день недели, неделя, уровень 0..4).
+/// a year of github activity: (weekday, week, level 0..4)
 pub fn heat(days: &[(u8, u8, u8)], color: &str, base: &str) -> String {
     let weeks = days.iter().map(|d| d.1).max().unwrap_or(0) as i32 + 1;
     let mut b = format!("<defs><pattern id='p' width='7' height='7' patternUnits='userSpaceOnUse'><path fill='{base}' opacity='.16' d='M0 0h6v6H0z'/></pattern></defs><path fill='url(#p)' d='M0 0h{}v49H0z'/>", weeks * 7);
@@ -237,7 +244,10 @@ pub fn heat(days: &[(u8, u8, u8)], color: &str, base: &str) -> String {
             d += &format!("M{} {}h6", *c as i32 * 7, *r as i32 * 7 + 3);
         }
         if !d.is_empty() {
-            b += &format!("<path stroke='{color}' stroke-width='6' opacity='.{}' d='{d}'/>", [0, 3, 5, 75, 99][lvl as usize]);
+            b += &format!(
+                "<path stroke='{color}' stroke-width='6' opacity='.{}' d='{d}'/>",
+                [0, 3, 5, 75, 99][lvl as usize]
+            );
         }
     }
     svg(weeks * 7, 49, &b)
@@ -253,7 +263,7 @@ pub struct Card<'a> {
     pub days: Vec<(u8, u8, u8)>,
 }
 
-/// Живая карточка-картинка. Её отдаёт сервер, а сайт показывает как обычное изображение.
+/// live card. our server draws it, the site thinks it's just a picture
 pub fn card(c: &Card, bg: &str, fg: &str, ac: &str) -> String {
     let mut b = String::new();
     let mut y = 96;
@@ -280,7 +290,9 @@ pub fn card(c: &Card, bg: &str, fg: &str, ac: &str) -> String {
         y += 12;
     }
     if !c.days.is_empty() {
-        let h = heat(&c.days, ac, fg).replacen("<svg ", &format!("<svg x='18' y='{y}' "), 1).replace("width='371' height='49'", "width='424' height='56'");
+        let h = heat(&c.days, ac, fg)
+            .replacen("<svg ", &format!("<svg x='18' y='{y}' "), 1)
+            .replace("width='371' height='49'", "width='424' height='56'");
         b += &h;
         y += 70;
     }

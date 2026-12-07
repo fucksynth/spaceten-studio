@@ -36,7 +36,7 @@ changed your mind? "put it back" is in the same place.
 
 ## what's inside
 
-- 12 ready themes, palettes and a "surprise me" button
+- 16 ready themes, palettes and a "surprise me" button
 - a player with seven looks: vinyl, cassette, 2000s player, pocket player, glass,
   aero, terminal. it takes links from youtube, spotify, soundcloud, deezer,
   mixcloud and apple music
@@ -46,8 +46,12 @@ changed your mind? "put it back" is in the same place.
   countdown update on their own
 - "i want theirs": type someone's nick and grab their colors, background and font
 - the preview shows your real profile: friends, comments, blog
-- socials, cover shelf, gallery, bars, tags, quotes, marquee, spoilers, stickers
-- snow, rain, petals, matrix and custom cursors
+- socials, cover shelf, gallery, bars, tags, quotes, marquee, spoilers, stickers,
+  blinkies and stamps
+- an intro when someone opens your profile: curtain, blinds, old tv and more
+- your own words instead of the site's headings, button icons, a logo and an avatar
+  frame
+- snow, rain, petals, matrix, vhs noise and custom cursors
 - your own css and html if you know your stuff
 
 the site has a ton of limits: it cuts some things and hides others. the app knows

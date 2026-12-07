@@ -1,8 +1,8 @@
-//! Блоки для «About me» и «Who I'd like to meet»: плееры, GitHub, Telegram и остальное.
+//! blocks for "about me" and "who i'd like to meet": players, github, telegram and the rest.
 
 use crate::art::{self, cut, esc, Card};
-use crate::{collect, fetch};
 use crate::theme::{img_url, link_url, Notes, V};
+use crate::{collect, fetch};
 use serde_json::Value;
 
 pub struct Out {
@@ -38,43 +38,57 @@ const MUSIC: &str = r#".mu .cv{width:84px;height:84px;object-fit:cover;flex:none
 
 fn skin_css(s: &str) -> &'static str {
     match s {
-        "amp" => r#".amp{background:linear-gradient(#4a4a5e,#26263a);border:2px solid;border-color:#8a8aa5 #111 #111 #8a8aa5;border-radius:3px;color:#dfe3ff}
+        "amp" => {
+            r#".amp{background:linear-gradient(#4a4a5e,#26263a);border:2px solid;border-color:#8a8aa5 #111 #111 #8a8aa5;border-radius:3px;color:#dfe3ff}
 .amp .bar{display:flex;justify-content:space-between;font:700 10px monospace;letter-spacing:2px;margin-bottom:7px;color:#ffd76a}
 .amp .lcd{background:#000;border:2px solid;border-color:#111 #777 #777 #111;padding:7px;color:#1dfc4a;font:13px monospace;overflow:hidden}
 .amp .lcd div:first-child{white-space:nowrap;animation:s-run 12s linear infinite}
 .amp .eq{margin-top:6px}
 .amp .eq i{background:linear-gradient(#ff4d3d,#ffe14d 40%,#1dfc4a)}
-"#,
-        "vinyl" => r#".vinyl .sl{position:relative;width:150px;height:96px;flex:none}
+"#
+        }
+        "vinyl" => {
+            r#".vinyl .sl{position:relative;width:150px;height:96px;flex:none}
 .vinyl .cv{position:absolute;left:0;top:0;width:96px;height:96px;z-index:1;box-shadow:3px 0 9px rgba(0,0,0,.5)}
 .vinyl .dk{position:absolute;right:0;top:2px;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle,#111 4%,var(--ac) 5% 30%,#111 31%,#333 33%,#111 36%,#2c2c2c 50%,#111 53%,#333 68%,#111);animation:s-spin 3s linear infinite}
 .vinyl .dk::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent,rgba(255,255,255,.35) 8%,transparent 16% 50%,rgba(255,255,255,.35) 58%,transparent 66%)}
-"#,
-        "tape" => r#".tape{background:linear-gradient(#3b3b45,#1e1e26);border-radius:10px;color:#222}
+"#
+        }
+        "tape" => {
+            r#".tape{background:linear-gradient(#3b3b45,#1e1e26);border-radius:10px;color:#222}
 .tape .lb{background:linear-gradient(#fff8e6 62%,var(--ac) 62% 80%,var(--a2) 80%);border-radius:6px;padding:9px 12px 40px;min-height:112px}
 .tape .wn{position:absolute;left:50%;top:62px;translate:-50% 0;width:170px;height:46px;border-radius:24px;background:#16161c;display:flex;justify-content:space-between;padding:6px 12px}
 .tape .wn i{width:34px;height:34px;border-radius:50%;border:6px dashed #fff;background:#555;animation:s-spin 5s linear infinite}
 .tape .sm{color:#444}
-"#,
-        "pod" => r#".pod{width:210px;margin:10px auto;padding:13px;border-radius:22px;background:linear-gradient(160deg,#fff,#cfd3da);border:1px solid #aab;color:#222;text-align:center}
+"#
+        }
+        "pod" => {
+            r#".pod{width:210px;margin:10px auto;padding:13px;border-radius:22px;background:linear-gradient(160deg,#fff,#cfd3da);border:1px solid #aab;color:#222;text-align:center}
 .pod .sc{background:#dfe9f2;border:2px solid #556;border-radius:7px;padding:8px;height:150px;overflow:hidden;font-size:11px}
 .pod .cv{margin:0 auto 6px}
 .pod .wh{width:112px;height:112px;margin:13px auto 0;border-radius:50%;background:#f7f7fa;box-shadow:inset 0 0 0 1px #bbc,0 1px 3px rgba(0,0,0,.25);display:grid;place-items:center}
 .pod .wh a{width:42px;height:42px;border-radius:50%;background:linear-gradient(#d4d8e0,#fff);display:grid;place-items:center;color:#556!important}
-"#,
-        "term" => r#".term{background:#050805;color:var(--ac);border:1px solid var(--ac);border-radius:0;font-family:'Courier New',monospace}
+"#
+        }
+        "term" => {
+            r#".term{background:#050805;color:var(--ac);border:1px solid var(--ac);border-radius:0;font-family:'Courier New',monospace}
 .term .pg{height:12px;border:1px solid var(--ac);margin-top:8px;padding:1px}
 .term .pg i{display:block;width:42%;height:100%;background:repeating-linear-gradient(90deg,var(--ac) 0 6px,transparent 6px 8px);animation:s-bar 40s linear infinite}
-"#,
-        "aero" => r#".aero{background:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,.15) 49%,rgba(0,60,120,.12) 51%,rgba(255,255,255,.35)),var(--ac);border:1px solid #fff;border-radius:16px;box-shadow:0 5px 16px rgba(0,40,90,.35),inset 0 0 12px rgba(255,255,255,.6);color:#05263f}
+"#
+        }
+        "aero" => {
+            r#".aero{background:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,.15) 49%,rgba(0,60,120,.12) 51%,rgba(255,255,255,.35)),var(--ac);border:1px solid #fff;border-radius:16px;box-shadow:0 5px 16px rgba(0,40,90,.35),inset 0 0 12px rgba(255,255,255,.6);color:#05263f}
 .aero .cv{border-radius:12px;border:2px solid #fff}
 .aero .bl{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff!important;background:radial-gradient(circle at 50% 18%,#fff,transparent 42%),radial-gradient(circle at 50% 100%,#8ff,var(--a2) 62%);box-shadow:0 2px 6px rgba(0,0,0,.4)}
-"#,
-        _ => r#".glas{background:linear-gradient(135deg,rgba(255,255,255,.25),rgba(255,255,255,.04)),var(--cd);border:1px solid rgba(255,255,255,.35);border-radius:18px}
+"#
+        }
+        _ => {
+            r#".glas{background:linear-gradient(135deg,rgba(255,255,255,.25),rgba(255,255,255,.04)),var(--cd);border:1px solid rgba(255,255,255,.35);border-radius:18px}
 .glas .cv{border-radius:12px;box-shadow:0 5px 15px rgba(0,0,0,.4)}
 .glas .pg{height:5px;border-radius:9px;background:var(--c2);margin-top:10px;overflow:hidden}
 .glas .pg i{display:block;width:42%;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--ac),var(--a2));animation:s-bar 60s linear infinite}
-"#,
+"#
+        }
     }
 }
 
@@ -103,7 +117,11 @@ fn pic(u: &str) -> String {
 
 fn a(href: &str, class: &str, body: &str) -> String {
     match link_url(href) {
-        Some(h) => format!("<a{} href=\"{}\">{body}</a>", if class.is_empty() { String::new() } else { format!(" class=\"{class}\"") }, esc(&h)),
+        Some(h) => format!(
+            "<a{} href=\"{}\">{body}</a>",
+            if class.is_empty() { String::new() } else { format!(" class=\"{class}\"") },
+            esc(&h)
+        ),
         None => format!("<span class=\"{class}\">{body}</span>"),
     }
 }
@@ -117,10 +135,16 @@ fn music(w: &V, notes: &mut Notes) -> Option<(String, &'static str)> {
     };
     let title = if w.s("title").is_empty() { e.service } else { w.s("title") };
     let (tt, ar) = (esc(&cut(title, 80)), esc(&cut(w.s("artist"), 60)));
-    let cover = img_url(w.s("cover")).map(|u| format!("<img class=\"cv\" alt=\"\" src=\"{}\">", esc(&u))).unwrap_or_else(|| "<span class=\"cv\"></span>".into());
+    let cover = img_url(w.s("cover"))
+        .map(|u| format!("<img class=\"cv\" alt=\"\" src=\"{}\">", esc(&u)))
+        .unwrap_or_else(|| "<span class=\"cv\"></span>".into());
     let mut mode = w.s("mode");
     if mode == "hidden" && e.yt.is_none() {
-        notes.warn(tf!("{} не умеет играть фоном, поэтому плеер обычный. для фона кинь ссылку с youtube", "{} can't play in the background, so it's a regular player. use a youtube link for that", e.service));
+        notes.warn(tf!(
+            "{} не умеет играть фоном, поэтому плеер обычный. для фона кинь ссылку с youtube",
+            "{} can't play in the background, so it's a regular player. use a youtube link for that",
+            e.service
+        ));
         mode = "open";
     }
     let mut q = vec![];
@@ -135,14 +159,19 @@ fn music(w: &V, notes: &mut Notes) -> Option<(String, &'static str)> {
     let src = format!("{}{}{}", esc(&e.src), if q.is_empty() { "" } else { "?" }, q.join("&amp;"));
     let frame = match mode {
         "hidden" => format!("<iframe width=\"0\" height=\"0\" src=\"{src}\"></iframe>"),
-        "drawer" => tf!("<details><summary>▶ врубить</summary><iframe height=\"{}\" src=\"{src}\"></iframe></details>", "<details><summary>▶ play</summary><iframe height=\"{}\" src=\"{src}\"></iframe></details>", e.height),
+        "drawer" => tf!(
+            "<details><summary>▶ врубить</summary><iframe height=\"{}\" src=\"{src}\"></iframe></details>",
+            "<details><summary>▶ play</summary><iframe height=\"{}\" src=\"{src}\"></iframe></details>",
+            e.height
+        ),
         _ => format!("<iframe height=\"{}\" src=\"{src}\"></iframe>", e.height),
     };
     let play = a(&e.page, "bt", tr!("▶ открыть трек", "▶ open track"));
     let play = if mode == "hidden" { play } else { String::new() };
     let eq = format!("<div class=\"eq\">{}</div>", "<i></i>".repeat(16));
     let info = format!("<div class=\"tt\">{tt}</div><div class=\"sm\">{ar}</div>");
-    let skin = ["amp", "vinyl", "tape", "pod", "term", "aero"].into_iter().find(|s| *s == w.s("skin")).unwrap_or("glas");
+    let skin =
+        ["amp", "vinyl", "tape", "pod", "term", "aero"].into_iter().find(|s| *s == w.s("skin")).unwrap_or("glas");
     let dash = if ar.is_empty() { tt.clone() } else { format!("{ar} — {tt}") };
     let body = match skin {
         "amp" => format!("<div class=\"bar\"><span>{}</span><span>_ □ ×</span></div><div class=\"lcd\"><div>♪ {dash} ♪</div>{eq}</div>{play}", e.service.to_uppercase()),
@@ -158,10 +187,13 @@ fn music(w: &V, notes: &mut Notes) -> Option<(String, &'static str)> {
 
 fn days(d: &Value) -> Vec<(u8, u8, u8)> {
     let n = |v: &Value| v.as_u64().unwrap_or(0).min(60) as u8;
-    d["days"].as_array().map(|a| a.iter().map(|x| (n(&x[0]).min(6), n(&x[1]), n(&x[2]).min(4))).collect()).unwrap_or_default()
+    d["days"]
+        .as_array()
+        .map(|a| a.iter().map(|x| (n(&x[0]).min(6), n(&x[1]), n(&x[2]).min(4))).collect())
+        .unwrap_or_default()
 }
 
-/// Дата «2026-12-31»: подпись и секунды с 1970 года.
+/// a date like "2026-12-31": label and seconds since 1970
 fn date(s: &str) -> Option<(String, i64)> {
     let p: Vec<i64> = s.split('-').filter_map(|x| x.parse().ok()).collect();
     let &[y, m, d] = p.as_slice() else { return None };
@@ -170,7 +202,10 @@ fn date(s: &str) -> Option<(String, i64)> {
     }
     let (yy, mm) = if m > 2 { (y, m - 3) } else { (y - 1, m + 9) };
     let days = 365 * yy + yy / 4 - yy / 100 + yy / 400 + (153 * mm + 2) / 5 + d - 1 - 719_468;
-    let names = tr!("января февраля марта апреля мая июня июля августа сентября октября ноября декабря", "january february march april may june july august september october november december");
+    let names = tr!(
+        "января февраля марта апреля мая июня июля августа сентября октября ноября декабря",
+        "january february march april may june july august september october november december"
+    );
     let name = names.split(' ').nth(m as usize - 1)?;
     Some((if crate::en() { format!("{name} {d}, {y}") } else { format!("{d} {name} {y}") }, days * 86_400))
 }
@@ -187,7 +222,10 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
     let live_ok = img_url(&format!("{base}/x.svg")).is_some() && base.starts_with("https://");
     let colors = format!("bg={}&fg={}&ac={}", &panel[1..], &tx[1..], &ac[1..]);
     if !base.is_empty() && !live_ok {
-        notes.bad(tr!("адрес сервера должен быть с https:// и без порта, другие сайт не пускает", "the server address must start with https:// and have no port, the site blocks the rest"));
+        notes.bad(tr!(
+            "адрес сервера должен быть с https:// и без порта, другие сайт не пускает",
+            "the server address must start with https:// and have no port, the site blocks the rest"
+        ));
     }
 
     for (i, w) in t.list("widgets").iter().enumerate().take(40) {
@@ -197,12 +235,28 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
         }
         let d = &w.0["data"];
         let ds = |k: &str| d[k].as_str().unwrap_or("");
-        let title = if w.s("title").is_empty() { String::new() } else { format!("<div class=\"st\">{}</div>", esc(&cut(w.s("title"), 80))) };
+        let title = if w.s("title").is_empty() {
+            String::new()
+        } else {
+            format!("<div class=\"st\">{}</div>", esc(&cut(w.s("title"), 80)))
+        };
         let kind = w.s("kind");
-        let live = |id: &str, href: &str| a(href, "", &format!("<img alt=\"\" width=\"460\" src=\"{}\">", esc(&format!("{base}/live/{kind}/{id}.svg?{colors}{}", if crate::en() { "&l=en" } else { "" }))));
+        let live = |id: &str, href: &str| {
+            a(
+                href,
+                "",
+                &format!(
+                    "<img alt=\"\" width=\"460\" src=\"{}\">",
+                    esc(&format!("{base}/live/{kind}/{id}.svg?{colors}{}", if crate::en() { "&l=en" } else { "" }))
+                ),
+            )
+        };
         let use_live = w.b("live") && live_ok;
         if w.b("live") && base.is_empty() && ["github", "telegram", "discord", "steam"].contains(&kind) {
-            notes.warn(tr!("автообновление включено, а адреса сервера нет: пока цифры будут сегодняшние", "auto-update is on but there's no server address: the numbers stay as of today"));
+            notes.warn(tr!(
+                "автообновление включено, а адреса сервера нет: пока цифры будут сегодняшние",
+                "auto-update is on but there's no server address: the numbers stay as of today"
+            ));
         }
         let html = match kind {
             "music" => {
@@ -230,7 +284,13 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
                     for r in d["top"].as_array().into_iter().flatten().take(n) {
                         let g = |k: &str| r[k].as_str().unwrap_or("");
                         need(&mut css, ".sw .rp{margin-top:7px;padding-top:7px;border-top:1px dashed var(--bc)}\n");
-                        h += &format!("<div class=\"rp\">{} <span class=\"sm\">★ {} {}</span><div class=\"sm\">{}</div></div>", a(g("url"), "", &esc(g("name"))), num(&r["stars"]), esc(g("lang")), esc(g("about")));
+                        h += &format!(
+                            "<div class=\"rp\">{} <span class=\"sm\">★ {} {}</span><div class=\"sm\">{}</div></div>",
+                            a(g("url"), "", &esc(g("name"))),
+                            num(&r["stars"]),
+                            esc(g("lang")),
+                            esc(g("about"))
+                        );
                     }
                     format!("<div class=\"sw\">{title}{h}</div>")
                 }
@@ -240,15 +300,27 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
                 if use_live {
                     live(ds("name"), &url)
                 } else {
-                    let subs = if ds("subs").is_empty() { String::new() } else { tf!(" · {} подписчиков", " · {} followers", esc(ds("subs"))) };
-                    let mut h = format!("<div class=\"rw\">{}<div class=\"gr\"><b>{}</b><div class=\"sm\">@{}{subs}</div></div></div>", pic(ds("avatar")), esc(ds("title")), esc(ds("name")));
+                    let subs = if ds("subs").is_empty() {
+                        String::new()
+                    } else {
+                        tf!(" · {} подписчиков", " · {} followers", esc(ds("subs")))
+                    };
+                    let mut h = format!(
+                        "<div class=\"rw\">{}<div class=\"gr\"><b>{}</b><div class=\"sm\">@{}{subs}</div></div></div>",
+                        pic(ds("avatar")),
+                        esc(ds("title")),
+                        esc(ds("name"))
+                    );
                     if w.b("post") && !ds("post").is_empty() {
                         need(&mut css, ".sw .ps{margin-top:9px;padding:8px 11px;border-left:3px solid var(--ac);background:var(--c1)}\n");
                         h += &format!("<div class=\"ps\">{}</div>", esc(ds("post")));
                     } else if !ds("about").is_empty() {
                         h += &format!("<div>{}</div>", esc(ds("about")));
                     }
-                    format!("<div class=\"sw\">{title}{h}{}</div>", a(&url, "bt", tr!("открыть в telegram", "open in telegram")))
+                    format!(
+                        "<div class=\"sw\">{title}{h}{}</div>",
+                        a(&url, "bt", tr!("открыть в telegram", "open in telegram"))
+                    )
                 }
             }
             "discord" if d["code"].is_string() => {
@@ -263,10 +335,20 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
                 if use_live {
                     live(ds("user"), ds("url"))
                 } else {
-                    let mut h = format!("<div class=\"rw\">{}<div class=\"gr\"><b>{}</b><div class=\"sm\">Steam · {}</div></div></div>", pic(ds("avatar")), a(ds("url"), "", &esc(ds("title"))), esc(ds("state")));
+                    let mut h = format!(
+                        "<div class=\"rw\">{}<div class=\"gr\"><b>{}</b><div class=\"sm\">Steam · {}</div></div></div>",
+                        pic(ds("avatar")),
+                        a(ds("url"), "", &esc(ds("title"))),
+                        esc(ds("state"))
+                    );
                     for g in d["games"].as_array().into_iter().flatten().take(3) {
                         let s = |k: &str| g[k].as_str().unwrap_or("");
-                        h += &tf!("<div class=\"nu\">{} <span class=\"sm\">{} ч</span></div>", "<div class=\"nu\">{} <span class=\"sm\">{} h</span></div>", a(s("url"), "", &esc(s("name"))), esc(s("hours")));
+                        h += &tf!(
+                            "<div class=\"nu\">{} <span class=\"sm\">{} ч</span></div>",
+                            "<div class=\"nu\">{} <span class=\"sm\">{} h</span></div>",
+                            a(s("url"), "", &esc(s("name"))),
+                            esc(s("hours"))
+                        );
                     }
                     format!("<div class=\"sw\">{title}{h}</div>")
                 }
@@ -274,20 +356,56 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
             "lastfm" if d["user"].is_string() => {
                 need(&mut css, ".fm img{display:block;width:100%;height:auto}\n");
                 let src = format!("{}?user={}&count={}&width=460&radius=0&bg_color={}&text_color={}&artist_color={}&meta_color={}&accent_color={}", fetch::LASTFM, ds("user"), w.n("count", 1, 10, 3), &panel[1..], &tx[1..], &tx[1..], &tx[1..], &ac[1..]);
-                format!("<div class=\"sw fm\">{title}{}</div>", a(&format!("https://www.last.fm/user/{}", ds("user")), "", &format!("<img alt=\"last.fm\" src=\"{}\">", esc(&src))))
+                format!(
+                    "<div class=\"sw fm\">{title}{}</div>",
+                    a(
+                        &format!("https://www.last.fm/user/{}", ds("user")),
+                        "",
+                        &format!("<img alt=\"last.fm\" src=\"{}\">", esc(&src))
+                    )
+                )
             }
             "anime" if d["user"].is_string() => {
                 need(&mut css, ".an .al{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}\n.an .al a{width:calc(33.3% - 6px);font-size:90%;overflow:hidden}\n.an .al img{display:block;width:100%!important;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:calc(var(--rd)/2)}\n");
                 let show = if w.s("show") == "now" { "now" } else { "fav" };
-                let list: String = d[show].as_array().into_iter().flatten().take(w.n("count", 0, 12, 6) as usize).filter_map(|x| {
-                    let x = V(x);
-                    Some(a(x.s("href"), "", &format!("<img alt=\"\" src=\"{}\"><span>{}</span>", esc(&img_url(x.s("url"))?), esc(x.s("label")))))
-                }).collect();
+                let list: String = d[show]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .take(w.n("count", 0, 12, 6) as usize)
+                    .filter_map(|x| {
+                        let x = V(x);
+                        Some(a(
+                            x.s("href"),
+                            "",
+                            &format!(
+                                "<img alt=\"\" src=\"{}\"><span>{}</span>",
+                                esc(&img_url(x.s("url"))?),
+                                esc(x.s("label"))
+                            ),
+                        ))
+                    })
+                    .collect();
                 if list.is_empty() && w.n("count", 0, 12, 6) > 0 {
-                    notes.warn(if show == "now" { tr!("аниме: в «смотрю» пусто, выбери «любимое»", "anime: nothing in \"watching\", pick \"favorites\"") } else { tr!("аниме: в любимом пусто, выбери «смотрю сейчас»", "anime: no favorites there, pick \"watching now\"") });
+                    notes.warn(if show == "now" {
+                        tr!(
+                            "аниме: в «смотрю» пусто, выбери «любимое»",
+                            "anime: nothing in \"watching\", pick \"favorites\""
+                        )
+                    } else {
+                        tr!(
+                            "аниме: в любимом пусто, выбери «смотрю сейчас»",
+                            "anime: no favorites there, pick \"watching now\""
+                        )
+                    });
                 }
                 let list = if list.is_empty() { list } else { format!("<div class=\"al\">{list}</div>") };
-                let head = format!("<div class=\"rw\">{}<div class=\"gr\"><b>{}</b><div class=\"sm\">{}</div>", pic(ds("avatar")), a(ds("url"), "", &esc(ds("user"))), esc(ds("site")));
+                let head = format!(
+                    "<div class=\"rw\">{}<div class=\"gr\"><b>{}</b><div class=\"sm\">{}</div>",
+                    pic(ds("avatar")),
+                    a(ds("url"), "", &esc(ds("user"))),
+                    esc(ds("site"))
+                );
                 tf!("<div class=\"sw an {show}\">{title}{head}<div class=\"sm\">просмотрено: {}</div></div></div>{list}</div>", "<div class=\"sw an {show}\">{title}{head}<div class=\"sm\">watched: {}</div></div></div>{list}</div>", num(&d["done"]))
             }
             "date" => {
@@ -300,12 +418,22 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
             }
             "github" | "telegram" | "discord" | "steam" | "lastfm" | "anime" => {
                 if !w.s("q").is_empty() {
-                    notes.warn(tr!("одна карточка пустая: впиши в неё ник или ссылку", "one card is empty: give it a nick or a link"));
+                    notes.warn(tr!(
+                        "одна карточка пустая: впиши в неё ник или ссылку",
+                        "one card is empty: give it a nick or a link"
+                    ));
                 }
                 continue;
             }
             "tpl" => {
-                for f in d["fonts"].as_array().filter(|_| w.b("fonts")).into_iter().flatten().filter_map(|f| f.as_str()).take(3) {
+                for f in d["fonts"]
+                    .as_array()
+                    .filter(|_| w.b("fonts"))
+                    .into_iter()
+                    .flatten()
+                    .filter_map(|f| f.as_str())
+                    .take(3)
+                {
                     if let Ok(x) = fetch::font(f) {
                         need(&mut css, &x[1..]);
                     }
@@ -326,8 +454,19 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
                     let l = V(l);
                     let Some(u) = link_url(l.s("url")) else { continue };
                     let icon = l.s("icon").to_lowercase();
-                    let icon = if !icon.is_empty() && icon.chars().all(|c| c.is_ascii_alphanumeric()) { format!("<img alt=\"\" src=\"https://cdn.simpleicons.org/{icon}/{}\">", &col[1..]) } else { String::new() };
-                    h += &a(&u, "", &format!("{icon}{}", esc(&cut(if l.s("label").is_empty() { l.s("url") } else { l.s("label") }, 40))));
+                    let icon = if !icon.is_empty() && icon.chars().all(|c| c.is_ascii_alphanumeric()) {
+                        format!("<img alt=\"\" src=\"https://cdn.simpleicons.org/{icon}/{}\">", &col[1..])
+                    } else {
+                        String::new()
+                    };
+                    h += &a(
+                        &u,
+                        "",
+                        &format!(
+                            "{icon}{}",
+                            esc(&cut(if l.s("label").is_empty() { l.s("url") } else { l.s("label") }, 40))
+                        ),
+                    );
                 }
                 if h.is_empty() {
                     continue;
@@ -336,11 +475,20 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
             }
             "shelf" => {
                 need(&mut css, SHELF);
-                let h: String = w.list("items").iter().take(12).filter_map(|x| {
-                    let x = V(x);
-                    let u = img_url(x.s("url"))?;
-                    Some(a(if x.s("href").is_empty() { &u } else { x.s("href") }, "", &format!("<img alt=\"\" src=\"{}\"><span>{}</span>", esc(&u), esc(&cut(x.s("label"), 50)))))
-                }).collect();
+                let h: String = w
+                    .list("items")
+                    .iter()
+                    .take(12)
+                    .filter_map(|x| {
+                        let x = V(x);
+                        let u = img_url(x.s("url"))?;
+                        Some(a(
+                            if x.s("href").is_empty() { &u } else { x.s("href") },
+                            "",
+                            &format!("<img alt=\"\" src=\"{}\"><span>{}</span>", esc(&u), esc(&cut(x.s("label"), 50))),
+                        ))
+                    })
+                    .collect();
                 if h.is_empty() {
                     continue;
                 }
@@ -348,7 +496,13 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
             }
             "gallery" => {
                 need(&mut css, ".gl{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}\n.gl img{height:170px!important;width:auto;max-width:none!important;border-radius:calc(var(--rd)/2);scroll-snap-align:start;flex:none}\n");
-                let h: String = w.list("items").iter().take(16).filter_map(|x| img_url(V(x).s("url"))).map(|u| a(&u, "", &format!("<img alt=\"\" src=\"{}\">", esc(&u)))).collect();
+                let h: String = w
+                    .list("items")
+                    .iter()
+                    .take(16)
+                    .filter_map(|x| img_url(V(x).s("url")))
+                    .map(|u| a(&u, "", &format!("<img alt=\"\" src=\"{}\">", esc(&u))))
+                    .collect();
                 if h.is_empty() {
                     continue;
                 }
@@ -356,16 +510,52 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
             }
             "bars" => {
                 need(&mut css, ".br{margin-top:7px}\n.br div{height:10px;border-radius:9px;background:var(--c2);overflow:hidden}\n.br i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--ac),var(--a2))}\n.br b{float:right;color:var(--at)}\n");
-                let h: String = w.list("items").iter().take(12).map(|x| {
-                    let x = V(x);
-                    let n = x.n("value", 0, 100, 50);
-                    format!("<div class=\"br\"><span>{}</span><b>{n}%</b><div><i style=\"width:{n}%\"></i></div></div>", esc(&cut(x.s("label"), 40)))
-                }).collect();
+                let h: String = w
+                    .list("items")
+                    .iter()
+                    .take(12)
+                    .map(|x| {
+                        let x = V(x);
+                        let n = x.n("value", 0, 100, 50);
+                        format!(
+                            "<div class=\"br\"><span>{}</span><b>{n}%</b><div><i style=\"width:{n}%\"></i></div></div>",
+                            esc(&cut(x.s("label"), 40))
+                        )
+                    })
+                    .collect();
                 format!("<div class=\"sw\">{title}{h}</div>")
+            }
+            "blink" => {
+                need(&mut css, ".bk{display:flex;flex-wrap:wrap;gap:6px;align-items:center}\n.bk .st{width:100%;margin:0}\n.bk span{padding:2px 10px;border:2px dashed var(--ac);background:var(--a2);color:var(--ht);font:700 11px/15px var(--fh);animation:s-swap 1s steps(1) infinite}\n.bk span:nth-of-type(2n){background:var(--ac);border-color:var(--a2);animation-delay:-.5s}\n.bk.mark span{padding:9px 12px;border:5px dotted var(--ht);background-clip:padding-box;animation:none}\n.bk img{display:block;width:auto!important;max-width:150px;height:auto;max-height:60px;image-rendering:pixelated}\n");
+                let h: String = w
+                    .list("items")
+                    .iter()
+                    .take(20)
+                    .filter_map(|x| {
+                        let x = V(x);
+                        match x.s("url") {
+                            "" if x.s("label").trim().is_empty() => None,
+                            "" => Some(format!("<span>{}</span>", esc(&cut(x.s("label"), 40)))),
+                            u => img_url(u)
+                                .map(|u| format!("<img alt=\"{}\" src=\"{}\">", esc(&cut(x.s("label"), 40)), esc(&u))),
+                        }
+                    })
+                    .collect();
+                if h.is_empty() {
+                    continue;
+                }
+                format!("<div class=\"sw bk{}\">{title}{h}</div>", if w.s("look") == "mark" { " mark" } else { "" })
             }
             "tags" => {
                 need(&mut css, ".tg span{display:inline-block;margin:3px 5px 3px 0;padding:3px 10px;border-radius:99px;border:1px solid var(--ac);background:var(--c2)}\n");
-                let h: String = w.s("text").split([',', '\n']).map(str::trim).filter(|s| !s.is_empty()).take(40).map(|s| format!("<span>{}</span>", esc(&cut(s, 40)))).collect();
+                let h: String = w
+                    .s("text")
+                    .split([',', '\n'])
+                    .map(str::trim)
+                    .filter(|s| !s.is_empty())
+                    .take(40)
+                    .map(|s| format!("<span>{}</span>", esc(&cut(s, 40))))
+                    .collect();
                 format!("<div class=\"sw tg\">{title}{h}</div>")
             }
             "quote" => {
@@ -374,18 +564,33 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
             }
             "marquee" => {
                 need(&mut css, ".mq{padding:6px 0;font-weight:700;color:var(--at)}\n");
-                format!("<div class=\"sw mq\"><marquee scrollamount=\"{}\">{}</marquee></div>", w.n("speed", 1, 20, 5), esc(&w.s("text").replace('\n', "   ")))
+                format!(
+                    "<div class=\"sw mq\"><marquee scrollamount=\"{}\">{}</marquee></div>",
+                    w.n("speed", 1, 20, 5),
+                    esc(&w.s("text").replace('\n', "   "))
+                )
             }
             "spoiler" => {
                 need(&mut css, ".sp summary{cursor:pointer;font-weight:700;color:var(--at)}\n.sp[open] summary{margin-bottom:7px}\n");
-                format!("<details class=\"sw sp\"><summary>{}</summary>{}</details>", esc(if w.s("title").is_empty() { tr!("открыть", "open") } else { w.s("title") }), esc(w.s("text")))
+                format!(
+                    "<details class=\"sw sp\"><summary>{}</summary>{}</details>",
+                    esc(if w.s("title").is_empty() { tr!("открыть", "open") } else { w.s("title") }),
+                    esc(w.s("text"))
+                )
             }
             "html" => {
                 let h = w.s("text");
                 let low = h.to_lowercase();
-                for bad in ["<script", "<form", "<input", "<svg", "<video", "<audio", "<button", "<object", "<embed", "onclick="] {
+                for bad in [
+                    "<script", "<form", "<input", "<svg", "<video", "<audio", "<button", "<object", "<embed",
+                    "onclick=",
+                ] {
                     if low.contains(bad) {
-                        notes.warn(tf!("в твоём html есть «{}», сайт такое вырезает", "your html has \"{}\", the site cuts that out", bad.trim_start_matches('<')));
+                        notes.warn(tf!(
+                            "в твоём html есть «{}», сайт такое вырезает",
+                            "your html has \"{}\", the site cuts that out",
+                            bad.trim_start_matches('<')
+                        ));
                     }
                 }
                 h.to_string()
@@ -395,7 +600,11 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
                     continue;
                 }
                 let body = esc(w.s("text"));
-                if w.b("plain") { format!("{title}<div>{body}</div>") } else { format!("<div class=\"sw\">{title}{body}</div>") }
+                if w.b("plain") {
+                    format!("{title}<div>{body}</div>")
+                } else {
+                    format!("<div class=\"sw\">{title}{body}</div>")
+                }
             }
         };
         if html.contains("class=\"sw") {
@@ -411,10 +620,20 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
         }
         slot.push_str(&html);
     }
-    // общие правила раньше частных, иначе они перебьют оформление плееров
-    css.sort_by_key(|c| if c == BASE { 0 } else if c == MUSIC { 1 } else { 2 });
+    // general rules go first, otherwise they override the player looks
+    css.sort_by_key(|c| {
+        if c == BASE {
+            0
+        } else if c == MUSIC {
+            1
+        } else {
+            2
+        }
+    });
     o.css = css.concat();
-    if o.css.contains("class=\"st\"") || (!o.css.contains(BASE) && (o.about.contains("class=\"st\"") || o.meet.contains("class=\"st\""))) {
+    if o.css.contains("class=\"st\"")
+        || (!o.css.contains(BASE) && (o.about.contains("class=\"st\"") || o.meet.contains("class=\"st\"")))
+    {
         o.css += ".st{font:700 110% var(--fh);margin:8px 0;color:var(--at)}\n";
     }
     o
@@ -426,22 +645,65 @@ pub fn live_card(kind: &str, id: &str) -> Result<Card<'static>, String> {
     Ok(match kind {
         "github" => {
             let d = fetch::github(id)?;
-            Card { tag: "GitHub", title: s(&d, "name"), sub: format!("@{}", s(&d, "login")), text: s(&d, "bio"), stats: vec![(num(&d["repos"]), tr!("репозиториев", "repos").into()), (num(&d["stars"]), tr!("звёзд", "stars").into()), (num(&d["followers"]), tr!("подписчиков", "followers").into())], avatar: img(&d), days: days(&d) }
+            Card {
+                tag: "GitHub",
+                title: s(&d, "name"),
+                sub: format!("@{}", s(&d, "login")),
+                text: s(&d, "bio"),
+                stats: vec![
+                    (num(&d["repos"]), tr!("репозиториев", "repos").into()),
+                    (num(&d["stars"]), tr!("звёзд", "stars").into()),
+                    (num(&d["followers"]), tr!("подписчиков", "followers").into()),
+                ],
+                avatar: img(&d),
+                days: days(&d),
+            }
         }
         "telegram" => {
             let d = fetch::telegram(id)?;
             let text = if s(&d, "post").is_empty() { s(&d, "about") } else { s(&d, "post") };
-            let stats = if s(&d, "subs").is_empty() { vec![] } else { vec![(s(&d, "subs"), tr!("подписчиков", "followers").into())] };
-            Card { tag: "Telegram", title: s(&d, "title"), sub: format!("@{}", s(&d, "name")), text, stats, avatar: img(&d), days: vec![] }
+            let stats = if s(&d, "subs").is_empty() {
+                vec![]
+            } else {
+                vec![(s(&d, "subs"), tr!("подписчиков", "followers").into())]
+            };
+            Card {
+                tag: "Telegram",
+                title: s(&d, "title"),
+                sub: format!("@{}", s(&d, "name")),
+                text,
+                stats,
+                avatar: img(&d),
+                days: vec![],
+            }
         }
         "discord" => {
             let d = fetch::discord(id)?;
-            Card { tag: "Discord", title: s(&d, "title"), sub: String::new(), text: s(&d, "about"), stats: vec![(num(&d["online"]), tr!("в сети", "online").into()), (num(&d["members"]), tr!("участников", "members").into())], avatar: img(&d), days: vec![] }
+            Card {
+                tag: "Discord",
+                title: s(&d, "title"),
+                sub: String::new(),
+                text: s(&d, "about"),
+                stats: vec![
+                    (num(&d["online"]), tr!("в сети", "online").into()),
+                    (num(&d["members"]), tr!("участников", "members").into()),
+                ],
+                avatar: img(&d),
+                days: vec![],
+            }
         }
         "steam" => {
             let d = fetch::steam(id)?;
             let g: Vec<String> = d["games"].as_array().into_iter().flatten().map(|g| s(g, "name")).collect();
-            Card { tag: "Steam", title: s(&d, "title"), sub: s(&d, "state"), text: g.join(" · "), stats: vec![], avatar: img(&d), days: vec![] }
+            Card {
+                tag: "Steam",
+                title: s(&d, "title"),
+                sub: s(&d, "state"),
+                text: g.join(" · "),
+                stats: vec![],
+                avatar: img(&d),
+                days: vec![],
+            }
         }
         _ => return Err(tr!("нет такой карточки", "no such card").into()),
     })

@@ -1,11 +1,11 @@
 [package]
 name = "spaceten-studio"
-version = "0.4.0"
+version = "0.5.0"
 edition = "2021"
 
 [features]
 default = ["window"]
-# своё окно и заливка темы; без него остаются редактор в браузере и сборщик каталога
+# own window and uploading. without it you get the browser editor and the catalog collector
 window = ["dep:tao", "dep:wry", "dep:sha2"]
 
 [dependencies]

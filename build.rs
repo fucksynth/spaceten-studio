@@ -1,4 +1,4 @@
-//! Значок для exe. Ресурс пишется сразу объектным файлом, чтобы не требовать rc или windres.
+//! icon for the exe. we write the resource straight as an object file so nobody needs rc or windres.
 
 #[path = "src/icon.rs"]
 mod icon;
@@ -11,7 +11,7 @@ fn w32(o: &mut Vec<u8>, v: &[u32]) {
     v.iter().for_each(|v| o.extend(v.to_le_bytes()));
 }
 
-/// Картинка в том виде, в каком она лежит внутри ico: BGRA снизу вверх и пустая маска.
+/// the picture the way it sits inside an ico: bgra from the bottom up and an empty mask
 fn dib(scale: usize) -> Vec<u8> {
     let n = 16 * scale;
     let px = icon::rgba(scale);
@@ -39,7 +39,7 @@ fn object(machine: u16) -> Vec<u8> {
         w32(&mut group, &[d.len() as u32]);
         w16(&mut group, &[i as u16 + 1]);
     }
-    // (тип, номер, данные): 3 — картинка, 14 — список картинок
+    // (type, number, data): 3 is a picture, 14 is the list of pictures
     let mut res: Vec<(u32, u32, Vec<u8>)> = imgs.into_iter().enumerate().map(|(i, d)| (3, i as u32 + 1, d)).collect();
     res.push((14, 1, group));
 
@@ -82,7 +82,8 @@ fn object(machine: u16) -> Vec<u8> {
     w16(&mut o, &[machine, 2]);
     w32(&mut o, &[0, (data_at + data.len()) as u32, 2]);
     w16(&mut o, &[0, 0]);
-    for (name, len, at, rat, rn) in [(b".rsrc$01", d.len(), head, rel_at, n), (b".rsrc$02", data.len(), data_at, 0, 0)] {
+    for (name, len, at, rat, rn) in [(b".rsrc$01", d.len(), head, rel_at, n), (b".rsrc$02", data.len(), data_at, 0, 0)]
+    {
         o.extend(name);
         w32(&mut o, &[0, 0, len as u32, at as u32, rat as u32, 0]);
         w16(&mut o, &[rn as u16, 0]);
@@ -91,7 +92,7 @@ fn object(machine: u16) -> Vec<u8> {
     o.extend(d);
     for r in rel {
         w32(&mut o, &[r, 1]);
-        // адрес относительно начала образа
+        // address relative to the start of the image
         w16(&mut o, &[if machine == 0xAA64 { 2 } else { 3 }]);
     }
     o.extend(data);

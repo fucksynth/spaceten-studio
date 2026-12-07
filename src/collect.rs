@@ -1,6 +1,6 @@
-//! Каталог: превращает опубликованные шаблоны в виджеты с понятными полями.
-//! Запуск: `spaceten-studio collect --out catalog`.
-//! Берём только раздел Layouts, где люди сами делятся работами. С профилей — лишь обезличенные палитры.
+//! the catalog: turns layouts people posted into widgets with normal fields.
+//! run it with `spaceten-studio collect --out catalog`.
+//! we only take the layouts section, people share stuff there on purpose. from profiles it's just nameless palettes.
 
 use crate::art;
 use crate::fetch;
@@ -13,7 +13,7 @@ use std::time::Duration;
 const SITE: &str = "https://144.31.192.138";
 const PAUSE: Duration = Duration::from_millis(400);
 
-// ───────────── разбор CSS ─────────────
+// css parsing
 
 pub enum Ev<'a> {
     Open(&'a str),
@@ -38,8 +38,8 @@ pub fn walk(css: &str, f: &mut dyn FnMut(Ev)) {
     let (mut depth, mut paren) = (0usize, 0i32);
     let mut quote: Option<char> = None;
     let mut prev = ' ';
-    // Лишняя скобка или «;» между правилами портит следующее правило: браузер его выбрасывает.
-    // Делаем так же, иначе тема будет выглядеть не как на сайте.
+    // a stray bracket or ";" between rules kills the next rule, browsers just drop it.
+    // we do the same, otherwise the theme won't look like it does on the site
     let (mut broken, mut skip) = (false, false);
     let decl = |buf: &mut String, depth: usize, f: &mut dyn FnMut(Ev)| {
         let b = buf.trim();
@@ -57,7 +57,7 @@ pub fn walk(css: &str, f: &mut dyn FnMut(Ev)) {
     for c in css.chars() {
         if let Some(q) = quote {
             buf.push(c);
-            // незакрытая кавычка заканчивается вместе со строкой
+            // an unclosed quote ends with the line
             if (c == q && prev != '\\') || c == '\n' {
                 quote = None;
             }
@@ -128,7 +128,53 @@ pub fn walk(css: &str, f: &mut dyn FnMut(Ev)) {
 }
 
 const NAMED: &[(&str, &str)] = &[
-    ("white", "#ffffff"), ("black", "#000000"), ("red", "#ff0000"), ("blue", "#0000ff"), ("green", "#008000"), ("lime", "#00ff00"), ("pink", "#ffc0cb"), ("hotpink", "#ff69b4"), ("deeppink", "#ff1493"), ("lightpink", "#ffb6c1"), ("purple", "#800080"), ("violet", "#ee82ee"), ("indigo", "#4b0082"), ("magenta", "#ff00ff"), ("fuchsia", "#ff00ff"), ("cyan", "#00ffff"), ("aqua", "#00ffff"), ("yellow", "#ffff00"), ("orange", "#ffa500"), ("gold", "#ffd700"), ("gray", "#808080"), ("grey", "#808080"), ("silver", "#c0c0c0"), ("lightgray", "#d3d3d3"), ("lightgrey", "#d3d3d3"), ("darkgray", "#a9a9a9"), ("brown", "#a52a2a"), ("maroon", "#800000"), ("darkred", "#8b0000"), ("crimson", "#dc143c"), ("navy", "#000080"), ("darkblue", "#00008b"), ("teal", "#008080"), ("skyblue", "#87ceeb"), ("lightblue", "#add8e6"), ("lightgreen", "#90ee90"), ("darkgreen", "#006400"), ("lavender", "#e6e6fa"), ("plum", "#dda0dd"), ("orchid", "#da70d6"), ("beige", "#f5f5dc"), ("ivory", "#fffff0"), ("snow", "#fffafa"), ("whitesmoke", "#f5f5f5"), ("tomato", "#ff6347"), ("salmon", "#fa8072"), ("coral", "#ff7f50"),
+    ("white", "#ffffff"),
+    ("black", "#000000"),
+    ("red", "#ff0000"),
+    ("blue", "#0000ff"),
+    ("green", "#008000"),
+    ("lime", "#00ff00"),
+    ("pink", "#ffc0cb"),
+    ("hotpink", "#ff69b4"),
+    ("deeppink", "#ff1493"),
+    ("lightpink", "#ffb6c1"),
+    ("purple", "#800080"),
+    ("violet", "#ee82ee"),
+    ("indigo", "#4b0082"),
+    ("magenta", "#ff00ff"),
+    ("fuchsia", "#ff00ff"),
+    ("cyan", "#00ffff"),
+    ("aqua", "#00ffff"),
+    ("yellow", "#ffff00"),
+    ("orange", "#ffa500"),
+    ("gold", "#ffd700"),
+    ("gray", "#808080"),
+    ("grey", "#808080"),
+    ("silver", "#c0c0c0"),
+    ("lightgray", "#d3d3d3"),
+    ("lightgrey", "#d3d3d3"),
+    ("darkgray", "#a9a9a9"),
+    ("brown", "#a52a2a"),
+    ("maroon", "#800000"),
+    ("darkred", "#8b0000"),
+    ("crimson", "#dc143c"),
+    ("navy", "#000080"),
+    ("darkblue", "#00008b"),
+    ("teal", "#008080"),
+    ("skyblue", "#87ceeb"),
+    ("lightblue", "#add8e6"),
+    ("lightgreen", "#90ee90"),
+    ("darkgreen", "#006400"),
+    ("lavender", "#e6e6fa"),
+    ("plum", "#dda0dd"),
+    ("orchid", "#da70d6"),
+    ("beige", "#f5f5dc"),
+    ("ivory", "#fffff0"),
+    ("snow", "#fffafa"),
+    ("whitesmoke", "#f5f5f5"),
+    ("tomato", "#ff6347"),
+    ("salmon", "#fa8072"),
+    ("coral", "#ff7f50"),
 ];
 
 pub enum Tok {
@@ -164,7 +210,11 @@ pub fn tokens(val: &str, named: bool) -> Vec<Tok> {
             let h: String = c[i + 1..j].iter().collect::<String>().to_lowercase();
             let full = if h.len() == 3 || h.len() == 4 { h.chars().flat_map(|x| [x, x]).collect() } else { h.clone() };
             if (full.len() == 6 || full.len() == 8) && full.bytes().all(|b| b.is_ascii_hexdigit()) {
-                let a = if full.len() == 8 { (i64::from_str_radix(&full[6..], 16).unwrap_or(255) as f32 / 2.55).round() as i64 } else { 100 };
+                let a = if full.len() == 8 {
+                    (i64::from_str_radix(&full[6..], 16).unwrap_or(255) as f32 / 2.55).round() as i64
+                } else {
+                    100
+                };
                 out.push(Tok::Color(format!("#{}", &full[..6]), a));
             } else {
                 raw(&mut out, &format!("#{h}"));
@@ -195,10 +245,16 @@ pub fn tokens(val: &str, named: bool) -> Vec<Tok> {
                     out.push(Tok::Url(inner.trim().trim_matches(['"', '\'']).trim().into()));
                     continue;
                 }
-                let n: Vec<f32> = inner.split([',', ' ', '/']).filter(|s| !s.trim().is_empty()).filter_map(|s| {
-                    let s = s.trim();
-                    s.strip_suffix('%').and_then(|p| p.parse::<f32>().ok().map(|p| p / 100.0)).or_else(|| s.parse().ok())
-                }).collect();
+                let n: Vec<f32> = inner
+                    .split([',', ' ', '/'])
+                    .filter(|s| !s.trim().is_empty())
+                    .filter_map(|s| {
+                        let s = s.trim();
+                        s.strip_suffix('%')
+                            .and_then(|p| p.parse::<f32>().ok().map(|p| p / 100.0))
+                            .or_else(|| s.parse().ok())
+                    })
+                    .collect();
                 if n.len() >= 3 && !inner.contains("var(") {
                     let b = |x: f32| x.clamp(0.0, 255.0) as u8;
                     let a = n.get(3).map(|a| (a.clamp(0.0, 1.0) * 100.0).round() as i64).unwrap_or(100);
@@ -223,15 +279,44 @@ pub fn tokens(val: &str, named: bool) -> Vec<Tok> {
 
 fn takes_color(prop: &str) -> bool {
     let p = prop.to_lowercase();
-    p.starts_with("--") || ["color", "background", "border", "shadow", "outline", "fill", "stroke", "decoration", "filter"].iter().any(|k| p.contains(k))
+    p.starts_with("--")
+        || ["color", "background", "border", "shadow", "outline", "fill", "stroke", "decoration", "filter"]
+            .iter()
+            .any(|k| p.contains(k))
 }
 
-// ───────────── понятные названия полей ─────────────
+// human names for fields
 
 fn place(sel: &str) -> String {
     let s = sel.to_lowercase();
     const P: &[(&str, &str)] = &[
-        ("heading", "заголовки"), ("profile-pic", "аватарка"), ("pfp", "аватарка"), ("friend", "друзья"), ("person", "друзья"), ("comment", "комментарии"), ("contact", "блок контактов"), ("blurb", "о себе"), ("online", "онлайн"), ("mood", "настроение"), ("url-info", "адрес"), ("table", "таблицы"), ("td", "таблицы"), ("nav", "меню"), (".links", "меню"), ("header", "шапка"), ("search", "поиск"), ("footer", "подвал"), ("h1", "имя"), ("main", "страница"), ("container", "страница"), (".profile", "страница"), ("body", "фон"), ("html", "фон"), (":root", "тема"), ("button", "кнопки"), ("img", "картинки"),
+        ("heading", "заголовки"),
+        ("profile-pic", "аватарка"),
+        ("pfp", "аватарка"),
+        ("friend", "друзья"),
+        ("person", "друзья"),
+        ("comment", "комментарии"),
+        ("contact", "блок контактов"),
+        ("blurb", "о себе"),
+        ("online", "онлайн"),
+        ("mood", "настроение"),
+        ("url-info", "адрес"),
+        ("table", "таблицы"),
+        ("td", "таблицы"),
+        ("nav", "меню"),
+        (".links", "меню"),
+        ("header", "шапка"),
+        ("search", "поиск"),
+        ("footer", "подвал"),
+        ("h1", "имя"),
+        ("main", "страница"),
+        ("container", "страница"),
+        (".profile", "страница"),
+        ("body", "фон"),
+        ("html", "фон"),
+        (":root", "тема"),
+        ("button", "кнопки"),
+        ("img", "картинки"),
     ];
     if let Some((_, l)) = P.iter().find(|(k, _)| s.contains(k)) {
         return l.to_string();
@@ -239,8 +324,18 @@ fn place(sel: &str) -> String {
     if s.split(',').any(|x| x.trim() == "a" || x.trim().starts_with("a:") || x.trim().ends_with(" a")) {
         return "ссылки".into();
     }
-    let w: String = s.split([',', ' ', ':', '>']).find(|x| !x.is_empty()).unwrap_or("").chars().filter(|c| c.is_alphanumeric() || *c == '-').collect();
-    if w.is_empty() { "оформление".into() } else { art::cut(&w.replace('-', " "), 22) }
+    let w: String = s
+        .split([',', ' ', ':', '>'])
+        .find(|x| !x.is_empty())
+        .unwrap_or("")
+        .chars()
+        .filter(|c| c.is_alphanumeric() || *c == '-')
+        .collect();
+    if w.is_empty() {
+        "оформление".into()
+    } else {
+        art::cut(&w.replace('-', " "), 22)
+    }
 }
 
 fn label(sel: &str, prop: &str) -> String {
@@ -262,12 +357,24 @@ fn label(sel: &str, prop: &str) -> String {
         return if known.is_empty() { art::cut(&v.replace(['-', '_'], " "), 26) } else { known.into() };
     }
     let p = prop.to_lowercase();
-    let what = if p.contains("background") { "фон" } else if p.contains("border") || p.contains("outline") { "рамка" } else if p.contains("shadow") || p == "filter" { "свечение" } else { "текст" };
+    let what = if p.contains("background") {
+        "фон"
+    } else if p.contains("border") || p.contains("outline") {
+        "рамка"
+    } else if p.contains("shadow") || p == "filter" {
+        "свечение"
+    } else {
+        "текст"
+    };
     let pl = place(sel);
-    if pl == "фон" && what == "фон" { "фон страницы".into() } else { format!("{pl}: {what}") }
+    if pl == "фон" && what == "фон" {
+        "фон страницы".into()
+    } else {
+        format!("{pl}: {what}")
+    }
 }
 
-// ───────────── адаптер шаблона ─────────────
+// template adapter
 
 #[derive(Default)]
 struct Fields {
@@ -276,7 +383,7 @@ struct Fields {
     seen: BTreeMap<String, String>,
 }
 impl Fields {
-    /// Одинаковые значения получают одно поле: поменял один раз, изменилось везде.
+    /// same values share one field: change it once, it changes everywhere
     fn add(&mut self, kind: &str, letter: char, value: &str, label: String, extra: Value) -> String {
         let id = format!("{letter}\u{1}{value}");
         if let Some(k) = self.seen.get(&id) {
@@ -322,18 +429,33 @@ fn css_template(css: &str, fl: &mut Fields, fonts: &mut Vec<String>) -> String {
             o.push_str("}\n");
         }
         Ev::At(s) => {
-            // импорт шрифтов сайт не выполняет, поэтому запоминаем сами шрифты
+            // the site ignores font imports, so we remember the fonts themselves
             if s.starts_with("@import") && s.contains("fonts.googleapis.com") {
                 for f in s.split("family=").skip(1) {
-                    let n: String = f.split([':', '&', '"', '\'', ')', '|', ';']).next().unwrap_or("").replace('+', " ").replace("%20", " ");
-                    if !n.is_empty() && n.len() <= 50 && n.chars().all(|c| c.is_ascii_alphanumeric() || c == ' ') && !fonts.contains(&n) && fonts.len() < 3 {
+                    let n: String = f
+                        .split([':', '&', '"', '\'', ')', '|', ';'])
+                        .next()
+                        .unwrap_or("")
+                        .replace('+', " ")
+                        .replace("%20", " ");
+                    if !n.is_empty()
+                        && n.len() <= 50
+                        && n.chars().all(|c| c.is_ascii_alphanumeric() || c == ' ')
+                        && !fonts.contains(&n)
+                        && fonts.len() < 3
+                    {
                         fonts.push(n);
                     }
                 }
             }
         }
         Ev::Decl(p, v) => {
-            let sel = stack.iter().rev().find(|s| !s.ends_with('%') && *s != "from" && *s != "to").cloned().unwrap_or_default();
+            let sel = stack
+                .iter()
+                .rev()
+                .find(|s| !s.ends_with('%') && *s != "from" && *s != "to")
+                .cloned()
+                .unwrap_or_default();
             let face = sel.starts_with("@font-face");
             let mut val = String::new();
             let mut ok = true;
@@ -341,10 +463,19 @@ fn css_template(css: &str, fl: &mut Fields, fonts: &mut Vec<String>) -> String {
                 match t {
                     Tok::Raw(s) => val.push_str(&s),
                     Tok::Color(h, a) => val.push_str(&fl.color(&h, a, label(&sel, p))),
-                    Tok::Url(u) if u.starts_with("data:image/") || face => val.push_str(&format!("url(\"{}\")", u.replace('"', "%22"))),
-                    Tok::Url(u) => match Some(if u.starts_with("//") { format!("https:{u}") } else { u }).filter(|u| !u.starts_with("http:")).and_then(|u| img_url(&u)) {
+                    Tok::Url(u) if u.starts_with("data:image/") || face => {
+                        val.push_str(&format!("url(\"{}\")", u.replace('"', "%22")))
+                    }
+                    Tok::Url(u) => match Some(if u.starts_with("//") { format!("https:{u}") } else { u })
+                        .filter(|u| !u.starts_with("http:"))
+                        .and_then(|u| img_url(&u))
+                    {
                         Some(u) => {
-                            let l = if p == "cursor" { "курсор".to_string() } else { format!("{}: картинка", place(&sel)) };
+                            let l = if p == "cursor" {
+                                "курсор".to_string()
+                            } else {
+                                format!("{}: картинка", place(&sel))
+                            };
                             let k = fl.add("image", 'i', &u, l, json!({}));
                             val.push_str(&format!("url(\"⟦{k}⟧\")"));
                         }
@@ -364,7 +495,12 @@ const TAGS: &str = " a abbr address article aside b bdi bdo blockquote br captio
 const DROP: &[&str] = &["script", "svg", "object", "template", "textarea", "select", "video", "audio", "math", "style"];
 
 fn unescape(s: &str) -> String {
-    s.replace("&nbsp;", " ").replace("&quot;", "\"").replace("&#39;", "'").replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
+    s.replace("&nbsp;", " ")
+        .replace("&quot;", "\"")
+        .replace("&#39;", "'")
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&amp;", "&")
 }
 
 fn html_template(html: &str, fl: &mut Fields) -> String {
@@ -385,7 +521,12 @@ fn html_template(html: &str, fl: &mut Fields) -> String {
         let tag = &rest[1..end];
         rest = &rest[end + 1..];
         let close = tag.starts_with('/');
-        let name: String = tag.trim_start_matches('/').chars().take_while(|c| c.is_ascii_alphanumeric()).collect::<String>().to_lowercase();
+        let name: String = tag
+            .trim_start_matches('/')
+            .chars()
+            .take_while(|c| c.is_ascii_alphanumeric())
+            .collect::<String>()
+            .to_lowercase();
         if DROP.contains(&name.as_str()) {
             if !close && !tag.ends_with('/') {
                 let stop = format!("</{name}");
@@ -407,7 +548,27 @@ fn html_template(html: &str, fl: &mut Fields) -> String {
         let get = |k: &str| at.iter().find(|a| a.0 == k).map(|a| a.1.clone()).unwrap_or_default();
         let mut keep = String::new();
         for (k, v) in &at {
-            let ok = ["class", "id", "title", "alt", "width", "height", "open", "direction", "behavior", "loop", "scrollamount", "scrolldelay", "color", "size", "face", "colspan", "rowspan", "dir"].contains(&k.as_str());
+            let ok = [
+                "class",
+                "id",
+                "title",
+                "alt",
+                "width",
+                "height",
+                "open",
+                "direction",
+                "behavior",
+                "loop",
+                "scrollamount",
+                "scrolldelay",
+                "color",
+                "size",
+                "face",
+                "colspan",
+                "rowspan",
+                "dir",
+            ]
+            .contains(&k.as_str());
             if ok && v.len() < 300 {
                 keep += &format!(" {k}=\"{}\"", art::esc(v));
             } else if k == "style" {
@@ -422,7 +583,13 @@ fn html_template(html: &str, fl: &mut Fields) -> String {
                 let src = get("src").replace("&;amp;;", "&").replace("&;", "&").replace("//?", "?");
                 if let Some(e) = fetch::embed(&src) {
                     let auto = src.contains("autoplay=1");
-                    let k = fl.add("music", 'm', &e.page, "трек".into(), json!({"auto": auto, "loop": src.contains("loop=")}));
+                    let k = fl.add(
+                        "music",
+                        'm',
+                        &e.page,
+                        "трек".into(),
+                        json!({"auto": auto, "loop": src.contains("loop=")}),
+                    );
                     o.push_str(&format!("<iframe{keep} src=\"⟦{k}⟧\"></iframe>"));
                 }
             }
@@ -447,7 +614,7 @@ fn html_template(html: &str, fl: &mut Fields) -> String {
 
 fn push_text(o: &mut String, s: &str, fl: &mut Fields) {
     let t = unescape(&s.split_whitespace().collect::<Vec<_>>().join(" "));
-    // обрывки CSS, попавшие мимо <style>, в текст не выносим
+    // bits of css that fell out of <style> aren't text, skip them
     if t.is_empty() || (t.contains('{') && t.contains('}')) {
         return;
     }
@@ -523,7 +690,7 @@ pub fn split_styles(body: &str) -> (Vec<String>, String) {
     (css, html)
 }
 
-/// Код шаблона → виджет с полями. None, если полезного не осталось.
+/// template code → widget with fields. None if there's nothing useful left
 pub fn adapt(body: &str) -> Option<Value> {
     let body = body.replace(['⟦', '⟧'], "").replace('\r', "");
     let (css, html) = split_styles(&body);
@@ -534,7 +701,7 @@ pub fn adapt(body: &str) -> Option<Value> {
     if css.len() < 12 && html.len() < 12 {
         return None;
     }
-    // В редактор выносим главные цвета, остальные остаются как у автора.
+    // only the main colors go to the editor, the rest stays how the author made it
     let mut order: Vec<usize> = (0..fl.colors.len()).collect();
     order.sort_by_key(|i| std::cmp::Reverse(fl.colors[*i].1));
     let top: HashSet<usize> = order.into_iter().take(14).collect();
@@ -563,11 +730,30 @@ pub fn adapt(body: &str) -> Option<Value> {
         }
     }
     let low = css.to_lowercase();
-    let hits = ["body{", "main", ".profile", ".heading", "nav", ".links", ".friends", ".blurbs", ".contact", ".table", "header", "footer", "--lighter-blue"].iter().filter(|k| low.contains(**k)).count();
-    Some(json!({"type": if hits >= 5 { "theme" } else { "widget" }, "css": css, "html": html, "fonts": fonts, "fields": fields}))
+    let hits = [
+        "body{",
+        "main",
+        ".profile",
+        ".heading",
+        "nav",
+        ".links",
+        ".friends",
+        ".blurbs",
+        ".contact",
+        ".table",
+        "header",
+        "footer",
+        "--lighter-blue",
+    ]
+    .iter()
+    .filter(|k| low.contains(**k))
+    .count();
+    Some(
+        json!({"type": if hits >= 5 { "theme" } else { "widget" }, "css": css, "html": html, "fonts": fonts, "fields": fields}),
+    )
 }
 
-/// Подставляет значения полей обратно. Каждое значение проверяется по типу.
+/// puts field values back in. every value gets checked by its type
 pub fn fill(data: &Value, values: &Value, part: &str) -> String {
     let t = data[part].as_str().unwrap_or("");
     let fields = data["fields"].as_array().cloned().unwrap_or_default();
@@ -577,14 +763,20 @@ pub fn fill(data: &Value, values: &Value, part: &str) -> String {
         o.push_str(&rest[..i]);
         rest = &rest[i + '⟦'.len_utf8()..];
         let Some(e) = rest.find('⟧') else { break };
-        let (key, alpha) = rest[..e].split_once(':').map(|(k, a)| (k, a.parse().unwrap_or(100))).unwrap_or((&rest[..e], 100));
+        let (key, alpha) =
+            rest[..e].split_once(':').map(|(k, a)| (k, a.parse().unwrap_or(100))).unwrap_or((&rest[..e], 100));
         rest = &rest[e + '⟧'.len_utf8()..];
         let Some(f) = fields.iter().find(|f| f["key"] == key) else { continue };
         let def = f["value"].as_str().unwrap_or("");
         let v = values[key].as_str().unwrap_or(def);
         match f["type"].as_str().unwrap_or("") {
             "color" => o.push_str(&art::rgba(if art::rgb(v).is_some() { v } else { def }, alpha)),
-            "image" => o.push_str(&img_url(v).or_else(|| img_url(def)).map(|u| if part == "html" { art::esc(&u) } else { u }).unwrap_or_default()),
+            "image" => o.push_str(
+                &img_url(v)
+                    .or_else(|| img_url(def))
+                    .map(|u| if part == "html" { art::esc(&u) } else { u })
+                    .unwrap_or_default(),
+            ),
             "link" => o.push_str(&art::esc(&link_url(v).unwrap_or_default())),
             "music" => {
                 if let Some(e) = fetch::embed(v).or_else(|| fetch::embed(def)) {
@@ -597,7 +789,12 @@ pub fn fill(data: &Value, values: &Value, part: &str) -> String {
                             q.push(format!("loop=1&amp;playlist={id}"));
                         }
                     }
-                    o.push_str(&format!("{}{}{}", art::esc(&e.src), if q.is_empty() { "" } else { "?" }, q.join("&amp;")));
+                    o.push_str(&format!(
+                        "{}{}{}",
+                        art::esc(&e.src),
+                        if q.is_empty() { "" } else { "?" },
+                        q.join("&amp;")
+                    ));
                 }
             }
             _ => o.push_str(&art::esc(v)),
@@ -606,14 +803,14 @@ pub fn fill(data: &Value, values: &Value, part: &str) -> String {
     o + rest
 }
 
-// ───────────── обезличенные палитры ─────────────
+// nameless palettes
 
-/// Цвета и шрифт темы в нашем формате. Без текстов, картинок, ссылок и имён.
+/// theme colors and font in our format. no texts, pictures, links or names
 pub fn palette(body: &str) -> Option<Value> {
     colors(body, true)
 }
 
-/// То же для одного профиля, на который хочется быть похожим: вместе с фоном и шрифтом, а пробелы заполняются сами.
+/// same for one profile you want to look like: takes the background and font too, and fills the gaps on its own
 pub fn look(body: &str) -> Option<Value> {
     colors(body, false)
 }
@@ -623,21 +820,23 @@ fn colors(body: &str, strict: bool) -> Option<Value> {
     let mut vars: BTreeMap<String, String> = BTreeMap::new();
     let mut d: Vec<(String, String, String)> = vec![];
     let mut sel: Vec<String> = vec![];
-    css.iter().for_each(|c| walk(c, &mut |ev| match ev {
-        Ev::Open(p) => sel.push(p.to_lowercase()),
-        Ev::Close => {
-            sel.pop();
-        }
-        Ev::Decl(p, v) => {
-            let s = sel.last().cloned().unwrap_or_default();
-            if p.starts_with("--") {
-                vars.insert(p.into(), v.into());
-            } else if sel.len() == 1 {
-                d.push((s, p.to_lowercase(), v.into()));
+    css.iter().for_each(|c| {
+        walk(c, &mut |ev| match ev {
+            Ev::Open(p) => sel.push(p.to_lowercase()),
+            Ev::Close => {
+                sel.pop();
             }
-        }
-        _ => {}
-    }));
+            Ev::Decl(p, v) => {
+                let s = sel.last().cloned().unwrap_or_default();
+                if p.starts_with("--") {
+                    vars.insert(p.into(), v.into());
+                } else if sel.len() == 1 {
+                    d.push((s, p.to_lowercase(), v.into()));
+                }
+            }
+            _ => {}
+        })
+    });
     let col = |v: &str| -> Option<String> {
         let mut v = v.to_string();
         for _ in 0..3 {
@@ -651,16 +850,38 @@ fn colors(body: &str, strict: bool) -> Option<Value> {
         })
     };
     let find = |sels: &[&str], props: &[&str]| -> Option<String> {
-        d.iter().rev().filter(|(s, p, _)| props.contains(&p.as_str()) && s.split(',').any(|x| sels.contains(&x.trim()))).find_map(|(_, _, v)| col(v))
+        d.iter()
+            .rev()
+            .filter(|(s, p, _)| props.contains(&p.as_str()) && s.split(',').any(|x| sels.contains(&x.trim())))
+            .find_map(|(_, _, v)| col(v))
     };
     let var = |n: &str| vars.get(n).and_then(|v| col(v));
     let bg = ["background", "background-color", "background-image"];
     let page = ["body", "html", ":root"];
-    let image = d.iter().rev().filter(|(s, p, v)| !strict && bg.contains(&p.as_str()) && v.contains("url(") && s.split(',').any(|x| page.contains(&x.trim()))).find_map(|(_, _, v)| crate::theme::img_url(v.split("url(").nth(1)?.split(')').next()?.trim().trim_matches(['"', '\''])));
+    let image = d
+        .iter()
+        .rev()
+        .filter(|(s, p, v)| {
+            !strict && bg.contains(&p.as_str()) && v.contains("url(") && s.split(',').any(|x| page.contains(&x.trim()))
+        })
+        .find_map(|(_, _, v)| {
+            crate::theme::img_url(v.split("url(").nth(1)?.split(')').next()?.trim().trim_matches(['"', '\'']))
+        });
     let light = |h: &str| art::contrast(art::rgb(h).unwrap_or_default(), (0, 0, 0)) > 6.0;
     let bg1 = find(&page, &bg).or_else(|| image.is_some().then(|| "#000000".to_string()));
     let text = find(&["body", "main", ".container", "p", "*"], &["color"]);
-    let accent = find(&[".heading", ".profile .heading", ".profile .contact .heading", ".profile .table-section .heading", ".section-header"], &bg).or_else(|| var("--lighter-blue")).or_else(|| find(&["nav .links", ".links"], &bg));
+    let accent = find(
+        &[
+            ".heading",
+            ".profile .heading",
+            ".profile .contact .heading",
+            ".profile .table-section .heading",
+            ".section-header",
+        ],
+        &bg,
+    )
+    .or_else(|| var("--lighter-blue"))
+    .or_else(|| find(&["nav .links", ".links"], &bg));
     let (bg1, text, accent) = if strict {
         (bg1?, text?, accent?)
     } else {
@@ -669,35 +890,72 @@ fn colors(body: &str, strict: bool) -> Option<Value> {
         }
         let bg1 = bg1.unwrap_or_else(|| "#e5e5e5".into());
         let text = text.unwrap_or_else(|| if light(&bg1) { "#111111" } else { "#eeeeee" }.into());
-        let accent = accent.or_else(|| find(&["a", "a:link", "main a", "p a", "h1", "h4"], &["color"])).unwrap_or_else(|| text.clone());
+        let accent = accent
+            .or_else(|| find(&["a", "a:link", "main a", "p a", "h1", "h4"], &["color"]))
+            .unwrap_or_else(|| text.clone());
         (bg1, text, accent)
     };
     let panel = find(&["main", ".container", ".profile", "main.st-profile-page"], &bg).unwrap_or_else(|| bg1.clone());
     let link = find(&["a", "a:link", "main a", "p a"], &["color"]).unwrap_or_else(|| accent.clone());
     let c = |a: &str, b: &str| art::contrast(art::rgb(a).unwrap_or_default(), art::rgb(b).unwrap_or_default());
-    // нечитаемые сочетания в каталог не берём
+    // if you can't read it, it doesn't go in the catalog
     let pale = c(&text, &panel) < 4.0;
     if strict && (pale || c(&accent, &panel) < 1.15) {
         return None;
     }
-    let text = if pale { if light(&panel) { "#111111".into() } else { "#eeeeee".into() } } else { text };
+    let text = if pale {
+        if light(&panel) {
+            "#111111".into()
+        } else {
+            "#eeeeee".into()
+        }
+    } else {
+        text
+    };
     let link = if c(&link, &panel) < 3.0 { text.clone() } else { link };
-    // главный цвет не должен сливаться с подложкой: им нарисованы заголовки и кнопки
+    // the accent shouldn't melt into the panel, headings and buttons are drawn with it
     let accent = if c(&accent, &panel) < 1.3 { link.clone() } else { accent };
     let head = if c("#ffffff", &accent) >= c("#000000", &accent) { "#ffffff" } else { "#101010" };
-    let accent2 = find(&["nav", "nav .top", "header", ".site-header"], &bg).or_else(|| var("--logo-blue")).unwrap_or_else(|| accent.clone());
-    let radius = d.iter().filter(|x| x.1 == "border-radius").filter_map(|x| x.2.trim_end_matches("!important").trim().strip_suffix("px")?.parse::<i64>().ok()).filter(|r| *r <= 30).max().unwrap_or(0);
+    let accent2 = find(&["nav", "nav .top", "header", ".site-header"], &bg)
+        .or_else(|| var("--logo-blue"))
+        .unwrap_or_else(|| accent.clone());
+    let radius = d
+        .iter()
+        .filter(|x| x.1 == "border-radius")
+        .filter_map(|x| x.2.trim_end_matches("!important").trim().strip_suffix("px")?.parse::<i64>().ok())
+        .filter(|r| *r <= 30)
+        .max()
+        .unwrap_or(0);
     let mut o = json!({"bg_mode": "color", "bg1": bg1, "panel": panel, "card": panel, "text": text, "link": link, "hover": accent, "accent": accent, "accent2": accent2, "border": accent, "head_text": head, "radius": radius});
     if strict {
         return Some(o);
     }
     if let Some(u) = image {
-        let all: String = d.iter().filter(|(s, p, _)| p.starts_with("background") && s.split(',').any(|x| page.contains(&x.trim()))).map(|x| x.2.as_str()).collect::<Vec<_>>().join(" ");
+        let all: String = d
+            .iter()
+            .filter(|(s, p, _)| p.starts_with("background") && s.split(',').any(|x| page.contains(&x.trim())))
+            .map(|x| x.2.as_str())
+            .collect::<Vec<_>>()
+            .join(" ");
         o["bg_mode"] = json!("image");
         o["bg_image"] = json!(u);
-        o["bg_fit"] = json!(if all.contains("cover") { "cover" } else if all.contains("contain") { "contain" } else { "tile" });
+        o["bg_fit"] = json!(if all.contains("cover") {
+            "cover"
+        } else if all.contains("contain") {
+            "contain"
+        } else {
+            "tile"
+        });
     }
-    let font = d.iter().rev().filter(|(s, p, _)| p == "font-family" && s.split(',').any(|x| ["body", "html", "*", "main", "p"].contains(&x.trim()))).find_map(|(_, _, v)| Some(v.split(',').next()?.replace("!important", "").trim().trim_matches(['"', '\'']).to_string()));
+    let font = d
+        .iter()
+        .rev()
+        .filter(|(s, p, _)| {
+            p == "font-family" && s.split(',').any(|x| ["body", "html", "*", "main", "p"].contains(&x.trim()))
+        })
+        .find_map(|(_, _, v)| {
+            Some(v.split(',').next()?.replace("!important", "").trim().trim_matches(['"', '\'']).to_string())
+        });
     if let Some(f) = font.filter(|f| fetch::SYSTEM_FONTS.iter().any(|s| s.0 == f) || fetch::font(f).is_ok()) {
         o["font_body"] = json!(f);
         o["font_head"] = json!(f);
@@ -705,10 +963,13 @@ fn colors(body: &str, strict: bool) -> Option<Value> {
     Some(o)
 }
 
-// ───────────── обход ─────────────
+// the crawl
 
 fn today() -> String {
-    let z = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs() / 86_400).unwrap_or(0) as i64 + 719_468;
+    let z =
+        std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs() / 86_400).unwrap_or(0)
+            as i64
+            + 719_468;
     let era = z / 146_097;
     let doe = z - era * 146_097;
     let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
@@ -725,8 +986,13 @@ fn save(p: &Path, v: &Value) -> Result<(), String> {
 
 pub fn run(out: &Path, people: usize) -> Result<(), String> {
     std::fs::create_dir_all(out.join("items")).map_err(|e| e.to_string())?;
-    // skip.txt: по строке на ник автора или номер шаблона, которые в каталог не берём
-    let skip: HashSet<String> = std::fs::read_to_string(out.join("skip.txt")).unwrap_or_default().lines().map(|l| l.trim().to_lowercase()).filter(|l| !l.is_empty() && !l.starts_with('#')).collect();
+    // skip.txt: one author nick or layout number per line, those stay out of the catalog
+    let skip: HashSet<String> = std::fs::read_to_string(out.join("skip.txt"))
+        .unwrap_or_default()
+        .lines()
+        .map(|l| l.trim().to_lowercase())
+        .filter(|l| !l.is_empty() && !l.starts_with('#'))
+        .collect();
     let mut list: Vec<Value> = vec![];
     for page in 1..=60 {
         let v = fetch::get_json(&format!("{SITE}/api/v1/entries?kind=layout&compact=true&page={page}&view=recent"))?;
@@ -745,7 +1011,12 @@ pub fn run(out: &Path, people: usize) -> Result<(), String> {
         let s = |k: &str| e[k].as_str().unwrap_or("").to_string();
         let (id, user) = (s("id"), s("username"));
         let uuid = id.len() == 36 && id.chars().all(|c| c.is_ascii_hexdigit() || c == '-');
-        if !uuid || !done.insert(id.clone()) || skip.contains(&id) || skip.contains(&user.to_lowercase()) || e["visibility"] != "public" {
+        if !uuid
+            || !done.insert(id.clone())
+            || skip.contains(&id)
+            || skip.contains(&user.to_lowercase())
+            || e["visibility"] != "public"
+        {
             continue;
         }
         std::thread::sleep(PAUSE);
@@ -762,7 +1033,8 @@ pub fn run(out: &Path, people: usize) -> Result<(), String> {
             continue;
         };
         let m = &full["media"][0];
-        let pic = m.as_str().or_else(|| m["id"].as_str()).map(|m| format!("{SITE}/api/v1/media/{m}")).unwrap_or_default();
+        let pic =
+            m.as_str().or_else(|| m["id"].as_str()).map(|m| format!("{SITE}/api/v1/media/{m}")).unwrap_or_default();
         let meta = json!({
             "id": id, "type": data["type"], "title": art::cut(&s("title"), 90), "author": user,
             "source": format!("{SITE}/layouts/{id}"), "tags": e["tags"], "likes": e["likes"], "date": s("created_at").get(..10).unwrap_or(""),
@@ -778,12 +1050,16 @@ pub fn run(out: &Path, people: usize) -> Result<(), String> {
         save(&out.join("items").join(format!("{id}.json")), &data)?;
         items.push(meta);
     }
-    // если сайт отдал подозрительно мало, старый каталог не трогаем
-    let before = std::fs::read_to_string(out.join("index.json")).ok().and_then(|s| serde_json::from_str::<Value>(&s).ok()).and_then(|v| v["items"].as_array().map(|a| a.len())).unwrap_or(0);
+    // the site gave us suspiciously little, better leave the old catalog alone
+    let before = std::fs::read_to_string(out.join("index.json"))
+        .ok()
+        .and_then(|s| serde_json::from_str::<Value>(&s).ok())
+        .and_then(|v| v["items"].as_array().map(|a| a.len()))
+        .unwrap_or(0);
     if items.is_empty() || items.len() * 2 < before {
         return Err(format!("got {} templates, had {before}", items.len()));
     }
-    // убираем то, что автор удалил с сайта
+    // drop whatever the author deleted on the site
     let live: HashSet<String> = items.iter().filter_map(|i| i["id"].as_str().map(|s| format!("{s}.json"))).collect();
     for f in std::fs::read_dir(out.join("items")).into_iter().flatten().flatten() {
         let n = f.file_name().to_string_lossy().into_owned();
@@ -829,13 +1105,20 @@ fn palettes(max: usize) -> Result<Vec<Value>, String> {
             if full["private"] == json!(true) {
                 continue;
             }
-            let body = format!("{}\n{}", full["html_css_code"].as_str().unwrap_or(""), full["about"].as_str().unwrap_or(""));
+            let body =
+                format!("{}\n{}", full["html_css_code"].as_str().unwrap_or(""), full["about"].as_str().unwrap_or(""));
             let Some(pal) = palette(&body) else { continue };
-            // похожие палитры не повторяем
-            let near = |o: &Value| ["bg1", "accent", "text"].iter().all(|k| {
-                let (a, b) = (art::rgb(o[*k].as_str().unwrap_or("")).unwrap_or_default(), art::rgb(pal[*k].as_str().unwrap_or("")).unwrap_or_default());
-                (a.0 as i32 - b.0 as i32).abs() + (a.1 as i32 - b.1 as i32).abs() + (a.2 as i32 - b.2 as i32).abs() < 60
-            });
+            // no need for palettes that look the same
+            let near = |o: &Value| {
+                ["bg1", "accent", "text"].iter().all(|k| {
+                    let (a, b) = (
+                        art::rgb(o[*k].as_str().unwrap_or("")).unwrap_or_default(),
+                        art::rgb(pal[*k].as_str().unwrap_or("")).unwrap_or_default(),
+                    );
+                    (a.0 as i32 - b.0 as i32).abs() + (a.1 as i32 - b.1 as i32).abs() + (a.2 as i32 - b.2 as i32).abs()
+                        < 60
+                })
+            };
             if !out.iter().any(near) {
                 out.push(pal);
             }
@@ -844,16 +1127,19 @@ fn palettes(max: usize) -> Result<Vec<Value>, String> {
     Ok(out)
 }
 
-// ───────────── чтение каталога приложением ─────────────
+// how the app reads the catalog
 
-/// Откуда приложение берёт каталог: папка рядом с программой или адрес в сети.
+/// where the catalog comes from: a folder next to the app or a url
 pub fn read(src: &str, file: &str) -> Result<Value, String> {
     if let Some((a, b)) = src.split_once('|') {
         return read(a, file).or_else(|_| read(b, file));
     }
     if src.starts_with("https://") {
-        return fetch::cached(&format!("cat:{src}/{file}"), 1800, || fetch::get_json(&format!("{}/{file}", src.trim_end_matches('/'))));
+        return fetch::cached(&format!("cat:{src}/{file}"), 1800, || {
+            fetch::get_json(&format!("{}/{file}", src.trim_end_matches('/')))
+        });
     }
-    let s = std::fs::read_to_string(Path::new(src).join(file)).map_err(|_| tr!("каталог ещё не подъехал", "the catalog isn't here yet").to_string())?;
+    let s = std::fs::read_to_string(Path::new(src).join(file))
+        .map_err(|_| tr!("каталог ещё не подъехал", "the catalog isn't here yet").to_string())?;
     serde_json::from_str(&s).map_err(|_| tr!("каталог битый", "the catalog is broken").into())
 }

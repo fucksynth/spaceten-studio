@@ -1,5 +1,5 @@
-//! Открытые данные для карточек: музыка, GitHub, Telegram, Discord, Steam, шрифты.
-//! Ключи и вход в аккаунты не нужны, адреса сайтов зашиты в код.
+//! open data for the cards: music, github, telegram, discord, steam, fonts.
+//! no keys, no logins, all addresses are hardcoded.
 
 use crate::art::cut;
 use base64::Engine;
@@ -9,8 +9,9 @@ use std::io::Read;
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::{Duration, Instant};
 
-const UA: &str = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36";
-/// Другие адреса задаются только при сборке: так вход, заливка и обновление проверяются на копии.
+const UA: &str =
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36";
+/// other addresses can only be set at build time, that's how we test login, upload and updates on a copy
 pub const SITE: &str = match option_env!("SPACETEN_SITE") {
     Some(s) => s,
     None => "https://144.31.192.138",
@@ -31,29 +32,33 @@ fn agent() -> &'static ureq::Agent {
     static A: OnceLock<ureq::Agent> = OnceLock::new();
     A.get_or_init(|| {
         let tls = native_tls::TlsConnector::new().expect("TLS");
-        ureq::AgentBuilder::new()
-            .tls_connector(Arc::new(tls))
-            .timeout(Duration::from_secs(15))
-            .user_agent(UA)
-            .build()
+        ureq::AgentBuilder::new().tls_connector(Arc::new(tls)).timeout(Duration::from_secs(15)).user_agent(UA).build()
     })
 }
 
 fn bytes(url: &str, max: u64) -> R<(String, Vec<u8>)> {
     let mut q = agent().get(url).set("Accept-Language", "en,ru;q=0.8");
-    // GitHub отдаёт график активности только на такой запрос, а Telegram от него, наоборот, меняет ответ
+    // github only gives the activity graph to this kind of request, and telegram changes its answer because of it
     if url.starts_with("https://github.com/") {
         q = q.set("X-Requested-With", "XMLHttpRequest");
     }
     let r = q.call().map_err(|e| match e {
         ureq::Error::Status(404, _) => tr!("ничего не нашлось", "nothing found").to_string(),
-        ureq::Error::Status(403 | 429, _) => tr!("сервис просит притормозить, попробуй чуть позже", "the service says slow down, try a bit later").to_string(),
+        ureq::Error::Status(403 | 429, _) => {
+            tr!("сервис просит притормозить, попробуй чуть позже", "the service says slow down, try a bit later")
+                .to_string()
+        }
         ureq::Error::Status(c, _) => tf!("сервис выдал ошибку {c}", "the service threw error {c}"),
-        ureq::Error::Transport(_) => tr!("до сервиса не достучаться, проверь инет", "can't reach the service, check your internet").to_string(),
+        ureq::Error::Transport(_) => {
+            tr!("до сервиса не достучаться, проверь инет", "can't reach the service, check your internet").to_string()
+        }
     })?;
     let ct = r.content_type().to_string();
     let mut v = vec![];
-    r.into_reader().take(max).read_to_end(&mut v).map_err(|_| tr!("связь оборвалась", "connection dropped").to_string())?;
+    r.into_reader()
+        .take(max)
+        .read_to_end(&mut v)
+        .map_err(|_| tr!("связь оборвалась", "connection dropped").to_string())?;
     Ok((ct, v))
 }
 
@@ -62,16 +67,18 @@ fn text(url: &str) -> R<String> {
 }
 
 pub fn get_json(url: &str) -> R<Value> {
-    serde_json::from_str(&text(url)?).map_err(|_| tr!("сервис ответил чем-то странным", "the service replied with something weird").to_string())
+    serde_json::from_str(&text(url)?)
+        .map_err(|_| tr!("сервис ответил чем-то странным", "the service replied with something weird").to_string())
 }
 
-/// Картинка целиком внутри строки: нужна живым карточкам.
+/// the whole picture inside a string, live cards need that
 pub fn inline_image(url: &str) -> Option<String> {
     if !url.starts_with("https://") {
         return None;
     }
     let (ct, b) = bytes(url, 600_000).ok()?;
-    ct.starts_with("image/").then(|| format!("data:{ct};base64,{}", base64::engine::general_purpose::STANDARD.encode(b)))
+    ct.starts_with("image/")
+        .then(|| format!("data:{ct};base64,{}", base64::engine::general_purpose::STANDARD.encode(b)))
 }
 
 pub fn cached(key: &str, secs: u64, f: impl FnOnce() -> R<Value>) -> R<Value> {
@@ -109,11 +116,18 @@ fn plain(html: &str) -> String {
             _ => {}
         }
     }
-    let o = o.replace("&quot;", "\"").replace("&#39;", "'").replace("&#33;", "!").replace("&lt;", "<").replace("&gt;", ">").replace("&nbsp;", " ").replace("&amp;", "&");
+    let o = o
+        .replace("&quot;", "\"")
+        .replace("&#39;", "'")
+        .replace("&#33;", "!")
+        .replace("&lt;", "<")
+        .replace("&gt;", ">")
+        .replace("&nbsp;", " ")
+        .replace("&amp;", "&");
     o.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
-/// Последний кусок ссылки или сам ник, только разрешённые знаки.
+/// last piece of the link or the nick itself, allowed characters only
 pub fn handle(s: &str, extra: &str) -> R<String> {
     let s = s.trim().trim_end_matches('/');
     let s = s.split(['?', '#']).next().unwrap_or("");
@@ -128,8 +142,10 @@ pub fn github(user: &str) -> R<Value> {
     let u = handle(user, "-")?;
     cached(&format!("gh:{u}"), 900, || {
         let p = get_json(&format!("https://api.github.com/users/{u}"))?;
-        let repos = get_json(&format!("https://api.github.com/users/{u}/repos?per_page=100&sort=pushed")).unwrap_or(json!([]));
-        let mut list: Vec<&Value> = repos.as_array().map(|a| a.iter().filter(|r| r["fork"] != json!(true)).collect()).unwrap_or_default();
+        let repos =
+            get_json(&format!("https://api.github.com/users/{u}/repos?per_page=100&sort=pushed")).unwrap_or(json!([]));
+        let mut list: Vec<&Value> =
+            repos.as_array().map(|a| a.iter().filter(|r| r["fork"] != json!(true)).collect()).unwrap_or_default();
         let stars: i64 = list.iter().filter_map(|r| r["stargazers_count"].as_i64()).sum();
         let mut langs: HashMap<&str, i64> = HashMap::new();
         for r in &list {
@@ -146,7 +162,9 @@ pub fn github(user: &str) -> R<Value> {
             for part in h.split("contribution-day-component-").skip(1) {
                 let id = part.split('"').next().unwrap_or("");
                 let mut n = id.split('-').filter_map(|x| x.parse::<u8>().ok());
-                if let (Some(r), Some(c), Some(l)) = (n.next(), n.next(), between(part, "data-level=\"", "\"").and_then(|x| x.parse::<u8>().ok())) {
+                if let (Some(r), Some(c), Some(l)) =
+                    (n.next(), n.next(), between(part, "data-level=\"", "\"").and_then(|x| x.parse::<u8>().ok()))
+                {
                     if r < 7 && c < 54 && part.find("data-level").is_some_and(|i| i < 60) {
                         days.push(json!([r, c, l.min(4)]));
                     }
@@ -166,7 +184,7 @@ pub fn telegram(chan: &str) -> R<Value> {
     let u = handle(chan, "_")?;
     cached(&format!("tg:{u}"), 600, || {
         let h = text(&format!("https://t.me/s/{u}"))?;
-        // У личек и закрытых каналов ленты нет, берём обычную страницу.
+        // private chats and closed channels have no feed, so take the regular page
         let feed = h.contains("tgme_channel_info");
         let h2 = if feed { String::new() } else { text(&format!("https://t.me/{u}"))? };
         let src = if feed { &h } else { &h2 };
@@ -176,12 +194,29 @@ pub fn telegram(chan: &str) -> R<Value> {
         }
         let about = between(src, "og:description\" content=\"", "\"").map(plain).unwrap_or_default();
         let subs = if feed {
-            h.split("counter_value\">").skip(1).find(|p| p.split("counter_type\">").nth(1).is_some_and(|t| t.starts_with("subscriber"))).and_then(|p| p.split('<').next()).unwrap_or("").to_string()
+            h.split("counter_value\">")
+                .skip(1)
+                .find(|p| p.split("counter_type\">").nth(1).is_some_and(|t| t.starts_with("subscriber")))
+                .and_then(|p| p.split('<').next())
+                .unwrap_or("")
+                .to_string()
         } else {
-            between(src, "tgme_page_extra\">", "<").unwrap_or("").chars().filter(|c| c.is_ascii_digit() || *c == ' ').collect::<String>().trim().to_string()
+            between(src, "tgme_page_extra\">", "<")
+                .unwrap_or("")
+                .chars()
+                .filter(|c| c.is_ascii_digit() || *c == ' ')
+                .collect::<String>()
+                .trim()
+                .to_string()
         };
-        let post = h.rsplit("tgme_widget_message_wrap").find_map(|p| between(p, "js-message_text\" dir=\"auto\">", "</div>").map(plain)).filter(|s| !s.is_empty()).unwrap_or_default();
-        Ok(json!({"name": u, "title": title, "about": cut(&about, 160), "subs": subs, "post": cut(&post, 200), "avatar": format!("https://t.me/i/userpic/320/{u}.jpg")}))
+        let post = h
+            .rsplit("tgme_widget_message_wrap")
+            .find_map(|p| between(p, "js-message_text\" dir=\"auto\">", "</div>").map(plain))
+            .filter(|s| !s.is_empty())
+            .unwrap_or_default();
+        Ok(
+            json!({"name": u, "title": title, "about": cut(&about, 160), "subs": subs, "post": cut(&post, 200), "avatar": format!("https://t.me/i/userpic/320/{u}.jpg")}),
+        )
     })
 }
 
@@ -195,7 +230,9 @@ pub fn discord(code: &str) -> R<Value> {
             (Some(i), Some(h)) => format!("https://cdn.discordapp.com/icons/{i}/{h}.png?size=128"),
             _ => String::new(),
         };
-        Ok(json!({"code": c, "title": name, "about": cut(g["description"].as_str().unwrap_or(""), 140), "online": d["approximate_presence_count"], "members": d["approximate_member_count"], "avatar": icon}))
+        Ok(
+            json!({"code": c, "title": name, "about": cut(g["description"].as_str().unwrap_or(""), 140), "online": d["approximate_presence_count"], "members": d["approximate_member_count"], "avatar": icon}),
+        )
     })
 }
 
@@ -204,23 +241,34 @@ pub fn steam(user: &str) -> R<Value> {
     cached(&format!("st:{u}"), 600, || {
         let kind = if u.len() == 17 && u.bytes().all(|b| b.is_ascii_digit()) { "profiles" } else { "id" };
         let x = text(&format!("https://steamcommunity.com/{kind}/{u}?xml=1"))?;
-        let tag = |t: &str, s: &str| between(s, &format!("<{t}><![CDATA["), "]]>").or_else(|| between(s, &format!("<{t}>"), "<")).unwrap_or("").to_string();
+        let tag = |t: &str, s: &str| {
+            between(s, &format!("<{t}><![CDATA["), "]]>")
+                .or_else(|| between(s, &format!("<{t}>"), "<"))
+                .unwrap_or("")
+                .to_string()
+        };
         let name = tag("steamID", &x);
         if name.is_empty() {
             return Err(tr!("такого профиля нет", "no such profile").into());
         }
         let games: Vec<Value> = x.split("<mostPlayedGame>").skip(1).take(3).map(|g| json!({"name": tag("gameName", g), "url": tag("gameLink", g).replacen("http://", "https://", 1), "icon": tag("gameLogo", g).replacen("http://", "https://", 1), "hours": tag("hoursOnRecord", g)})).collect();
-        Ok(json!({"user": u, "title": plain(&name), "state": plain(&tag("stateMessage", &x).replace("<br/>", " ")), "avatar": tag("avatarFull", &x).replacen("http://", "https://", 1), "url": format!("https://steamcommunity.com/{kind}/{u}"), "games": games}))
+        Ok(
+            json!({"user": u, "title": plain(&name), "state": plain(&tag("stateMessage", &x).replace("<br/>", " ")), "avatar": tag("avatarFull", &x).replacen("http://", "https://", 1), "url": format!("https://steamcommunity.com/{kind}/{u}"), "games": games}),
+        )
     })
 }
 
-/// Свежие треки рисует открытый сервис: сама last.fm без ключа данные не отдаёт.
+/// an open service draws the latest tracks, last.fm won't give them without a key
 pub fn lastfm(user: &str) -> R<Value> {
     let u = handle(user, "-_")?;
     cached(&format!("fm:{u}"), 600, || {
         let s = text(&format!("{LASTFM}?user={u}&count=1"))?;
         if !s.contains("<svg") || !s.to_lowercase().contains(&format!("- {}</title>", u.to_lowercase())) {
-            return Err(tr!("такого ника на last.fm нет или список закрыт", "no such nick on last.fm, or the list is private").into());
+            return Err(tr!(
+                "такого ника на last.fm нет или список закрыт",
+                "no such nick on last.fm, or the list is private"
+            )
+            .into());
         }
         Ok(json!({"user": u}))
     })
@@ -236,33 +284,79 @@ fn shikimori(u: &str) -> R<Value> {
     };
     let fav = get_json(&format!("{S}/api/users/{id}/favourites")).unwrap_or_default();
     let now = get_json(&format!("{S}/api/users/{id}/anime_rates?limit=12&status=watching")).unwrap_or_default();
-    let fav: Vec<Value> = fav["animes"].as_array().into_iter().flatten().filter_map(|a| one(a, &a["image"].as_str()?.replace("/x64/", "/preview/"))).take(12).collect();
-    let now: Vec<Value> = now.as_array().into_iter().flatten().filter_map(|r| one(&r["anime"], r["anime"]["image"]["preview"].as_str()?)).take(12).collect();
-    let done = p["stats"]["statuses"]["anime"].as_array().into_iter().flatten().find(|s| s["name"] == "completed").map(|s| s["size"].clone()).unwrap_or(json!(0));
-    Ok(json!({"site": "Shikimori", "user": p["nickname"], "url": format!("{S}/{}", p["nickname"].as_str().unwrap_or(u)), "avatar": p["image"]["x160"], "done": done, "fav": fav, "now": now}))
+    let fav: Vec<Value> = fav["animes"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|a| one(a, &a["image"].as_str()?.replace("/x64/", "/preview/")))
+        .take(12)
+        .collect();
+    let now: Vec<Value> = now
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(|r| one(&r["anime"], r["anime"]["image"]["preview"].as_str()?))
+        .take(12)
+        .collect();
+    let done = p["stats"]["statuses"]["anime"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .find(|s| s["name"] == "completed")
+        .map(|s| s["size"].clone())
+        .unwrap_or(json!(0));
+    Ok(
+        json!({"site": "Shikimori", "user": p["nickname"], "url": format!("{S}/{}", p["nickname"].as_str().unwrap_or(u)), "avatar": p["image"]["x160"], "done": done, "fav": fav, "now": now}),
+    )
 }
 
 fn anilist(u: &str) -> R<Value> {
     let list = "nodes{title{romaji english} siteUrl coverImage{large}}";
     let q = format!("query($n:String){{User(name:$n){{name siteUrl avatar{{large}} statistics{{anime{{statuses{{status count}}}}}} favourites{{anime(perPage:12){{{list}}}}}}} MediaListCollection(userName:$n,type:ANIME,status:CURRENT){{lists{{entries{{media{{title{{romaji english}} siteUrl coverImage{{large}}}}}}}}}}}}");
-    let r = agent().post("https://graphql.anilist.co").send_json(json!({"query": q, "variables": {"n": u}})).map_err(|e| match e {
-        ureq::Error::Status(404, _) => tr!("такого профиля нет", "no such profile").to_string(),
-        _ => tr!("anilist не отвечает, попробуй чуть позже", "anilist isn't answering, try a bit later").to_string(),
-    })?;
-    let d: Value = r.into_json().map_err(|_| tr!("сервис ответил чем-то странным", "the service replied with something weird").to_string())?;
+    let r = agent().post("https://graphql.anilist.co").send_json(json!({"query": q, "variables": {"n": u}})).map_err(
+        |e| match e {
+            ureq::Error::Status(404, _) => tr!("такого профиля нет", "no such profile").to_string(),
+            _ => {
+                tr!("anilist не отвечает, попробуй чуть позже", "anilist isn't answering, try a bit later").to_string()
+            }
+        },
+    )?;
+    let d: Value = r
+        .into_json()
+        .map_err(|_| tr!("сервис ответил чем-то странным", "the service replied with something weird").to_string())?;
     let p = &d["data"]["User"];
-    let one = |a: &Value| Some(json!({"label": cut(a["title"]["english"].as_str().or(a["title"]["romaji"].as_str())?, 50), "url": a["coverImage"]["large"].as_str()?, "href": a["siteUrl"]}));
+    let one = |a: &Value| {
+        Some(
+            json!({"label": cut(a["title"]["english"].as_str().or(a["title"]["romaji"].as_str())?, 50), "url": a["coverImage"]["large"].as_str()?, "href": a["siteUrl"]}),
+        )
+    };
     let fav: Vec<Value> = p["favourites"]["anime"]["nodes"].as_array().into_iter().flatten().filter_map(one).collect();
-    let now: Vec<Value> = d["data"]["MediaListCollection"]["lists"].as_array().into_iter().flatten().flat_map(|l| l["entries"].as_array().into_iter().flatten()).filter_map(|e| one(&e["media"])).take(12).collect();
-    let done = p["statistics"]["anime"]["statuses"].as_array().into_iter().flatten().find(|s| s["status"] == "COMPLETED").map(|s| s["count"].clone()).unwrap_or(json!(0));
+    let now: Vec<Value> = d["data"]["MediaListCollection"]["lists"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .flat_map(|l| l["entries"].as_array().into_iter().flatten())
+        .filter_map(|e| one(&e["media"]))
+        .take(12)
+        .collect();
+    let done = p["statistics"]["anime"]["statuses"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .find(|s| s["status"] == "COMPLETED")
+        .map(|s| s["count"].clone())
+        .unwrap_or(json!(0));
     let name = p["name"].as_str().ok_or(tr!("такого профиля нет", "no such profile"))?;
-    Ok(json!({"site": "AniList", "user": name, "url": format!("https://anilist.co/user/{name}"), "avatar": p["avatar"]["large"], "done": done, "fav": fav, "now": now}))
+    Ok(
+        json!({"site": "AniList", "user": name, "url": format!("https://anilist.co/user/{name}"), "avatar": p["avatar"]["large"], "done": done, "fav": fav, "now": now}),
+    )
 }
 
-/// По ссылке ясно, какой это сайт. С голым ником пробуем оба.
+/// a link tells us which site it is. with just a nick we try both
 pub fn anime(q: &str) -> R<Value> {
     let link = q.to_lowercase();
-    let u = handle(q.trim().trim_end_matches('/').trim_end_matches("/list/anime").trim_end_matches("/animelist"), "-_.")?;
+    let u =
+        handle(q.trim().trim_end_matches('/').trim_end_matches("/list/anime").trim_end_matches("/animelist"), "-_.")?;
     cached(&format!("an:{}:{link}", crate::en()), 900, || {
         if link.contains("anilist.co") {
             anilist(&u)
@@ -282,7 +376,7 @@ pub struct Embed {
     pub yt: Option<String>,
 }
 
-/// Приводит ссылку к виду, который сайт пропускает во встройку.
+/// makes the link look the way the site allows in embeds
 pub fn embed(url: &str) -> Option<Embed> {
     let url = url.trim();
     let rest = url.strip_prefix("https://").or_else(|| url.strip_prefix("http://"))?;
@@ -292,36 +386,77 @@ pub fn embed(url: &str) -> Option<Embed> {
     let p = p.split('#').next()?.trim_end_matches('/');
     let seg: Vec<&str> = p.split('/').collect();
     let param = |k: &str| q.split(['&', '#']).find_map(|x| x.strip_prefix(k)?.strip_prefix('='));
-    let safe = |s: &str, n: usize| !s.is_empty() && s.len() <= n && s.chars().all(|c| c.is_ascii_alphanumeric() || "-_".contains(c));
+    let safe = |s: &str, n: usize| {
+        !s.is_empty() && s.len() <= n && s.chars().all(|c| c.is_ascii_alphanumeric() || "-_".contains(c))
+    };
     let mk = |src: String, page: String, service, height| Some(Embed { src, page, service, height, yt: None });
     match host.as_str() {
         "youtube.com" | "youtu.be" | "music.youtube.com" | "youtube-nocookie.com" => {
-            let id = if host == "youtu.be" { seg.first().copied() } else if seg[0] == "watch" { param("v") } else if ["embed", "shorts", "live"].contains(&seg[0]) { seg.get(1).copied() } else { None }?;
+            let id = if host == "youtu.be" {
+                seg.first().copied()
+            } else if seg[0] == "watch" {
+                param("v")
+            } else if ["embed", "shorts", "live"].contains(&seg[0]) {
+                seg.get(1).copied()
+            } else {
+                None
+            }?;
             if id.len() != 11 || !safe(id, 11) {
                 return None;
             }
-            Some(Embed { src: format!("https://www.youtube.com/embed/{id}"), page: format!("https://www.youtube.com/watch?v={id}"), service: "YouTube", height: 200, yt: Some(id.into()) })
+            Some(Embed {
+                src: format!("https://www.youtube.com/embed/{id}"),
+                page: format!("https://www.youtube.com/watch?v={id}"),
+                service: "YouTube",
+                height: 200,
+                yt: Some(id.into()),
+            })
         }
         "open.spotify.com" => {
             let s: Vec<&str> = seg.iter().copied().filter(|s| *s != "embed" && !s.starts_with("intl-")).collect();
             let (kind, id) = (*s.first()?, *s.get(1)?);
-            if !["track", "album", "playlist", "artist", "show", "episode"].contains(&kind) || id.len() != 22 || !safe(id, 22) {
+            if !["track", "album", "playlist", "artist", "show", "episode"].contains(&kind)
+                || id.len() != 22
+                || !safe(id, 22)
+            {
                 return None;
             }
-            mk(format!("https://open.spotify.com/embed/{kind}/{id}"), format!("https://open.spotify.com/{kind}/{id}"), "Spotify", if kind == "track" { 80 } else { 352 })
+            mk(
+                format!("https://open.spotify.com/embed/{kind}/{id}"),
+                format!("https://open.spotify.com/{kind}/{id}"),
+                "Spotify",
+                if kind == "track" { 80 } else { 352 },
+            )
         }
-        "soundcloud.com" if seg.len() >= 2 && seg.len() <= 3 && seg.iter().all(|s| safe(s, 120)) => mk(format!("https://soundcloud.com/{p}"), format!("https://soundcloud.com/{p}"), "SoundCloud", 166),
-        "mixcloud.com" if seg.len() == 2 && seg.iter().all(|s| safe(s, 120)) => mk(format!("https://www.mixcloud.com/{p}/"), format!("https://www.mixcloud.com/{p}/"), "Mixcloud", 120),
+        "soundcloud.com" if seg.len() >= 2 && seg.len() <= 3 && seg.iter().all(|s| safe(s, 120)) => {
+            mk(format!("https://soundcloud.com/{p}"), format!("https://soundcloud.com/{p}"), "SoundCloud", 166)
+        }
+        "mixcloud.com" if seg.len() == 2 && seg.iter().all(|s| safe(s, 120)) => {
+            mk(format!("https://www.mixcloud.com/{p}/"), format!("https://www.mixcloud.com/{p}/"), "Mixcloud", 120)
+        }
         "deezer.com" => {
             let i = seg.iter().position(|s| ["track", "album", "playlist"].contains(s))?;
             let id = seg.get(i + 1)?;
             if !id.bytes().all(|b| b.is_ascii_digit()) || id.is_empty() {
                 return None;
             }
-            mk(format!("https://www.deezer.com/{}/{id}", seg[i]), format!("https://www.deezer.com/{}/{id}", seg[i]), "Deezer", if seg[i] == "track" { 100 } else { 300 })
+            mk(
+                format!("https://www.deezer.com/{}/{id}", seg[i]),
+                format!("https://www.deezer.com/{}/{id}", seg[i]),
+                "Deezer",
+                if seg[i] == "track" { 100 } else { 300 },
+            )
         }
-        "music.apple.com" if seg.len() >= 4 && seg.iter().all(|s| !s.is_empty() && s.chars().all(|c| c.is_alphanumeric() || "-_.%".contains(c))) => {
-            let i = param("i").filter(|i| i.bytes().all(|b| b.is_ascii_digit())).map(|i| format!("?i={i}")).unwrap_or_default();
+        "music.apple.com"
+            if seg.len() >= 4
+                && seg
+                    .iter()
+                    .all(|s| !s.is_empty() && s.chars().all(|c| c.is_alphanumeric() || "-_.%".contains(c))) =>
+        {
+            let i = param("i")
+                .filter(|i| i.bytes().all(|b| b.is_ascii_digit()))
+                .map(|i| format!("?i={i}"))
+                .unwrap_or_default();
             mk(format!("https://music.apple.com/{p}{i}"), format!("https://music.apple.com/{p}{i}"), "Apple Music", 180)
         }
         _ => None,
@@ -329,9 +464,22 @@ pub fn embed(url: &str) -> Option<Embed> {
 }
 
 pub fn music(url: &str) -> R<Value> {
-    let e = embed(url).ok_or(tr!("подойдут ссылки с youtube, spotify, soundcloud, deezer, mixcloud и apple music", "links from youtube, spotify, soundcloud, deezer, mixcloud and apple music work"))?;
+    let e = embed(url).ok_or(tr!(
+        "подойдут ссылки с youtube, spotify, soundcloud, deezer, mixcloud и apple music",
+        "links from youtube, spotify, soundcloud, deezer, mixcloud and apple music work"
+    ))?;
     cached(&format!("mu:{}", e.src), 3600, || {
-        let enc: String = e.page.bytes().map(|b| if b.is_ascii_alphanumeric() || b"-_.".contains(&b) { (b as char).to_string() } else { format!("%{b:02X}") }).collect();
+        let enc: String = e
+            .page
+            .bytes()
+            .map(|b| {
+                if b.is_ascii_alphanumeric() || b"-_.".contains(&b) {
+                    (b as char).to_string()
+                } else {
+                    format!("%{b:02X}")
+                }
+            })
+            .collect();
         let api = match e.service {
             "YouTube" => format!("https://www.youtube.com/oembed?format=json&url={enc}"),
             "Spotify" => format!("https://open.spotify.com/oembed?url={enc}"),
@@ -344,21 +492,27 @@ pub fn music(url: &str) -> R<Value> {
         let full = d["title"].as_str().unwrap_or("").to_string();
         let author = d["author_name"].as_str().unwrap_or("").trim_end_matches(" - Topic").to_string();
         let (title, artist) = match e.service {
-            "YouTube" => match full.split_once(" - ").or_else(|| full.split_once(" — ")).or_else(|| full.split_once(" – ")) {
-                Some((a, t)) => (t.to_string(), a.to_string()),
-                None => (full, author),
-            },
+            "YouTube" => {
+                match full.split_once(" - ").or_else(|| full.split_once(" — ")).or_else(|| full.split_once(" – ")) {
+                    Some((a, t)) => (t.to_string(), a.to_string()),
+                    None => (full, author),
+                }
+            }
             "SoundCloud" => match full.rsplit_once(" by ") {
                 Some((t, a)) => (t.to_string(), a.to_string()),
                 None => (full, author),
             },
             _ => (full, author),
         };
-        // «(Official Video)» и подобное в карточке только мешает.
+        // "(Official Video)" and the like is just clutter on a card
         let mut title = title;
         while let Some(i) = title.find(['(', '[']) {
             let tail = title[i..].to_lowercase();
-            if i > 0 && ["official", "video", "lyric", "audio", "remaster", "клип", "премьера", "hd", "4k"].iter().any(|w| tail.contains(w)) {
+            if i > 0
+                && ["official", "video", "lyric", "audio", "remaster", "клип", "премьера", "hd", "4k"]
+                    .iter()
+                    .any(|w| tail.contains(w))
+            {
                 title.truncate(i);
             } else {
                 break;
@@ -380,22 +534,30 @@ pub const SYSTEM_FONTS: &[(&str, &str)] = &[
     ("Trebuchet MS", "'Trebuchet MS',sans-serif"),
 ];
 
-/// Прямые @font-face вместо @import: импорт сайт молча выбрасывает.
+/// direct @font-face instead of @import, the site silently drops imports
 pub fn font(family: &str) -> R<String> {
     let f = family.trim();
     if f.is_empty() || f.len() > 50 || !f.chars().all(|c| c.is_ascii_alphanumeric() || c == ' ') {
-        return Err(tr!("название шрифта пиши латиницей, как на google fonts", "type the font name the way google fonts spells it").into());
+        return Err(tr!(
+            "название шрифта пиши латиницей, как на google fonts",
+            "type the font name the way google fonts spells it"
+        )
+        .into());
     }
     let v = cached(&format!("ft:{f}"), 86_400, || {
         let q = f.replace(' ', "+");
-        let css = text(&format!("https://fonts.googleapis.com/css2?family={q}:wght@400;700&display=swap")).or_else(|_| text(&format!("https://fonts.googleapis.com/css2?family={q}&display=swap"))).map_err(|_| tf!("шрифта «{f}» нет на google fonts", "google fonts has no \"{f}\""))?;
+        let css = text(&format!("https://fonts.googleapis.com/css2?family={q}:wght@400;700&display=swap"))
+            .or_else(|_| text(&format!("https://fonts.googleapis.com/css2?family={q}&display=swap")))
+            .map_err(|_| tf!("шрифта «{f}» нет на google fonts", "google fonts has no \"{f}\""))?;
         let mut faces: Vec<(String, String, String)> = vec![];
         for part in css.split("/* ").skip(1) {
             let subset = part.split(" */").next().unwrap_or("");
             if subset != "latin" && subset != "cyrillic" {
                 continue;
             }
-            let (Some(src), Some(w)) = (between(part, "url(", ")"), between(part, "font-weight: ", ";")) else { continue };
+            let (Some(src), Some(w)) = (between(part, "url(", ")"), between(part, "font-weight: ", ";")) else {
+                continue;
+            };
             let range = between(part, "unicode-range: ", ";").unwrap_or("U+0-10FFFF").replace(", ", ",");
             match faces.iter_mut().find(|x| x.0 == src) {
                 Some(x) => x.1 = "400 700".into(),
@@ -412,20 +574,48 @@ pub fn font(family: &str) -> R<String> {
     Ok(format!("{}{}", if v["cyr"] == json!(true) { "+" } else { "-" }, v["css"].as_str().unwrap_or("")))
 }
 
-/// Открытая страница профиля на spaceten: для предпросмотра «на себе».
+/// public spaceten profile page, so the preview shows the real you
 pub fn profile(user: &str) -> R<Value> {
     let u = handle(user, "-_.")?;
     let p = get_json(&format!("{SITE}/api/v1/people/{u}"))?;
     let id = p["id"].as_str().unwrap_or("").to_string();
-    let list = |path: String| get_json(&format!("{SITE}/api/v1{path}")).ok().filter(Value::is_array).unwrap_or(json!([]));
+    let list =
+        |path: String| get_json(&format!("{SITE}/api/v1{path}")).ok().filter(Value::is_array).unwrap_or(json!([]));
     let (friends, comments, blogs) = std::thread::scope(|s| {
         let f = s.spawn(|| list(format!("/people/{id}/friends?limit=8")));
         let c = s.spawn(|| list(format!("/people/{id}/comments?limit=5")));
         let b = list(format!("/entries?kind=blog&compact=true&author={id}"));
         (f.join().unwrap_or_default(), c.join().unwrap_or_default(), b)
     });
-    let some = |v: &Value, n: usize, keys: &[&str]| -> Value { v.as_array().into_iter().flatten().take(n).map(|x| keys.iter().map(|k| (k.to_string(), x[*k].clone())).collect::<serde_json::Map<_, _>>()).collect::<Vec<_>>().into() };
-    let pick = ["comment_count", "links", "username", "display_name", "avatar_id", "status", "mood", "intro", "identity_label", "friend_count", "about", "meet", "interests_general", "interests_music", "interests_movies", "interests_television", "interests_books", "interests_heroes"];
+    let some = |v: &Value, n: usize, keys: &[&str]| -> Value {
+        v.as_array()
+            .into_iter()
+            .flatten()
+            .take(n)
+            .map(|x| keys.iter().map(|k| (k.to_string(), x[*k].clone())).collect::<serde_json::Map<_, _>>())
+            .collect::<Vec<_>>()
+            .into()
+    };
+    let pick = [
+        "comment_count",
+        "links",
+        "username",
+        "display_name",
+        "avatar_id",
+        "status",
+        "mood",
+        "intro",
+        "identity_label",
+        "friend_count",
+        "about",
+        "meet",
+        "interests_general",
+        "interests_music",
+        "interests_movies",
+        "interests_television",
+        "interests_books",
+        "interests_heroes",
+    ];
     let mut o = serde_json::Map::new();
     for k in pick {
         o.insert(k.into(), p[k].clone());
@@ -437,7 +627,7 @@ pub fn profile(user: &str) -> R<Value> {
     Ok(Value::Object(o))
 }
 
-/// Стиль чужого профиля: цвета, фон, рамки, шрифт. Тексты, виджеты и баннеры остаются у хозяина.
+/// someone's style: colors, background, borders, font. their texts, widgets and banners stay with them
 pub fn like(user: &str) -> R<Value> {
     let u = handle(user, "-_.")?;
     let p = get_json(&format!("{SITE}/api/v1/people/{u}"))?;
@@ -450,17 +640,31 @@ pub fn like(user: &str) -> R<Value> {
     }
     let mut t = match crate::reverse::read(code, "", "") {
         Some(t) => t,
-        None => crate::collect::look(code).ok_or(tr!("стиль этого профиля не разобрать, слишком хитрый код", "can't make out that profile's style, the code is too tricky"))?,
+        None => crate::collect::look(code).ok_or(tr!(
+            "стиль этого профиля не разобрать, слишком хитрый код",
+            "can't make out that profile's style, the code is too tricky"
+        ))?,
     };
     if let Some(m) = t.as_object_mut() {
-        for k in ["widgets", "stickers", "custom_css", "live_base", "banner_image", "header_image"] {
+        for k in [
+            "widgets",
+            "stickers",
+            "custom_css",
+            "live_base",
+            "banner_image",
+            "header_image",
+            "logo_image",
+            "intro_text",
+            "intro_image",
+        ] {
             m.remove(k);
         }
+        m.retain(|k, _| !k.starts_with("lb_"));
     }
     Ok(t)
 }
 
-/// Строка JavaScript, начиная с кавычки.
+/// a javascript string, starting at the quote
 fn js_string(s: &str) -> Option<String> {
     let mut it = s.chars();
     let q = it.next().filter(|c| "\"'`".contains(*c))?;
@@ -498,7 +702,14 @@ fn pull_site_css() -> Option<Value> {
         let names = between(&js, &format!("@layer {layer} {{\"+"), "+\"}")?;
         let mut o = String::new();
         for n in names.split('+') {
-            let at = [format!("const {n}="), format!(",{n}=")].iter().filter_map(|k| js.match_indices(k.as_str()).map(|(i, _)| i + k.len()).find(|i| js[*i..].starts_with(['"', '\'', '`']))).min();
+            let at = [format!("const {n}="), format!(",{n}=")]
+                .iter()
+                .filter_map(|k| {
+                    js.match_indices(k.as_str())
+                        .map(|(i, _)| i + k.len())
+                        .find(|i| js[*i..].starts_with(['"', '\'', '`']))
+                })
+                .min();
             if let Some(i) = at {
                 o += &js_string(&js[i..])?;
             }
@@ -509,7 +720,7 @@ fn pull_site_css() -> Option<Value> {
     Some(json!({"base": fix(part("spaceten-layout-base")?), "mobile": fix(part("spaceten-responsive")?)}))
 }
 
-/// Стандартные стили профиля: нужны предпросмотру. Последняя удачная копия лежит во временной папке.
+/// the site's own profile styles for the preview. the last good copy sits in the temp folder
 pub fn site_css(which: &str) -> String {
     let file = std::env::temp_dir().join("spaceten-studio-site.json");
     let v = cached("site-css", 43_200, || match pull_site_css() {
@@ -517,19 +728,22 @@ pub fn site_css(which: &str) -> String {
             let _ = std::fs::write(&file, v.to_string());
             Ok(v)
         }
-        None => std::fs::read_to_string(&file).ok().and_then(|s| serde_json::from_str(&s).ok()).ok_or_else(|| tr!("стили сайта не загрузились", "site styles didn't load").to_string()),
+        None => std::fs::read_to_string(&file)
+            .ok()
+            .and_then(|s| serde_json::from_str(&s).ok())
+            .ok_or_else(|| tr!("стили сайта не загрузились", "site styles didn't load").to_string()),
     });
     v.ok().and_then(|v| v[which].as_str().map(String::from)).unwrap_or_default()
 }
 
-/// Отвечает ли соцсеть.
+/// is the site even alive
 pub fn ping() -> R<Value> {
     let t = Instant::now();
     get_json(&format!("{SITE}/api/v1/people?limit=1"))?;
     Ok(json!(t.elapsed().as_millis() as u64))
 }
 
-/// Вышла ли версия новее этой.
+/// is there a version newer than this one
 pub fn update(now: &str) -> R<Value> {
     let v = cached("update", 3600, || get_json(RELEASE))?;
     let num = |s: &str| s.trim_start_matches('v').split('.').map(|x| x.parse().unwrap_or(0)).collect::<Vec<u32>>();
@@ -537,15 +751,32 @@ pub fn update(now: &str) -> R<Value> {
     Ok(if num(tag) > num(now) { json!(tag.trim_start_matches('v')) } else { Value::Null })
 }
 
-/// Файл последней версии для этой системы. Сверяется с отпечатком, который выдал GitHub.
+/// latest file for this system. checked against the hash github gives
 #[cfg(feature = "window")]
 pub fn download() -> R<Vec<u8>> {
     use sha2::Digest;
-    let name = if cfg!(windows) { "spaceten-studio.exe" } else if cfg!(target_os = "macos") { "spaceten-studio-macos" } else { "spaceten-studio-linux" };
+    let name = if cfg!(windows) {
+        "spaceten-studio.exe"
+    } else if cfg!(target_os = "macos") {
+        "spaceten-studio-macos"
+    } else {
+        "spaceten-studio-linux"
+    };
     let v = get_json(RELEASE)?;
-    let a = v["assets"].as_array().into_iter().flatten().find(|a| a["name"] == name).ok_or(tr!("файла для твоей системы в этой версии нет", "this version has no file for your system"))?;
-    let url = a["browser_download_url"].as_str().filter(|u| u.starts_with(FILES)).ok_or(tr!("ссылка на файл какая-то левая, качать не буду", "the file link looks off, not downloading it"))?;
-    let want = a["digest"].as_str().and_then(|d| d.strip_prefix("sha256:")).ok_or(tr!("у файла нет отпечатка, ставить не буду", "the file has no fingerprint, not installing it"))?;
+    let a = v["assets"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .find(|a| a["name"] == name)
+        .ok_or(tr!("файла для твоей системы в этой версии нет", "this version has no file for your system"))?;
+    let url = a["browser_download_url"]
+        .as_str()
+        .filter(|u| u.starts_with(FILES))
+        .ok_or(tr!("ссылка на файл какая-то левая, качать не буду", "the file link looks off, not downloading it"))?;
+    let want = a["digest"]
+        .as_str()
+        .and_then(|d| d.strip_prefix("sha256:"))
+        .ok_or(tr!("у файла нет отпечатка, ставить не буду", "the file has no fingerprint, not installing it"))?;
     let lost = |_| tr!("не докачалось, попробуй ещё раз", "the download broke off, try again").to_string();
     let r = agent().get(url).timeout(Duration::from_secs(600)).call().map_err(|e| lost(e.to_string()))?;
     let mut b = vec![];

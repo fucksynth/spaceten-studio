@@ -1,6 +1,6 @@
-//! Окно программы и заливка темы в профиль.
-//! Сайт открыт во втором окне, вход в нём обычный. Пароль и cookie остаются внутри движка:
-//! запросы делает сама страница сайта, сюда приходит только ответ.
+//! the app window and uploading themes to the profile.
+//! the site is open in a second window with its normal login. password and cookies never leave the engine:
+//! the site's own page makes the requests, we only get the answer.
 
 use crate::{collect, data_dir as dir, reverse, theme};
 use serde_json::{json, Value};
@@ -18,7 +18,11 @@ use wry::{PageLoadEvent, WebContext, WebView, WebViewBuilder};
 type R<T> = Result<T, String>;
 
 use crate::fetch::SITE;
-const FIELDS: [(&str, &str, &str); 3] = [("code", "html_css_code", "html/css code"), ("about", "about", "about me"), ("meet", "meet", "who i'd like to meet")];
+const FIELDS: [(&str, &str, &str); 3] = [
+    ("code", "html_css_code", "html/css code"),
+    ("about", "about", "about me"),
+    ("meet", "meet", "who i'd like to meet"),
+];
 const RQ: &str = r#"const rq=async(u,m="GET",b)=>{const h={};if(m!=="GET")h["X-SpaceTen-Request"]="1";if(b)h["Content-Type"]="application/json";const r=await fetch("/api/v1"+u,{method:m,credentials:"same-origin",cache:"no-store",headers:h,body:b&&JSON.stringify(b)});let d=null;try{d=await r.json()}catch{}return{status:r.status,data:d}};"#;
 
 enum Msg {
@@ -46,14 +50,16 @@ struct Bridge {
     next: AtomicU64,
     shown: AtomicBool,
     busy: Mutex<()>,
-    /// Папка аккаунта, в который сейчас входят впервые.
+    /// folder of the account someone is signing into for the first time
     adding: Mutex<Option<String>>,
 }
 
 static BRIDGE: OnceLock<Bridge> = OnceLock::new();
 
 fn bridge() -> R<&'static Bridge> {
-    BRIDGE.get().ok_or_else(|| tr!("залить можно только из окна программы", "uploading only works from the app window").into())
+    BRIDGE
+        .get()
+        .ok_or_else(|| tr!("залить можно только из окна программы", "uploading only works from the app window").into())
 }
 
 fn tell(m: Msg) {
@@ -62,7 +68,7 @@ fn tell(m: Msg) {
     }
 }
 
-/// Выполнить кусок JavaScript на странице сайта и дождаться ответа.
+/// run a piece of javascript on the site's page and wait for the answer
 fn page(js: &str) -> R<Value> {
     let b = bridge()?;
     for _ in 0..6 {
@@ -74,7 +80,8 @@ fn page(js: &str) -> R<Value> {
         b.wait.lock().unwrap().remove(&id);
         match r {
             Ok(v) if v["err"].is_null() => return Ok(v["ok"].clone()),
-            // окно не открылось или страница сменилась, и ответа уже не будет. Повтор безопасен: запросы одинаковые
+            // the window didn't open or the page changed, so no answer is coming. retrying is safe, the requests are
+            // the same
             Err(mpsc::RecvTimeoutError::Disconnected) => std::thread::sleep(Duration::from_millis(700)),
             _ => break,
         }
@@ -90,19 +97,25 @@ fn request(path: &str, method: &str, body: Option<&Value>) -> R<Value> {
         401 => Err(tr!("тебя разлогинило, зайди ещё раз", "you got logged out, sign in again").into()),
         s => {
             let d = &v["data"]["detail"];
-            let t = d.as_str().map(String::from).or_else(|| d[0]["msg"].as_str().map(String::from)).unwrap_or_else(|| tf!("ошибка {s}", "error {s}"));
+            let t = d
+                .as_str()
+                .map(String::from)
+                .or_else(|| d[0]["msg"].as_str().map(String::from))
+                .unwrap_or_else(|| tf!("ошибка {s}", "error {s}"));
             Err(tf!("сайт ответил: {}", "the site said: {}", t.chars().take(300).collect::<String>()))
         }
     }
 }
 
-/// Кто вошёл. Пока открыта форма входа, сайт не дёргаем.
+/// who's signed in. while the login form is open we leave the site alone
 fn me(force: bool) -> R<Option<Me>> {
     let v = page(&format!("if(!{force}&&location.pathname===\"/login\")return null;return rq(\"/auth/me\")"))?;
     let d = &v["data"];
     let s = |k: &str| d[k].as_str().unwrap_or("").to_string();
     match v["status"].as_u64() {
-        Some(200) if clean(&s("id")) && !s("username").is_empty() => Ok(Some(Me { id: s("id"), nick: s("username"), name: s("display_name"), avatar: s("avatar_id") })),
+        Some(200) if clean(&s("id")) && !s("username").is_empty() => {
+            Ok(Some(Me { id: s("id"), nick: s("username"), name: s("display_name"), avatar: s("avatar_id") }))
+        }
         None | Some(200 | 401) => Ok(None),
         Some(s) => Err(tf!("сайт выдал ошибку {s}", "the site threw error {s}")),
     }
@@ -115,12 +128,13 @@ struct Me {
     avatar: String,
 }
 
-/// Из этого собираются имена файлов и адреса.
+/// file names and addresses are made out of this
 fn clean(s: &str) -> bool {
     !s.is_empty() && s.len() < 64 && s.chars().all(|c| c.is_ascii_alphanumeric() || c == '-')
 }
 
-/// Аккаунты. У каждого своя папка движка, поэтому входы не мешают друг другу. Здесь только ник и номер папки.
+/// accounts. each has its own engine folder so logins don't mess with each other. here it's just the nick and folder
+/// number
 fn accounts() -> Value {
     let mut v = read("accounts.json".into());
     if !v["list"].is_array() {
@@ -142,7 +156,7 @@ fn remember(slot: &str, m: &Me) -> R<()> {
     let mut a = accounts();
     let new = json!({"slot": slot, "id": m.id, "nick": m.nick, "name": m.name, "avatar": m.avatar});
     let list = a["list"].as_array_mut().unwrap();
-    // тот же человек вошёл ещё раз: остаётся свежий вход на прежнем месте списка
+    // same person signed in again: the fresh login takes the old spot in the list
     match list.iter().position(|x| x["slot"] == json!(slot) || x["id"] == json!(m.id)) {
         Some(i) => list[i] = new,
         None => list.push(new),
@@ -155,14 +169,23 @@ fn remember(slot: &str, m: &Me) -> R<()> {
 
 fn people() -> Value {
     let a = accounts();
-    let list: Vec<Value> = a["list"].as_array().into_iter().flatten().map(|x| {
-        let pic = x["avatar"].as_str().filter(|i| clean(i)).map(|i| format!("{SITE}/api/v1/media/{i}")).unwrap_or_default();
-        json!({"slot": x["slot"], "nick": x["nick"], "name": x["name"], "avatar": pic})
-    }).collect();
+    let list: Vec<Value> = a["list"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|x| {
+            let pic = x["avatar"]
+                .as_str()
+                .filter(|i| clean(i))
+                .map(|i| format!("{SITE}/api/v1/media/{i}"))
+                .unwrap_or_default();
+            json!({"slot": x["slot"], "nick": x["nick"], "name": x["name"], "avatar": pic})
+        })
+        .collect();
     json!({"active": active(), "list": list})
 }
 
-/// Стереть папки аккаунтов, которых больше нет в списке. Занятые движком останутся до следующего запуска.
+/// wipe folders of accounts that are gone from the list. if the engine still holds one, it stays till the next start
 fn sweep() {
     let _ = std::fs::remove_dir_all(dir().join("site"));
     let a = accounts();
@@ -182,7 +205,9 @@ fn read(name: String) -> Value {
 }
 
 fn write(name: String, v: &Value) -> R<()> {
-    std::fs::create_dir_all(dir()).and_then(|_| std::fs::write(dir().join(name), v.to_string())).map_err(|e| tf!("не вышло сохранить копию профиля: {e}", "couldn't save a copy of the profile: {e}"))
+    std::fs::create_dir_all(dir())
+        .and_then(|_| std::fs::write(dir().join(name), v.to_string()))
+        .map_err(|e| tf!("не вышло сохранить копию профиля: {e}", "couldn't save a copy of the profile: {e}"))
 }
 
 fn fields(p: &Value) -> Value {
@@ -191,15 +216,26 @@ fn fields(p: &Value) -> Value {
 
 fn current(id: &str) -> R<Value> {
     let p = request(&format!("/people/{id}"), "GET", None)?;
-    // без этих полей нельзя ни сравнить, ни сохранить прежнее
-    if FIELDS.iter().all(|(_, k, _)| p[*k].is_string()) { Ok(fields(&p)) } else { Err(tr!("сайт не отдал твой профиль", "the site didn't give your profile").into()) }
+    // without these fields we can't compare anything or back up the old profile
+    if FIELDS.iter().all(|(_, k, _)| p[*k].is_string()) {
+        Ok(fields(&p))
+    } else {
+        Err(tr!("сайт не отдал твой профиль", "the site didn't give your profile").into())
+    }
 }
 
-/// Что поменяется в профиле. Пустые поля темы не трогают чужой текст, а вместо виджетов, залитых раньше отсюда, возвращается то, что было до них.
+/// what will change on the profile. empty theme fields leave your text alone, and widgets uploaded from here earlier
+/// give way to what was there before them
 fn changes(t: &Value, id: &str, now: &Value) -> R<Value> {
     let b = theme::build(t);
     if let Some(s) = b["stats"].as_array().into_iter().flatten().find(|s| s["len"].as_u64() > s["max"].as_u64()) {
-        return Err(tf!("{}: не влезает, {} из {} знаков", "{}: doesn't fit, {} of {} characters", s["label"].as_str().unwrap_or(""), s["len"], s["max"]));
+        return Err(tf!(
+            "{}: не влезает, {} из {} знаков",
+            "{}: doesn't fit, {} of {} characters",
+            s["label"].as_str().unwrap_or(""),
+            s["len"],
+            s["max"]
+        ));
     }
     let (last, backup) = (read(format!("last-{id}.json")), read(format!("backup-{id}.json")));
     let mut o = serde_json::Map::new();
@@ -217,10 +253,11 @@ fn changes(t: &Value, id: &str, now: &Value) -> R<Value> {
 }
 
 fn patch(id: &str, now: &Value, new: &Value, remember: bool) -> R<()> {
-    // каждое состояние остаётся в папке, а «вернуть» ведёт к тому, что было до этой программы
+    // every state stays in the folder, and "put it back" leads to what was there before this app
     let time = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
     write(format!("history-{id}-{time}.json"), now)?;
-    let ours = read(format!("last-{id}.json"))["html_css_code"].as_str().is_some_and(|l| l == text(&now["html_css_code"]));
+    let ours =
+        read(format!("last-{id}.json"))["html_css_code"].as_str().is_some_and(|l| l == text(&now["html_css_code"]));
     if remember && !ours {
         write(format!("backup-{id}.json"), now)?;
     }
@@ -233,7 +270,7 @@ fn patch(id: &str, now: &Value, new: &Value, remember: bool) -> R<()> {
         for (k, v) in new.as_object().into_iter().flatten() {
             last[k] = if saved[k].is_string() { json!(text(&saved[k])) } else { v.clone() };
         }
-        // тема уже на месте, запись нужна только на будущее
+        // the theme is already up, this record is just for later
         let _ = write(format!("last-{id}.json"), &last);
     }
     Ok(())
@@ -244,7 +281,7 @@ pub fn api(action: &str, body: &str) -> R<Value> {
     let v: Value = serde_json::from_str(body).map_err(|_| tr!("файл темы битый", "the theme is broken"))?;
     match action {
         "accounts" => return Ok(people()),
-        // тема и настройки лежат ещё и в файле: хранилище движка привязано к порту, а он бывает занят
+        // theme and settings also live in a file: the engine's storage is tied to the port, and the port can be taken
         "load" => return Ok(read("state.json".into())),
         "save" => return write("state.json".into(), &v).map(|_| Value::Null),
         "folder" => {
@@ -285,14 +322,18 @@ pub fn api(action: &str, body: &str) -> R<Value> {
                 ("check", ..) => return Ok(json!({"none": true})),
                 ("wait", ..) => return Ok(json!({"closed": true})),
                 _ => {
-                    let s = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0).to_string();
+                    let s = std::time::SystemTime::now()
+                        .duration_since(std::time::UNIX_EPOCH)
+                        .map(|d| d.as_millis())
+                        .unwrap_or(0)
+                        .to_string();
                     *b.adding.lock().unwrap() = Some(s.clone());
                     s
                 }
             };
             tell(Msg::Slot(slot.clone()));
             let new = adding().as_ref() == Some(&slot);
-            // в только что созданной папке входа заведомо нет
+            // a folder we just made can't have a login in it
             if action == "wait" || !new {
                 if let Some(m) = me(action != "wait")? {
                     remember(&slot, &m)?;
@@ -319,11 +360,15 @@ pub fn api(action: &str, body: &str) -> R<Value> {
         }
         "use" | "remove" => {
             let mut a = accounts();
-            let slot = v["slot"].as_str().filter(|s| clean(s) && find(&a, s).is_some()).ok_or(tr!("такого аккаунта в списке нет", "that account isn't on the list"))?.to_string();
+            let slot = v["slot"]
+                .as_str()
+                .filter(|s| clean(s) && find(&a, s).is_some())
+                .ok_or(tr!("такого аккаунта в списке нет", "that account isn't on the list"))?
+                .to_string();
             if action == "use" {
                 a["active"] = json!(slot);
             } else {
-                // выходим и на самом сайте; без связи хотя бы забываем вход здесь
+                // sign out on the site too. if it's offline, at least forget the login here
                 tell(Msg::Slot(slot.clone()));
                 if matches!(me(true), Ok(Some(_))) {
                     let _ = request("/auth/logout", "POST", None);
@@ -351,18 +396,25 @@ pub fn api(action: &str, body: &str) -> R<Value> {
     tell(Msg::Slot(slot));
     let m = me(true)?.ok_or(tr!("тебя разлогинило, зайди ещё раз", "you got logged out, sign in again"))?;
     let (id, nick) = (m.id.clone(), m.nick.clone());
-    // подтверждали один профиль — в другой не пишем
+    // you said yes to one profile, so we don't write to another
     if !matches!(action, "plan" | "current") && v["nick"] != json!(nick) {
-        return Err(tr!("на сайте уже другой аккаунт, начни заново", "the site has another account open, start over").into());
+        return Err(
+            tr!("на сайте уже другой аккаунт, начни заново", "the site has another account open, start over").into()
+        );
     }
     let now = current(&id)?;
     match action {
-        // то, что сейчас стоит в профиле. Залитое отсюда открывается со всеми настройками, чужой код разбирается на поля
+        // what's on the profile right now. stuff uploaded from here opens with all its settings, other code gets
+        // split into fields
         "current" => {
             let (last, saved) = (read(format!("last-{id}.json")), read(format!("theme-{id}.json")));
             let same = FIELDS.iter().all(|(_, k, _)| last[*k].as_str().is_none_or(|l| l == text(&now[*k])));
-            // тема, которую когда-то подняли отсюда же куском кода, настройками ещё не стала
-            let lump = saved["widgets"].as_array().into_iter().flatten().any(|w| w["kind"] == "html" || w["data"]["source"] == json!(format!("{SITE}/profile/{nick}")));
+            // a theme that was once loaded here as a chunk of code hasn't become settings yet
+            let lump = saved["widgets"]
+                .as_array()
+                .into_iter()
+                .flatten()
+                .any(|w| w["kind"] == "html" || w["data"]["source"] == json!(format!("{SITE}/profile/{nick}")));
             let native = saved.is_object() && last["html_css_code"].is_string() && same;
             if native && !lump {
                 return Ok(json!({"theme": saved}));
@@ -385,7 +437,11 @@ pub fn api(action: &str, body: &str) -> R<Value> {
         }
         "plan" => {
             let c = changes(&v["theme"], &id, &now)?;
-            let list: Vec<Value> = FIELDS.iter().filter(|f| c.get(f.1).is_some()).map(|f| json!({"label": f.2, "old": !text(&now[f.1]).is_empty(), "clear": c[f.1] == json!("")})).collect();
+            let list: Vec<Value> = FIELDS
+                .iter()
+                .filter(|f| c.get(f.1).is_some())
+                .map(|f| json!({"label": f.2, "old": !text(&now[f.1]).is_empty(), "clear": c[f.1] == json!("")}))
+                .collect();
             Ok(json!({"fields": list}))
         }
         "upload" => {
@@ -408,7 +464,7 @@ pub fn api(action: &str, body: &str) -> R<Value> {
     }
 }
 
-/// Движок Edge. Обычно он есть в системе; если нет, подойдёт тот, что лежит рядом с браузером.
+/// the edge engine. the system usually has it, if not, the one next to the browser will do
 #[cfg(windows)]
 fn engine() -> bool {
     if wry::webview_version().is_ok() {
@@ -447,9 +503,11 @@ fn attach(b: WebViewBuilder, w: &Window) -> wry::Result<WebView> {
     b.build(w)
 }
 
-/// Переходы в самом окне. На маке и линуксе сюда попадают и вложенные плееры, поэтому там проверка мягче.
+/// navigation in the main window. on mac and linux embedded players land here too, so the check is softer there
 fn inside(url: &str, home: &str) -> bool {
-    url == "about:blank" || url.strip_prefix(home).is_some_and(|r| r.is_empty() || r.starts_with(['/', '?', '#'])) || (!cfg!(windows) && url.starts_with("https://"))
+    url == "about:blank"
+        || url.strip_prefix(home).is_some_and(|r| r.is_empty() || r.starts_with(['/', '?', '#']))
+        || (!cfg!(windows) && url.starts_with("https://"))
 }
 
 fn outside(url: String) -> bool {
@@ -457,9 +515,21 @@ fn outside(url: String) -> bool {
     false
 }
 
-fn site_window(target: &tao::event_loop::EventLoopWindowTarget<Msg>, icon: Option<Icon>, slot: &str, theme: Option<Theme>) -> R<(Window, WebView)> {
-    let w = WindowBuilder::new().with_title("spaceten").with_window_icon(icon).with_theme(theme).with_visible(false).with_inner_size(LogicalSize::new(900, 720)).build(target).map_err(|e| e.to_string())?;
-    // данные сайта не смешиваются ни с редактором, ни с другими аккаунтами
+fn site_window(
+    target: &tao::event_loop::EventLoopWindowTarget<Msg>,
+    icon: Option<Icon>,
+    slot: &str,
+    theme: Option<Theme>,
+) -> R<(Window, WebView)> {
+    let w = WindowBuilder::new()
+        .with_title("spaceten")
+        .with_window_icon(icon)
+        .with_theme(theme)
+        .with_visible(false)
+        .with_inner_size(LogicalSize::new(900, 720))
+        .build(target)
+        .map_err(|e| e.to_string())?;
+    // the site's data doesn't mix with the editor or with other accounts
     let ctx = Box::leak(Box::new(WebContext::new(Some(dir().join("accounts").join(slot)))));
     let name = slot.to_string();
     let b = WebViewBuilder::with_web_context(ctx)
@@ -487,12 +557,18 @@ fn site_window(target: &tao::event_loop::EventLoopWindowTarget<Msg>, icon: Optio
     Ok((w, v))
 }
 
-/// Новый файл встаёт на место старого и запускается. Старый переименован: запущенный файл windows удалить не даёт.
+/// the new file takes the old one's place and starts. the old one gets renamed, windows won't delete a running file
 fn upgrade() -> R<()> {
     let body = crate::fetch::download()?;
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
     let (new, old) = (exe.with_extension("new"), exe.with_extension("old"));
-    let deny = |_| tr!("в эту папку не записать. перенеси программу в другую, например в загрузки", "can't write to this folder. move the app somewhere else, like downloads").to_string();
+    let deny = |_| {
+        tr!(
+            "в эту папку не записать. перенеси программу в другую, например в загрузки",
+            "can't write to this folder. move the app somewhere else, like downloads"
+        )
+        .to_string()
+    };
     std::fs::write(&new, body).map_err(deny)?;
     #[cfg(unix)]
     {
@@ -502,16 +578,21 @@ fn upgrade() -> R<()> {
     let _ = std::fs::remove_file(&old);
     std::fs::rename(&exe, &old).map_err(deny)?;
     let args = std::env::args_os().skip(1).filter(|a| a != "--updated");
-    let run = std::fs::rename(&new, &exe).and_then(|_| std::process::Command::new(&exe).args(args).arg("--updated").spawn());
+    let run =
+        std::fs::rename(&new, &exe).and_then(|_| std::process::Command::new(&exe).args(args).arg("--updated").spawn());
     if run.is_err() {
         let _ = std::fs::remove_file(&exe);
         let _ = std::fs::rename(&old, &exe);
-        return Err(tr!("новая версия не запустилась, оставил старую", "the new version didn't start, kept the old one").into());
+        return Err(tr!(
+            "новая версия не запустилась, оставил старую",
+            "the new version didn't start, kept the old one"
+        )
+        .into());
     }
     Ok(())
 }
 
-/// Ждёт, пока закроется прошлая версия, и убирает её файл.
+/// waits for the previous version to close and removes its file
 pub fn after_update(wait: bool) {
     let Ok(old) = std::env::current_exe().map(|e| e.with_extension("old")) else { return };
     for _ in 0..if wait { 60 } else { 1 } {
@@ -525,7 +606,7 @@ pub fn after_update(wait: bool) {
     }
 }
 
-/// Возвращается, только если окно открыть не удалось.
+/// only returns if the window didn't open
 pub fn run(url: &str) -> String {
     if !engine() {
         return tr!("на компе нет webview2", "webview2 isn't installed").into();
@@ -533,20 +614,37 @@ pub fn run(url: &str) -> String {
     sweep();
     let events = EventLoopBuilder::<Msg>::with_user_event().build();
     let icon = Icon::from_rgba(crate::icon::rgba(4), 64, 64).ok();
-    let window = match WindowBuilder::new().with_title("spaceten studio").with_window_icon(icon.clone()).with_inner_size(LogicalSize::new(1320, 820)).with_min_inner_size(LogicalSize::new(720, 480)).build(&events) {
+    let window = match WindowBuilder::new()
+        .with_title("spaceten studio")
+        .with_window_icon(icon.clone())
+        .with_inner_size(LogicalSize::new(1320, 820))
+        .with_min_inner_size(LogicalSize::new(720, 480))
+        .build(&events)
+    {
         Ok(w) => w,
         Err(e) => return e.to_string(),
     };
-    let _ = BRIDGE.set(Bridge { proxy: Mutex::new(events.create_proxy()), wait: Mutex::default(), next: AtomicU64::new(1), shown: AtomicBool::new(false), busy: Mutex::new(()), adding: Mutex::default() });
+    let _ = BRIDGE.set(Bridge {
+        proxy: Mutex::new(events.create_proxy()),
+        wait: Mutex::default(),
+        next: AtomicU64::new(1),
+        shown: AtomicBool::new(false),
+        busy: Mutex::new(()),
+        adding: Mutex::default(),
+    });
     let home = url.trim_end_matches('/').to_string();
     let ctx = Box::leak(Box::new(WebContext::new(Some(dir().join("editor")))));
-    let b = WebViewBuilder::with_web_context(ctx).with_url(url).with_clipboard(true).with_navigation_handler(move |u| inside(&u, &home)).with_new_window_req_handler(outside);
+    let b = WebViewBuilder::with_web_context(ctx)
+        .with_url(url)
+        .with_clipboard(true)
+        .with_navigation_handler(move |u| inside(&u, &home))
+        .with_new_window_req_handler(outside);
     let view = match attach(b, &window) {
         Ok(v) => v,
         Err(e) => return e.to_string(),
     };
 
-    // окна аккаунтов живут до выхода: открыть ту же папку сразу после закрытия движок не даёт
+    // account windows live until you quit: the engine won't open the same folder right after closing it
     let mut sites: HashMap<String, Site> = HashMap::new();
     let (mut slot, mut theme) = (String::new(), None);
     events.run(move |event, target, flow| {
@@ -595,10 +693,12 @@ pub fn run(url: &str) -> String {
                 let fresh = !sites.contains_key(at);
                 if matches!(m, Msg::Run(_) | Msg::Login(_)) && !at.is_empty() && fresh {
                     match site_window(target, icon.clone(), at, theme) {
-                        Ok((window, view)) => drop(sites.insert(at.clone(), Site { window, view, loaded: false, queue: vec![] })),
+                        Ok((window, view)) => {
+                            drop(sites.insert(at.clone(), Site { window, view, loaded: false, queue: vec![] }))
+                        }
                         Err(e) => {
                             eprintln!("the site window didn't open: {e}");
-                            // ждать нечего: тот, кто спрашивал, сразу узнает и попробует снова
+                            // nothing to wait for: whoever asked finds out right away and tries again
                             BRIDGE.get().unwrap().wait.lock().unwrap().clear();
                             return;
                         }
@@ -613,13 +713,13 @@ pub fn run(url: &str) -> String {
                         if on {
                             x.queue.drain(..).for_each(|js| drop(x.view.evaluate_script(&js)));
                         } else if *at == slot && x.queue.is_empty() {
-                            // вместе со старой страницей пропал и вопрос, заданный ей
+                            // the question we asked the old page died with it
                             BRIDGE.get().unwrap().wait.lock().unwrap().clear();
                         }
                     }
                     Msg::Login(title) => {
                         x.window.set_title(&title);
-                        // новое окно уже открывает эту страницу само
+                        // a new window already opens this page itself
                         if !fresh {
                             let _ = x.view.load_url(&format!("{SITE}/login"));
                         }

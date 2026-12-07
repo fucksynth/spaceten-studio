@@ -1,16 +1,20 @@
-//! Spaceten Studio: редактор тем для профиля.
-//! Запуск без параметров открывает окно редактора, `--browser` — редактор в браузере.
-//! `--host 0.0.0.0 --port 8080 --no-open` — режим сервера (живые карточки и редактор для всех).
+//! spaceten studio, a theme editor for your profile.
+//! run it plain and you get the editor window, `--browser` opens it in the browser instead.
+//! `--host 0.0.0.0 --port 8080 --no-open` is server mode (live cards and the editor for everyone).
 
 #![cfg_attr(windows, windows_subsystem = "windows")]
 
-/// Строка на языке интерфейса.
+/// a string in the interface language
 macro_rules! tr {
     ($ru:literal, $en:literal) => {
-        if crate::en() { $en } else { $ru }
+        if crate::en() {
+            $en
+        } else {
+            $ru
+        }
     };
 }
-/// То же для format!.
+/// same but for format!
 macro_rules! tf {
     ($ru:literal, $en:literal $(, $($a:tt)*)?) => {
         if crate::en() { format!($en $(, $($a)*)?) } else { format!($ru $(, $($a)*)?) }
@@ -19,6 +23,7 @@ macro_rules! tf {
 
 mod art;
 mod collect;
+mod decor;
 mod fetch;
 mod icon;
 mod reverse;
@@ -39,7 +44,7 @@ const LANG: &str = include_str!("../web/lang.js");
 const STYLE: &str = include_str!("../web/app.css");
 const PREVIEW: &str = include_str!("../web/preview.html");
 const PREVIEW_JS: &str = include_str!("../web/preview.js");
-/// Каталог обновляется на GitHub раз в неделю. Второй адрес — зеркало, если первый не открывается.
+/// the catalog updates on github once a week. the second address is a mirror in case the first one won't open
 const CATALOG: &str = "https://raw.githubusercontent.com/fucksynth/spaceten-studio/main/catalog|https://cdn.jsdelivr.net/gh/fucksynth/spaceten-studio@main/catalog";
 const PRESETS: &str = include_str!("../web/presets.json");
 
@@ -47,7 +52,7 @@ thread_local! {
     static EN: std::cell::Cell<bool> = std::cell::Cell::new(system_en());
 }
 
-/// Английский ли интерфейс. Язык приходит с каждым запросом редактора.
+/// is the interface in english. the editor sends the language with every request
 pub fn en() -> bool {
     EN.get()
 }
@@ -59,7 +64,11 @@ fn system_en() -> bool {
 
 #[cfg(not(windows))]
 fn system_en() -> bool {
-    !["LC_ALL", "LC_MESSAGES", "LANG"].iter().filter_map(|k| std::env::var(k).ok()).find(|v| !v.is_empty()).is_some_and(|v| v.starts_with("ru"))
+    !["LC_ALL", "LC_MESSAGES", "LANG"]
+        .iter()
+        .filter_map(|k| std::env::var(k).ok())
+        .find(|v| !v.is_empty())
+        .is_some_and(|v| v.starts_with("ru"))
 }
 
 fn decode(s: &str) -> String {
@@ -84,8 +93,8 @@ fn decode(s: &str) -> String {
     String::from_utf8_lossy(&o).into_owned()
 }
 
-/// Соединение закрывается после каждого ответа. Если держать его открытым, tiny_http иногда ставит новый
-/// запрос в очередь за старым соединением, и тот висит, пока соединение не закроют.
+/// we close the connection after every answer. keep it open and tiny_http sometimes queues a new request
+/// behind the old connection, and it just hangs there until that one closes
 fn send(rq: Request, code: u16, ct: &str, cache: &str, body: Vec<u8>) {
     let word = if code == 200 { "OK" } else { "Not Found" };
     let head = format!("HTTP/1.1 {code} {word}
@@ -109,7 +118,7 @@ fn reply(rq: Request, r: Result<Value, String>) {
     send(rq, 200, "application/json; charset=utf-8", "no-store", v.to_string().into_bytes());
 }
 
-/// Папка программы: аккаунты, копии профилей, скачанный каталог.
+/// the app's folder: accounts, profile backups, the downloaded catalog
 pub fn data_dir() -> PathBuf {
     let var = |k: &str| std::env::var_os(k).map(PathBuf::from);
     let home = || var("HOME").unwrap_or_default();
@@ -123,7 +132,7 @@ pub fn data_dir() -> PathBuf {
     base.join("spaceten-studio")
 }
 
-/// Каталог лежит на диске и качается заново, только когда изменился. Без сети работает последняя копия.
+/// the catalog sits on disk and only downloads again when it changed. no internet? the last copy works
 fn catalog(file: &str) -> Result<Value, String> {
     let src = catalog_src();
     if !src.starts_with("https://") {
@@ -153,7 +162,13 @@ fn catalog(file: &str) -> Result<Value, String> {
 
 #[cfg(feature = "window")]
 pub fn open_dir(p: &std::path::Path) {
-    let app = if cfg!(windows) { "explorer" } else if cfg!(target_os = "macos") { "open" } else { "xdg-open" };
+    let app = if cfg!(windows) {
+        "explorer"
+    } else if cfg!(target_os = "macos") {
+        "open"
+    } else {
+        "xdg-open"
+    };
     let _ = std::process::Command::new(app).arg(p).spawn();
 }
 
@@ -181,7 +196,7 @@ mod win {
         fn MessageBoxW(w: *const u8, text: *const u16, title: *const u16, kind: u32) -> i32;
     }
 
-    /// Своей консоли у программы нет. Если её запустили из терминала, пишем туда.
+    /// the app has no console of its own. if you started it from a terminal, we write there
     pub fn console() {
         unsafe { AttachConsole(u32::MAX) };
     }
@@ -196,17 +211,26 @@ mod win {
     }
 }
 
-/// Заливка в профиль. Принимаем только от самого редактора: чужая страница в браузере не подставит
-/// ни свой заголовок, ни наш Origin.
+/// uploading to the profile. only the editor itself can ask for it: a random page in the browser
+/// can't fake our header or our origin
 fn site(rq: &mut Request, action: &str) -> Result<Value, String> {
-    let head = |k: &str| rq.headers().iter().find(|h| h.field.as_str().as_str().eq_ignore_ascii_case(k)).map(|h| h.value.as_str().to_string()).unwrap_or_default();
+    let head = |k: &str| {
+        rq.headers()
+            .iter()
+            .find(|h| h.field.as_str().as_str().eq_ignore_ascii_case(k))
+            .map(|h| h.value.as_str().to_string())
+            .unwrap_or_default()
+    };
     let host = head("Host");
     let local = host.strip_prefix("127.0.0.1:").is_some_and(|p| p.parse::<u16>().is_ok());
     if !local || head("Origin") != format!("http://{host}") || head("X-Studio") != "1" {
         return Err(tr!("запрос пришёл не из редактора", "that request didn't come from the editor").into());
     }
     let mut s = String::new();
-    rq.as_reader().take(600_000).read_to_string(&mut s).map_err(|_| tr!("тема слишком жирная", "the theme is way too big"))?;
+    rq.as_reader()
+        .take(600_000)
+        .read_to_string(&mut s)
+        .map_err(|_| tr!("тема слишком жирная", "the theme is way too big"))?;
     #[cfg(feature = "window")]
     return window::api(action, &s);
     #[cfg(not(feature = "window"))]
@@ -220,21 +244,30 @@ fn catalog_src() -> String {
         if let Some(v) = args.iter().position(|a| a == "--catalog").and_then(|i| args.get(i + 1)) {
             return v.clone();
         }
-        // без сети выручит папка catalog рядом с программой
-        let near = std::env::current_exe().ok().and_then(|p| p.parent().map(|d| d.join("catalog"))).map(|p| p.to_string_lossy().into_owned()).unwrap_or_default();
+        // no internet? the catalog folder next to the app saves the day
+        let near = std::env::current_exe()
+            .ok()
+            .and_then(|p| p.parent().map(|d| d.join("catalog")))
+            .map(|p| p.to_string_lossy().into_owned())
+            .unwrap_or_default();
         format!("{CATALOG}|{near}")
     })
     .clone()
 }
 
 fn live(path: &str, arg: &dyn Fn(&str) -> String) -> Result<Value, String> {
-    let (kind, id) = path.strip_suffix(".svg").and_then(|p| p.split_once('/')).ok_or(tr!("нет такой карточки", "no such card"))?;
+    let (kind, id) =
+        path.strip_suffix(".svg").and_then(|p| p.split_once('/')).ok_or(tr!("нет такой карточки", "no such card"))?;
     let col = |k: &str, d: &str| {
         let v = format!("#{}", arg(k));
-        if art::rgb(&v).is_some() { v } else { d.to_string() }
+        if art::rgb(&v).is_some() {
+            v
+        } else {
+            d.to_string()
+        }
     };
     let (bg, fg, ac) = (col("bg", "#14141f"), col("fg", "#ffffff"), col("ac", "#7aa2ff"));
-    // Картинка собирается заново не чаще раза в 10 минут.
+    // redraw the picture once in 10 minutes at most
     fetch::cached(&format!("live:{}:{kind}:{id}:{bg}{fg}{ac}", en()), 600, || {
         let c = widgets::live_card(kind, id)?;
         Ok(json!(art::card(&c, &bg, &fg, &ac)))
@@ -244,9 +277,16 @@ fn live(path: &str, arg: &dyn Fn(&str) -> String) -> Result<Value, String> {
 fn handle(mut rq: Request) {
     let url = rq.url().to_string();
     let (path, query) = url.split_once('?').unwrap_or((&url, ""));
-    let arg = |k: &str| -> String { query.split('&').find_map(|p| p.strip_prefix(k)?.strip_prefix('=')).map(decode).unwrap_or_default() };
-    // живые карточки просят язык в ссылке, редактор — заголовком
-    let lang = rq.headers().iter().find(|h| h.field.equiv("X-Lang")).map(|h| h.value.as_str().to_string()).unwrap_or_else(|| arg("l"));
+    let arg = |k: &str| -> String {
+        query.split('&').find_map(|p| p.strip_prefix(k)?.strip_prefix('=')).map(decode).unwrap_or_default()
+    };
+    // live cards ask for a language in the link, the editor does it with a header
+    let lang = rq
+        .headers()
+        .iter()
+        .find(|h| h.field.equiv("X-Lang"))
+        .map(|h| h.value.as_str().to_string())
+        .unwrap_or_else(|| arg("l"));
     EN.set(lang == "en");
     let get = *rq.method() == Method::Get;
     let html = "text/html; charset=utf-8";
@@ -260,7 +300,14 @@ fn handle(mut rq: Request) {
         "/api/catalog/item" if get => {
             let id = arg("id");
             let ok = id.len() == 36 && id.chars().all(|c| c.is_ascii_hexdigit() || c == '-');
-            reply(rq, if ok { catalog(&format!("items/{id}.json")) } else { Err(tr!("нет такого шаблона", "no such template").into()) })
+            reply(
+                rq,
+                if ok {
+                    catalog(&format!("items/{id}.json"))
+                } else {
+                    Err(tr!("нет такого шаблона", "no such template").into())
+                },
+            )
         }
         "/app.js" if get => send(rq, 200, "text/javascript; charset=utf-8", "no-store", APP.into()),
         "/lang.js" if get => send(rq, 200, "text/javascript; charset=utf-8", "no-store", LANG.into()),
@@ -288,11 +335,17 @@ fn handle(mut rq: Request) {
         "/api/build" if !get => {
             let mut s = String::new();
             let ok = rq.as_reader().take(600_000).read_to_string(&mut s).is_ok();
-            let t = if ok { serde_json::from_str::<Value>(&s).map_err(|_| tr!("файл темы битый", "the theme is broken").to_string()) } else { Err(tr!("тема слишком жирная", "the theme is way too big").into()) };
+            let t = if ok {
+                serde_json::from_str::<Value>(&s).map_err(|_| tr!("файл темы битый", "the theme is broken").to_string())
+            } else {
+                Err(tr!("тема слишком жирная", "the theme is way too big").into())
+            };
             reply(rq, t.map(|t| theme::build(&t)));
         }
         p if get && p.starts_with("/live/") => match live(&decode(&p[6..]), &arg) {
-            Ok(v) => send(rq, 200, "image/svg+xml; charset=utf-8", "public, max-age=600", v.as_str().unwrap_or("").into()),
+            Ok(v) => {
+                send(rq, 200, "image/svg+xml; charset=utf-8", "public, max-age=600", v.as_str().unwrap_or("").into())
+            }
             Err(e) => send(rq, 404, "text/plain; charset=utf-8", "no-store", e.into_bytes()),
         },
         _ => send(rq, 404, "text/plain; charset=utf-8", "no-store", tr!("нет такой страницы", "no such page").into()),
@@ -317,7 +370,9 @@ fn main() {
     window::after_update(args.iter().any(|a| a == "--updated"));
     let host = opt("--host").unwrap_or_else(|| "127.0.0.1".into());
     let want: u16 = opt("--port").and_then(|p| p.parse().ok()).unwrap_or(4510);
-    let Some((server, port)) = (want..want.saturating_add(10)).find_map(|p| Server::http((host.as_str(), p)).ok().map(|s| (Arc::new(s), p))) else {
+    let Some((server, port)) =
+        (want..want.saturating_add(10)).find_map(|p| Server::http((host.as_str(), p)).ok().map(|s| (Arc::new(s), p)))
+    else {
         eprintln!("port {want} is taken");
         std::process::exit(1);
     };
@@ -328,7 +383,7 @@ fn main() {
             let s = server.clone();
             std::thread::spawn(move || {
                 while let Ok(rq) = s.recv() {
-                    // сбой на одном запросе не должен ронять программу
+                    // one broken request shouldn't take down the whole app
                     let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| handle(rq)));
                 }
             })
@@ -344,11 +399,18 @@ fn main() {
             eprintln!("the window didn't open: {why}");
         }
         open_url(&url);
-        // окна нет, поэтому закрыть программу можно только отсюда
+        // there's no window, so this is the only place to quit from
         #[cfg(windows)]
         {
-            let why = if why.is_empty() { why } else { tf!("своё окно не открылось: {why}\n\n", "the app window didn't open: {why}\n\n") };
-            win::message(&tf!("{why}редактор открыт в браузере: {url}\n\nкак закончишь, жми ок, и программа закроется", "{why}the editor is open in your browser: {url}\n\nhit ok when you're done and the app will close"));
+            let why = if why.is_empty() {
+                why
+            } else {
+                tf!("своё окно не открылось: {why}\n\n", "the app window didn't open: {why}\n\n")
+            };
+            win::message(&tf!(
+                "{why}редактор открыт в браузере: {url}\n\nкак закончишь, жми ок, и программа закроется",
+                "{why}the editor is open in your browser: {url}\n\nhit ok when you're done and the app will close"
+            ));
             return;
         }
     }
