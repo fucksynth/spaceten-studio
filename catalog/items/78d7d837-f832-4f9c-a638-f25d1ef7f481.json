@@ -1,0 +1,198 @@
+{
+  "author": "user_7e19e8c12e796db9",
+  "css": "@keyframes fall-down{0%{transform:translateY(-110vh) rotate(0deg);}\n100%{transform:translateY(110vh) rotate(360deg);}\n}\n@keyframes fly-from-left{0%{transform:translateX(-110vw) translateY(-10vh) rotate(-15deg);}\n100%{transform:translateX(110vw) translateY(25vh) rotate(25deg);}\n}\n@keyframes fly-from-right{0%{transform:translateX(110vw) translateY(15vh) rotate(15deg);}\n100%{transform:translateX(-110vw) translateY(-20vh) rotate(-30deg);}\n}\n.chaos-rain-box{position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none !important;z-index:999999 !important;overflow:hidden !important;}\n.chaos-rain-box div{position:fixed;font-family:'Comic Sans MS', 'Impact', cursive !important;font-weight:900 !important;white-space:nowrap !important;text-shadow:3px 3px 0 ⟦c1:100⟧, -2px -2px 0 ⟦c2:100⟧ !important;user-select:none !important;}\n.r-top{writing-mode:vertical-rl;text-orientation:upright;top:0;animation:fall-down linear infinite !important;}\n.r1{left:4%;font-size:26px;color:⟦c3:100⟧;animation-duration:2.8s !important;animation-delay:-0.5s !important;}\n.r2{left:17%;font-size:34px;color:⟦c2:100⟧;animation-duration:3.9s !important;animation-delay:-1.8s !important;}\n.r3{left:31%;font-size:22px;color:⟦c4:100⟧;animation-duration:2.3s !important;animation-delay:-0.9s !important;}\n.r4{left:45%;font-size:38px;color:⟦c5:100⟧;animation-duration:4.4s !important;animation-delay:-2.4s !important;}\n.r5{left:58%;font-size:28px;color:⟦c6:100⟧;animation-duration:3.1s !important;animation-delay:-1.1s !important;}\n.r6{left:72%;font-size:32px;color:⟦c3:100⟧;animation-duration:2.6s !important;animation-delay:-3.0s !important;}\n.r7{left:84%;font-size:24px;color:⟦c4:100⟧;animation-duration:3.7s !important;animation-delay:-0.3s !important;}\n.r8{left:94%;font-size:36px;color:⟦c2:100⟧;animation-duration:2.9s !important;animation-delay:-2.1s !important;}\n.r-left{left:0;animation:fly-from-left linear infinite !important;}\n.l1{top:10%;font-size:30px;color:⟦c5:100⟧;animation-duration:3.2s !important;animation-delay:-0.7s !important;}\n.l2{top:29%;font-size:24px;color:⟦c4:100⟧;animation-duration:2.4s !important;animation-delay:-1.9s !important;}\n.l3{top:48%;font-size:36px;color:⟦c6:100⟧;animation-duration:4.1s !important;animation-delay:-0.2s !important;}\n.l4{top:68%;font-size:26px;color:⟦c3:100⟧;animation-duration:2.7s !important;animation-delay:-2.5s !important;}\n.l5{top:86%;font-size:34px;color:⟦c2:100⟧;animation-duration:3.5s !important;animation-delay:-1.3s !important;}\n.r-right{left:0;animation:fly-from-right linear infinite !important;}\n.p1{top:18%;font-size:32px;color:⟦c4:100⟧;animation-duration:2.9s !important;animation-delay:-1.4s !important;}\n.p2{top:38%;font-size:28px;color:⟦c3:100⟧;animation-duration:3.8s !important;animation-delay:-0.4s !important;}\n.p3{top:57%;font-size:38px;color:⟦c5:100⟧;animation-duration:2.5s !important;animation-delay:-2.2s !important;}\n.p4{top:76%;font-size:24px;color:⟦c2:100⟧;animation-duration:3.3s !important;animation-delay:-0.8s !important;}\n.p5{top:92%;font-size:30px;color:⟦c6:100⟧;animation-duration:2.6s !important;animation-delay:-1.7s !important;}\n@keyframes fly-off-screen{0%{transform:translateX(-110%) rotate(-8deg) scale(1.3);}\n50%{transform:translateX(110%) rotate(8deg) scale(0.7);}\n100%{transform:translateX(-110%) rotate(-8deg) scale(1.3);}\n}\n@keyframes words-chaotic-launch{0%{transform:translate(-80px, -15px) rotate(-12deg);letter-spacing:-3px;}\n50%{transform:translate(120px, 20px) rotate(14deg);letter-spacing:12px;}\n100%{transform:translate(-80px, -15px) rotate(-12deg);letter-spacing:-3px;}\n}\n@keyframes upside-down-shake{0%{transform:rotate(180deg) translate(0, 0) skewX(8deg);}\n33%{transform:rotate(174deg) translate(25px, -15px) skewY(-6deg);}\n66%{transform:rotate(186deg) translate(-25px, 15px) skewX(-10deg);}\n100%{transform:rotate(180deg) translate(0, 0) skewX(8deg);}\n}\n@keyframes left-eye-gone{0%{transform:rotate(-11deg) skewX(14deg) translate(-35px, 20px) scale(0.85, 1.15);}\n50%{transform:rotate(9deg) skewY(-12deg) translate(40px, -25px) scale(1.15, 0.8);}\n100%{transform:rotate(-11deg) skewX(14deg) translate(-35px, 20px) scale(0.85, 1.15);}\n}\n@keyframes right-eye-gone{0%{transform:rotate(12deg) skewX(-15deg) translate(45px, -20px) scale(1.1, 0.85);}\n50%{transform:rotate(-10deg) skewY(11deg) translate(-40px, 30px) scale(0.85, 1.2);}\n100%{transform:rotate(12deg) skewX(-15deg) translate(45px, -20px) scale(1.1, 0.85);}\n}\n@keyframes epileptic-flash{0%{background-position:0 0;filter:hue-rotate(0deg) contrast(2);}\n50%{background-position:300px -200px;filter:hue-rotate(180deg) invert(1);}\n100%{background-position:0 0;filter:hue-rotate(360deg) contrast(2);}\n}\n@keyframes blender-img{0%{transform:rotate(0deg) scale(1.5, 0.5) skew(25deg);}\n50%{transform:rotate(180deg) scale(0.5, 1.6) skew(-25deg);}\n100%{transform:rotate(360deg) scale(1.5, 0.5) skew(25deg);}\n}\nhtml, body{background-color:⟦c7:100⟧ !important;background-image:repeating-linear-gradient(19deg, ⟦c8:100⟧ 0px, ⟦c8:100⟧ 10px, ⟦c2:100⟧ 10px, ⟦c2:100⟧ 20px, ⟦c4:100⟧ 20px, ⟦c4:100⟧ 30px), repeating-radial-gradient(circle, ⟦c9:100⟧ 0, ⟦c9:100⟧ 15px, ⟦c7:100⟧ 15px, ⟦c7:100⟧ 30px) !important;background-size:80px 80px, 50px 50px !important;animation:epileptic-flash 1.4s linear infinite !important;font-family:'Comic Sans MS', 'Papyrus', fantasy !important;line-height:0.75 !important;overflow-x:hidden !important;color:⟦c4:100⟧ !important;}\nnav{transform:rotate(4deg) skewX(-18deg) !important;background:⟦c5:100⟧ !important;border:10px dashed ⟦c7:100⟧ !important;margin-bottom:40px !important;}\nnav .links li{display:inline-block !important;animation:fly-off-screen 2.2s infinite ease-in-out !important;}\nnav .links a{background:⟦c7:100⟧ !important;color:⟦c4:100⟧ !important;font-size:160% !important;border:4px dotted ⟦c1:100⟧ !important;}\nmain{background:⟦c10:92⟧ !important;border:12px ridge ⟦c3:100⟧ !important;overflow:visible !important;}\n.profile .left{animation:left-eye-gone 1.9s infinite ease-in-out !important;border:6px dashed ⟦c2:100⟧ !important;background:⟦c11:100⟧ !important;z-index:10 !important;}\n.profile .right{animation:right-eye-gone 1.7s infinite ease-in-out !important;border:6px dotted ⟦c5:100⟧ !important;background:⟦c12:100⟧ !important;z-index:9 !important;}\n.profile .blurbs, .profile .table-section:nth-of-type(even), .friends, .comments-table tr:nth-child(even){animation:upside-down-shake 2s infinite ease-in-out !important;border:6px double ⟦c4:100⟧ !important;background:⟦c13:100⟧ !important;}\n.heading, .heading h4, .section-header, table.details-table th{background:repeating-linear-gradient(45deg, ⟦c7:100⟧, ⟦c7:100⟧ 10px, ⟦c4:100⟧ 10px, ⟦c4:100⟧ 20px) !important;color:⟦c9:100⟧ !important;font-size:180% !important;overflow:visible !important;}\n.heading h4, .section-header{display:inline-block !important;white-space:nowrap !important;animation:fly-off-screen 2.5s infinite linear !important;}\np, span, td, li, a, b, i{display:inline-block !important;animation:words-chaotic-launch 1.5s infinite alternate !important;}\ntr:nth-child(odd) td, p:nth-child(odd){animation-direction:alternate-reverse !important;animation-duration:1.1s !important;color:⟦c3:100⟧ !important;font-size:135% !important;}\nmain img:not(.icon), .general-about .profile-pic img, .profile .friends .person img:not(.icon), .comments-table img:not(.icon){filter:invert(1) saturate(1000%) contrast(4) hue-rotate(90deg) !important;border:8px solid ⟦c2:100⟧ !important;animation:blender-img 1.3s infinite linear !important;}\na{color:⟦c5:100⟧ !important;background:⟦c6:100⟧ !important;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "chaos rain box: свечение",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c2",
+      "label": "chaos rain box: свечение 2",
+      "type": "color",
+      "value": "#ff00ff"
+    },
+    {
+      "key": "c3",
+      "label": "r1: текст",
+      "type": "color",
+      "value": "#39ff14"
+    },
+    {
+      "key": "c4",
+      "label": "r3: текст",
+      "type": "color",
+      "value": "#ffff00"
+    },
+    {
+      "key": "c5",
+      "label": "r4: текст",
+      "type": "color",
+      "value": "#00ffff"
+    },
+    {
+      "key": "c6",
+      "label": "r5: текст",
+      "type": "color",
+      "value": "#ff0055"
+    },
+    {
+      "key": "c7",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#ff0000"
+    },
+    {
+      "key": "c8",
+      "label": "фон страницы 2",
+      "type": "color",
+      "value": "#00ff00"
+    },
+    {
+      "key": "c9",
+      "label": "фон страницы 3",
+      "type": "color",
+      "value": "#0000ff"
+    },
+    {
+      "key": "c10",
+      "label": "страница: фон",
+      "type": "color",
+      "value": "#0a0014"
+    },
+    {
+      "key": "c11",
+      "label": "страница: фон 2",
+      "type": "color",
+      "value": "#220000"
+    },
+    {
+      "key": "c12",
+      "label": "страница: фон 3",
+      "type": "color",
+      "value": "#001a22"
+    },
+    {
+      "key": "c13",
+      "label": "друзья: фон",
+      "type": "color",
+      "value": "#330044"
+    },
+    {
+      "key": "t1",
+      "label": "текст",
+      "type": "text",
+      "value": "☣ 💀 ГЛЮК 👁️ ⚡ ААА 🍄 🔥 404 🌀 💊 ХАОС 👽 ❌ 💩"
+    },
+    {
+      "key": "t2",
+      "label": "текст 2",
+      "type": "text",
+      "value": "👁️ СЛОВО 💀 ☢️ БРЕД ⚡ 🕷️ 666 🍄 ОЙ 🌀 💀 👾 🔥"
+    },
+    {
+      "key": "t3",
+      "label": "текст 3",
+      "type": "text",
+      "value": "⚡ 💩 УЕХАЛ ☣ 👽 👁️ ПИЗДЕЦ 🔥 🍄 🌀 ❌ 💀 ☢️ 💊"
+    },
+    {
+      "key": "t4",
+      "label": "текст 4",
+      "type": "text",
+      "value": "🍄 🔥 404 💀 👁️ КОСОЙ ⚡ ☣ 🕷️ ХА-ХА 🌀 💩 👽 ❌"
+    },
+    {
+      "key": "t5",
+      "label": "текст 5",
+      "type": "text",
+      "value": "👽 ❌ СТОП 🍄 ⚡ 💀 ГДЕ Я 👁️ ☣ 🔥 666 🌀 💊 💩"
+    },
+    {
+      "key": "t6",
+      "label": "текст 6",
+      "type": "text",
+      "value": "🌀 💊 БЛЯ 💀 🔥 👁️ ЛЕТИТ ⚡ 🍄 ☣ 404 👽 ❌ 🕷️"
+    },
+    {
+      "key": "t7",
+      "label": "текст 7",
+      "type": "text",
+      "value": "🔥 ☢️ МИМО 👁️ 💩 ⚡ 💀 АААА 🍄 🌀 ☣ ❌ 👾 💊"
+    },
+    {
+      "key": "t8",
+      "label": "текст 8",
+      "type": "text",
+      "value": "💀 👁️ ТРЭШ ⚡ 🍄 🔥 666 ☣ 🌀 💩 СЮДА 👽 ❌ ☢️"
+    },
+    {
+      "key": "t9",
+      "label": "текст 9",
+      "type": "text",
+      "value": "➡️ 💀 ВЫЛЕТЕЛ СЛЕВА 👁️ ⚡ ☣ 🔥 АААА 🍄 🌀 💩"
+    },
+    {
+      "key": "t10",
+      "label": "текст 10",
+      "type": "text",
+      "value": "⚡ 👽 ЧТО ПРОИСХОДИТ 🍄 ❌ 💀 666 👁️ 🔥 ☣"
+    },
+    {
+      "key": "t11",
+      "label": "текст 11",
+      "type": "text",
+      "value": "🔥 💩 ГЛАЗ УЕХАЛ 🌀 💊 💀 👁️ ⚡ 404 ☢️ 🕷️"
+    },
+    {
+      "key": "t12",
+      "label": "текст 12",
+      "type": "text",
+      "value": "👁️ ☣ ХАХАХА МИМО ⚡ 💀 🍄 🔥 👽 ❌ 🌀 💩"
+    },
+    {
+      "key": "t13",
+      "label": "текст 13",
+      "type": "text",
+      "value": "🍄 💀 СЛОВА ПОЛЕТЕЛИ 👁️ ⚡ 🔥 ☣ 666 💊 👾"
+    },
+    {
+      "key": "t14",
+      "label": "текст 14",
+      "type": "text",
+      "value": "⬅️ 👁️ СПРАВА НАЛЕВО 💀 ⚡ 🔥 ☣ УПС 🍄 🌀 💩"
+    },
+    {
+      "key": "t15",
+      "label": "текст 15",
+      "type": "text",
+      "value": "💀 ❌ ВСЁ СЛОМАЛОСЬ 👁️ 🍄 ⚡ 🔥 404 👽 ☢️"
+    },
+    {
+      "key": "t16",
+      "label": "текст 16",
+      "type": "text",
+      "value": "⚡ 🌀 КРУТИТ ВЕРТИТ 💀 👁️ 💩 🔥 ☣ 666 💊"
+    },
+    {
+      "key": "t17",
+      "label": "текст 17",
+      "type": "text",
+      "value": "🔥 👽 НЕ СТОИТ НА МЕСТЕ 👁️ 💀 ⚡ 🍄 ❌ 🕷️"
+    },
+    {
+      "key": "t18",
+      "label": "текст 18",
+      "type": "text",
+      "value": "💩 ☣ ПОЛНЫЙ РАНДОМ 👁️ ⚡ 💀 🔥 🍄 🌀 👾"
+    }
+  ],
+  "fonts": [],
+  "html": "<div class=\"chaos-rain-box\"><div class=\"r-top r1\">⟦t1⟧</div><div class=\"r-top r2\">⟦t2⟧</div><div class=\"r-top r3\">⟦t3⟧</div><div class=\"r-top r4\">⟦t4⟧</div><div class=\"r-top r5\">⟦t5⟧</div><div class=\"r-top r6\">⟦t6⟧</div><div class=\"r-top r7\">⟦t7⟧</div><div class=\"r-top r8\">⟦t8⟧</div><div class=\"r-left l1\">⟦t9⟧</div><div class=\"r-left l2\">⟦t10⟧</div><div class=\"r-left l3\">⟦t11⟧</div><div class=\"r-left l4\">⟦t12⟧</div><div class=\"r-left l5\">⟦t13⟧</div><div class=\"r-right p1\">⟦t14⟧</div><div class=\"r-right p2\">⟦t15⟧</div><div class=\"r-right p3\">⟦t16⟧</div><div class=\"r-right p4\">⟦t17⟧</div><div class=\"r-right p5\">⟦t18⟧</div></div>",
+  "id": "78d7d837-f832-4f9c-a638-f25d1ef7f481",
+  "source": "https://144.31.192.138/layouts/78d7d837-f832-4f9c-a638-f25d1ef7f481",
+  "title": "ДЛЯ ЗАКУРА ГАНДЖУБАСИКА",
+  "type": "theme"
+}
