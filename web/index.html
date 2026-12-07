@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>spaceten studio</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<aside>
+  <nav id="tabs"></nav>
+  <section id="panel"></section>
+  <footer id="meter"></footer>
+</aside>
+<main>
+  <div class="bar">
+    <button data-v="pc" class="on">Компьютер</button>
+    <button data-v="phone">Телефон</button>
+    <input id="nick" placeholder="ваш ник" aria-label="Ваш ник на spaceten" title="Enter — показать тему на вашем профиле">
+    <span id="notes"></span>
+    <button id="undo" disabled>Отменить</button>
+    <button id="redo" disabled>Вернуть</button>
+    <button id="open">Открыть</button>
+    <button id="save">Сохранить</button>
+    <button id="code" class="key">Код</button>
+    <input id="file" type="file" accept=".json" hidden>
+  </div>
+  <div id="stage"><iframe id="frame" src="/preview" title="Предпросмотр"></iframe></div>
+</main>
+<dialog id="out">
+  <p>Вставьте каждый кусок в поле с таким же названием на странице <a href="https://144.31.192.138/edit_profile" target="_blank" rel="noopener">Edit Your Profile</a>. Старое содержимое поля заменяется.</p>
+  <div id="issues"></div>
+  <div id="fields"></div>
+  <button id="close">Закрыть</button>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="/app.js"></script>
+</body>
+</html>

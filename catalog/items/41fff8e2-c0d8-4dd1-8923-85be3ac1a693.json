@@ -1,0 +1,30 @@
+{
+  "author": "innkee",
+  "css": "*{cursor:url(\"⟦i1⟧\"), auto !important;}\n",
+  "fields": [
+    {
+      "key": "i1",
+      "label": "Курсор",
+      "type": "image",
+      "value": "https://cdn.cursors-4u.net/previews/world-of-warcraft-wow-flight-path-d47939d2-32.webp"
+    },
+    {
+      "key": "l1",
+      "label": "Ссылка",
+      "type": "link",
+      "value": "https://www.cursors-4u.com/cursor/2008/12/17/cool-blue-outer-glow-pointer.html"
+    },
+    {
+      "key": "i2",
+      "label": "Картинка",
+      "type": "image",
+      "value": "https://cur.cursors-4u.net/cursor.png"
+    }
+  ],
+  "fonts": [],
+  "html": "<a title=\"Cool Blue Outer Glow Pointer\" href=\"⟦l1⟧\"><img alt=\"Cool Blue Outer Glow Pointer\" style=\"position:absolute;top:0px;right:0px;\" src=\"⟦i2⟧\"></a>",
+  "id": "41fff8e2-c0d8-4dd1-8923-85be3ac1a693",
+  "source": "https://144.31.192.138/layouts/41fff8e2-c0d8-4dd1-8923-85be3ac1a693",
+  "title": "WARCRAFT cursor 1",
+  "type": "widget"
+}

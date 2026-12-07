@@ -1,0 +1,24 @@
+{
+  "author": "Pandik",
+  "css": "",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "Картинки: рамка",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "i1",
+      "label": "Картинка",
+      "type": "image",
+      "value": "https://media1.tenor.com/m/vSgk0-jCCmEAAAAd/violet-evergarden.gif"
+    }
+  ],
+  "fonts": [],
+  "html": "<div style=\"text-align:center;margin:12px 0;\"><img alt=\"Violet Evergarden\" style=\"width:100%;max-width:360px;border-radius:14px;border:2px solid ⟦c1:100⟧;box-shadow:0 0 12px ⟦c1:35⟧;\" src=\"⟦i1⟧\"></div>",
+  "id": "10c666b6-e4c4-4442-a5df-ccabb020c896",
+  "source": "https://144.31.192.138/layouts/10c666b6-e4c4-4442-a5df-ccabb020c896",
+  "title": "гифка",
+  "type": "widget"
+}

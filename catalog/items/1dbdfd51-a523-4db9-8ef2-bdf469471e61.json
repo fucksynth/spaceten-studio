@@ -1,0 +1,18 @@
+{
+  "author": "bonbibonko",
+  "css": "@keyframes spin{from{transform:rotate(0deg);}\nto{transform:rotate(0deg);}\n}\n.general-about .profile-pic img{border-radius:50%;animation:spin 7s infinite linear;}\n@keyframes spin{from{transform:rotate(0deg);}\nto{transform:rotate(-360deg);}\n}\n.general-about .profile-pic img{border-radius:50%;animation:spin 7s infinite linear;}\n",
+  "fields": [
+    {
+      "key": "t1",
+      "label": "Текст",
+      "type": "text",
+      "value": "CODE FOR ROUND + SPINNING"
+    }
+  ],
+  "fonts": [],
+  "html": "⟦t1⟧",
+  "id": "1dbdfd51-a523-4db9-8ef2-bdf469471e61",
+  "source": "https://144.31.192.138/layouts/1dbdfd51-a523-4db9-8ef2-bdf469471e61",
+  "title": "round/circular profile picture (plus optional spinning code!)",
+  "type": "widget"
+}

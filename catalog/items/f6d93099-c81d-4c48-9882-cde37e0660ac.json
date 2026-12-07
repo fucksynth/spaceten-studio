@@ -1,0 +1,165 @@
+{
+  "author": "Seizamaru",
+  "css": "*{cursor:url(\"⟦i1⟧\"), auto !important;}\nmain::before{width:98%;height:340px;display:block;content:\"\";background-image:url(\"⟦i2⟧\");background-position:center center;background-size:cover;border-radius:10px;margin-bottom:10px;margin-left:8px;}\nbody::before{content:\" \";height:100vh;width:100vw;display:block;position:fixed;top:0px;left:0px;z-index:100;background-image:url(\"⟦i3⟧\");background-size:cover;background-repeat:no-repeat;background-position:center center;animation:2s ease 0s 1 normal forwards running yourAnimation;pointer-events:none;}\n@keyframes yourAnimation{0%{opacity:1;}\n75%{opacity:1;}\n100%{opacity:0;}\n}\nbody{background-image:url(\"⟦i4⟧\");background-size:600px;background-attachment:fixed;}\n.contact img.icon{display:none;}\n.contact{}\n.contact .inner .f-row:nth-child(1) .f-col:nth-child(1) a::before{content:\" \";display:inline-block;width:20px;height:20px;background-image:url(\"⟦i5⟧\");background-size:100% 100%;}\n.contact .inner .f-row:nth-child(1) .f-col:nth-child(2) a::before{content:\" \";display:inline-block;width:20px;height:20px;background-image:url(\"⟦i6⟧\");background-size:100% 100%;}\n.contact .inner .f-row:nth-child(2) .f-col:nth-child(1) a::before{content:\" \";display:inline-block;width:20px;height:20px;background-image:url(\"⟦i7⟧\");background-size:100% 100%;}\n.contact .inner .f-row:nth-child(2) .f-col:nth-child(2) a::before{content:\" \";display:inline-block;width:20px;height:20px;background-image:url(\"⟦i8⟧\");background-size:100% 100%;}\n.contact .inner .f-row:nth-child(3) .f-col:nth-child(1) a::before{content:\" \";display:inline-block;width:20px;height:20px;background-image:url(\"⟦i9⟧\");background-size:100% 100%;}\n.contact .inner .f-row:nth-child(3) .f-col:nth-child(2) a::before{content:\" \";display:inline-block;width:20px;height:20px;background-image:url(\"⟦i10⟧\");background-size:100% 100%;}\n.contact .inner .f-row:nth-child(4) .f-col:nth-child(1) a::before{content:\" \";display:inline-block;width:20px;height:20px;background-image:url(\"⟦i11⟧\");background-size:100% 100%;}\n.contact .inner .f-row:nth-child(4) .f-col:nth-child(2) a::before{content:\" \";display:inline-block;width:20px;height:20px;background-image:url(\"⟦i11⟧\");background-size:100% 100%;}\n.general-about img{-webkit-mask-image:url(\"⟦i12⟧\");-webkit-mask-size:100%;-webkit-mask-repeat:no-repeat;-webkit-mask-position:center center;}\n.profile .friends .person img:not(.icon){-webkit-mask-image:url(\"⟦i12⟧\");-webkit-mask-size:100%;-webkit-mask-repeat:no-repeat;-webkit-mask-position:center center;}\n.comments-table td:first-child img:not(.icon){-webkit-mask-image:url(\"⟦i12⟧\");-webkit-mask-size:100%;-webkit-mask-repeat:no-repeat;-webkit-mask-position:center center;}\n.online{visibility:hidden;}\n.online img{content:url(\"⟦i13⟧\");animation-name:none;visibility:visible;width:90px;}\nfooter{background-image:url(\"⟦i14⟧\");border-radius:200px;}\n:root{--darker-blue:⟦c1:100⟧;--lighter-blue:⟦c2:100⟧;--even-lighter-blue:⟦c3:100⟧;--lightest-blue:⟦c3:100⟧;}\n.profile .blurbs .heading{background-image:url(\"⟦i15⟧\");background-size:500px;border-top-right-radius:10px;border-top-left-radius:10px;height:30px;text-align:center;}\n.profile .friends .heading{background-image:url(\"⟦i15⟧\");background-size:500px;border-top-right-radius:10px;border-top-left-radius:10px;height:30px;text-align:center;}\n.comments-table td:first-child{background-image:url(\"⟦i16⟧\");background-size:150px;}\n.comments-table td:last-child{background-image:url(\"⟦i17⟧\");background-size:200px;border-radius:10px;}\n.profile .contact .heading{background-image:url(\"⟦i15⟧\");height:30px;background-size:500px;}\n.profile .table-section .heading{background-image:url(\"⟦i15⟧\");height:30px;background-size:500px;}\nmain{border-width:9px;border-style:solid;border-color:initial;border-image:url(\"⟦i18⟧\") 8 fill / 1 / 0 round;}\ndiv.contact{border-width:9px !important;border-style:solid !important;border-color:initial !important;border-image:url(\"⟦i18⟧\") 8 fill / 1 / 0 round !important;}\n.profile .table-section{border-width:9px !important;border-style:solid !important;border-color:initial !important;border-image:url(\"⟦i18⟧\") 8 fill / 1 / 0 round !important;}\n.profile .blurbs .inner{border-width:9px !important;border-style:solid !important;border-color:initial !important;border-image:url(\"⟦i18⟧\") 8 fill / 1 / 0 round !important;}\n.profile .friends .inner{border-width:9px !important;border-style:solid !important;border-color:initial !important;border-image:url(\"⟦i18⟧\") 8 fill / 1 / 0 round !important;}\np{font-family:\"Comic Relief\", system-ui;font-weight:400;font-style:normal;color:⟦c4:100⟧;}\nnav{border-radius:0px;text-align:center;}\nnav .top a, nav .links a, footer{text-shadow:⟦c1:100⟧ 0px 0px 0px;font-weight:bold;color:⟦c5:100⟧ !important;font-family:times !important;font-size:11px !important;}\nnav .links{border-width:9px;border-style:solid;border-color:⟦c5:100⟧;border-image:url(\"⟦i18⟧\") 9 fill / 1 / 0 round;text-align:center;background-color:transparent !important;margin-bottom:10px !important;}\n.profile h1{font-family:Coiny, cursive;text-transform:uppercase;font-size:55px;color:⟦c6:100⟧;text-shadow:⟦c7:100⟧ 2px 2px;text-align:center;padding:10px;}\nnav .top{background:transparent !important;background-color:transparent !important;background-image:none !important;}\nnav .links{background:transparent !important;background-color:transparent !important;}\nnav .top *, nav .links *{background-color:transparent !important;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "Меню",
+      "type": "color",
+      "value": "#808080"
+    },
+    {
+      "key": "c2",
+      "label": "Заголовки слева",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c3",
+      "label": "Таблица: названия",
+      "type": "color",
+      "value": "#ffedf1"
+    },
+    {
+      "key": "c4",
+      "label": "p: текст",
+      "type": "color",
+      "value": "#e2abbf"
+    },
+    {
+      "key": "c5",
+      "label": "Меню: текст",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c6",
+      "label": "Имя: текст",
+      "type": "color",
+      "value": "#ffe6ee"
+    },
+    {
+      "key": "c7",
+      "label": "Имя: свечение",
+      "type": "color",
+      "value": "#c8c7d7"
+    },
+    {
+      "key": "i1",
+      "label": "Курсор",
+      "type": "image",
+      "value": "https://external-media.spacehey.net/media/sptzuCXJdedOSRxX9uOXDUjccyOM9Ez7SZZPmRarxzi0=/https://cur.cursors-4u.net/others/oth-4/oth305.cur"
+    },
+    {
+      "key": "i2",
+      "label": "Страница: картинка",
+      "type": "image",
+      "value": "https://external-media.spacehey.net/media/s00XohxgE03MHe-SXzk3yYrxTOi-r3f-NuXTQxdLXsdk=/https://i.bandori.party/u/c/art/a/4893Kokoro-Tsurumaki-Power-Communicating-Through-Heart-BCebj6.png"
+    },
+    {
+      "key": "i3",
+      "label": "Фон: картинка",
+      "type": "image",
+      "value": "https://external-media.spacehey.net/media/sDyGxQNlvd2s-SfIQdOyE4xSeZRLh3SURNApvzJSNn4Q=/https://i.pinimg.com/originals/90/9e/25/909e25893881b145777c4c02b69a788a.gif"
+    },
+    {
+      "key": "i4",
+      "label": "Фон: картинка 2",
+      "type": "image",
+      "value": "https://external-media.spacehey.net/media/sa_b8P-H61X-UwYtAwP_lmP-GPwE_UbpKkbqtfn-rSYw=/https://i.pinimg.com/736x/63/10/4f/63104f2fe8d06c812b9e8f354dfbdaa2.jpg"
+    },
+    {
+      "key": "i5",
+      "label": "Блок контактов: картинка",
+      "type": "image",
+      "value": "https://external-media.spacehey.net/media/sGaMzIuFUBB_xYz-un2teHD1TczJIU3pgHHhvENz0izo=/https://i.postimg.cc/cLyZc82y/AEA6-FA5-D-606-A-4060-97-FC-851-B04-FCAAF7.png"
+    },
+    {
+      "key": "i6",
+      "label": "Блок контактов: картинка 2",
+      "type": "image",
+      "value": "https://external-media.spacehey.net/media/s0qcfc48afwzqMO7mfcnFeiVObuOzdfGS6WCzebu4JPk=/https://i.postimg.cc/mrTsvWTm/8-A82-BA5-B-85-FB-48-B0-B803-79-F0-E8-A867-C4.png"
+    },
+    {
+      "key": "i7",
+      "label": "Блок контактов: картинка 3",
+      "type": "image",
+      "value": "https://external-media.spacehey.net/media/sjhwTZorHD3CEwFPVlBO7TLkH59YjSpIrQXQWoSZ1SBM=/https://i.postimg.cc/Hn8Dwptk/CD5-A50-DB-D513-4-AED-829-F-4-D547-A727-C73.png"
+    },
+    {
+      "key": "i8",
+      "label": "Блок контактов: картинка 4",
+      "type": "image",
+      "value": "https://external-media.spacehey.net/media/sc7CeFfNN925B1ewuH6soJEIpQy2BDByfghsyR037m3Y=/https://i.postimg.cc/PxRnvLY7/DB2-FFB7-F-C618-4694-862-E-18-CC9-A3-DBD77.png"
+    },
+    {
+      "key": "i9",
+      "label": "Блок контактов: картинка 5",
+      "type": "image",
+      "value": "https://external-media.spacehey.net/media/sTt2oLKhTPh2MandcwwKYhhIxIhAGKSekHnvk70n3src=/https://i.postimg.cc/Z58ms5z9/EB9-B45-D2-DB96-4579-9-CB2-3-A8-C4-AB166-FE.png"
+    },
+    {
+      "key": "i10",
+      "label": "Блок контактов: картинка 6",
+      "type": "image",
+      "value": "https://external-media.spacehey.net/media/sTbAZ2NzRT_GnZHzTFGhiyeXAi65xftD-_A0Ofy9HiFQ=/https://i.postimg.cc/CMRzPkPz/181-F9479-CC69-4-E9-C-9221-326-B807-B3-DD5.png"
+    },
+    {
+      "key": "i11",
+      "label": "Блок контактов: картинка 7",
+      "type": "image",
+      "value": "https://external-media.spacehey.net/media/sVdzxbc4zA4EdIbppgP8ybDZ_uHDIEpO6N8AcjNOBt_A=/https://i.postimg.cc/rmmLpG0W/989-D7306-17-BA-43-C7-8-D67-8-DFD3-FBD1-D6-F.png"
+    },
+    {
+      "key": "i12",
+      "label": "Картинки: картинка",
+      "type": "image",
+      "value": "https://external-media.spacehey.net/media/sAD7gZvRbSYbMYyZ-JG7wPt2w7mSXTJIim6-5v5R1sqo=/https://64.media.tumblr.com/11a6ca1c7b8e031e63ee50aa3e0cb3e3/af073e08b54d3fda-26/s1280x1920/c5fb87ba2b1ccfd250e43cade52cad6cda6c6bbc.pnj"
+    },
+    {
+      "key": "i13",
+      "label": "Онлайн: картинка",
+      "type": "image",
+      "value": "https://external-media.spacehey.net/media/sm9cYMtbFqcIITyUjrBquGhBhslpQ3J4-3E26Z2eelRU=/https://i.postimg.cc/c4xvdKrX/84ef1eb1.gif"
+    },
+    {
+      "key": "i14",
+      "label": "Подвал: картинка",
+      "type": "image",
+      "value": "https://external-media.spacehey.net/media/sjKb61I45E4oCg5ebdibejqJoG3g3e1niJc9h5h970Jw=/https://i.pinimg.com/1200x/3a/5e/a6/3a5ea627222a39024b1ef01d14c26cf6.jpg"
+    },
+    {
+      "key": "i15",
+      "label": "Заголовки: картинка",
+      "type": "image",
+      "value": "https://external-media.spacehey.net/media/sGliQNGzMksLjqZ_MjLWVyxrbTgwzSLn8a35PKzWLBDI=/https://i.postimg.cc/cHhRHtKX/IMG_1039.png"
+    },
+    {
+      "key": "i16",
+      "label": "Комментарии: картинка",
+      "type": "image",
+      "value": "https://external-media.spacehey.net/media/swj97S6pcwb8c8FvLjQI8xd0EDdVjUWr3UR-pNMxf608=/https://i.pinimg.com/736x/f0/13/7d/f0137ddb815719c41934b72e57851d9e.jpg"
+    },
+    {
+      "key": "i17",
+      "label": "Комментарии: картинка 2",
+      "type": "image",
+      "value": "https://external-media.spacehey.net/media/sYgcqbBmmPyPmnrYDEVYMhnR-Uz9uWJoEFA_qVir6JeM=/https://i.pinimg.com/736x/f3/58/90/f3589009cb512ce19c949ac4946ee91e.jpg"
+    },
+    {
+      "key": "i18",
+      "label": "Страница: картинка 2",
+      "type": "image",
+      "value": "https://external-media.spacehey.net/media/sPD9xCxMYYcvxPxHltCyBdiUX52MvIzMWxSGqmU6WeR8=/https://64.media.tumblr.com/9dfe9992a7fe8b33b574707ce2b943e7/5f3ae3c869e7ca9a-03/s250x400/a981485eb61951d58a99d20bba68b120e7794e1a.pnj"
+    }
+  ],
+  "fonts": [
+    "Comic Relief",
+    "Coiny"
+  ],
+  "html": "",
+  "id": "f6d93099-c81d-4c48-9882-cde37e0660ac",
+  "source": "https://144.31.192.138/layouts/f6d93099-c81d-4c48-9882-cde37e0660ac",
+  "title": "Cute pink layout",
+  "type": "theme"
+}

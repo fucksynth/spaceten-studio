@@ -1,0 +1,18 @@
+{
+  "author": "Seizamaru",
+  "css": "",
+  "fields": [
+    {
+      "key": "i1",
+      "label": "Картинка",
+      "type": "image",
+      "value": "https://i.postimg.cc/qMZbKPtb/Tumblr-l-2117239959221889.webp"
+    }
+  ],
+  "fonts": [],
+  "html": "<div style=\"max-height:400px;position:fixed;left:1px;bottom:8px;z-index:100;\"><img width=\"300\" height=\"300\" src=\"⟦i1⟧\"></div>",
+  "id": "b2a7f6e6-6037-4af8-8cf1-4658782417a2",
+  "source": "https://144.31.192.138/layouts/b2a7f6e6-6037-4af8-8cf1-4658782417a2",
+  "title": "Angry bunny gif in the left corner",
+  "type": "widget"
+}

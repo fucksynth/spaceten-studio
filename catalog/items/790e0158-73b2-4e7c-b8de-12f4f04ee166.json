@@ -1,0 +1,11 @@
+{
+  "author": "Pandik",
+  "css": ":root{--fa-bubble:url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><radialGradient id='g' cx='35%25' cy='30%25' r='70%25'><stop offset='0%25' stop-color='rgba(255,255,255,0.95)'/><stop offset='20%25' stop-color='rgba(255,255,255,0.05)'/><stop offset='70%25' stop-color='rgba(180,230,255,0.1)'/><stop offset='90%25' stop-color='rgba(255,200,230,0.4)'/><stop offset='100%25' stop-color='rgba(120,200,255,0.8)'/></radialGradient><radialGradient id='r' cx='70%25' cy='75%25' r='40%25'><stop offset='55%25' stop-color='rgba(255,255,255,0)'/><stop offset='100%25' stop-color='rgba(255,170,220,0.6)'/></radialGradient></defs><circle cx='50' cy='50' r='48' fill='url(%23g)' stroke='rgba(255,255,255,0.85)' stroke-width='0.7'/><circle cx='50' cy='50' r='48' fill='url(%23r)'/><ellipse cx='34' cy='28' rx='9' ry='5' fill='white' opacity='0.9' transform='rotate(-25 34 28)'/><ellipse cx='32' cy='26' rx='3.5' ry='2.2' fill='white' opacity='1'/></svg>\");}\nbody::after{content:\"\";position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:999998;pointer-events:none;background-image:var(--fa-bubble), var(--fa-bubble), var(--fa-bubble), var(--fa-bubble), var(--fa-bubble), var(--fa-bubble), var(--fa-bubble), var(--fa-bubble);background-position:10% 15%, 22% 55%, 35% 30%, 48% 75%, 60% 40%, 72% 85%, 82% 20%, 92% 65%;background-size:40px 40px, 55px 55px, 30px 30px, 50px 50px, 45px 45px, 60px 60px, 35px 35px, 50px 50px;background-repeat:no-repeat;animation:faBub 20s linear infinite;}\n@keyframes faBub{0%{transform:translateY(0);}\n100%{transform:translateY(-130vh);}\n}\n",
+  "fields": [],
+  "fonts": [],
+  "html": "",
+  "id": "790e0158-73b2-4e7c-b8de-12f4f04ee166",
+  "source": "https://144.31.192.138/layouts/790e0158-73b2-4e7c-b8de-12f4f04ee166",
+  "title": "пузырьки в профиль",
+  "type": "widget"
+}

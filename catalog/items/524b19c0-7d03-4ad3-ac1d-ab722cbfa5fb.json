@@ -1,0 +1,108 @@
+{
+  "author": "EuMorph",
+  "css": "#vinyl-gallery *{all:unset;}\n#vinyl-gallery{all:initial;width:100%;height:230px;margin:30px 0;display:flex;flex-direction:row;position:relative;margin-left:-6px;}\n#vinyl-gallery .vinyl{perspective:500px !important;width:25px;transition:width 0.5s;cursor:pointer;}\n#vinyl-gallery .vinyl:hover{width:148px;}\n#vinyl-gallery img{image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;backface-visibility:hidden;-webkit-transform-style:preserve-3d;transition:transform 0.5s, width 0.5s, height 0.5s, margin-top 0.5s;width:180px;height:180px;transform:rotateX(0deg) rotateY(25deg);border-radius:4px;border:2px solid ⟦c1:10⟧;box-shadow:-5px 0 15px ⟦c1:20⟧;}\n#vinyl-gallery .vinyl:hover img{transform:rotateX(0deg) rotateY(10deg) translateZ(1px);width:188px;height:188px;margin-top:-2px;}\n#vinyl-gallery .title{display:block;visibility:hidden;position:absolute;bottom:0px;text-align:center;width:100%;padding-left:6px;font-family:sans-serif;font-size:14px;font-weight:bold;color:⟦c2:60⟧;pointer-events:none;text-shadow:1px 1px 2px ⟦c1:30⟧;}\n#vinyl-gallery .vinyl:hover + .title{visibility:visible;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "Картинки: рамка",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c2",
+      "label": "vinyl gallery: текст",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "i1",
+      "label": "Картинка",
+      "type": "image",
+      "value": "https://m.media-amazon.com/images/I/41UVKIoqAAL._UX358_FMwebp_QL85_.jpg"
+    },
+    {
+      "key": "t1",
+      "label": "Текст",
+      "type": "text",
+      "value": "Mindless Self Indulgence - if"
+    },
+    {
+      "key": "i2",
+      "label": "Картинка 2",
+      "type": "image",
+      "value": "https://m.media-amazon.com/images/I/318knvQvxXL._QL70_FMwebp_.jpg"
+    },
+    {
+      "key": "t2",
+      "label": "Текст 2",
+      "type": "text",
+      "value": "Muse - Origin of Symmetry"
+    },
+    {
+      "key": "i3",
+      "label": "Картинка 3",
+      "type": "image",
+      "value": "https://m.media-amazon.com/images/I/5100xIJNZ0L._SX300_SY300_QL70_FMwebp_.jpg"
+    },
+    {
+      "key": "t3",
+      "label": "Текст 3",
+      "type": "text",
+      "value": "Radiohead - Kid A"
+    },
+    {
+      "key": "i4",
+      "label": "Картинка 4",
+      "type": "image",
+      "value": "https://m.media-amazon.com/images/I/61-XnN2xZ+L._SY300_SX300_QL70_FMwebp_.jpg"
+    },
+    {
+      "key": "t4",
+      "label": "Текст 4",
+      "type": "text",
+      "value": "Radiohead - in Rainbows"
+    },
+    {
+      "key": "i5",
+      "label": "Картинка 5",
+      "type": "image",
+      "value": "https://m.media-amazon.com/images/I/51Ho1ZD8pLL._SY300_SX300_QL70_FMwebp_.jpg"
+    },
+    {
+      "key": "t5",
+      "label": "Текст 5",
+      "type": "text",
+      "value": "Have A Nice Life - Deathconsciousness"
+    },
+    {
+      "key": "i6",
+      "label": "Картинка 6",
+      "type": "image",
+      "value": "https://m.media-amazon.com/images/I/51EL9icleuL._UX358_FMwebp_QL85_.jpg"
+    },
+    {
+      "key": "t6",
+      "label": "Текст 6",
+      "type": "text",
+      "value": "Макулатура - пляж"
+    },
+    {
+      "key": "i7",
+      "label": "Картинка 7",
+      "type": "image",
+      "value": "https://m.media-amazon.com/images/I/41NOXJg9aAL._UX358_FMwebp_QL85_.jpg"
+    },
+    {
+      "key": "t7",
+      "label": "Текст 7",
+      "type": "text",
+      "value": "McCafferty - Forest Life"
+    }
+  ],
+  "fonts": [],
+  "html": "<div id=\"vinyl-gallery\"><div class=\"vinyl\"><img src=\"⟦i1⟧\"></div><div class=\"title\">⟦t1⟧</div><div class=\"vinyl\"><img src=\"⟦i2⟧\"></div><div class=\"title\">⟦t2⟧</div><div class=\"vinyl\"><img src=\"⟦i3⟧\"></div><div class=\"title\">⟦t3⟧</div><div class=\"vinyl\"><img src=\"⟦i4⟧\"></div><div class=\"title\">⟦t4⟧</div><div class=\"vinyl\"><img src=\"⟦i5⟧\"></div><div class=\"title\">⟦t5⟧</div><div class=\"vinyl\"><img src=\"⟦i6⟧\"></div><div class=\"title\">⟦t6⟧</div><div class=\"vinyl\"><img src=\"⟦i7⟧\"></div><div class=\"title\">⟦t7⟧</div></div>",
+  "id": "524b19c0-7d03-4ad3-ac1d-ab722cbfa5fb",
+  "source": "https://144.31.192.138/layouts/524b19c0-7d03-4ad3-ac1d-ab722cbfa5fb",
+  "title": "Vinyl Showcase",
+  "type": "widget"
+}

@@ -1,0 +1,75 @@
+{
+  "author": "zaqwes",
+  "css": "body{margin:1px;background-image:url(\"⟦i1⟧\");background-attachment:fixed;font-weight:bold;padding-top:30px;padding-bottom:30px;}\n.container{box-shadow:0px 0px 10px var(--shadow);border:var(--borders) 2px solid;border-radius:10px;}\nnav img.logo{filter:brightness(0) saturate(100%) invert(84%) sepia(12%) saturate(11%) hue-rotate(330deg) brightness(79%) contrast(89%);}\nbutton{background:var(--background);color:⟦c1:100⟧;font-weight:bold;border:1px solid var(--borders);}\nbutton:hover{box-shadow:0px 0px 7px var(--shadow);transition:0.2s;color:⟦c1:100⟧;}\n.col.w-40.left .contact{background:var(--background);border:⟦c1:100⟧;}\n.col.w-40.left .table-section{border:none;}\ninput:hover{box-shadow:0px 0px 7px var(--shadow);transition:0.2s;color:⟦c1:100⟧;}\nnav .top , nav .links{background:transparent;text-align:center;}\nnav .links li:not(:last-child)::after{content:\"🩶\";color:⟦c1:100⟧;}\nmain{background:url(\"⟦i2⟧\") !important;border-top:0px;border-bottom:0px;margin-top:0px;margin-bottom:0px;}\nh1{color:⟦c1:100⟧;}\n.profile-pic img{border:solid var(--borders) 2px;border-radius:100px;box-shadow:0px 0px 8px var(--shadow);}\n.profile-pic img:hover{animation:rotate 0.9s infinite linear;}\n.online{content:url(\"⟦i3⟧\");}\n.mood{padding-top:3px;}\n.blurbs:after{content:\"\";white-space:pre-wrap;display:block;height:30px;background-image:url(\"⟦i4⟧\");background-repeat:round, no-repeat;background-size:240px;}\n.blurbs .inner{text-align:center !important;}\n.url-info{display:none;}\nnav{background:var(--background) !important;color:⟦c1:100⟧;border-radius:2px;}\nfooter{background:var(--background) !important;color:var(--links);margin-top:0px;margin-bottom:0px;border-radius:2px;}\n.comments-table, .comment-replies{border:none;border-radius:100px;}\n.profile-info, .comments-table td:first-child, .music-table td:first-child, .comments-table td, .music-table td{background-color:transparent;border:none;}\n#comments{height:200px;overflow-y:scroll;border-radius:20px;margin-top:20px;}\n.icon{display:none;}\n.comments-table td:first-child img:not(.icon), .bulletin-table td:first-child img:not(.icon){border:2px solid var(--borders);box-shadow:0px 0px 7px var(--shadow);border-radius:100px;}\n.comments-table td:first-child img:not(.icon):hover{animation:rotate 0.5s;animation-iteration-count:infinite;}\na, nav .links a, .special{color:⟦c1:100⟧;text-shadow:none;}\na:hover, nav .links a:hover, .special{color:⟦c1:100⟧;text-decoration:none !important;transition:0.2s;}\n.logout-btn{color:⟦c1:100⟧;box-shadow:none;}\n.logout-btn:hover{color:⟦c2:100⟧;box-shadow:none;border:none;text-decoration:none;transition:0.2s;}\nDIV.blog-preview{text-align:center;border:ridge 3px ⟦c3:100⟧;background-image:url(\"⟦i5⟧\");border-radius:5px;box-shadow:0px 2px 2px ⟦c1:100⟧;}\n.profile .blurbs .section h4{text-align:center;text-shadow:0px 2px 2px ⟦c4:100⟧;color:⟦c1:100⟧;}\n.profile .mood{border:ridge 3px none;border-radius:5px;margin-top:5px;margin-bottom:5px;text-align:center;}\n.profile .friends .heading{border-radius:5px;border:ridge 3px ⟦c3:100⟧;text-align:center;box-shadow:0px 2px 2px ⟦c1:100⟧;}\n.profile .friends .heading h4{color:⟦c1:100⟧;text-shadow:0px 2px 2px ⟦c1:100⟧;}\n.profile .friends .inner{text-align:center;background-image:url(\"⟦i5⟧\");border:ridge 3px ⟦c3:100⟧;border-radius:5px;margin-top:10px;margin-bottom:10px;}\n.profile .friends .person p{display:none;}\n.profile .friends .person img:not(.icon){border:ridge 3px ⟦c1:100⟧;border-radius:5px;box-shadow:0px 2px 2px ⟦c2:100⟧;}\n.contact .inner a img{font-size:0;}\n.contact .inner .f-row:nth-child(1) .f-col:nth-child(1) a:before, .contact .inner .f-row:nth-child(1) .f-col:nth-child(2) a:before, .contact .inner .f-row:nth-child(2) .f-col:nth-child(1) a:before, .contact .inner .f-row:nth-child(2) .f-col:nth-child(2) a:before, .contact .inner .f-row:nth-child(3) .f-col:nth-child(1) a:before, .contact .inner .f-row:nth-child(3) .f-col:nth-child(1) a:before, .contact .inner .f-row:nth-child(3) .f-col:nth-child(2) a:before, .contact .inner .f-row:nth-child(4) .f-col:nth-child(1) a:before, .contact .inner .f-row:nth-child(4) .f-col:nth-child(2) a:before{content:url(\"⟦i6⟧\");}\n.profile .table-section .details-table td{background-color:⟦c3:100⟧;}\n.profile .blurbs .heading{font-size:15px;font-weight:bolder;background:transparent;color:⟦c1:100⟧;}\n.col.right h4{color:⟦c1:100⟧;text-align:left;}\n.profile .blurbs .section h4, .profile .friends .heading, .profile .contact .heading, .profile .table-section .heading{background:none;color:⟦c1:100⟧;font-style:italic;}\n.profile .blurbs .section h4{padding-left:5px;}\n.person p{color:var(--links) !important;}\n.person img{border:2px solid var(--borders);box-shadow:0px 0px 7px var(--shadow);border-radius:200px;display:absolute;height:100px;object-fit:cover;width:100px;}\nmain{background:none;}\nbody{font-family:'Orbitron', sans-serif;color:⟦c1:100⟧ !important;font-size:90%;text-shadow: 2px 2px 3px #FFFFFF, h1, h2, h3, h4, .profile .blurbs .section h4{font-family:'Press Start 2P', cursive;font-size:120%;color:⟦c1:100⟧ !important;text-shadow:2px 2px 3px ⟦c3:100⟧, 0 0 25px ⟦c3:100⟧, 0 0 5px ⟦c1:100⟧;}\n}\nmain p{letter-spacing:2px;font-weight:700;line-height:1.5;color:⟦c1:100⟧ !important;text-shadow:2px 2px 3px ⟦c3:100⟧, 0 0 25px ⟦c3:100⟧, 0 0 5px ⟦c3:100⟧;}\n.count{color:⟦c1:100⟧;}\nfooter:after{bottom:0;font-size:0;left:75%;position:fixed;pointer-events:none;}\n@keyframes rotation{from{transform:rotate(0deg);}\nto{transform:rotate(359deg);}\n}\n@keyframes slideIn{0%{transform:translateX(900px);}\n100%{transform:translateX(0);}\n}\n@media screen and (min-width: 0px) and (max-width: 720px){footer:after{display:none;}\n}\n.snowflake{font-size:20px;}\n@-webkit-keyframes snowflakes-fall{0%{top:-10%;}\n100%{top:100%;}\n}\n@-webkit-keyframes snowflakes-shake{0%,100%{-webkit-transform:translateX(0);transform:translateX(0);}\n50%{-webkit-transform:translateX(80px);transform:translateX(80px);}\n}\n@keyframes snowflakes-fall{0%{top:-10%;}\n100%{top:100%;}\n}\n@keyframes snowflakes-shake{0%,100%{transform:translateX(0);}\n50%{transform:translateX(80px);}\n}\n.snowflake{position:fixed;top:-10%;z-index:9999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;cursor:default;-webkit-animation-name:snowflakes-fall,snowflakes-shake;-webkit-animation-duration:10s,3s;-webkit-animation-timing-function:linear,ease-in-out;-webkit-animation-iteration-count:infinite,infinite;-webkit-animation-play-state:running,running;animation-name:snowflakes-fall,snowflakes-shake;animation-duration:10s,3s;animation-timing-function:linear,ease-in-out;animation-iteration-count:infinite,infinite;animation-play-state:running,running;}\n.snowflake:nth-of-type(0){left:1%;-webkit-animation-delay:0s,0s;animation-delay:0s,0s;}\n.snowflake:nth-of-type(1){left:10%;-webkit-animation-delay:1s,1s;animation-delay:1s,1s;}\n.snowflake:nth-of-type(2){left:20%;-webkit-animation-delay:6s,.5s;animation-delay:6s,.5s;}\n.snowflake:nth-of-type(3){left:30%;-webkit-animation-delay:4s,2s;animation-delay:4s,2s;}\n.snowflake:nth-of-type(4){left:40%;-webkit-animation-delay:2s,2s;animation-delay:2s,2s;}\n.snowflake:nth-of-type(5){left:50%;-webkit-animation-delay:8s,3s;animation-delay:8s,3s;}\n.snowflake:nth-of-type(6){left:60%;-webkit-animation-delay:6s,2s;animation-delay:6s,2s;}\n.snowflake:nth-of-type(7){left:70%;-webkit-animation-delay:2.5s,1s;animation-delay:2.5s,1s;}\n.snowflake:nth-of-type(8){left:80%;-webkit-animation-delay:1s,0s;animation-delay:1s,0s;}\n.snowflake:nth-of-type(9){left:90%;-webkit-animation-delay:3s,1.5s;animation-delay:3s,1.5s;}\n.snowflake:nth-of-type(10){left:25%;-webkit-animation-delay:2s,0s;animation-delay:2s,0s;}\n.snowflake:nth-of-type(11){left:65%;-webkit-animation-delay:4s,2.5s;animation-delay:4s,2.5s;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "Кнопки: текст",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c2",
+      "label": "logout btn: текст",
+      "type": "color",
+      "value": "#808080"
+    },
+    {
+      "key": "c3",
+      "label": "divblog preview: рамка",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c4",
+      "label": "О себе: свечение",
+      "type": "color",
+      "value": "#301934"
+    },
+    {
+      "key": "i1",
+      "label": "Фон: картинка",
+      "type": "image",
+      "value": "https://i.pinimg.com/564x/47/6c/0b/476c0b401012ea57c0fb793b396598db.jpg"
+    },
+    {
+      "key": "i2",
+      "label": "Страница: картинка",
+      "type": "image",
+      "value": "https://i.pinimg.com/564x/b5/6e/b6/b56eb6f5026caa11060548947978595f.jpg"
+    },
+    {
+      "key": "i3",
+      "label": "Онлайн: картинка",
+      "type": "image",
+      "value": "https://i.ibb.co/rZctnwP/onlinebw.gif"
+    },
+    {
+      "key": "i4",
+      "label": "О себе: картинка",
+      "type": "image",
+      "value": "https://64.media.tumblr.com/88e3658f27315f077a2c46698e1131af/81b88b2ec67f7892-fd/s400x600/48c8b4296cec9d7115b43ea84c36708ada9758f2.pnj"
+    },
+    {
+      "key": "i5",
+      "label": "divblog preview: картинка",
+      "type": "image",
+      "value": "https://i.pinimg.com/564x/8e/6a/dd/8e6add28eceddbbb1a29a1aae1e0cc97.jpg"
+    },
+    {
+      "key": "i6",
+      "label": "Блок контактов: картинка",
+      "type": "image",
+      "value": "https://media.discordapp.net/attachments/1026163393381531669/1244304039412240394/PinClipart.com_celtic-crosses-clipart_5451917.png?ex=66549ff1&is=66534e71&hm=15fdac0c1c5ebbfc3086195f62e83ac594453dbda9501890349da9610057b157&=&format=webp&quality=lossless&width=27&height=63"
+    }
+  ],
+  "fonts": [
+    "Orbitron",
+    "Press Start 2P"
+  ],
+  "html": "<div class=\"snowflakes\"><div class=\"snowflake\">🩶</div><div class=\"snowflake\">🩶</div><div class=\"snowflake\">🩶</div><div class=\"snowflake\">🩶</div><div class=\"snowflake\">🩶</div><div class=\"snowflake\">🩶</div><div class=\"snowflake\">🩶</div><div class=\"snowflake\">🩶</div><div class=\"snowflake\">🩶</div><div class=\"snowflake\">🩶</div><div class=\"snowflake\">🩶</div><div class=\"snowflake\">🩶</div><div class=\"snowflake\">🩶</div><div class=\"snowflake\">🩶</div><div class=\"snowflake\">🩶</div><div class=\"snowflake\">🩶</div></div>",
+  "id": "1b9ebbbd-d806-4361-9b9f-39d1aa9f6c07",
+  "source": "https://144.31.192.138/layouts/1b9ebbbd-d806-4361-9b9f-39d1aa9f6c07",
+  "title": "꧁Готическая тема",
+  "type": "theme"
+}

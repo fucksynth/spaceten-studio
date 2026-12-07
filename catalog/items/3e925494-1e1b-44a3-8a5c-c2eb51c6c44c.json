@@ -1,0 +1,186 @@
+{
+  "author": "sex",
+  "css": "*{cursor:url(\"⟦i1⟧\"), auto !important;}\n.logo{content:url(\"⟦i2⟧\");}\n@font-face{font-family:'Borel';src:url(\"https://fonts.google.com/specimen/Borel\");}\nbutton{border-radius:10px !important;border:1px dotted var(--headers) !important;font-family:var(--font-family) !important;background-color:⟦c1:65⟧ !important;color:var(--headers) !important;}\nnav .links li:not(:last-child)::after, footer .links li:not(:last-child)::after{content:\" ☆\";color:⟦c2:100⟧;}\n.top{background:url(\"⟦i3⟧\") !important;background-attachment:fixed;background-position:center;background-color:⟦c3:100⟧;border:3px solid ⟦c3:100⟧;}\nnav{}\nnav ul{background:none !important;text-align:center;font-size:10px;border:3px solid ⟦c3:100⟧;}\nnav ul a:hover{color:⟦c2:100⟧ !important;}\nnav ul a img, .mood a img{}\nbody{background-image:url(\"⟦i4⟧\");background-attachment:fixed;background-position:center;background-color:⟦c3:100⟧;background-size:760px 810px;}\n.url-info{background:url(\"⟦i5⟧\");background-position:center;background-size:cover;border-radius:var(--curve);height:300px;}\n.url-info p{opacity:0.0;}\n.profile .contact, .profile .table-section, .profile .url-info{border:2px solid ⟦c2:100⟧;}\nmain{background-color:⟦c3:100⟧;color:⟦c2:100⟧;border:3px solid ⟦c3:100⟧;}\nh1{color:⟦c2:100⟧;}\ndiv{color:⟦c2:100⟧;:root{--table-header:⟦c5:100⟧;--table-color:⟦c2:100⟧;--link-text:⟦c2:100⟧;--main-text:⟦c2:100⟧;}\n}\nspan[itemprop='name']{color:⟦c2:100⟧;font-size:14pt;font-weight:bold;font-family:Borel;}\nh4{color:⟦c6:100⟧;font-size:12pt;font-style:italic;font-family:Borel;}\n.section h4, .details-table td:first-child{color:⟦c2:100⟧!important;font-size:10pt;font-family:Borel;}\na, .count{color:⟦c2:100⟧;font-size:10pt;font-family:Borel;}\na:hover{color:⟦c2:100⟧;font-size:10pt;font-family:Borel;}\nbody,main{color:⟦c2:100⟧;font-size:10pt;font-family:Borel;}\n.details-table td, .details-table td:first-child{background:none!important;}\n.heading{background:none!important;}\n.comments-table td{background:none!important;}\n::-webkit-scrollbar{width:3px;height:4px;}\n::-webkit-scrollbar-thumb{background:⟦c3:100⟧;}\n::-webkit-scrollbar-track{background-color:⟦c3:100⟧;}\n.contact{font-size:11px;font-family:Borel;border:px!important;background-image:url(\"⟦i6⟧\")!important;background-position:center;background-size:100%;border-top:0px;}\n.contact .inner a img{font-size:0;}\n.contact .inner a img:before{font-size:1em;display:block;}\n.contact .inner .f-row:nth-child(1) .f-col:nth-child(1) a:before{content:url(\"⟦i7⟧\");}\n.contact .inner .f-row:nth-child(1) .f-col:nth-child(2) a:before{content:url(\"⟦i8⟧\");}\n.contact .inner .f-row:nth-child(2) .f-col:nth-child(1) a:before{content:url(\"⟦i9⟧\");}\n.contact .inner .f-row:nth-child(2) .f-col:nth-child(2) a:before{content:url(\"⟦i10⟧\");}\n.contact .inner .f-row:nth-child(3) .f-col:nth-child(1) a:before{content:url(\"⟦i11⟧\");}\n.contact .inner .f-row:nth-child(3) .f-col:nth-child(2) a:before{content:url(\"⟦i12⟧\");}\n.contact .inner .f-row:nth-child(4) .f-col:nth-child(1) a:before{content:url(\"⟦i13⟧\");}\n.contact .inner .f-row:nth-child(4) .f-col:nth-child(2) a:before{content:url(\"⟦i14⟧\");}\nfooter{background-image:url(\"⟦i15⟧\") !important;border:3px solid ⟦c3:100⟧;background-color:⟦c3:100⟧;background-size:contain;background-position:center;}\n.icon, .award img{content:url(\"⟦i16⟧\");display:inline-block;height:1.5.0em;width:1.5.0em;margin:0 .05em 0 .1em;vertical-align:-0.3em;color:⟦c3:0⟧;}\n.online{content:url(\"⟦i17⟧\");}\n.profile .blurbs .heading{display:none !important;}\n.profile .profile-info .inner h3{filter:drop-shadow(3px 3px 0 ⟦c3:100⟧);margin:0!important;color:⟦c2:100⟧;}\n.profile .profile-info .inner h3 a{color:⟦c2:100⟧;}\n.profile .profile-info{background-image:url(\"⟦i18⟧\");background-size:100%;background-position:center;padding:20px;border:none;text-align:center;}\n.links .special a:link, .links .special a:visited{color:⟦c2:100⟧;}\n.links .special a:hover{color:⟦c7:100⟧;}\nhtml:before{background-image:url(\"⟦i19⟧\");content:\"\";height:300%;left:-50%;opacity:20%;position:fixed;top:-110%;width:300%;pointer-events:none;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "Кнопки: фон",
+      "type": "color",
+      "value": "#15171a"
+    },
+    {
+      "key": "c2",
+      "label": "Меню: текст",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c3",
+      "label": "top: фон",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c4",
+      "label": "Меню: фон",
+      "type": "color",
+      "value": "#343837"
+    },
+    {
+      "key": "c5",
+      "label": "table header",
+      "type": "color",
+      "value": "#e6e9ff"
+    },
+    {
+      "key": "c6",
+      "label": "h4: текст",
+      "type": "color",
+      "value": "#fff5f5"
+    },
+    {
+      "key": "c7",
+      "label": "Меню: текст 2",
+      "type": "color",
+      "value": "#ff8aca"
+    },
+    {
+      "key": "i1",
+      "label": "Курсор",
+      "type": "image",
+      "value": "https://cur.cursors-4u.net/cursors/cur-9/cur817.cur"
+    },
+    {
+      "key": "i2",
+      "label": "logo: картинка",
+      "type": "image",
+      "value": "https://64.media.tumblr.com/50d52fa821cd34c521155e75d233a524/8446a2cc951ce3d9-ee/s640x960/e15de94b7217c253c1d23cf1d0d132bc34973457.pnj"
+    },
+    {
+      "key": "i3",
+      "label": "top: картинка",
+      "type": "image",
+      "value": "https://pm1.aminoapps.com/7136/02c8045888cbbf25aa8ea4d42fd8e848df1c025br1-640-360v2_hq.jpg"
+    },
+    {
+      "key": "i4",
+      "label": "Фон: картинка",
+      "type": "image",
+      "value": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9c2f2bb8-f754-458b-b139-dc818929dc94/df22qaz-4dad924d-b698-4874-b958-881040d22ac6.gif?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiJcL2ZcLzljMmYyYmI4LWY3NTQtNDU4Yi1iMTM5LWRjODE4OTI5ZGM5NFwvZGYyMnFhei00ZGFkOTI0ZC1iNjk4LTQ4NzQtYjk1OC04ODEwNDBkMjJhYzYuZ2lmIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.s4E424cHmibo4ZDb7kzYjBB4hqnm0YElvqmenLQHT2c"
+    },
+    {
+      "key": "i5",
+      "label": "Адрес: картинка",
+      "type": "image",
+      "value": "https://fnaflore.com/wp-content/uploads/2016/01/539.png"
+    },
+    {
+      "key": "i6",
+      "label": "Блок контактов: картинка",
+      "type": "image",
+      "value": "https://media.tenor.com/uZx0IoiVD7EAAAAC/fnaf.gif"
+    },
+    {
+      "key": "i7",
+      "label": "Блок контактов: картинка 2",
+      "type": "image",
+      "value": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/4b2a35c1-916a-442d-9455-e83e3d39a075/d87ha4m-bd8911fa-68bd-4ff5-b52d-a2e5d28ea2fa.gif?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiJcL2ZcLzRiMmEzNWMxLTkxNmEtNDQyZC05NDU1LWU4M2UzZDM5YTA3NVwvZDg3aGE0bS1iZDg5MTFmYS02OGJkLTRmZjUtYjUyZC1hMmU1ZDI4ZWEyZmEuZ2lmIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.xKIr8Xba9v4uYk-VCCqWYCHKcEJ7TFM9e-HD_V-mp2c"
+    },
+    {
+      "key": "i8",
+      "label": "Блок контактов: картинка 3",
+      "type": "image",
+      "value": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/e634d22a-cb67-409f-855c-91e6a6b697dd/d2h4pw-5d6d66c6-36c9-4ac0-a95c-912a4ca2b773.gif?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiJcL2ZcL2U2MzRkMjJhLWNiNjctNDA5Zi04NTVjLTkxZTZhNmI2OTdkZFwvZDJoNHB3LTVkNmQ2NmM2LTM2YzktNGFjMC1hOTVjLTkxMmE0Y2EyYjc3My5naWYifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6ZmlsZS5kb3dubG9hZCJdfQ.pmH4wMeYRI8IEpfL08p4PpLFrPQCfaO3LLvbI5p8RBU"
+    },
+    {
+      "key": "i9",
+      "label": "Блок контактов: картинка 4",
+      "type": "image",
+      "value": "https://64.media.tumblr.com/76f989dec3dc0690255a9d81e68fa67f/tumblr_pt1jv2S9qp1xy0eh3o1_75sq.gifv"
+    },
+    {
+      "key": "i10",
+      "label": "Блок контактов: картинка 5",
+      "type": "image",
+      "value": "https://64.media.tumblr.com/4f4838c26d9212a3db2064b63c3e33c7/tumblr_puox4geidl1xy0eh3o1_75sq.gifv"
+    },
+    {
+      "key": "i11",
+      "label": "Блок контактов: картинка 6",
+      "type": "image",
+      "value": "https://pixels.crd.co/assets/images/gallery02/ea3cc03a.gif?v=b22a957b"
+    },
+    {
+      "key": "i12",
+      "label": "Блок контактов: картинка 7",
+      "type": "image",
+      "value": "https://64.media.tumblr.com/29957246ac4fc601e4c42b1e65d60e72/tumblr_puox5xnzLK1xy0eh3o1_75sq.gifv"
+    },
+    {
+      "key": "i13",
+      "label": "Блок контактов: картинка 8",
+      "type": "image",
+      "value": "https://pixels.crd.co/assets/images/gallery02/27117626.gif?v=b3554822"
+    },
+    {
+      "key": "i14",
+      "label": "Блок контактов: картинка 9",
+      "type": "image",
+      "value": "https://pixels.crd.co/assets/images/gallery33/e29d5fce.gif?v=b22a957b"
+    },
+    {
+      "key": "i15",
+      "label": "Подвал: картинка",
+      "type": "image",
+      "value": "https://i.pinimg.com/564x/e3/82/d0/e382d08fd1a11c616138719a42d04b82.jpg"
+    },
+    {
+      "key": "i16",
+      "label": "Картинки: картинка",
+      "type": "image",
+      "value": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/58d5a4f6-93be-48b9-b2a0-f71d04a81c5f/d9jvb30-8d525e8f-8a32-4b91-9ca6-8febc9a9ff7d.gif?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiJcL2ZcLzU4ZDVhNGY2LTkzYmUtNDhiOS1iMmEwLWY3MWQwNGE4MWM1ZlwvZDlqdmIzMC04ZDUyNWU4Zi04YTMyLTRiOTEtOWNhNi04ZmViYzlhOWZmN2QuZ2lmIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0._3rltimnuDmlY3v6ljxFUMDkhEXUwkXKImDWsyutyWk"
+    },
+    {
+      "key": "i17",
+      "label": "Онлайн: картинка",
+      "type": "image",
+      "value": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/4b2a35c1-916a-442d-9455-e83e3d39a075/d8zbp3h-d309af6c-67a1-49e6-8d36-3adf2d6693fc.gif?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiJcL2ZcLzRiMmEzNWMxLTkxNmEtNDQyZC05NDU1LWU4M2UzZDM5YTA3NVwvZDh6YnAzaC1kMzA5YWY2Yy02N2ExLTQ5ZTYtOGQzNi0zYWRmMmQ2NjkzZmMuZ2lmIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.7H-HyIlqOSg1MmKYXHHDuA0zy9dramd2L378bgW0jUg"
+    },
+    {
+      "key": "i18",
+      "label": "Страница: картинка",
+      "type": "image",
+      "value": "https://i.pinimg.com/564x/13/fb/b2/13fbb232d0c19201ac5014f5bc3b08a5.jpg"
+    },
+    {
+      "key": "i19",
+      "label": "Фон: картинка 2",
+      "type": "image",
+      "value": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9a494b12-0ae6-4522-99c0-b4b7f08d9047/d9r0qpv-0badc01c-1db9-4146-9361-e869b3931d43.gif?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiJcL2ZcLzlhNDk0YjEyLTBhZTYtNDUyMi05OWMwLWI0YjdmMDhkOTA0N1wvZDlyMHFwdi0wYmFkYzAxYy0xZGI5LTQxNDYtOTM2MS1lODY5YjM5MzFkNDMuZ2lmIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.gQqGDe7alC-Lo27L2vjTmrRBpk4MyAiKSu4Ykpa896c"
+    },
+    {
+      "key": "l1",
+      "label": "Ссылка",
+      "type": "link",
+      "value": "https://www.cursors-4u.com/cursor/2011/11/10/small-grey-outline-pointer.html"
+    },
+    {
+      "key": "i20",
+      "label": "Картинка",
+      "type": "image",
+      "value": "https://cur.cursors-4u.net/cursor.png"
+    },
+    {
+      "key": "i21",
+      "label": "Картинка 2",
+      "type": "image",
+      "value": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/64122c89-a670-4067-b631-e39875a23c70/dawaepk-6134319f-4eec-4816-ba79-835d2dfd7363.png/v1/fit/w_701,h_203/fnaf_plushies__transparent__by_the_smileyy_dawaepk-375w-2x.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MjAzIiwicGF0aCI6IlwvZlwvNjQxMjJjODktYTY3MC00MDY3LWI2MzEtZTM5ODc1YTIzYzcwXC9kYXdhZXBrLTYxMzQzMTlmLTRlZWMtNDgxNi1iYTc5LTgzNWQyZGZkNzM2My5wbmciLCJ3aWR0aCI6Ijw9NzAxIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmltYWdlLm9wZXJhdGlvbnMiXX0.yVmV2Jdr7aAs5iiNfOUl7ERqglwtXAz8gg6Cn8gIuUk"
+    }
+  ],
+  "fonts": [],
+  "html": "<a title=\"Small Grey Outline Pointer\" href=\"⟦l1⟧\"><img alt=\"Small Grey Outline Pointer\" style=\"position:absolute;top:0px;right:0px;\" src=\"⟦i20⟧\"></a><div style=\"max-height:800px;position:fixed;right:1px;bottom:10px;z-index:200;\"><img width=\"350\" height=\"200\" src=\"⟦i21⟧\"></div>",
+  "id": "3e925494-1e1b-44a3-8a5c-c2eb51c6c44c",
+  "source": "https://144.31.192.138/layouts/3e925494-1e1b-44a3-8a5c-c2eb51c6c44c",
+  "title": "FNAF",
+  "type": "theme"
+}

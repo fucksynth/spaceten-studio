@@ -1,0 +1,30 @@
+{
+  "author": "Pandik",
+  "css": "body{font-family:Courier New, monospace;background-color:⟦c1:100⟧;}\nimg{filter:sepia(100%) hue-rotate(45deg) saturate(5);}\nbody::before{content:\" \";display:block;position:fixed;top:0;left:0;bottom:0;right:0;background:linear-gradient(⟦c2:0⟧ 50%, ⟦c1:25⟧ 50%);z-index:2;background-size:100% 2px, 3px 100%;pointer-events:none;}\n.logo{filter:sepia(100%) hue-rotate(45deg) saturate(10);}\n#q, button{color:⟦c3:100⟧;background-color:⟦c1:100⟧;border:1px solid ⟦c3:100⟧;font-family:inherit;}\np, i, b, .count{color:⟦c3:100⟧ !important;}\na, .profile .friends .person p, .logout-btn{color:⟦c3:100⟧ !important;text-decoration:underline !important;}\n.container{margin:0 auto 0;}\n.icon{display:none;}\nnav, nav .links a{color:⟦c3:100⟧;}\nnav .top{margin-top:2px;background:none;background-color:⟦c1:100⟧;border:2px dotted ⟦c3:100⟧;border-bottom:none;}\nnav .links{background-color:⟦c1:100⟧;border:2px solid ⟦c3:100⟧;}\nmain{background:⟦c1:100⟧;color:⟦c3:100⟧;border-left:2px dotted ⟦c3:100⟧;border-right:2px dotted ⟦c3:100⟧;}\n.heading, .url-info{color:⟦c3:100⟧ !important;background:none;background-color:⟦c1:100⟧ !important;border:2px solid ⟦c3:100⟧ !important;}\n.inner{color:⟦c3:100⟧ !important;border:2px dotted ⟦c3:100⟧;border-top:none;}\n.profile-info{border:2px solid ⟦c3:100⟧;}\n.profile-info .inner{border:none;}\n.friends .inner{border-bottom:none;}\n#comments{border-bottom:2px dotted ⟦c3:100⟧;}\n.profile .contact, .profile .table-section, .home-actions{border:none !important;}\n.profile .contact .f-row:first-of-type{margin-top:0px;padding-top:7px;}\n.profile .blurbs .section h4{color:⟦c3:100⟧ !important;}\n.details-table{margin:2px;}\n.details-table, td{border:1px solid ⟦c3:100⟧;border-collapse:collapse;}\ntd{color:⟦c3:100⟧ !important;background:none;background-color:⟦c1:100⟧ !important;}\ntable.details-table{max-width:98%;}\n.profile h1{font-size:2em;}\nfooter{background:⟦c1:100⟧;border:2px dotted ⟦c3:100⟧;}\nfooter p{}\n.comments-table{border:none;border-collapse:collapse;}\n.comment-replies{border:1px solid ⟦c3:100⟧;margin:2px;}\nnav .info{background:none;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "Фон страницы",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c2",
+      "label": "Фон страницы 2",
+      "type": "color",
+      "value": "#121010"
+    },
+    {
+      "key": "c3",
+      "label": "Кнопки: текст",
+      "type": "color",
+      "value": "#00ff00"
+    }
+  ],
+  "fonts": [],
+  "html": "",
+  "id": "d4e66343-a346-436d-826a-73ebe3b6228a",
+  "source": "https://144.31.192.138/layouts/d4e66343-a346-436d-826a-73ebe3b6228a",
+  "title": "matrix",
+  "type": "theme"
+}

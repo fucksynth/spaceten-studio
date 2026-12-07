@@ -1,0 +1,30 @@
+{
+  "author": "yzkms",
+  "css": "*{cursor:url(\"⟦i1⟧\"), auto !important;}\n",
+  "fields": [
+    {
+      "key": "i1",
+      "label": "Курсор",
+      "type": "image",
+      "value": "https://cur.cursors-4u.net/others/oth-8/oth704.cur"
+    },
+    {
+      "key": "l1",
+      "label": "Ссылка",
+      "type": "link",
+      "value": "https://www.cursors-4u.com/cursor/2011/11/29/bloody-knife.html"
+    },
+    {
+      "key": "i2",
+      "label": "Картинка",
+      "type": "image",
+      "value": "https://cur.cursors-4u.net/cursor.png"
+    }
+  ],
+  "fonts": [],
+  "html": "<a title=\"Bloody Knife\" href=\"⟦l1⟧\"><img alt=\"Bloody Knife\" style=\"position:absolute;top:0px;right:0px;\" src=\"⟦i2⟧\"></a>",
+  "id": "6fcb54d9-5e86-41fd-85d6-1299367d80bc",
+  "source": "https://144.31.192.138/layouts/6fcb54d9-5e86-41fd-85d6-1299367d80bc",
+  "title": "Bloody Knife Cursor <About me>",
+  "type": "widget"
+}

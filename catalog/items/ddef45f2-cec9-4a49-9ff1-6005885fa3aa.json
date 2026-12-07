@@ -1,0 +1,54 @@
+{
+  "author": "user_d099763cd0e7a2c1",
+  "css": "*{cursor:url(\"⟦i1⟧\"), auto;}\na:hover{cursor:url(\"⟦i2⟧\"), auto;}\n:root{--headers:⟦c1:100⟧;--text:⟦c1:100⟧;--names:⟦c1:100⟧;--links:⟦c2:100⟧;--background_image:url(\"⟦i3⟧\");--font-family:\"Courier New\", cursive;--curve:0px;--borders:2px solid ⟦c2:100⟧;}\nh3, h4, h5{color:var(--headers)!important;}\na{color:var(--links) !important;}\np, h2, .count{color:var(--text);}\n.friends a p{color:var(--names);}\nnav label{color:var(--links);}\n.section h4{color:var(--headers);}\n.blurbs .heading{display:none;}\n.details p:last-child{color:var(--text);}\nbody{background-image:var(--background_image);background-size:contain;background-position:center;background-color:dimgray;}\nh1{color:⟦c3:100⟧;font-family:var(--font-family);font-size:30px !important;font-weight:1;border:var(--borders);background-color:⟦c4:100⟧;padding:5px;text-align:center;}\nnav{background-color:⟦c4:100⟧;border:var(--borders);border-radius:var(--curve);text-align:center;}\nnav .top, nav .links{background-color:transparent;border-radius:var(--curve);}\nnav .links a{text-shadow:none;}\nnav .links li:not(:last-child)::after, footer .links li:not(:last-child)::after{content:\"|\";color:⟦c3:100⟧;}\nnav img.logo{filter:brightness(0) saturate(100%) invert(50%) sepia(5%) saturate(326%) hue-rotate(174deg) brightness(92%) contrast(82%) !important;}\n.search-wrapper input[type=text]{background-color:transparent !important;border:2px solid var(--links) !important;color:var(--links) !important;border-radius:var(--curve) !important;}\nbutton{border-radius:var(--curve) !important;border:0px solid var(--links) !important;font-family:var(--font-family) !important;background-color:transparent !important;color:var(--links) !important;}\n.online{color:var(--links) !important;text-transform:lowercase;text-align:right;}\n.online img{filter:brightness(0) saturate(100%) invert(50%) sepia(5%) saturate(326%) hue-rotate(174deg) brightness(92%) contrast(82%);}\na, p, b, nav label, .section{font-family:var(--font-family);font-size:12px;font-weight:1;text-shadow:0px 0px 0px ⟦c4:100⟧;}\nh2, h3, h4, h5{font-family:var(--font-family);font-size:16px;text-align:center;font-weight:1;text-shadow:0px 0px 0px ⟦c4:100⟧;}\nhr{height:2px;background:⟦c2:100⟧;border:none;}\n.blurbs, .mood, .friends, .contact, .profile .table, .blog-preview, .profile .table-section{border-radius:var(--curve);border:var(--borders)!important;background-color:⟦c4:100⟧!important;}\n.comment-replies{border:4px groove ⟦c2:100⟧;}\n.comment-reply:not(:first-child){border-top:2px solid var(--links);}\ntd{background-color:transparent!important;}\nmain{background:transparent;border-radius:var(--curve);border:transparent;outline:none;}\n.table-section{border:none !important;border-radius:var(--curve) !important;}\n.heading{background:none !important;}\n.profile-info{background-color:⟦c4:100⟧ !important;border:var(--borders) !important;border-radius:var(--curve) !important;}\n.profile-pic{padding:10px;}\n.friends-grid{text-align:center;}\nh2, h3, h4, h5, p{padding-left:5px !important;}\n.contact .heading, .profile .table-section .heading, .blog-preview .heading, .profile .friends .heading, .mood{padding:5px!important;text-align:center;}\n.mood, .friends{margin-bottom:10px;}\n.url-info{display:none;}\n.general-about .details{background:⟦c4:100⟧;border:var(--borders);padding-bottom:70px;margin-bottom:10px;}\n.contact{padding:5px;}\n.contact .f-col{padding:0px 0px 7px;}\n.f-row{margin:0px!important;}\n.comments-table{display:block;height:500px!important;overflow-y:scroll;outline:none !important;border-radius:3px;border-spacing:6px;border:transparent;}\n.comments-table td{border:2px solid ⟦c2:100⟧;}\nfooter{background:⟦c4:100⟧;border:var(--borders);padding:10px;margin-top:10px;}\n::-webkit-scrollbar{width:5px;height:12px;}\n::-webkit-scrollbar-track{border-radius:var(--curve);border:1px solid ⟦c4:100⟧;}\n::-webkit-scrollbar-thumb{background:⟦c2:100⟧;border-radius:var(--curve);}\n::-webkit-scrollbar-thumb:hover{background:⟦c4:100⟧;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "headers",
+      "type": "color",
+      "value": "#f5f5f5"
+    },
+    {
+      "key": "c2",
+      "label": "Ссылки",
+      "type": "color",
+      "value": "#808080"
+    },
+    {
+      "key": "c3",
+      "label": "Имя: текст",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c4",
+      "label": "Имя: фон",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "i1",
+      "label": "Курсор",
+      "type": "image",
+      "value": "https://cur.cursors-4u.net/cursors/cur-11/cur1054.cur"
+    },
+    {
+      "key": "i2",
+      "label": "Курсор 2",
+      "type": "image",
+      "value": "https://cur.cursors-4u.net/cursors/cur-11/cur1049.cur"
+    },
+    {
+      "key": "i3",
+      "label": "Тема: картинка",
+      "type": "image",
+      "value": "https://wallpapercave.com/wp/wp2686927.jpg"
+    }
+  ],
+  "fonts": [],
+  "html": "",
+  "id": "ddef45f2-cec9-4a49-9ff1-6005885fa3aa",
+  "source": "https://144.31.192.138/layouts/ddef45f2-cec9-4a49-9ff1-6005885fa3aa",
+  "title": "хзхз",
+  "type": "theme"
+}

@@ -1,0 +1,24 @@
+{
+  "author": "bonbibonko",
+  "css": "",
+  "fields": [
+    {
+      "key": "l1",
+      "label": "Ссылка",
+      "type": "link",
+      "value": "https://alturl.com/p749b"
+    },
+    {
+      "key": "i1",
+      "label": "Картинка",
+      "type": "image",
+      "value": "https://autism.crd.co/assets/images/gallery03/45050ba7_original.gif?v=69d6a439"
+    }
+  ],
+  "fonts": [],
+  "html": "<div style=\"max-width:200px;height:auto;position:fixed;left:37px;top:9px;z-index:200;\"><a href=\"⟦l1⟧\"><img alt=\"cat kittycat\" src=\"⟦i1⟧\"></a></div>",
+  "id": "380fc243-b377-442f-9666-3b256496b9ba",
+  "source": "https://144.31.192.138/layouts/380fc243-b377-442f-9666-3b256496b9ba",
+  "title": "Cat waving paw gif (top left)",
+  "type": "widget"
+}

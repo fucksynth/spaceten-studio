@@ -1,0 +1,102 @@
+{
+  "author": "yzkms",
+  "css": "body{background-color:⟦c1:100⟧;}\n.profile{background-color:⟦c2:100⟧;background:repeating-linear-gradient( 0deg, ⟦c3:100⟧, ⟦c3:100⟧ 10px, ⟦c4:100⟧ 10px, ⟦c4:100⟧ 20px );}\n.general-about{color:⟦c5:100⟧;background:⟦c6:100⟧;border-color:⟦c6:100⟧;border-radius:5px;}\n.profile .mood p{display:none;}\n.profile .contact{border-width:5px;border-color:⟦c6:100⟧;border-radius:6px;background:⟦c6:100⟧;text-align:left;font-size:80%;}\n.profile .contact .heading{background:none;color:⟦c7:100⟧;margin-left:12px;font-weight:normal;}\n.profile .contact a{color:⟦c5:100⟧;font-weight:normal;background-color:⟦c8:100⟧;border-style:solid;border-color:⟦c9:100⟧;border-radius:5px;border-width:2px;padding:2px 5px 2px 2px;}\n.contact .inner a img{font-size:0;}\n.contact .inner a img:before{font-size:1em;display:block;}\n.contact .inner .f-row:nth-child(1) .f-col:nth-child(1) a:before{content:\"\";}\n.contact .inner .f-row:nth-child(1) .f-col:nth-child(2) a:before{content:\"\";}\n.contact .inner .f-row:nth-child(2) .f-col:nth-child(1) a:before{content:\"\";}\n.contact .inner .f-row:nth-child(2) .f-col:nth-child(2) a:before{content:\"\";}\n.contact .inner .f-row:nth-child(3) .f-col:nth-child(1) a:before{content:\"\";}\n.contact .inner .f-row:nth-child(3) .f-col:nth-child(2) a:before{content:\"\";}\n.contact .inner .f-row:nth-child(4) .f-col:nth-child(1) a:before{content:\"\";}\n.contact .inner .f-row:nth-child(4) .f-col:nth-child(2) a:before{content:\"\";}\n.profile .url-info{border-width:5px;border-color:⟦c6:100⟧;border-radius:6px;background:⟦c6:100⟧;text-align:left;font-size:80%;}\nDIV.url-info > P:nth-child(1) > B{color:⟦c7:100⟧;}\n.profile .url-info p{color:⟦c7:100⟧;}\n.profile .table-section{border-width:5px;border-color:⟦c6:100⟧;border-radius:6px;background:⟦c6:100⟧;text-align:left;font-size:80%;}\n.profile .table-section .heading{background:none;}\n.details-table td{color:⟦c5:100⟧;font-weight:normal;background-color:⟦c8:100⟧;border-style:solid;border-color:⟦c9:100⟧;border-radius:5px;border-width:2px;padding:2px 5px 2px 2px;}\n.profile .friends{border-width:5px;border-color:⟦c6:100⟧;border-radius:6px;background:⟦c6:100⟧;text-align:left;font-size:80%;}\n.profile .friends .heading h4{color:⟦c7:100⟧;}\ntable.comments-table{border-width:5px;border-color:⟦c6:100⟧;border-radius:6px;background:⟦c6:100⟧;text-align:left;font-size:80%;}\nh1{color:⟦c5:100⟧;}\n.logo{position:relative;left:-15px;top:-15px;max-width:100px;}\n.blenderlogo{width:25px;position:relative;top:-246px;left:-342px;z-index:0;}\nnav .top, nav .links{background-color:⟦c6:100⟧;}\nnav .links a{background-color:⟦c10:100⟧;margin:-3.5px;padding:4.5px 4.5px 8px;border:0px solid ⟦c10:100⟧;border-radius:5px;position:relative;top:-55px;left:100px;}\nnav .links a:hover{color:⟦c5:100⟧;background-color:⟦c11:100⟧;text-decoration:none;}\nnav .top .center{background-color:⟦c12:100⟧;position:relative;top:19px;left:-116px;max-height:26px;z-index:1;border-top-style:solid;border-width:2px;border-color:⟦c1:100⟧;width:90%;max-width:800px;}\n.topextension{background-color:⟦c12:100⟧;position:relative;top:-246px;left:-50px;height:26px;width:519px;z-index:1;border-top-style:solid;border-width:2px;border-color:⟦c1:100⟧;border-left-style:solid;}\nnav .top .center form{position:relative;left:-60px;top:5px;}\nnav .top .center form button{border:solid;border-radius:10px;position:relative;left:-233px;font-size:11px;}\nnav .top .center [id='q']{border-radius:5px;background-color:⟦c6:100⟧;border-style:solid;border-width:1px;border-color:⟦c13:100⟧;color:⟦c5:100⟧;}\nnav .top .center LABEL{font-size:0px;}\nnav .top .right a{position:relative;top:25px;background-color:⟦c6:100⟧;margin:-3.5px;padding:1px 4.5px 3px;border:1px solid ⟦c13:100⟧;border-radius:5px;z-index:2;}\n.profile .blurbs{color:⟦c5:100⟧;}\n.profile .blurbs .heading{color:⟦c5:100⟧;background:none;}\n.profile .blurbs .section h4{color:⟦c5:100⟧;}\nDIV.blog-preview > P > I{color:⟦c5:100⟧;}\nDIV.blog-preview > H4{color:⟦c5:100⟧;}\nDIV.blog-preview a{color:⟦c5:100⟧;}\n.profile .friends .heading{color:⟦c5:100⟧;background:none;}\n.friends .heading a.more{color:⟦c5:100⟧;}\ndiv.friends:nth-of-type(3) > div.inner:nth-child(2) > p:first-child > b:first-child{color:⟦c5:100⟧;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "Фон страницы",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c2",
+      "label": "Страница: фон",
+      "type": "color",
+      "value": "#403c3c"
+    },
+    {
+      "key": "c3",
+      "label": "Страница: фон 2",
+      "type": "color",
+      "value": "#2b2b2b"
+    },
+    {
+      "key": "c4",
+      "label": "Страница: фон 3",
+      "type": "color",
+      "value": "#282828"
+    },
+    {
+      "key": "c5",
+      "label": "general about: текст",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c6",
+      "label": "general about: фон",
+      "type": "color",
+      "value": "#1d1d1d"
+    },
+    {
+      "key": "c7",
+      "label": "Заголовки: текст",
+      "type": "color",
+      "value": "#979797"
+    },
+    {
+      "key": "c8",
+      "label": "Блок контактов: фон",
+      "type": "color",
+      "value": "#545454"
+    },
+    {
+      "key": "c9",
+      "label": "Блок контактов: рамка",
+      "type": "color",
+      "value": "#3d3d3d"
+    },
+    {
+      "key": "c10",
+      "label": "Меню: фон",
+      "type": "color",
+      "value": "#303030"
+    },
+    {
+      "key": "c11",
+      "label": "Меню: фон 2",
+      "type": "color",
+      "value": "#404040"
+    },
+    {
+      "key": "c12",
+      "label": "Меню: фон 3",
+      "type": "color",
+      "value": "#2d2d2d"
+    },
+    {
+      "key": "c13",
+      "label": "Меню: рамка",
+      "type": "color",
+      "value": "#353535"
+    },
+    {
+      "key": "t1",
+      "label": "Текст",
+      "type": "text",
+      "value": "hi"
+    },
+    {
+      "key": "i1",
+      "label": "Картинка",
+      "type": "image",
+      "value": "https://i.imgur.com/TXadVae.png"
+    }
+  ],
+  "fonts": [],
+  "html": "<p>⟦t1⟧</p><img class=\"blenderlogo\" src=\"⟦i1⟧\"><div class=\"topextension\"></div><div class=\"outliner\"></div>",
+  "id": "893d3d72-6c55-421b-a00c-5f0ab2c0b18d",
+  "source": "https://144.31.192.138/layouts/893d3d72-6c55-421b-a00c-5f0ab2c0b18d",
+  "title": "Простой блендер лаяут",
+  "type": "theme"
+}

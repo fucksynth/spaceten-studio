@@ -1,0 +1,116 @@
+{
+  "author": "Pandik",
+  "css": "body{font-family:\"potta one\";}\nbody{background:url(\"⟦i1⟧\");}\n.profile{background-image:url(\"⟦i2⟧\");background-repeat:repeat;border-radius:12px;}\nh1{color: h1{color:turquoise;//text-shadow:1px 1px ⟦c1:100⟧;}\ntext-shadow:2px 2px 3px ⟦c1:100⟧, 0 0 25px ⟦c1:100⟧, 0 0 5px ⟦c2:100⟧;}\nh1, h2, h3, h4,h5,a, p, nav label, .section{main, top, links, nav .top, nav .links, details-table{background:!important;background-image:!important;background-size:cover !important;padding:0 !important;color:⟦c3:100⟧;{.mood\ntext-transform:uppercase !important;}\n}\nborder-spacing:2px;}\n.profile .contact, .profile .url-info, .profile .table-section, .home-actions{width:100%;border:2px solid var(--⟦c1:100⟧);}\n:root{--lighter-blue:⟦c4:100⟧ 55;--table-header:⟦c1:100⟧;--table-color:⟦c5:100⟧;--link-text:⟦c5:100⟧;--main-text:⟦c5:100⟧;}\nmain{background:⟦c2:100⟧;padding:0;font-size:small;color:⟦c3:100⟧;text color:turquoise;text-shadow:1px 1px 2px ⟦c2:100⟧, 0 0 25px ⟦c2:100⟧, 0 0 3px ⟦c2:100⟧;}\nfooter{background:turquoise!important;}\n.comments-table{display:block;height:500px;overflow-y:scroll;Border-radius:15px;color:turquoise;text-shadow:1px 1px 2px ⟦c2:100⟧, 0 0 25px ⟦c2:100⟧, 0 0 3px ⟦c2:100⟧;}\n.contact{border-radius:8px;background-image:url(\"⟦i3⟧\");background-position:right top;background-repeat:repeat;background-attachment:scroll;Width:310px;Height:180px;color:⟦c2:100⟧;text-shadow:1px 1px 2px ⟦c6:100⟧, 0 0 25px ⟦c6:100⟧, 0 0 3px ⟦c6:100⟧;}\n.friends th, tr, .friends td, th, .icon, main, .comments-table, .friends, .profile-info, .table, .table-section, .url-info, .mood, .blurbs, .blog-preview, .details,{border:1px curve ⟦c2:100⟧ !important;outline:curve !important;}\nimg{border-radius:12px;}\nmain{background:⟦c2:100⟧;border-radius:14px;padding:0;font-size:85%;color:⟦c2:100⟧;}\nnav, footer, .profile .contact{display:inherit !important;opacity:1 !important;border-radius:12px;}\nmain{border-radius:12px;border:12px solid ⟦c2:100⟧;padding:0;font-size:90%;color:⟦c3:100⟧;}\nnav .top{background:transparent;}\nnav .links{background:⟦c2:30⟧;}\nnav{background-image:url(\"⟦i4⟧\");}\n.profile .table-section{border:2px solid ⟦c7:100⟧;border-radius:15px;}\n.profile .table-section .heading{background:⟦c2:100⟧;border:1px solid ⟦c7:100⟧;border-radius:15px 15px 0px 0px;text-align:center;}\n.profile .table-section .heading h4{color:⟦c7:100⟧;text-shadow:1px 1px 2px ⟦c2:100⟧;}\n.profile .table-section .details-table td{background:⟦c2:0⟧;padding-right:10%;}\n.profile .friends .heading{background:⟦c7:100⟧;color:⟦c5:100⟧;text-shadow:1px 1px 2px ⟦c2:100⟧;text-align:center;}\n.profile .friends .heading h4{text-align:center;color:⟦c5:100⟧;text-shadow:1px 1px 2px ⟦c2:100⟧;}\n.general-about{background-image:url(\"⟦i5⟧\");padding:20px;border-radius:10px;box-shadow:4px 4px 0 ⟦c8:100⟧;text-align:center;animation:nineties2 2s ease 0s infinite normal none;animation-delay:.46s;}\n.profile .blurbs .section :nth-child(2){background-image:url(\"⟦i6⟧\");padding:18px;box-shadow:4px 4px 0 ⟦c2:100⟧;}\n.profile .profile-info .inner h3{filter:drop-shadow(3px 3px 0 ⟦c2:100⟧);margin:0!important;color:⟦c5:100⟧;}\n.profile .profile-info .inner h3 a{color:⟦c5:100⟧;}\n.profile .profile-info{background-image:url(\"⟦i7⟧\");padding:20px;border:none;border-radius:10px;box-shadow:4px 4px 0 ⟦c8:100⟧;text-align:center;animation:nineties2 2s ease 0s infinite normal none;animation-delay:.15s;border:none;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "Имя: свечение",
+      "type": "color",
+      "value": "#ffd1dc"
+    },
+    {
+      "key": "c2",
+      "label": "Имя: свечение 2",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c3",
+      "label": "Таблицы: текст",
+      "type": "color",
+      "value": "#00ffef"
+    },
+    {
+      "key": "c4",
+      "label": "Заголовки слева",
+      "type": "color",
+      "value": "#800080"
+    },
+    {
+      "key": "c5",
+      "label": "table color",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c6",
+      "label": "Блок контактов: свечение",
+      "type": "color",
+      "value": "#39ff14"
+    },
+    {
+      "key": "c7",
+      "label": "Таблицы: рамка",
+      "type": "color",
+      "value": "#c50576"
+    },
+    {
+      "key": "c8",
+      "label": "general about: свечение",
+      "type": "color",
+      "value": "#2d1157"
+    },
+    {
+      "key": "i1",
+      "label": "Фон: картинка",
+      "type": "image",
+      "value": "https://64.media.tumblr.com/fd9dea9bd9c3d403dff1ac61caca1091/tumblr_orpi2cL3QU1wpzpibo1_400.gifv"
+    },
+    {
+      "key": "i2",
+      "label": "Страница: картинка",
+      "type": "image",
+      "value": "https://wallpapercave.com/wp/wp7153946.jpg"
+    },
+    {
+      "key": "i3",
+      "label": "Блок контактов: картинка",
+      "type": "image",
+      "value": "https://data.whicdn.com/images/349633308/original.gif"
+    },
+    {
+      "key": "i4",
+      "label": "Меню: картинка",
+      "type": "image",
+      "value": "https://64.media.tumblr.com/b305a18f19862af6acf46fdad8949649/b5987e3961527536-94/s2048x3072/a25f22fd8a7d5c893f8edb36aab4fdc807234922.gif"
+    },
+    {
+      "key": "i5",
+      "label": "general about: картинка",
+      "type": "image",
+      "value": "https://64.media.tumblr.com/1e2598616e90eb0f6b243be1b9642ae1/5583e57f872090cb-79/s2048x3072_c0,21726,100000,77976/ccaa0b27eaa3ea333eeb0df8a6838f4600d3117c.gif"
+    },
+    {
+      "key": "i6",
+      "label": "О себе: картинка",
+      "type": "image",
+      "value": "https://i.pinimg.com/originals/70/ea/cb/70eacb83950c11dbaba19267eacc3496.gif"
+    },
+    {
+      "key": "i7",
+      "label": "Страница: картинка 2",
+      "type": "image",
+      "value": "https://64.media.tumblr.com/d62f9c09497fe39ad002fb18c45bf61b/2c14b464e52d1596-fa/s400x600/db8362b0df0aae30ad31efa61ff058b9f1b91317.jpg"
+    },
+    {
+      "key": "t1",
+      "label": "Текст",
+      "type": "text",
+      "value": "CODE BELOW GOES UNDER YOUR ABOUT ME PARAGRAPH"
+    },
+    {
+      "key": "t2",
+      "label": "Текст 2",
+      "type": "text",
+      "value": "TO ADD YOUTUBE VIDEO CLICK SHARE, EMBED, COPY THEN PASTE HERE ONLY CHANGING THE WIDTH AND HEIGHT TO 350 AND 215 MAIN CODE - BODY MEANS THE FULL BACKGROUND - PROFILE MEANS ANYTHING WITHIN THE MIDDLE SECTION"
+    }
+  ],
+  "fonts": [
+    "Potta One"
+  ],
+  "html": "⟦t1⟧  ⟦t2⟧",
+  "id": "ef17668e-d761-42ec-9a80-85a9b35989c1",
+  "source": "https://144.31.192.138/layouts/ef17668e-d761-42ec-9a80-85a9b35989c1",
+  "title": "scenecore 2",
+  "type": "theme"
+}

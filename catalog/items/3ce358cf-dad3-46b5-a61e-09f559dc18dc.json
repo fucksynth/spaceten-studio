@@ -1,0 +1,99 @@
+{
+  "author": "SHTURMERZRADARZ",
+  "css": "*{box-sizing:border-box;}\nbody{background-color:⟦c1:100⟧ !important;background-image:linear-gradient(90deg, transparent 0%, transparent 72%, ⟦c2:100⟧ 72%, ⟦c2:100⟧ 73.2%, transparent 73.2%, transparent 74.4%, ⟦c2:100⟧ 74.4%, ⟦c2:100⟧ 75.6%, transparent 75.6%, transparent 76.8%, ⟦c2:100⟧ 76.8%, ⟦c2:100⟧ 78%, transparent 78%, transparent 100% ) !important;background-attachment:fixed !important;color:⟦c2:100⟧ !important;font-family:Tahoma, Verdana, Arial, sans-serif !important;}\nmain, p, div, span, td, th, li, a, b, strong, i, em, h1, h2, h3, h4, h5, label, input, button{color:⟦c2:100⟧ !important;text-shadow:0 1px 3px ⟦c3:95⟧;}\na:hover{color:⟦c4:100⟧ !important;text-decoration:underline !important;text-shadow:0 0 8px ⟦c2:85⟧;}\n.container{background:transparent !important;position:relative;z-index:3;}\nmain{background:⟦c1:58⟧ !important;border-radius:14px !important;padding:12px !important;box-shadow:0 0 25px ⟦c3:90⟧ !important;}\nnav .top, nav .links, .navbar, footer{background:linear-gradient(180deg, ⟦c5:100⟧ 0%, ⟦c6:100⟧ 48%, ⟦c7:100⟧ 52%, ⟦c8:100⟧ 100%) !important;border:1px solid ⟦c2:38⟧ !important;border-radius:10px !important;box-shadow:0 0 12px ⟦c2:28⟧, inset 0 1px 1px ⟦c2:70⟧, inset 0 -2px 5px ⟦c3:95⟧ !important;position:relative;z-index:10;}\n.profile .blurbs .section, .profile .friends, .profile .contact, .profile .table-section, .profile .url-info, .blog-preview, .comments-table, .comment-replies, .card, .box{background:linear-gradient(180deg, ⟦c9:90⟧ 0%, ⟦c10:93⟧ 48%, ⟦c7:96⟧ 52%, ⟦c11:93⟧ 100%) !important;border:1px solid ⟦c2:34⟧ !important;border-radius:10px !important;box-shadow:0 0 12px ⟦c2:25⟧, inset 0 1px 1px ⟦c2:60⟧, inset 0 -3px 6px ⟦c3:95⟧ !important;margin-bottom:14px !important;padding:8px !important;position:relative !important;}\n.profile .blurbs .section::after, .profile .friends::after, .profile .contact::after, .profile .table-section::after, .profile .url-info::after, .blog-preview::after, .card::after, .box::after{content:\"///ADIDAS///\";position:absolute;top:8px;right:11px;font-family:'Orbitron', Tahoma, sans-serif !important;font-size:9px !important;font-weight:800 !important;letter-spacing:1px;color:⟦c2:72⟧ !important;text-shadow:0 0 6px ⟦c2:45⟧ !important;pointer-events:none;z-index:4;}\n.profile .blurbs .heading, .profile .friends .heading, .profile .contact .heading, .profile .table-section .heading{background:linear-gradient(180deg, ⟦c12:100⟧ 0%, ⟦c13:100⟧ 50%, ⟦c14:100⟧ 51%, #1b1b1b 100%) !important;border:1px solid ⟦c2:28⟧ !important;border-radius:7px !important;padding:6px 10px !important;box-shadow:0 0 8px ⟦c2:22⟧, inset 0 1px 0 ⟦c2:65⟧ !important;font-family:'Orbitron', Tahoma, sans-serif !important;}\n.details-table td, .comments-table td{background:rgba(12,12,12,0.72) !important;border:1px solid ⟦c2:14⟧ !important;border-radius:5px !important;transition:background 0.18s ease, border-color 0.18s ease !important;}\n.details-table tr:hover td, .comments-table tr:hover td{background:rgba(46,46,46,0.85) !important;border-color:⟦c2:36⟧ !important;}\ninput, button{background:linear-gradient(180deg, ⟦c9:100⟧ 0%, #0d0d0d 100%) !important;border:1px solid ⟦c2:40⟧ !important;border-radius:6px !important;box-shadow:0 0 8px ⟦c2:20⟧ !important;transition:transform 0.12s ease, box-shadow 0.18s ease !important;}\nbutton:hover, input[type=\"submit\"]:hover{background:linear-gradient(180deg, #474747 0%, #171717 100%) !important;box-shadow:0 0 12px ⟦c2:42⟧, inset 0 1px 1px ⟦c2:65⟧ !important;}\nbutton:active, input[type=\"submit\"]:active{transform:translateY(1px) !important;}\n@keyframes spinAvatar{from{transform:rotate(0deg);}\nto{transform:rotate(360deg);}\n}\n.profile-pic img{border-radius:50% !important;aspect-ratio:1 / 1 !important;object-fit:cover !important;border:2px solid ⟦c2:90⟧ !important;box-shadow:0 0 16px ⟦c2:50⟧, 0 0 4px ⟦c2:85⟧ !important;animation:spinAvatar 16s linear infinite !important;}\n@keyframes dvdMoveX{0%{left:6px;}\n100%{left:calc(100vw - 96px);}\n}\n@keyframes dvdMoveY{0%{top:6px;}\n100%{top:calc(100vh - 86px);}\n}\n.adidas-dvd-floater{position:fixed;width:90px;height:76px;z-index:2;pointer-events:none;filter:drop-shadow(0 0 9px ⟦c2:65⟧);opacity:0.85;animation:dvdMoveX 12s linear infinite alternate, dvdMoveY 9.2s linear infinite alternate;}\n.adidas-dvd-floater .stripe{position:absolute;bottom:6px;width:14px;background:⟦c2:100⟧;border-radius:2px;transform-origin:bottom center;}\n.adidas-dvd-floater .s1{height:26px;left:14px;transform:skewX(-28deg);}\n.adidas-dvd-floater .s2{height:42px;left:36px;transform:skewX(-28deg);}\n.adidas-dvd-floater .s3{height:58px;left:58px;transform:skewX(-28deg);}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "Фон страницы",
+      "type": "color",
+      "value": "#050505"
+    },
+    {
+      "key": "c2",
+      "label": "Фон страницы 2",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c3",
+      "label": "Таблицы: свечение",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c4",
+      "label": "Ссылки: текст",
+      "type": "color",
+      "value": "#e5e5e5"
+    },
+    {
+      "key": "c5",
+      "label": "Меню: фон",
+      "type": "color",
+      "value": "#343434"
+    },
+    {
+      "key": "c6",
+      "label": "Меню: фон 2",
+      "type": "color",
+      "value": "#151515"
+    },
+    {
+      "key": "c7",
+      "label": "Меню: фон 3",
+      "type": "color",
+      "value": "#040404"
+    },
+    {
+      "key": "c8",
+      "label": "Меню: фон 4",
+      "type": "color",
+      "value": "#1c1c1c"
+    },
+    {
+      "key": "c9",
+      "label": "Друзья: фон",
+      "type": "color",
+      "value": "#303030"
+    },
+    {
+      "key": "c10",
+      "label": "Друзья: фон 2",
+      "type": "color",
+      "value": "#101010"
+    },
+    {
+      "key": "c11",
+      "label": "Друзья: фон 3",
+      "type": "color",
+      "value": "#161616"
+    },
+    {
+      "key": "c12",
+      "label": "Заголовки: фон",
+      "type": "color",
+      "value": "#424242"
+    },
+    {
+      "key": "c13",
+      "label": "Заголовки: фон 2",
+      "type": "color",
+      "value": "#1d1d1d"
+    },
+    {
+      "key": "c14",
+      "label": "Заголовки: фон 3",
+      "type": "color",
+      "value": "#070707"
+    }
+  ],
+  "fonts": [
+    "Orbitron",
+    "Tahoma"
+  ],
+  "html": "<div class=\"adidas-dvd-floater\"><span class=\"stripe s1\"></span><span class=\"stripe s2\"></span><span class=\"stripe s3\"></span></div>",
+  "id": "3ce358cf-dad3-46b5-a61e-09f559dc18dc",
+  "source": "https://144.31.192.138/layouts/3ce358cf-dad3-46b5-a61e-09f559dc18dc",
+  "title": "ADIDAS",
+  "type": "theme"
+}

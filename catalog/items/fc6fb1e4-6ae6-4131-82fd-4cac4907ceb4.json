@@ -1,0 +1,18 @@
+{
+  "author": "Pandik",
+  "css": "body:before{content:\" \";height:100vh;width:100vw;display:block;position:fixed;top:0;left:0;z-index:100;background-image:url(\"⟦i1⟧\");background-size:cover;background-repeat:no-repeat;background-position:center;animation:yourAnimation 1s ease 2s 1 normal forwards;pointer-events:none;}\n@keyframes yourAnimation{0.0%{opacity:1;}\n75%{opacity:1;}\n100%{opacity:0;}\n}\n",
+  "fields": [
+    {
+      "key": "i1",
+      "label": "Фон: картинка",
+      "type": "image",
+      "value": "https://64.media.tumblr.com/61462a67de3c3c48674e503340ed5195/ac926009ba373921-41/s500x750/c99a9511ef6675c4e6482acedd1a8967b1f9e8c5.gifv"
+    }
+  ],
+  "fonts": [],
+  "html": "",
+  "id": "fc6fb1e4-6ae6-4131-82fd-4cac4907ceb4",
+  "source": "https://144.31.192.138/layouts/fc6fb1e4-6ae6-4131-82fd-4cac4907ceb4",
+  "title": "экран со статичной загрузкой",
+  "type": "widget"
+}

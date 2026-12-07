@@ -1,0 +1,24 @@
+{
+  "author": "Pandik",
+  "css": "body::before{content:\"\";position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:9999999;background:url(\"⟦i1⟧\") center center / cover no-repeat, ⟦c1:100⟧;pointer-events:none;animation:faPre 4s ease-in-out forwards;}\n@keyframes faPre{0%{opacity:1;}\n70%{opacity:1;}\n100%{opacity:0;}\n}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "Фон страницы",
+      "type": "color",
+      "value": "#bfe9ff"
+    },
+    {
+      "key": "i1",
+      "label": "Фон: картинка",
+      "type": "image",
+      "value": "https://i.makeagif.com/media/12-06-2021/x9kVf3.gif"
+    }
+  ],
+  "fonts": [],
+  "html": "",
+  "id": "6a032233-13fb-40cd-bc4c-738b63226687",
+  "source": "https://144.31.192.138/layouts/6a032233-13fb-40cd-bc4c-738b63226687",
+  "title": "экран загрузки рикролл",
+  "type": "widget"
+}

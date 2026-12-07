@@ -1,0 +1,31 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --notes "" --draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+  build:
+    needs: draft
+    strategy:
+      matrix:
+        include:
+          - { os: windows-latest, file: spaceten-studio.exe, name: spaceten-studio-windows.exe }
+          - { os: ubuntu-latest, file: spaceten-studio, name: spaceten-studio-linux }
+          - { os: macos-latest, file: spaceten-studio, name: spaceten-studio-macos }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release --locked
+      - run: cp target/release/${{ matrix.file }} ${{ matrix.name }} && gh release upload "$TAG" ${{ matrix.name }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}

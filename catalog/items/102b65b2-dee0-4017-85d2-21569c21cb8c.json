@@ -1,0 +1,80 @@
+{
+  "author": "Pandik",
+  "css": "a:hover{cursor:url(\"⟦i1⟧\"), auto;}\n*{cursor:url(\"⟦i2⟧\"), auto;}\n:root{--headers:⟦c1:100⟧;--text:⟦c2:100⟧;--names:⟦c1:100⟧;--links:⟦c2:100⟧;--hover:⟦c3:100⟧;--borders:1px solid ⟦c3:100⟧ !important;--background_image:url(\"⟦i3⟧\");--font-family:'Gotu', sans-serif;--curve:0px;--simple_bg:⟦c4:100⟧;}\nmain .left{padding-right:20px;}\n.url-info{display:none !important;}\n.blurbs .heading{display:none !important;}\nh3, h4, h5, .url-info b{color:var(--headers) !important;}\na{color:var(--links) !important;}\na:hover{color:var(--hover) !important;}\np, h2{color:var(--text) !important;}\nh1, .friends a p{color:var(--names) !important;}\nh1, .friends a:hover p{color:var(--hover) !important;}\nnav label{color:var(--links) !important;}\n.section h4{color:var(--headers) !important;text-align:center;}\n.comment-reply:not(:first-child){border-top:3px double ⟦c5:100⟧;}\n.count{color:⟦c3:100⟧;}\na:hover, a:active, .blog-entry .kudos-btn:hover, .blog-entry .kudos-btn:active{text-decoration:underline;text-decoration-style:wavy;}\n.logout-btn:hover, .logout-btn:active{text-decoration:underline;text-decoration-style:wavy;}\nnav .top a:hover{text-decoration:underline;text-decoration-style:wavy;}\nnav .links a:hover{text-decoration:underline;text-decoration-style:wavy;}\nh2, h3, h4, h5, a, p, nav label, .section{font-family:var(--font-family) !important;font-size:12px!important;}\n.icon{border:none !important;}\n.blurbs{margin-top:10px !important;margin-bottom:30px !important;}\n.friends{margin-top:-10px !important;margin-bottom:30px !important;}\n.profile-info{border-radius:var(--curve) !important;}\n.comment-replies{border:5px dotted ⟦c2:100⟧;}\n.comments-table{border-radius:var(--curve) !important;border:none !important;}\n.table-section{padding-bottom:7px !important;margin-top:30px!important;}\n#comments{margin-top:5px !important;padding-bottom:5px !important;}\n.details p:last-child{color:var(--links) !important;filter:brightness(95%);}\n.mood{margin-top:20px;}\nbody{background-image:var(--background_image) !important;background-color:⟦c4:100⟧ !important;background-repeat:repeat;background-size:120px;}\nnav{background:⟦c4:100⟧;box-shadow:calc((400px + (25px * 2)) * 0.025) calc((400px + (25px * 2)) * 0.025) ⟦c6:100⟧;margin-bottom:30px;border:var(--borders);}\nnav .top{background:⟦c7:0⟧;}\nnav .top a{color:⟦c2:100⟧!important;}\nnav .links{background:transparent!important;text-align:center;}\nnav .links a{text-shadow:none;}\nnav img.logo{filter:brightness(0) saturate(100%) invert(76%) sepia(42%) saturate(432%) hue-rotate(305deg) brightness(104%) contrast(105%);}\nnav .links li:not(:last-child)::after, footer .links li:not(:last-child)::after{content:\" | \";color:var(--headers);}\n.search-wrapper input[type=text]{background-color:⟦c7:0⟧ !important;border:2px solid ⟦c2:100⟧ !important;color:⟦c2:100⟧ !important;border-radius:0px !important;}\nbutton{border-radius:0px !important;border:0px solid ⟦c2:100⟧!important;font-family:var(--font-family) !important;background-color:⟦c7:0⟧ !important;color:⟦c2:100⟧!important;}\n.online{content:url(\"⟦i4⟧\");}\nh1{padding-left:20px !important;font-family:'Gotu', sans-serif;font-size:25px !important;margin-top:-10px!important;color:var(--links)!important;}\n.mood, .blog-preview, .contact{margin-bottom:30px;box-shadow:calc((400px + (25px * 2)) * 0.025) calc((400px + (25px * 2)) * 0.025) ⟦c6:100⟧;}\n.table-section, .blurbs, .friends{margin-bottom:30px !important;box-shadow:calc((400px + (25px * 2)) * 0.025) calc((400px + (25px * 2)) * 0.025) ⟦c6:100⟧;}\n.friends{margin-top:10px!important;}\n.profile-info{background:⟦c4:100⟧;border:var(--borders)!important;display:flex;align-items:center;justify-content:center;padding:15px 5px;margin-bottom:30px;box-shadow:calc((400px + (25px * 2)) * 0.025) calc((400px + (25px * 2)) * 0.025) ⟦c6:100⟧;}\n.profile-info .inner{font-weight:bold;text-align:center;}\n.contact{background:⟦c4:100⟧;padding:20px;margin-bottom:40px!important;}\nmain{background:transparent;padding:6px 0px;}\n.profile-pic img{outline:none !important;border:none!important;box-shadow:calc((400px + (25px * 2)) * 0.025) calc((400px + (25px * 2)) * 0.025) ⟦c6:100⟧;}\n.friends-grid img{outline:none !important;filter:opacity(90%) !important;border-radius:var(--curve) !important;}\ntd{background-color:transparent!important;}\nhr{border-top:1px solid ⟦c2:100⟧;}\n.heading, .url-info, .blurbs, .friends, .table, .table-section, footer{border-radius:var(--curve) !important;padding:2px !important;border:var(--borders) !important;}\n.friends, .blurbs{background:⟦c4:100⟧;}\n.mood, .contact, .blog-preview{border-radius:var(--curve) !important;padding:2px !important;border:var(--borders) !important;}\n.mood, .blog-preview{text-align:center;background:⟦c4:100⟧;border:var(--borders) !important;}\n.table-section{border:var(--borders) !important;background-color:⟦c4:100⟧!important;border-radius:var(--curve) !important;}\n.heading{background:transparent!important;padding-bottom:4px !important;background-size:100%100%!important;text-align:center;border:none!important;}\n.comments-table{display:block;height:500px!important;overflow-y:scroll;border:var(--borders) !important;outline:none !important;border:none!important;}\n.comments-table td{background-size:cover;border:var(--borders);}\n.comments-table td:first-child img{}\nfooter{color:var(--text);text-align:center;font-size:60%;margin:10px 0 10px;padding:10px 5px;background:⟦c4:100⟧;box-shadow:calc((400px + (25px * 2)) * 0.025) calc((400px + (25px * 2)) * 0.025) ⟦c6:100⟧;}\n::-webkit-scrollbar{width:5px;height:12px;}\n::-webkit-scrollbar-track{border-radius:0px;width:2px;border:1px dotted ⟦c5:100⟧;}\n::-webkit-scrollbar-thumb{background:⟦c2:100⟧;border-radius:0px;}\n::-webkit-scrollbar-thumb:hover{background:⟦c5:100⟧;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "headers",
+      "type": "color",
+      "value": "#ec5a5a"
+    },
+    {
+      "key": "c2",
+      "label": "Текст",
+      "type": "color",
+      "value": "#ffc0cb"
+    },
+    {
+      "key": "c3",
+      "label": "hover",
+      "type": "color",
+      "value": "#f3d7d7"
+    },
+    {
+      "key": "c4",
+      "label": "simple bg",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c5",
+      "label": "Комментарии: рамка",
+      "type": "color",
+      "value": "#ff69b4"
+    },
+    {
+      "key": "c6",
+      "label": "Меню: свечение",
+      "type": "color",
+      "value": "#f6e3e3"
+    },
+    {
+      "key": "c7",
+      "label": "Меню: фон",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "i1",
+      "label": "Курсор",
+      "type": "image",
+      "value": "https://cur.cursors-4u.net/cursors/cur-7/cur668.cur"
+    },
+    {
+      "key": "i2",
+      "label": "Курсор 2",
+      "type": "image",
+      "value": "https://cur.cursors-4u.net/cursors/cur-7/cur671.cur"
+    },
+    {
+      "key": "i3",
+      "label": "Тема: картинка",
+      "type": "image",
+      "value": "https://i.imgur.com/6zCbRs2.png"
+    },
+    {
+      "key": "i4",
+      "label": "Онлайн: картинка",
+      "type": "image",
+      "value": "https://dl.glitter-graphics.com/pub/272/272679lz7b9hcea1.gif"
+    }
+  ],
+  "fonts": [
+    "Gotu"
+  ],
+  "html": "",
+  "id": "102b65b2-dee0-4017-85d2-21569c21cb8c",
+  "source": "https://144.31.192.138/layouts/102b65b2-dee0-4017-85d2-21569c21cb8c",
+  "title": "милая розовая тема",
+  "type": "theme"
+}
