@@ -42,8 +42,8 @@ changed your mind? "put it back" is in the same place.
   mixcloud and apple music
 - cards for github (with the year graph), a telegram channel, a discord server
   and steam
-- last.fm, twitch, an anime list from shikimori or anilist, and a countdown. tracks, the
-  stream picture and the countdown update on their own
+- last.fm, an anime list from shikimori or anilist, and a countdown. tracks and the
+  countdown update on their own
 - "i want theirs": type someone's nick and grab their colors, background and font
 - the preview shows your real profile: friends, comments, blog
 - socials, cover shelf, gallery, bars, tags, quotes, marquee, spoilers, stickers

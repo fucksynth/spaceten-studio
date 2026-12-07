@@ -277,7 +277,6 @@ fn handle(mut rq: Request) {
         "/api/discord" if get => reply(rq, fetch::discord(&arg("q"))),
         "/api/steam" if get => reply(rq, fetch::steam(&arg("q"))),
         "/api/lastfm" if get => reply(rq, fetch::lastfm(&arg("q"))),
-        "/api/twitch" if get => reply(rq, fetch::twitch(&arg("q"))),
         "/api/anime" if get => reply(rq, fetch::anime(&arg("q"))),
         "/api/like" if get => reply(rq, fetch::like(&arg("q"))),
         "/api/profile" if get => reply(rq, fetch::profile(&arg("q"))),

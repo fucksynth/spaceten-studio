@@ -276,18 +276,6 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
                 let src = format!("{}?user={}&count={}&width=460&radius=0&bg_color={}&text_color={}&artist_color={}&meta_color={}&accent_color={}", fetch::LASTFM, ds("user"), w.n("count", 1, 10, 3), &panel[1..], &tx[1..], &tx[1..], &tx[1..], &ac[1..]);
                 format!("<div class=\"sw fm\">{title}{}</div>", a(&format!("https://www.last.fm/user/{}", ds("user")), "", &format!("<img alt=\"last.fm\" src=\"{}\">", esc(&src))))
             }
-            "twitch" if d["user"].is_string() => {
-                let url = format!("https://www.twitch.tv/{}", ds("user"));
-                let mut h = format!("<div class=\"rw\">{}<div class=\"gr\"><b>{}</b><div class=\"sm\">Twitch</div></div></div>", pic(ds("avatar")), esc(ds("title")));
-                if !ds("about").is_empty() {
-                    h += &format!("<div>{}</div>", esc(ds("about")));
-                }
-                if w.b("prev") {
-                    need(&mut css, ".sw .tv{display:block;width:100%;height:auto;margin-top:9px;border-radius:calc(var(--rd)/2)}\n");
-                    h += &a(&url, "", &format!("<img class=\"tv\" alt=\"\" src=\"https://static-cdn.jtvnw.net/previews-ttv/live_user_{}-440x248.jpg\">", ds("user")));
-                }
-                format!("<div class=\"sw\">{title}{h}{}</div>", a(&url, "bt", tr!("открыть канал", "open the channel")))
-            }
             "anime" if d["user"].is_string() => {
                 need(&mut css, ".an .al{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}\n.an .al a{width:calc(33.3% - 6px);font-size:90%;overflow:hidden}\n.an .al img{display:block;width:100%!important;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:calc(var(--rd)/2)}\n");
                 let show = if w.s("show") == "now" { "now" } else { "fav" };
@@ -310,7 +298,7 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
                 need(&mut css, ".dt{text-align:center}\n.dt b{display:block;font:700 150% var(--fh);color:var(--at)}\n.dt img{display:inline-block;width:auto;height:26px;margin-top:8px}\n");
                 format!("<div class=\"sw dt\">{title}<b>{day}</b><img alt=\"\" src=\"https://img.shields.io/date/{at}?label=&amp;style=flat-square&amp;color={}\"></div>", &ac[1..])
             }
-            "github" | "telegram" | "discord" | "steam" | "lastfm" | "twitch" | "anime" => {
+            "github" | "telegram" | "discord" | "steam" | "lastfm" | "anime" => {
                 if !w.s("q").is_empty() {
                     notes.warn(tr!("одна карточка пустая: впиши в неё ник или ссылку", "one card is empty: give it a nick or a link"));
                 }

@@ -372,12 +372,6 @@ fn widget(n: &str, base: &mut String) -> Option<Value> {
         if let Some(q) = id("class=\"bt\" href=\"https://discord.gg/") {
             return card("discord", q.clone(), fetch::discord(&q));
         }
-        if n.contains("<div class=\"sm\">Twitch</div>") {
-            let q = id("class=\"bt\" href=\"https://www.twitch.tv/")?;
-            let mut w = card("twitch", q.clone(), fetch::twitch(&q))?;
-            w["prev"] = json!(n.contains("class=\"tv\""));
-            return Some(w);
-        }
         if n.contains("<div class=\"sm\">Steam · ") {
             let q = plain(between(n, "href=\"", "\"")?);
             return card("steam", q.clone(), fetch::steam(&q));

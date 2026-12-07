@@ -226,23 +226,6 @@ pub fn lastfm(user: &str) -> R<Value> {
     })
 }
 
-pub fn twitch(user: &str) -> R<Value> {
-    let u = handle(user, "_")?.to_lowercase();
-    cached(&format!("tw:{u}"), 600, || {
-        let h = text(&format!("https://www.twitch.tv/{u}"))?;
-        let og = |k: &str| between(&h, &format!("property=\"og:{k}\" content=\""), "\"").map(plain).unwrap_or_default();
-        let title = og("title").trim_end_matches(" - Twitch").to_string();
-        let avatar = og("image");
-        if !avatar.contains("profile_image") && !avatar.contains("user-default-pictures") {
-            return Err(tr!("такого канала нет", "no such channel").into());
-        }
-        // хвост одинаковый у всех каналов
-        let about = og("description").split(" — ").next().unwrap_or("").to_string();
-        let about = if about.contains("streams live on Twitch") { String::new() } else { about };
-        Ok(json!({"user": u, "title": title, "about": cut(&about, 140), "avatar": avatar}))
-    })
-}
-
 fn shikimori(u: &str) -> R<Value> {
     const S: &str = "https://shikimori.io";
     let p = get_json(&format!("{S}/api/users/{u}?is_nickname=1"))?;
