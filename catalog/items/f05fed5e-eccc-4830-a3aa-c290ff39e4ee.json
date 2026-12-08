@@ -1,0 +1,105 @@
+{
+  "author": "Pandik",
+  "css": ":root{--green-dark:⟦c1:100⟧;--green-mid:⟦c2:100⟧;--green-bright:⟦c3:100⟧;--green-glow:⟦c3:60⟧;--text-color:⟦c4:100⟧;--card-bg:⟦c5:55⟧;}\nhtml, body{background:url(\"⟦i1⟧\") center center / cover no-repeat fixed !important;background-color:⟦c6:100⟧ !important;color:var(--text-color);font-family:'Grenze Gotisch', serif;font-size:18px;}\nnav .top{background:⟦c7:95⟧ !important;color:var(--green-bright) !important;border:1px solid var(--green-mid);border-bottom:3px solid var(--green-bright);font-family:'Nosifer', cursive;font-size:14px;letter-spacing:1px;border-radius:4px 4px 0 0;text-shadow:0 0 8px var(--green-glow);}\nnav .links{background:⟦c7:85⟧ !important;backdrop-filter:blur(5px);border:1px solid var(--green-mid);border-top:none;border-radius:0 0 4px 4px;}\nnav a{color:⟦c8:100⟧ !important;transition:0.3s;font-weight:bold;}\nnav a:hover{color:var(--green-bright) !important;text-shadow:0 0 10px var(--green-glow);}\nmain{background:linear-gradient(⟦c9:30⟧, ⟦c10:60⟧), url(\"⟦i1⟧\") center center / cover no-repeat fixed !important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--green-mid);border-left:5px solid var(--green-bright);border-radius:4px 12px 12px 4px;box-shadow:0 10px 30px ⟦c11:80⟧, inset 0 0 20px ⟦c2:30⟧;color:var(--text-color);padding:15px;text-shadow:1px 1px 3px ⟦c11:95⟧;}\nmain::before{display:none !important;}\n.profile .blurbs .heading, .profile .friends .heading, .profile .contact .heading, .profile .table-section .heading, .home-actions .heading{background:linear-gradient(90deg, ⟦c5:90⟧, ⟦c7:95⟧) !important;color:var(--green-bright) !important;font-family:'Nosifer', cursive;font-size:12px;border-bottom:2px solid var(--green-mid);padding:10px 12px;border-radius:4px 4px 0 0;text-shadow:0 0 6px var(--green-glow);}\n.profile .contact, .profile .url-info, .profile .table-section, .home-actions, .profile .blurbs .section, .profile .friends .person, .comments-table td, .details-table td{background:linear-gradient(⟦c9:50⟧, ⟦c10:70⟧), url(\"⟦i1⟧\") center center / cover no-repeat fixed !important;border:1px solid ⟦c2:40⟧ !important;color:var(--text-color) !important;border-radius:0 0 4px 4px;text-shadow:1px 1px 2px ⟦c11:95⟧;}\n.details-table td:first-child, .comments-table td:first-child{background:⟦c5:90⟧ !important;color:var(--green-bright) !important;font-weight:bold;border-right:1px solid var(--green-mid) !important;text-shadow:none;}\n.profile-pic{position:relative;display:inline-block;padding:4px;background:⟦c10:100⟧;border:2px dashed var(--green-mid);border-radius:50%;box-shadow:0 0 15px var(--green-glow), inset 0 0 10px var(--green-glow);transition:0.3s;animation:pulseGreen 3s infinite alternate;}\n@keyframes pulseGreen{0%{box-shadow:0 0 10px var(--green-mid), inset 0 0 5px var(--green-mid);}\n100%{box-shadow:0 0 25px var(--green-bright), inset 0 0 15px var(--green-bright);}\n}\n.profile-pic:hover{transform:scale(1.05);border-style:solid;border-color:var(--green-bright);animation:none;}\n.profile-pic img{border-radius:50% !important;display:block;filter:contrast(1.1) sepia(0.1) hue-rotate(60deg);}\na{color:var(--green-bright) !important;text-decoration:none;font-weight:bold;transition:0.2s;text-shadow:0 0 5px ⟦c3:80⟧;}\na:hover{color:⟦c12:100⟧ !important;text-shadow:0 0 15px var(--green-bright);}\nbutton, input[type=\"submit\"], .btn, .home-actions a{background:⟦c5:90⟧ !important;color:var(--green-bright) !important;border:1px solid var(--green-mid) !important;border-radius:4px !important;font-family:'Nosifer', cursive;font-size:10px;box-shadow:0 0 10px ⟦c2:50⟧;transition:all 0.3s ease;}\nbutton:hover, input[type=\"submit\"]:hover, .btn:hover, .home-actions a:hover{background:var(--green-bright) !important;color:⟦c10:100⟧ !important;box-shadow:0 0 25px var(--green-glow);}\nfooter{background:⟦c7:95⟧ !important;color:⟦c13:100⟧ !important;border-top:1px solid var(--green-mid);border-bottom:3px solid var(--green-mid);margin-top:20px;}\n*{cursor:url(\"⟦i2⟧\"), auto !important;}\n#vinyl-gallery *{all:unset;}\n#vinyl-gallery{all:initial;width:100%;height:230px;margin:30px 0;display:flex;flex-direction:row;position:relative;margin-left:-6px;}\n#vinyl-gallery .vinyl{perspective:500px !important;width:25px;transition:width 0.5s;cursor:pointer;}\n#vinyl-gallery .vinyl:hover{width:148px;}\n#vinyl-gallery img{image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;backface-visibility:hidden;-webkit-transform-style:preserve-3d;transition:transform 0.5s, width 0.5s, height 0.5s, margin-top 0.5s;width:180px;height:180px;transform:rotateX(0deg) rotateY(25deg);border-radius:4px;border:1px solid var(--green-mid);box-shadow:-5px 0 15px ⟦c11:90⟧;}\n#vinyl-gallery .vinyl:hover img{transform:rotateX(0deg) rotateY(10deg) translateZ(1px);width:188px;height:188px;margin-top:-2px;border-color:var(--green-bright);box-shadow:-5px 0 25px var(--green-glow);}\n#vinyl-gallery .title{display:block;visibility:hidden;position:absolute;bottom:0px;text-align:center;width:100%;padding-left:6px;font-family:'Grenze Gotisch', serif;font-size:16px;color:var(--green-bright);pointer-events:none;text-shadow:1px 1px 3px ⟦c11:100⟧, 0 0 10px var(--green-glow);}\n#vinyl-gallery .vinyl:hover + .title{visibility:visible;}\n.weed-details{margin:15px 0;display:flex;flex-direction:column;align-items:center;width:100%;}\n.weed-details summary{list-style:none;cursor:pointer;background:⟦c5:90⟧;color:var(--green-bright) !important;border:2px solid var(--green-bright);padding:10px 24px;border-radius:8px;font-family:'Nosifer', cursive;font-size:12px;text-shadow:0 0 5px var(--green-glow);transition:all 0.3s ease;box-shadow:0 0 10px var(--green-glow);text-align:center;user-select:none;}\n.weed-details summary::-webkit-details-marker{display:none;}\n.weed-details summary:hover{background:var(--green-bright);color:⟦c10:100⟧ !important;text-shadow:none;box-shadow:0 0 20px var(--green-bright);}\n.weed-popup{display:none;margin-top:15px;border:3px solid var(--green-bright);border-radius:12px;overflow:hidden;box-shadow:0 0 30px var(--green-glow), 0 10px 20px ⟦c11:90⟧;background:⟦c11:100⟧;width:100%;max-width:280px;}\n.weed-popup img{display:block;width:100%;height:auto;}\n.weed-details[open] .weed-popup{display:block;animation:popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);}\n@keyframes popIn{0%{transform:scale(0.8);opacity:0;}\n100%{transform:scale(1);opacity:1;}\n}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "green dark",
+      "type": "color",
+      "value": "#0a2a1a"
+    },
+    {
+      "key": "c2",
+      "label": "green mid",
+      "type": "color",
+      "value": "#1a4a2a"
+    },
+    {
+      "key": "c3",
+      "label": "green bright",
+      "type": "color",
+      "value": "#4a9a5a"
+    },
+    {
+      "key": "c4",
+      "label": "текст",
+      "type": "color",
+      "value": "#c0e0c0"
+    },
+    {
+      "key": "c5",
+      "label": "card bg",
+      "type": "color",
+      "value": "#0a1e0f"
+    },
+    {
+      "key": "c6",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#050a05"
+    },
+    {
+      "key": "c7",
+      "label": "меню: фон",
+      "type": "color",
+      "value": "#050f08"
+    },
+    {
+      "key": "c8",
+      "label": "меню: текст",
+      "type": "color",
+      "value": "#8aaa8a"
+    },
+    {
+      "key": "c9",
+      "label": "страница: фон",
+      "type": "color",
+      "value": "#05140a"
+    },
+    {
+      "key": "c10",
+      "label": "страница: фон 2",
+      "type": "color",
+      "value": "#020a05"
+    },
+    {
+      "key": "c11",
+      "label": "страница: свечение",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c12",
+      "label": "ссылки: текст",
+      "type": "color",
+      "value": "#a0e0a0"
+    },
+    {
+      "key": "c13",
+      "label": "подвал: текст",
+      "type": "color",
+      "value": "#6a8a6a"
+    },
+    {
+      "key": "i1",
+      "label": "фон: картинка",
+      "type": "image",
+      "value": "https://avatars.mds.yandex.net/i?id=b93f10fe302254fe806c61bff9975801_l-5242614-images-thumbs&n=13"
+    },
+    {
+      "key": "i2",
+      "label": "курсор",
+      "type": "image",
+      "value": "https://cur.cursors-4u.net/nature/nat-8/nat793.cur"
+    }
+  ],
+  "fonts": [
+    "Nosifer",
+    "Grenze Gotisch"
+  ],
+  "html": "",
+  "id": "f05fed5e-eccc-4830-a3aa-c290ff39e4ee",
+  "source": "https://144.31.192.138/layouts/f05fed5e-eccc-4830-a3aa-c290ff39e4ee",
+  "title": "марихуана",
+  "type": "theme"
+}

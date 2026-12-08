@@ -1,18 +1,18 @@
 {
-  "author": "innkee",
-  "css": "*{cursor:url(\"⟦i1⟧\"), auto !important;}\n",
+  "author": "hitomania",
+  "css": "*{cursor:url(\"⟦i1⟧\") 0 0, auto !important;}\n",
   "fields": [
     {
       "key": "i1",
       "label": "курсор",
       "type": "image",
-      "value": "https://cdn.cursors-4u.net/previews/world-of-warcraft-wow-flight-path-d47939d2-32.webp"
+      "value": "https://cdn.cursors-4u.net/previews/black-bow-tooth-set-normal-select-58ec0987-preview-32.webp"
     },
     {
       "key": "l1",
       "label": "ссылка",
       "type": "link",
-      "value": "https://www.cursors-4u.com/cursor/2008/12/17/cool-blue-outer-glow-pointer.html"
+      "value": "https://cdn.cursors-4u.net/previews/black-bow-tooth-set-normal-select-58ec0987-preview-32.webp"
     },
     {
       "key": "i2",
@@ -23,8 +23,8 @@
   ],
   "fonts": [],
   "html": "<a title=\"Cool Blue Outer Glow Pointer\" href=\"⟦l1⟧\"><img alt=\"Cool Blue Outer Glow Pointer\" style=\"position:absolute;top:0px;right:0px;\" src=\"⟦i2⟧\"></a>",
-  "id": "41fff8e2-c0d8-4dd1-8923-85be3ac1a693",
-  "source": "https://144.31.192.138/layouts/41fff8e2-c0d8-4dd1-8923-85be3ac1a693",
-  "title": "WARCRAFT cursor 1",
+  "id": "db87f2ab-c8e7-4d80-b848-c83a6e8493fe",
+  "source": "https://144.31.192.138/layouts/db87f2ab-c8e7-4d80-b848-c83a6e8493fe",
+  "title": "cursor Black Bow tooth",
   "type": "widget"
 }

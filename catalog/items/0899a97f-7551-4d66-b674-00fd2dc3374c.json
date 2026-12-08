@@ -1,0 +1,93 @@
+{
+  "author": "Pandik",
+  "css": ":root{--piss-yellow:⟦c1:100⟧;--piss-glow:⟦c1:60⟧;--shit-brown:⟦c2:100⟧;--shit-dark:⟦c3:100⟧;--text-color:⟦c4:100⟧;--card-bg:⟦c5:70⟧;}\nhtml, body{background:url(\"⟦i1⟧\") center center / cover no-repeat fixed !important;background-color:var(--shit-dark) !important;color:var(--text-color);font-family:'Rubik', sans-serif;}\nnav .top{background:var(--shit-brown) !important;color:var(--piss-yellow) !important;border:2px solid var(--piss-yellow);border-bottom:4px solid var(--piss-yellow);font-family:'Rubik Mono One', sans-serif;letter-spacing:1px;border-radius:4px 4px 0 0;text-shadow:0 0 5px var(--piss-glow);}\nnav .links{background:⟦c5:85⟧ !important;backdrop-filter:blur(6px);border:2px solid var(--piss-yellow);border-top:none;border-radius:0 0 4px 4px;}\nnav a{color:⟦c6:100⟧ !important;transition:0.3s;font-weight:bold;}\nnav a:hover{color:var(--piss-yellow) !important;text-shadow:0 0 10px var(--piss-glow);}\nmain{background:var(--card-bg) !important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:2px solid var(--piss-yellow);border-left:6px solid var(--shit-brown);border-radius:4px 12px 12px 4px;box-shadow:0 10px 30px ⟦c7:90⟧, inset 0 0 20px ⟦c1:20⟧;color:var(--text-color);padding:15px;text-shadow:1px 1px 3px ⟦c7:90⟧;}\nmain::before{display:none !important;}\n.profile .blurbs .heading, .profile .friends .heading, .profile .contact .heading, .profile .table-section .heading, .home-actions .heading{background:linear-gradient(90deg, var(--shit-brown), ⟦c8:100⟧) !important;color:var(--piss-yellow) !important;font-family:'Rubik Mono One', sans-serif;font-size:14px;border-bottom:2px solid var(--piss-yellow);padding:10px 12px;border-radius:4px 4px 0 0;text-shadow:0 0 6px var(--piss-glow);}\n.profile .contact, .profile .url-info, .profile .table-section, .home-actions, .profile .blurbs .section, .profile .friends .person, .comments-table td, .details-table td{background:⟦c9:60⟧ !important;border:1px solid ⟦c1:40⟧ !important;color:var(--text-color) !important;border-radius:0 0 4px 4px;}\n.details-table td:first-child, .comments-table td:first-child{background:⟦c2:80⟧ !important;color:var(--piss-yellow) !important;font-weight:bold;border-right:1px solid var(--piss-yellow) !important;}\n.profile-pic{position:relative;display:inline-block;padding:4px;background:⟦c7:100⟧;border:2px solid var(--piss-yellow);border-radius:50%;box-shadow:0 0 15px var(--piss-glow), inset 0 0 10px var(--piss-glow);transition:0.3s;}\n.profile-pic:hover{transform:scale(1.05);box-shadow:0 0 25px var(--piss-yellow), inset 0 0 15px var(--piss-yellow);}\n.profile-pic img{border-radius:50% !important;display:block;}\na{color:var(--piss-yellow) !important;text-decoration:none;font-weight:bold;transition:0.2s;text-shadow:0 0 3px ⟦c7:80⟧;}\na:hover{color:⟦c10:100⟧ !important;text-shadow:0 0 10px var(--piss-yellow);}\nbutton, input[type=\"submit\"], .btn, .home-actions a{background:var(--shit-brown) !important;color:var(--piss-yellow) !important;border:2px solid var(--piss-yellow) !important;border-radius:4px !important;font-family:'Rubik Mono One', sans-serif;font-size:11px;box-shadow:0 0 10px ⟦c7:80⟧;transition:all 0.3s ease;}\nbutton:hover, input[type=\"submit\"]:hover, .btn:hover, .home-actions a:hover{background:var(--piss-yellow) !important;color:var(--shit-dark) !important;box-shadow:0 0 20px var(--piss-glow);}\nfooter{background:⟦c5:90⟧ !important;color:⟦c11:100⟧ !important;border-top:1px solid var(--piss-yellow);border-bottom:3px solid var(--piss-yellow);margin-top:20px;}\n*{cursor:url(\"⟦i2⟧\"), auto !important;}\n#vinyl-gallery *{all:unset;}\n#vinyl-gallery{all:initial;width:100%;height:230px;margin:30px 0;display:flex;flex-direction:row;position:relative;margin-left:-6px;}\n#vinyl-gallery .vinyl{perspective:500px !important;width:25px;transition:width 0.5s;cursor:pointer;}\n#vinyl-gallery .vinyl:hover{width:148px;}\n#vinyl-gallery img{image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;backface-visibility:hidden;-webkit-transform-style:preserve-3d;transition:transform 0.5s, width 0.5s, height 0.5s, margin-top 0.5s;width:180px;height:180px;transform:rotateX(0deg) rotateY(25deg);border-radius:4px;border:1px solid var(--shit-brown);box-shadow:-5px 0 15px ⟦c7:90⟧;}\n#vinyl-gallery .vinyl:hover img{transform:rotateX(0deg) rotateY(10deg) translateZ(1px);width:188px;height:188px;margin-top:-2px;border-color:var(--piss-yellow);box-shadow:-5px 0 25px var(--piss-glow);}\n#vinyl-gallery .title{display:block;visibility:hidden;position:absolute;bottom:0px;text-align:center;width:100%;padding-left:6px;font-family:'Rubik', sans-serif;font-size:14px;color:var(--piss-yellow);pointer-events:none;text-shadow:1px 1px 3px ⟦c7:100⟧, 0 0 8px var(--piss-glow);}\n#vinyl-gallery .vinyl:hover + .title{visibility:visible;}\n#movie-gallery *{all:unset;}\n#movie-gallery{all:initial;width:100%;height:auto;margin:10px 0 40px 0;display:flex;flex-direction:column-reverse;align-items:center;position:relative;overflow:visible !important;}\n#movie-gallery .movie{position:relative;width:110px;height:160px;margin-top:-120px;cursor:pointer;z-index:1;border-radius:4px;}\n#movie-gallery .movie:first-child{margin-top:0;}\n#movie-gallery .movie:hover{z-index:100;background-color:⟦c1:15⟧;}\n#movie-gallery .movie img{width:100%;height:100%;object-fit:cover;border-radius:4px;border:1px solid ⟦c10:40⟧;box-shadow:0 5px 15px ⟦c7:30⟧;display:block;transition:transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.4s, box-shadow 0.4s;}\n#movie-gallery .movie:hover img{transform:translateY(-80px);border-color:var(--piss-yellow);box-shadow:0 0 20px var(--piss-glow);}\n#movie-gallery .title{position:absolute;bottom:-30px;left:0;width:100%;text-align:center;font-family:'Rubik', sans-serif;font-size:16px;color:var(--piss-yellow);pointer-events:none;text-shadow:1px 1px 3px ⟦c7:100⟧, 0 0 8px var(--piss-glow);opacity:0;transform:translateY(5px);transition:opacity 0.3s ease, transform 0.3s ease;z-index:60;}\n#movie-gallery .movie:hover .title{opacity:1;transform:translateY(0);}\nmain, .profile .blurbs .section, .profile .contact, .profile .url-info, .profile .table-section, .home-actions, .profile .friends .person, .comments-table td, .details-table td, nav .links, nav .top, footer, .profile .blurbs .heading, .profile .friends .heading, .profile .contact .heading, .profile .table-section .heading, .home-actions .heading{background:linear-gradient(to right, ⟦c2:65⟧ 0%, ⟦c2:65⟧ 49.5%, ⟦c7:40⟧ 49.5%, ⟦c7:40⟧ 50.5%, ⟦c1:65⟧ 50.5%, ⟦c1:65⟧ 100% ) !important;backdrop-filter:blur(6px) !important;-webkit-backdrop-filter:blur(6px) !important;color:⟦c10:100⟧ !important;text-shadow:1px 1px 4px ⟦c7:100⟧, 0 0 10px ⟦c7:80⟧ !important;border:1px solid ⟦c10:15⟧ !important;}\nmain a, .profile .blurbs a, .profile .contact a, .profile .friends a, nav a, footer a, .details-table a, .comments-table a{color:⟦c10:100⟧ !important;text-shadow:1px 1px 4px ⟦c7:100⟧ !important;}\nbutton, input[type=\"submit\"], .btn, .home-actions a{background:⟦c7:70⟧ !important;color:⟦c10:100⟧ !important;border:1px solid ⟦c10:50⟧ !important;backdrop-filter:blur(4px);}\nbutton:hover, input[type=\"submit\"]:hover, .btn:hover, .home-actions a:hover{background:⟦c10:90⟧ !important;color:⟦c7:100⟧ !important;}\n.poop-trigger{display:inline-block;margin:20px auto;text-align:center;}\n.poop-trigger summary{list-style:none;font-size:70px;cursor:pointer;display:inline-block;transition:transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.2s;filter:drop-shadow(0 5px 10px ⟦c7:50⟧);user-select:none;}\n.poop-trigger summary::-webkit-details-marker{display:none;}\n.poop-trigger summary:hover{transform:scale(1.2) rotate(-10deg);filter:drop-shadow(0 0 20px ⟦c1:80⟧);}\n.poop-rain{display:none;position:fixed !important;top:0 !important;left:0 !important;width:100vw !important;height:100vh !important;z-index:2147483647 !important;pointer-events:none !important;overflow:hidden !important;background-image:url(\"data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>💩</text></svg>\"), url(\"data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2250%22>💩</text></svg>\"), url(\"data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%22120%22>💩</text></svg>\");background-repeat:repeat, repeat, repeat;background-size:100px 100px, 60px 60px, 150px 150px;animation:poopFall 1.5s linear infinite;}\n.poop-trigger[open] .poop-rain{display:block !important;}\n@keyframes poopFall{0%{background-position:0 0, 0 0, 0 0;}\n100%{background-position:0 200vh, 0 250vh, 0 300vh;}\n}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "piss yellow",
+      "type": "color",
+      "value": "#e6c200"
+    },
+    {
+      "key": "c2",
+      "label": "shit brown",
+      "type": "color",
+      "value": "#4a2e1b"
+    },
+    {
+      "key": "c3",
+      "label": "shit dark",
+      "type": "color",
+      "value": "#1a0f08"
+    },
+    {
+      "key": "c4",
+      "label": "текст",
+      "type": "color",
+      "value": "#fff8e7"
+    },
+    {
+      "key": "c5",
+      "label": "card bg",
+      "type": "color",
+      "value": "#140a05"
+    },
+    {
+      "key": "c6",
+      "label": "меню: текст",
+      "type": "color",
+      "value": "#d4c4a0"
+    },
+    {
+      "key": "c7",
+      "label": "страница: свечение",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c8",
+      "label": "заголовки: фон",
+      "type": "color",
+      "value": "#2a1a0f"
+    },
+    {
+      "key": "c9",
+      "label": "друзья: фон",
+      "type": "color",
+      "value": "#1e0f05"
+    },
+    {
+      "key": "c10",
+      "label": "ссылки: текст",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c11",
+      "label": "подвал: текст",
+      "type": "color",
+      "value": "#887755"
+    },
+    {
+      "key": "i1",
+      "label": "фон: картинка",
+      "type": "image",
+      "value": "https://avatars.mds.yandex.net/i?id=849f97331891e114c2710d6389d6ce466a1eff80-4893271-images-thumbs&n=13"
+    },
+    {
+      "key": "i2",
+      "label": "курсор",
+      "type": "image",
+      "value": "https://cur.cursors-4u.net/nature/nat-8/nat793.cur"
+    }
+  ],
+  "fonts": [
+    "Rubik Mono One",
+    "Rubik"
+  ],
+  "html": "",
+  "id": "0899a97f-7551-4d66-b674-00fd2dc3374c",
+  "source": "https://144.31.192.138/layouts/0899a97f-7551-4d66-b674-00fd2dc3374c",
+  "title": "битва говно против мочи",
+  "type": "theme"
+}

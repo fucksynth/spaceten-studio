@@ -1,0 +1,174 @@
+{
+  "author": "GotchaBratz",
+  "css": ":root{--pink-bright:⟦c1:100⟧;--pink-hot:⟦c2:100⟧;--pink-light:⟦c3:100⟧;--glow:0 0 4px ⟦c4:100⟧, 0 0 8px ⟦c5:100⟧, 0 0 14px ⟦c6:100⟧;--font-display:'UnifrakturCook', 'Cormorant Unicase', serif;--font-body:'UnifrakturMaguntia', 'Cormorant Unicase', serif;}\nhtml, body, #app, #page, .container, main, footer, .footer, nav, header, .profile, .profile *{background-color:⟦c7:100⟧ !important;background-image:none !important;box-shadow:none !important;border-color:⟦c7:100⟧ !important;}\nimg.profile-pic, .profile .avatar, .avatar, .profile-pic{display:block !important;visibility:visible !important;opacity:1 !important;border-radius:50% !important;overflow:hidden !important;border:3px solid var(--pink-bright) !important;box-shadow:0 0 15px ⟦c1:100⟧, 0 0 30px ⟦c4:100⟧, 0 0 45px ⟦c5:100⟧ !important;position:relative !important;z-index:10 !important;background-color:⟦c7:100⟧ !important;animation:avatar-pulse 3s infinite alternate;}\n@keyframes avatar-pulse{0%{box-shadow:0 0 10px ⟦c1:100⟧, 0 0 20px ⟦c4:100⟧, 0 0 30px ⟦c5:100⟧;transform:scale(1);}\n100%{box-shadow:0 0 20px ⟦c1:100⟧, 0 0 40px ⟦c4:100⟧, 0 0 60px ⟦c5:100⟧;transform:scale(1.02);}\n}\nbody, p, div, span, a, b, i, h1, h2, h3, h4, h5, h6, td, th, label, button, input, textarea, li, ul, ol, .profile, .profile *{font-family:var(--font-body) !important;}\nh1, h2, h3, h4, h5, h6, .profile .heading, .profile .blurbs .heading, .profile .friends .heading, .profile .contact .heading, .profile .table-section .heading, DIV.blog-preview > H4, nav .links a, nav .top .right a{font-family:var(--font-display) !important;letter-spacing:0.5px;}\n.shooting-stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:hidden;}\n.shooting-stars .star{position:absolute;width:5px;height:5px;background:⟦c8:100⟧;border-radius:50%;box-shadow:0 0 8px ⟦c1:100⟧, 0 0 14px ⟦c2:100⟧, 0 0 20px ⟦c3:100⟧;animation:shoot linear infinite;}\n.shooting-stars .star::after{content:\"\";position:absolute;bottom:100%;left:50%;width:4px;height:200px;transform:translateX(-50%);background:linear-gradient(to bottom, ⟦c1:0⟧ 0%, ⟦c1:20⟧ 20%, ⟦c1:60⟧ 50%, ⟦c2:85⟧ 80%, ⟦c8:95⟧ 100%);border-radius:2px;filter:blur(0.5px);box-shadow:0 0 8px ⟦c1:80⟧;}\n@keyframes shoot{0%{transform:translateY(-10vh);opacity:0;}\n10%{opacity:1;}\n90%{opacity:1;}\n100%{transform:translateY(110vh);opacity:0;}\n}\n.shooting-stars .star:nth-child(1){left:5%;animation-duration:2.5s;animation-delay:0s;}\n.shooting-stars .star:nth-child(2){left:12%;animation-duration:3s;animation-delay:1.2s;}\n.shooting-stars .star:nth-child(3){left:20%;animation-duration:2.8s;animation-delay:2.4s;}\n.shooting-stars .star:nth-child(4){left:28%;animation-duration:3.5s;animation-delay:0.6s;}\n.shooting-stars .star:nth-child(5){left:36%;animation-duration:2.2s;animation-delay:1.8s;}\n.shooting-stars .star:nth-child(6){left:44%;animation-duration:3.2s;animation-delay:3s;}\n.shooting-stars .star:nth-child(7){left:52%;animation-duration:2.6s;animation-delay:4s;}\n.shooting-stars .star:nth-child(8){left:60%;animation-duration:3.8s;animation-delay:2s;}\n.shooting-stars .star:nth-child(9){left:68%;animation-duration:2.4s;animation-delay:5s;}\n.shooting-stars .star:nth-child(10){left:76%;animation-duration:3.1s;animation-delay:3.5s;}\n.shooting-stars .star:nth-child(11){left:84%;animation-duration:2.9s;animation-delay:6s;}\n.shooting-stars .star:nth-child(12){left:92%;animation-duration:3.3s;animation-delay:1s;}\n.snowflakes{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:hidden;}\n.snowflakes .snow{position:absolute;top:-10px;color:⟦c8:100⟧;font-size:20px;font-family:Arial, sans-serif;text-shadow:0 0 8px ⟦c8:100⟧, 0 0 16px ⟦c8:100⟧;animation:fall linear infinite;opacity:0.8;}\n@keyframes fall{0%{transform:translateY(-10vh) translateX(0) rotate(0deg);opacity:0;}\n10%{opacity:1;}\n90%{opacity:1;}\n100%{transform:translateY(110vh) translateX(50px) rotate(360deg);opacity:0;}\n}\n.snowflakes .snow:nth-child(1){left:5%;font-size:18px;animation-duration:10s;animation-delay:0s;}\n.snowflakes .snow:nth-child(2){left:15%;font-size:14px;animation-duration:12s;animation-delay:2s;}\n.snowflakes .snow:nth-child(3){left:25%;font-size:22px;animation-duration:8s;animation-delay:4s;}\n.snowflakes .snow:nth-child(4){left:35%;font-size:16px;animation-duration:11s;animation-delay:1s;}\n.snowflakes .snow:nth-child(5){left:45%;font-size:24px;animation-duration:9s;animation-delay:3s;}\n.snowflakes .snow:nth-child(6){left:55%;font-size:12px;animation-duration:13s;animation-delay:5s;}\n.snowflakes .snow:nth-child(7){left:65%;font-size:20px;animation-duration:10s;animation-delay:0.5s;}\n.snowflakes .snow:nth-child(8){left:75%;font-size:15px;animation-duration:14s;animation-delay:2.5s;}\n.snowflakes .snow:nth-child(9){left:85%;font-size:18px;animation-duration:9.5s;animation-delay:4.5s;}\n.snowflakes .snow:nth-child(10){left:95%;font-size:25px;animation-duration:11.5s;animation-delay:1.5s;}\n.snowflakes .snow:nth-child(11){left:10%;font-size:16px;animation-duration:12.5s;animation-delay:6s;}\n.snowflakes .snow:nth-child(12){left:40%;font-size:14px;animation-duration:10.5s;animation-delay:3.5s;}\n.snowflakes .snow:nth-child(13){left:60%;font-size:20px;animation-duration:13.5s;animation-delay:7s;}\n.snowflakes .snow:nth-child(14){left:80%;font-size:18px;animation-duration:8.5s;animation-delay:2s;}\n.snowflakes .snow:nth-child(15){left:30%;font-size:22px;animation-duration:11s;animation-delay:5.5s;}\n.profile, .general-about, .contact, .url-info, .table-section, .friends, .comments-table, nav, nav .top, nav .links, h1, p, a, b, i, span, td, th, div{position:relative;z-index:3;}\n.profile{background:transparent !important;}\n.general-about, .profile .contact, .profile .url-info, .profile .table-section, .profile .friends, table.comments-table, .profile .blurbs, DIV.blog-preview, nav .top, nav .links{background:⟦c7:100⟧ !important;border:1px solid ⟦c7:100⟧ !important;border-radius:8px;padding:8px;}\n.profile .contact a, .details-table td, nav .links a, nav .top .center, .topextension, nav .top .center form button, nav .top .center [id='q'], nav .top .right a{background-color:⟦c7:100⟧ !important;border:1px solid ⟦c7:100⟧ !important;color:var(--pink-bright) !important;text-shadow:var(--glow);}\nnav .links a{margin:-3.5px;padding:4.5px 4.5px 8px;position:relative;top:-55px;left:100px;}\nnav .links a:hover{color:var(--pink-light) !important;text-decoration:none;}\nnav .top .center{position:relative;top:19px;left:-116px;max-height:26px;width:90%;max-width:800px;}\n.topextension{position:relative;top:-246px;left:-50px;height:26px;width:519px;border-left-style:solid;}\nnav .top .center form{position:relative;left:-60px;top:5px;}\nnav .top .center form button{position:relative;left:-233px;font-size:11px;}\np, span, li, a, td, th, b, i, em, strong, .profile .contact a, .details-table td, nav .links a, nav .top .center form button, nav .top .center [id='q'], nav .top .right a, .profile .blurbs p, DIV.blog-preview p, DIV.blog-preview a, .friends .heading a.more, div.friends:nth-of-type(3) > div.inner:nth-child(2) > p:first-child > b:first-child, .text, .blurbs, .contact, .url-info, .table-section, .friends, .comments-table{color:var(--pink-bright) !important;text-shadow:var(--glow) !important;}\nh1, h2, h3, h4, h5, h6, .profile .contact .heading, DIV.url-info > P:nth-child(1) > B, .profile .url-info p, .profile .friends .heading h4, .profile .blurbs .heading, .profile .blurbs .section h4, DIV.blog-preview > H4, .profile .friends .heading{color:var(--pink-hot) !important;text-shadow:var(--glow) !important;}\n.ipod-player-wrapper{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:300px;margin:30px auto;padding:15px;background:linear-gradient(145deg, ⟦c9:100⟧, ⟦c7:100⟧);border:3px solid var(--pink-bright);border-radius:30px;box-shadow:0 0 20px ⟦c1:40⟧, inset 0 0 15px ⟦c8:5⟧;position:relative;z-index:10;transition:all 0.3s ease;}\n.ipod-player-wrapper:hover{box-shadow:0 0 30px var(--pink-bright), inset 0 0 20px ⟦c8:10⟧;}\n.ipod-screen-container{width:100%;height:166px;background-color:⟦c7:100⟧;border:2px solid ⟦c10:100⟧;border-radius:8px;overflow:hidden;margin-bottom:15px;position:relative;}\n.ipod-screen-container iframe{width:100%;height:100%;border:none;background:transparent;color-scheme:dark;}\n.ipod-wheel-decor{width:100px;height:100px;background:radial-gradient(circle, ⟦c11:100⟧ 50%, ⟦c12:100⟧ 50%);border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 10px ⟦c7:80⟧;}\n.ipod-wheel-decor::before{content:\"MENU\";position:absolute;top:8px;font-size:7px;color:⟦c13:100⟧;font-family:Arial, sans-serif;}\n.ipod-wheel-decor::after{content:\"▶▶|\";position:absolute;bottom:8px;font-size:7px;color:⟦c13:100⟧;font-family:Arial, sans-serif;}\n.ipod-center-decor{width:40px;height:40px;background:⟦c7:100⟧;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--pink-bright);font-size:14px;box-shadow:0 0 5px ⟦c9:100⟧;}\n.ipod-side-decor{position:absolute;color:⟦c13:100⟧;font-size:7px;font-family:Arial, sans-serif;}\n.ipod-side-decor.left{left:12px;top:50%;transform:translateY(-50%);}\n.ipod-side-decor.right{right:12px;top:50%;transform:translateY(-50%);}\n#vinyl-gallery *{all:unset;}\n#vinyl-gallery{all:initial;width:100%;height:230px;margin:10px 0 30px 0;display:flex;flex-direction:row;position:relative;margin-left:-6px;z-index:10;}\n#vinyl-gallery .vinyl{perspective:500px !important;width:25px;transition:width 0.5s;cursor:pointer;}\n#vinyl-gallery .vinyl:hover{width:148px;}\n#vinyl-gallery img{image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;backface-visibility:hidden;-webkit-transform-style:preserve-3d;transition:transform 0.5s, width 0.5s, height 0.5s, margin-top 0.5s;width:180px;height:180px;transform:rotateX(0deg) rotateY(25deg);border-radius:4px;border:2px solid ⟦c1:50⟧;box-shadow:-5px 0 15px ⟦c1:30⟧;}\n#vinyl-gallery .vinyl:hover img{transform:rotateX(0deg) rotateY(10deg) translateZ(1px);width:188px;height:188px;margin-top:-2px;}\n#vinyl-gallery .title{display:block;visibility:hidden;position:absolute;bottom:0px;text-align:center;width:100%;padding-left:6px;font-family:var(--font-display);font-size:14px;font-weight:bold;color:var(--pink-hot);pointer-events:none;text-shadow:var(--glow);}\n#vinyl-gallery .vinyl:hover + .title{visibility:visible;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "pink bright",
+      "type": "color",
+      "value": "#ff1493"
+    },
+    {
+      "key": "c2",
+      "label": "pink hot",
+      "type": "color",
+      "value": "#ff69b4"
+    },
+    {
+      "key": "c3",
+      "label": "pink light",
+      "type": "color",
+      "value": "#ffb6c1"
+    },
+    {
+      "key": "c4",
+      "label": "glow",
+      "type": "color",
+      "value": "#a78bfa"
+    },
+    {
+      "key": "c5",
+      "label": "glow 2",
+      "type": "color",
+      "value": "#60a5fa"
+    },
+    {
+      "key": "c6",
+      "label": "glow 3",
+      "type": "color",
+      "value": "#f0abfc"
+    },
+    {
+      "key": "c7",
+      "label": "меню: фон",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c8",
+      "label": "shooting stars: фон",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c9",
+      "label": "ipod player wrapper: фон",
+      "type": "color",
+      "value": "#111111"
+    },
+    {
+      "key": "c10",
+      "label": "страница: рамка",
+      "type": "color",
+      "value": "#333333"
+    },
+    {
+      "key": "c11",
+      "label": "ipod wheel decor: фон",
+      "type": "color",
+      "value": "#222222"
+    },
+    {
+      "key": "c12",
+      "label": "ipod wheel decor: фон 2",
+      "type": "color",
+      "value": "#444444"
+    },
+    {
+      "key": "c13",
+      "label": "ipod wheel decor: текст",
+      "type": "color",
+      "value": "#888888"
+    },
+    {
+      "key": "i1",
+      "label": "картинка",
+      "type": "image",
+      "value": "https://avatars.mds.yandex.net/i?id=e29eebe51953cec14d4c84b4a89883f0_l-9461059-images-thumbs&n=13"
+    },
+    {
+      "key": "t1",
+      "label": "текст",
+      "type": "text",
+      "value": "Mindless Self Indulgence - if"
+    },
+    {
+      "key": "i2",
+      "label": "картинка 2",
+      "type": "image",
+      "value": "https://avatars.mds.yandex.net/i?id=683e2e928950a32fce3c4ea45efb1ddf7719fbc2-5331568-images-thumbs&n=13"
+    },
+    {
+      "key": "t2",
+      "label": "текст 2",
+      "type": "text",
+      "value": "Muse - Origin of Symmetry"
+    },
+    {
+      "key": "i3",
+      "label": "картинка 3",
+      "type": "image",
+      "value": "https://avatars.mds.yandex.net/i?id=5f705937f01c254e60c04cae9781884a_l-5538868-images-thumbs&n=13"
+    },
+    {
+      "key": "t3",
+      "label": "текст 3",
+      "type": "text",
+      "value": "Radiohead - Kid A"
+    },
+    {
+      "key": "i4",
+      "label": "картинка 4",
+      "type": "image",
+      "value": "https://avatars.mds.yandex.net/i?id=4ed422d818ab95c0971d1bc965ef2e16_l-5231958-images-thumbs&n=13"
+    },
+    {
+      "key": "t4",
+      "label": "текст 4",
+      "type": "text",
+      "value": "Radiohead - in Rainbows"
+    },
+    {
+      "key": "i5",
+      "label": "картинка 5",
+      "type": "image",
+      "value": "https://avatars.mds.yandex.net/get-entity_search/2338017/1257722840/SUx104_2x"
+    },
+    {
+      "key": "t5",
+      "label": "текст 5",
+      "type": "text",
+      "value": "Have A Nice Life - Deathconsciousness"
+    },
+    {
+      "key": "i6",
+      "label": "картинка 6",
+      "type": "image",
+      "value": "https://avatars.mds.yandex.net/i?id=369329f1c9137299bc24a4b576f8bb2d85b9af99-5476469-images-thumbs&n=13"
+    },
+    {
+      "key": "t6",
+      "label": "текст 6",
+      "type": "text",
+      "value": "hofmannita - MISSING"
+    },
+    {
+      "key": "i7",
+      "label": "картинка 7",
+      "type": "image",
+      "value": "https://avatars.mds.yandex.net/i?id=c722b4b6bd49023d74e67b3d1f44e8ce2451276f-5258779-images-thumbs&n=13"
+    },
+    {
+      "key": "t7",
+      "label": "текст 7",
+      "type": "text",
+      "value": "McCafferty - Forest Life"
+    }
+  ],
+  "fonts": [],
+  "html": "<div class=\"shooting-stars\"><span class=\"star\"></span><span class=\"star\"></span><span class=\"star\"></span><span class=\"star\"></span><span class=\"star\"></span><span class=\"star\"></span><span class=\"star\"></span><span class=\"star\"></span><span class=\"star\"></span><span class=\"star\"></span><span class=\"star\"></span><span class=\"star\"></span></div><div class=\"snowflakes\"><span class=\"snow\">❅</span><span class=\"snow\">❆</span><span class=\"snow\">❄</span><span class=\"snow\">✻</span><span class=\"snow\">✼</span><span class=\"snow\">❉</span><span class=\"snow\">❋</span><span class=\"snow\">❅</span><span class=\"snow\">❆</span><span class=\"snow\">❄</span><span class=\"snow\">✻</span><span class=\"snow\">✼</span><span class=\"snow\">❉</span><span class=\"snow\">❋</span><span class=\"snow\">❄</span></div><div class=\"ipod-player-wrapper\"><div class=\"ipod-screen-container\"></div><div class=\"ipod-wheel-decor\"><div class=\"ipod-center-decor\">▶</div><div class=\"ipod-side-decor left\">◀◀</div><div class=\"ipod-side-decor right\">▶▶</div></div></div><div id=\"vinyl-gallery\"><div class=\"vinyl\"><img src=\"⟦i1⟧\"></div><div class=\"title\">⟦t1⟧</div><div class=\"vinyl\"><img src=\"⟦i2⟧\"></div><div class=\"title\">⟦t2⟧</div><div class=\"vinyl\"><img src=\"⟦i3⟧\"></div><div class=\"title\">⟦t3⟧</div><div class=\"vinyl\"><img src=\"⟦i4⟧\"></div><div class=\"title\">⟦t4⟧</div><div class=\"vinyl\"><img src=\"⟦i5⟧\"></div><div class=\"title\">⟦t5⟧</div><div class=\"vinyl\"><img src=\"⟦i6⟧\"></div><div class=\"title\">⟦t6⟧</div><div class=\"vinyl\"><img src=\"⟦i7⟧\"></div><div class=\"title\">⟦t7⟧</div></div>",
+  "id": "67cb5814-027e-4383-985a-6057bbbfeddb",
+  "source": "https://144.31.192.138/layouts/67cb5814-027e-4383-985a-6057bbbfeddb",
+  "title": "black and pink theme with ipod player and more",
+  "type": "theme"
+}

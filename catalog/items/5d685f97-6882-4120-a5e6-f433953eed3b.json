@@ -1,0 +1,98 @@
+{
+  "author": "Pandik",
+  "css": ":root{--miku-teal:⟦c1:100⟧;--miku-pink:⟦c2:100⟧;--miku-glow:⟦c1:60⟧;--miku-text:⟦c3:100⟧;--miku-card:⟦c4:75⟧;--miku-glass:⟦c5:50⟧;}\nhtml, body{background:linear-gradient(135deg, ⟦c1:30⟧, ⟦c2:15⟧), linear-gradient(⟦c5:20⟧, ⟦c6:40⟧), url(\"⟦i1⟧\") center center / cover no-repeat fixed !important;background-color:⟦c7:100⟧ !important;color:var(--miku-text);font-family:'Orbitron', sans-serif;}\nnav .top{background:linear-gradient(180deg, ⟦c5:100⟧, ⟦c8:100⟧) !important;color:⟦c9:100⟧ !important;border:2px solid var(--miku-teal);border-bottom:3px solid var(--miku-pink);font-weight:bold;letter-spacing:1px;border-radius:4px 4px 0 0;box-shadow:0 4px 10px ⟦c1:30⟧;}\nnav .links{background:⟦c5:70⟧ !important;backdrop-filter:blur(10px);border:2px solid ⟦c1:50⟧;border-top:none;border-radius:0 0 4px 4px;}\nnav a{color:⟦c9:100⟧ !important;transition:0.3s;font-weight:bold;}\nnav a:hover{color:var(--miku-pink) !important;text-shadow:0 0 10px ⟦c2:50⟧;}\nmain{background:var(--miku-card) !important;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);border:2px solid var(--miku-teal);border-top:4px solid var(--miku-teal);border-radius:8px;box-shadow:0 10px 30px ⟦c10:20⟧, inset 0 0 20px ⟦c5:50⟧;color:var(--miku-text);padding:15px;}\nmain::before{display:none !important;}\n.profile .blurbs .heading, .profile .friends .heading, .profile .contact .heading, .profile .table-section .heading, .home-actions .heading{background:linear-gradient(90deg, ⟦c8:100⟧, ⟦c7:100⟧) !important;color:⟦c9:100⟧ !important;font-size:15px;border-bottom:2px solid var(--miku-pink);padding:8px 12px;border-radius:4px 4px 0 0;text-shadow:1px 1px 0px ⟦c5:100⟧;}\n.profile .contact, .profile .url-info, .profile .table-section, .home-actions, .profile .blurbs .section, .profile .friends .person, .comments-table td, .details-table td{background:⟦c5:55⟧ !important;border:1px solid ⟦c1:40⟧ !important;color:var(--miku-text) !important;border-radius:0 0 4px 4px;}\n.details-table td:first-child, .comments-table td:first-child{background:⟦c8:80⟧ !important;color:⟦c9:100⟧ !important;font-weight:bold;border-right:1px solid var(--miku-teal) !important;}\n.profile-pic{position:relative;display:inline-block;padding:4px;background:⟦c5:100⟧;border:3px solid var(--miku-teal);border-radius:50%;box-shadow:0 0 15px var(--miku-teal), 0 0 25px ⟦c2:40⟧;transition:0.3s;}\n.profile-pic:hover{transform:scale(1.05);box-shadow:0 0 25px var(--miku-pink), 0 0 45px var(--miku-teal);}\n.profile-pic img{border-radius:50% !important;display:block;}\na{color:var(--miku-pink) !important;text-decoration:none;font-weight:bold;transition:0.2s;text-shadow:0 0 1px ⟦c5:80⟧;}\na:hover{color:⟦c11:100⟧ !important;text-shadow:0 0 8px ⟦c2:40⟧;}\nbutton, input[type=\"submit\"], .btn, .home-actions a{background:linear-gradient(45deg, ⟦c5:100⟧, ⟦c8:100⟧) !important;color:⟦c9:100⟧ !important;border:2px solid var(--miku-teal) !important;border-radius:4px !important;box-shadow:0 2px 10px ⟦c1:40⟧;transition:all 0.3s ease;font-weight:bold;}\nbutton:hover, input[type=\"submit\"]:hover, .btn:hover, .home-actions a:hover{background:var(--miku-pink) !important;color:⟦c5:100⟧ !important;border-color:var(--miku-pink) !important;box-shadow:0 0 20px var(--miku-pink);text-shadow:1px 1px 2px ⟦c12:20⟧;}\nfooter{background:⟦c5:70⟧ !important;color:⟦c9:100⟧ !important;border-top:2px solid ⟦c1:50⟧;border-bottom:4px solid var(--miku-teal);margin-top:20px;border-radius:4px;}\n*{cursor:url(\"⟦i2⟧\"), auto !important;}\n#vinyl-gallery *{all:unset;}\n#vinyl-gallery{all:initial;width:100%;height:230px;margin:30px 0;display:flex;flex-direction:row;position:relative;margin-left:-6px;}\n#vinyl-gallery .vinyl{perspective:500px !important;width:25px;transition:width 0.5s;cursor:pointer;}\n#vinyl-gallery .vinyl:hover{width:148px;}\n#vinyl-gallery img{image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;backface-visibility:hidden;-webkit-transform-style:preserve-3d;transition:transform 0.5s, width 0.5s, height 0.5s, margin-top 0.5s;width:180px;height:180px;transform:rotateX(0deg) rotateY(25deg);border-radius:4px;border:1px solid ⟦c1:50⟧;box-shadow:-5px 0 15px ⟦c12:30⟧;}\n#vinyl-gallery .vinyl:hover img{transform:rotateX(0deg) rotateY(10deg) translateZ(1px);width:188px;height:188px;margin-top:-2px;border-color:var(--miku-pink);box-shadow:-5px 0 25px ⟦c2:50⟧;}\n#vinyl-gallery .title{display:block;visibility:hidden;position:absolute;bottom:0px;text-align:center;width:100%;padding-left:6px;font-family:'Orbitron', sans-serif;font-size:13px;color:⟦c9:100⟧;pointer-events:none;text-shadow:1px 1px 0px ⟦c5:80⟧, 0 0 8px var(--miku-teal);font-weight:bold;}\n#vinyl-gallery .vinyl:hover + .title{visibility:visible;}\nbody::after{content:\"\";position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:9999;pointer-events:none;background-image:url(\"data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%2300E5FF%22><path d=%22M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z%22/></svg>\"), url(\"data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23FF3399%22><path d=%22M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z%22/></svg>\"), url(\"data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23FFFFFF%22><path d=%22M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z%22/></svg>\"), url(\"data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%2300E5FF%22><path d=%22M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z%22/></svg>\"), url(\"data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22%23FF3399%22><path d=%22M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z%22/></svg>\");background-size:35px 35px, 25px 25px, 20px 20px, 45px 45px, 30px 30px;background-repeat:no-repeat;background-position:10% 110%, 30% 110%, 50% 110%, 70% 110%, 90% 110%;filter:drop-shadow(0 0 5px ⟦c5:50⟧);animation:flyNotes 12s linear infinite;}\n@keyframes flyNotes{0%{background-position:10% 110%, 30% 110%, 50% 110%, 70% 110%, 90% 110%;}\n50%{background-position:15% 50%, 25% 50%, 55% 50%, 65% 50%, 85% 50%;}\n100%{background-position:10% -10%, 30% -10%, 50% -10%, 70% -10%, 90% -10%;}\n}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "miku teal",
+      "type": "color",
+      "value": "#00e5ff"
+    },
+    {
+      "key": "c2",
+      "label": "miku pink",
+      "type": "color",
+      "value": "#ff3399"
+    },
+    {
+      "key": "c3",
+      "label": "miku text",
+      "type": "color",
+      "value": "#05384a"
+    },
+    {
+      "key": "c4",
+      "label": "miku card",
+      "type": "color",
+      "value": "#dcf5ff"
+    },
+    {
+      "key": "c5",
+      "label": "miku glass",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c6",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#c8f0ff"
+    },
+    {
+      "key": "c7",
+      "label": "фон страницы 2",
+      "type": "color",
+      "value": "#e0f7fa"
+    },
+    {
+      "key": "c8",
+      "label": "меню: фон",
+      "type": "color",
+      "value": "#b2ebf2"
+    },
+    {
+      "key": "c9",
+      "label": "меню: текст",
+      "type": "color",
+      "value": "#006064"
+    },
+    {
+      "key": "c10",
+      "label": "страница: свечение",
+      "type": "color",
+      "value": "#0096c8"
+    },
+    {
+      "key": "c11",
+      "label": "ссылки: текст",
+      "type": "color",
+      "value": "#d5006d"
+    },
+    {
+      "key": "c12",
+      "label": "кнопки: свечение",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "i1",
+      "label": "фон: картинка",
+      "type": "image",
+      "value": "https://i.ytimg.com/vi/qAbbsXNIv8E/maxresdefault.jpg"
+    },
+    {
+      "key": "i2",
+      "label": "курсор",
+      "type": "image",
+      "value": "https://cur.cursors-4u.net/cursors/cur-2/cur114.cur"
+    }
+  ],
+  "fonts": [
+    "Orbitron"
+  ],
+  "html": "",
+  "id": "5d685f97-6882-4120-a5e6-f433953eed3b",
+  "source": "https://144.31.192.138/layouts/5d685f97-6882-4120-a5e6-f433953eed3b",
+  "title": "милый музыкальный голубой профиль с летающими нотами",
+  "type": "theme"
+}

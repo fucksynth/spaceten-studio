@@ -1,0 +1,111 @@
+{
+  "author": "Pandik",
+  "css": ":root{--g-yellow:⟦c1:100⟧;--g-glow:⟦c1:40⟧;--g-warm-dark:⟦c2:85⟧;--g-card:⟦c3:65⟧;}\nhtml, body{background:radial-gradient(circle at 50% 0%, ⟦c1:60⟧ 0%, transparent 60%), linear-gradient(⟦c4:20⟧, ⟦c4:60⟧), url(\"⟦i1⟧\") center center / cover no-repeat fixed !important;background-color:⟦c5:100⟧ !important;color:⟦c6:100⟧;font-family:'Roboto Condensed', sans-serif;}\nnav .top{background:var(--g-warm-dark) !important;backdrop-filter:blur(8px);color:var(--g-yellow) !important;border:1px solid ⟦c1:30⟧;border-bottom:2px solid var(--g-yellow);font-family:'Permanent Marker', cursive;letter-spacing:1px;text-shadow:0 0 5px var(--g-glow);border-radius:4px 4px 0 0;}\nnav .links{background:⟦c7:60⟧ !important;backdrop-filter:blur(8px);border:1px solid ⟦c1:20⟧;border-top:none;border-radius:0 0 4px 4px;}\nnav a{color:⟦c8:100⟧ !important;transition:0.2s;}\nnav a:hover{color:var(--g-yellow) !important;text-shadow:0 0 8px var(--g-yellow);}\nmain{background:var(--g-card) !important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid ⟦c1:30⟧;border-left:6px solid var(--g-yellow);border-radius:4px 12px 12px 4px;box-shadow:10px 10px 30px ⟦c9:40⟧;color:⟦c6:100⟧;padding:15px;}\nmain::before{display:none !important;}\n.profile .blurbs .heading, .profile .friends .heading, .profile .contact .heading, .profile .table-section .heading, .home-actions .heading{background:⟦c10:80⟧ !important;color:var(--g-yellow) !important;font-family:'Permanent Marker', cursive;font-size:16px;border-bottom:2px solid ⟦c1:40⟧;padding:8px 12px;text-shadow:0 0 5px var(--g-glow);border-radius:4px 4px 0 0;}\n.profile .contact, .profile .url-info, .profile .table-section, .home-actions, .profile .blurbs .section, .profile .friends .person, .comments-table td, .details-table td{background:⟦c11:50⟧ !important;border:1px solid ⟦c12:10⟧ !important;color:⟦c13:100⟧ !important;border-radius:0 0 4px 4px;}\n.details-table td:first-child, .comments-table td:first-child{background:⟦c14:80⟧ !important;color:var(--g-yellow) !important;font-weight:bold;border-right:1px solid ⟦c1:30⟧ !important;}\n.profile-pic{position:relative;display:inline-block;padding:5px;background:⟦c14:90⟧;border:2px dashed var(--g-yellow);box-shadow:0 0 15px ⟦c9:60⟧;transform:rotate(-2deg);transition:0.3s;}\n.profile-pic:hover{transform:rotate(0deg) scale(1.02);border-style:solid;}\n.profile-pic img{border-radius:0 !important;display:block;filter:contrast(1.1) grayscale(20%);}\na{color:var(--g-yellow) !important;text-decoration:none;font-weight:bold;transition:0.2s;}\na:hover{color:⟦c12:100⟧ !important;text-shadow:0 0 10px var(--g-yellow);}\nbutton, input[type=\"submit\"], .btn, .home-actions a{background:⟦c14:80⟧ !important;color:var(--g-yellow) !important;border:1px solid var(--g-yellow) !important;border-radius:4px !important;font-family:'Permanent Marker', cursive;box-shadow:0 0 10px ⟦c9:30⟧;transition:all 0.2s ease;}\nbutton:hover, input[type=\"submit\"]:hover, .btn:hover, .home-actions a:hover{background:var(--g-yellow) !important;color:⟦c5:100⟧ !important;box-shadow:0 0 15px var(--g-yellow);}\nfooter{background:⟦c11:80⟧ !important;color:#aaaaaa !important;border-top:1px solid ⟦c12:10⟧;border-bottom:4px solid var(--g-yellow);margin-top:20px;}\n*{cursor:url(\"⟦i2⟧\"), auto !important;}\n#vinyl-gallery *{all:unset;}\n#vinyl-gallery{all:initial;width:100%;height:230px;margin:30px 0;display:flex;flex-direction:row;position:relative;margin-left:-6px;}\n#vinyl-gallery .vinyl{perspective:500px !important;width:25px;transition:width 0.5s;cursor:pointer;}\n#vinyl-gallery .vinyl:hover{width:148px;}\n#vinyl-gallery img{image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;backface-visibility:hidden;-webkit-transform-style:preserve-3d;transition:transform 0.5s, width 0.5s, height 0.5s, margin-top 0.5s;width:180px;height:180px;transform:rotateX(0deg) rotateY(25deg);border-radius:4px;border:1px solid ⟦c12:20⟧;box-shadow:-5px 0 15px ⟦c9:50⟧;}\n#vinyl-gallery .vinyl:hover img{transform:rotateX(0deg) rotateY(10deg) translateZ(1px);width:188px;height:188px;margin-top:-2px;border-color:var(--g-yellow);box-shadow:-5px 0 25px var(--g-glow);}\n#vinyl-gallery .title{display:block;visibility:hidden;position:absolute;bottom:0px;text-align:center;width:100%;padding-left:6px;font-family:'Permanent Marker', cursive;font-size:14px;color:var(--g-yellow);pointer-events:none;text-shadow:1px 1px 3px ⟦c9:80⟧, 0 0 8px var(--g-glow);}\n#vinyl-gallery .vinyl:hover + .title{visibility:visible;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "g yellow",
+      "type": "color",
+      "value": "#d4b872"
+    },
+    {
+      "key": "c2",
+      "label": "g warm dark",
+      "type": "color",
+      "value": "#231e19"
+    },
+    {
+      "key": "c3",
+      "label": "g card",
+      "type": "color",
+      "value": "#28231e"
+    },
+    {
+      "key": "c4",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#140f0a"
+    },
+    {
+      "key": "c5",
+      "label": "фон страницы 2",
+      "type": "color",
+      "value": "#2b2520"
+    },
+    {
+      "key": "c6",
+      "label": "фон: текст",
+      "type": "color",
+      "value": "#f0f0f0"
+    },
+    {
+      "key": "c7",
+      "label": "меню: фон",
+      "type": "color",
+      "value": "#141414"
+    },
+    {
+      "key": "c8",
+      "label": "меню: текст",
+      "type": "color",
+      "value": "#dddddd"
+    },
+    {
+      "key": "c9",
+      "label": "страница: свечение",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c10",
+      "label": "заголовки: фон",
+      "type": "color",
+      "value": "#32281e"
+    },
+    {
+      "key": "c11",
+      "label": "друзья: фон",
+      "type": "color",
+      "value": "#1e1914"
+    },
+    {
+      "key": "c12",
+      "label": "друзья: рамка",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c13",
+      "label": "друзья: текст",
+      "type": "color",
+      "value": "#e0e0e0"
+    },
+    {
+      "key": "c14",
+      "label": "комментарии: фон",
+      "type": "color",
+      "value": "#2d2319"
+    },
+    {
+      "key": "i1",
+      "label": "фон: картинка",
+      "type": "image",
+      "value": "https://i.pinimg.com/originals/47/4b/c3/474bc37649d9dc660b2387f967ad0d73.jpg"
+    },
+    {
+      "key": "i2",
+      "label": "курсор",
+      "type": "image",
+      "value": "https://cur.cursors-4u.net/others/oth-5/oth443.cur"
+    }
+  ],
+  "fonts": [
+    "Permanent Marker",
+    "Roboto Condensed"
+  ],
+  "html": "",
+  "id": "f2684ef7-683b-45a9-a75c-524ac8e5ffcc",
+  "source": "https://144.31.192.138/layouts/f2684ef7-683b-45a9-a75c-524ac8e5ffcc",
+  "title": "в стиле граффите",
+  "type": "theme"
+}

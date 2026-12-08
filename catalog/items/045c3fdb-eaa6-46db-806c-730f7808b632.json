@@ -1,0 +1,112 @@
+{
+  "author": "Cofifun",
+  "css": ":root{--xp-blue-dark:⟦c1:100⟧;--xp-blue-light:⟦c2:100⟧;--xp-blue-grad:linear-gradient(180deg, ⟦c3:100⟧ 0%, ⟦c4:100⟧ 8%, ⟦c5:100⟧ 40%, ⟦c6:100⟧ 88%, ⟦c6:100⟧ 93%, ⟦c7:100⟧ 95%, ⟦c8:100⟧ 96%, ⟦c8:100⟧ 100%);--xp-window-bg:⟦c9:100⟧;--xp-border:⟦c1:100⟧;--xp-green:⟦c10:100⟧;}\nbody{background-color:⟦c11:100⟧;background-image:url(\"⟦i1⟧\");background-size:cover;background-attachment:fixed;background-position:center;font-family:'Tahoma', 'Verdana', sans-serif;font-size:11px;color:⟦c12:100⟧;}\n.container{max-width:850px;margin:20px auto;background-color:var(--xp-window-bg);border:3px solid var(--xp-blue-dark);border-radius:8px 8px 0 0;box-shadow:4px 4px 12px ⟦c12:50⟧;overflow:hidden;}\nnav{background:var(--xp-blue-grad);border-bottom:1px solid ⟦c8:100⟧;padding:4px 8px;color:⟦c13:100⟧;}\nnav .top{background:transparent;}\nnav .links{background:⟦c9:100⟧;border-top:1px solid ⟦c14:100⟧;border-bottom:1px solid ⟦c14:100⟧;padding:4px 8px;}\nnav .links a{color:⟦c12:100⟧ !important;text-shadow:none !important;font-weight:normal;padding:2px 6px;}\nnav .links a:hover{background-color:#316ac5;color:⟦c13:100⟧ !important;}\nmain{background-color:⟦c13:100⟧;border:1px solid ⟦c14:100⟧;margin:6px;padding:10px;}\n.profile .blurbs .heading, .profile .friends .heading, .profile .contact .heading, .profile .table-section .heading{background:var(--xp-blue-grad);color:⟦c13:100⟧;font-weight:bold;font-size:12px;padding:5px 10px;border-radius:5px 5px 0 0;text-shadow:1px 1px 1px ⟦c12:100⟧;}\n.profile .blurbs .inner, .profile .friends .inner, .profile .contact .inner, .profile .table-section .inner{background-color:var(--xp-window-bg);border:2px solid var(--xp-blue-dark);border-top:none;padding:8px;}\nbutton, input[type=\"submit\"]{background:linear-gradient(180deg, ⟦c13:100⟧ 0%, ⟦c9:100⟧ 85%, #d6d0c5 100%);border:1px solid #003c74;border-radius:3px;color:⟦c12:100⟧;padding:2px 10px;font-family:'Tahoma', sans-serif;font-size:11px;cursor:pointer;}\nbutton:hover, input[type=\"submit\"]:hover{box-shadow:inset 0 0 3px #f8b330;}\na{color:#003399;text-decoration:none;}\na:hover{color:#ff6600;text-decoration:underline;}\n.details-table td:first-child{background-color:#d6dff7;color:#215dc6;font-weight:bold;width:30%;}\n.details-table td{background-color:#f1f4fa;border:1px solid ⟦c13:100⟧;}\n.online{color:var(--xp-green);font-weight:bold;}\nfooter{background:var(--xp-blue-grad);color:⟦c13:100⟧;border-top:2px solid ⟦c10:100⟧;padding:8px;text-align:center;}\nfooter a{color:⟦c13:100⟧ !important;}\n.hideobj{width:1px;height:1px;opacity:0.01;position:fixed;bottom:0;right:0;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "xp blue dark",
+      "type": "color",
+      "value": "#0054e3"
+    },
+    {
+      "key": "c2",
+      "label": "xp blue light",
+      "type": "color",
+      "value": "#245edb"
+    },
+    {
+      "key": "c3",
+      "label": "xp blue grad",
+      "type": "color",
+      "value": "#0997ff"
+    },
+    {
+      "key": "c4",
+      "label": "xp blue grad 2",
+      "type": "color",
+      "value": "#0053ee"
+    },
+    {
+      "key": "c5",
+      "label": "xp blue grad 3",
+      "type": "color",
+      "value": "#0050ee"
+    },
+    {
+      "key": "c6",
+      "label": "xp blue grad 4",
+      "type": "color",
+      "value": "#0066ff"
+    },
+    {
+      "key": "c7",
+      "label": "xp blue grad 5",
+      "type": "color",
+      "value": "#005bff"
+    },
+    {
+      "key": "c8",
+      "label": "xp blue grad 6",
+      "type": "color",
+      "value": "#003dd7"
+    },
+    {
+      "key": "c9",
+      "label": "xp window bg",
+      "type": "color",
+      "value": "#ece9d8"
+    },
+    {
+      "key": "c10",
+      "label": "xp green",
+      "type": "color",
+      "value": "#388e3c"
+    },
+    {
+      "key": "c11",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#3a6ea5"
+    },
+    {
+      "key": "c12",
+      "label": "фон: текст",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c13",
+      "label": "меню: текст",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c14",
+      "label": "меню: рамка",
+      "type": "color",
+      "value": "#aca899"
+    },
+    {
+      "key": "i1",
+      "label": "фон: картинка",
+      "type": "image",
+      "value": "https://upload.wikimedia.org/wikipedia/en/2/27/Bliss_%28Windows_XP%29.png"
+    },
+    {
+      "auto": true,
+      "key": "m1",
+      "label": "трек",
+      "loop": true,
+      "type": "music",
+      "value": "https://www.youtube.com/watch?v=7nQ2oiVqKHw"
+    }
+  ],
+  "fonts": [
+    "Tahoma"
+  ],
+  "html": "<iframe width=\"1\" height=\"1\" class=\"hideobj\" src=\"⟦m1⟧\"></iframe>",
+  "id": "045c3fdb-eaa6-46db-806c-730f7808b632",
+  "source": "https://144.31.192.138/layouts/045c3fdb-eaa6-46db-806c-730f7808b632",
+  "title": "windows XP (ориг автор cory из SpaceHey)",
+  "type": "theme"
+}

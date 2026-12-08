@@ -1,0 +1,18 @@
+{
+  "author": "Cofifun",
+  "css": "body:before{content:\" \";height:100vh;width:100vw;display:block;position:fixed;top:0;left:0;z-index:100;background-image:url(\"⟦i1⟧\");background-size:cover;background-repeat:no-repeat;background-position:center;animation:yourAnimation 3s ease 0s 1 normal forwards;pointer-events:none;}\n@keyframes yourAnimation{0.0%{opacity:1;}\n75%{opacity:1;}\n100%{opacity:0;}\n}\n",
+  "fields": [
+    {
+      "key": "i1",
+      "label": "фон: картинка",
+      "type": "image",
+      "value": "https://gifius.ru/instruments/gif_animator/server/php/files/i4vforts7inkgbk95fbrug47i0/chikn-nuggit-cofi-chikn-nuggit.gif"
+    }
+  ],
+  "fonts": [],
+  "html": "",
+  "id": "8bce6f51-0304-4f4b-b181-b30f36b75ab1",
+  "source": "https://144.31.192.138/layouts/8bce6f51-0304-4f4b-b181-b30f36b75ab1",
+  "title": "Cofi peak spin",
+  "type": "widget"
+}

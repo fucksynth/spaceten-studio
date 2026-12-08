@@ -1,0 +1,18 @@
+{
+  "author": "Cofifun",
+  "css": "@keyframes fly-pattern-1{0%, 33.3%{top:8%;}\n33.4%, 66.6%{top:65%;}\n66.7%, 100%{top:38%;}\n}\n@keyframes fly-pattern-2{0%, 33.3%{top:78%;}\n33.4%, 66.6%{top:18%;}\n66.7%, 100%{top:52%;}\n}\n@keyframes fly-pattern-3{0%, 33.3%{top:45%;}\n33.4%, 66.6%{top:82%;}\n66.7%, 100%{top:12%;}\n}\n@keyframes flying-santa{from{left:-400px;}\nto{left:calc(100% + 20px);}\n}\n.santa{position:fixed;left:-400px;width:250px;pointer-events:none;animation-timing-function:linear, step-end;animation-iteration-count:infinite, infinite;animation-duration:5s, 15s;}\n.santa-1{animation-name:flying-santa, fly-pattern-1;animation-delay:0s;}\n.santa-2{animation-name:flying-santa, fly-pattern-2;animation-delay:1s;}\n.santa-3{animation-name:flying-santa, fly-pattern-3;animation-delay:2s;}\n.santa-4{animation-name:flying-santa, fly-pattern-1;animation-delay:3s;}\n.santa-5{animation-name:flying-santa, fly-pattern-2;animation-delay:4s;}\n",
+  "fields": [
+    {
+      "key": "i1",
+      "label": "картинка",
+      "type": "image",
+      "value": "https://i.pinimg.com/originals/4c/d9/ce/4cd9ce636c6d5f23688f0fda99cd81cf.gif"
+    }
+  ],
+  "fonts": [],
+  "html": "<img class=\"santa santa-1\" src=\"⟦i1⟧\"><img class=\"santa santa-2\" src=\"⟦i1⟧\"><img class=\"santa santa-3\" src=\"⟦i1⟧\"><img class=\"santa santa-4\" src=\"⟦i1⟧\"><img class=\"santa santa-5\" src=\"⟦i1⟧\">",
+  "id": "fb82994f-2dab-498f-ac7a-8b38eabff58d",
+  "source": "https://144.31.192.138/layouts/fb82994f-2dab-498f-ac7a-8b38eabff58d",
+  "title": "Nyan cats!!!!!!!",
+  "type": "widget"
+}

@@ -1,0 +1,117 @@
+{
+  "author": "Pandik",
+  "css": ":root{--blood-red:⟦c1:100⟧;--bright-blood:⟦c2:100⟧;--dark-bg:⟦c3:60⟧;--card-bg:⟦c4:40⟧;--text-color:⟦c5:100⟧;--glow:⟦c2:70⟧;}\nhtml, body{background:url(\"⟦i1⟧\") center center / cover no-repeat fixed !important;background-color:⟦c6:100⟧ !important;color:var(--text-color);font-family:'Grenze Gotisch', serif;font-size:18px;}\nnav .top{background:⟦c7:100⟧ !important;color:var(--bright-blood) !important;border:1px solid var(--blood-red);border-bottom:3px solid var(--blood-red);font-family:'Nosifer', cursive;font-size:14px;letter-spacing:1px;border-radius:4px 4px 0 0;text-shadow:0 0 8px var(--bright-blood);}\nnav .links{background:⟦c7:85⟧ !important;backdrop-filter:blur(5px);border:1px solid var(--blood-red);border-top:none;border-radius:0 0 4px 4px;}\nnav a{color:⟦c8:100⟧ !important;transition:0.3s;font-weight:bold;}\nnav a:hover{color:var(--bright-blood) !important;text-shadow:0 0 10px var(--bright-blood);}\nmain{background:linear-gradient(⟦c9:20⟧, ⟦c7:40⟧), url(\"⟦i2⟧\") center center / cover no-repeat fixed !important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid ⟦c1:60⟧;border-left:5px solid var(--bright-blood);border-radius:4px 12px 12px 4px;box-shadow:0 10px 30px ⟦c10:70⟧, inset 0 0 20px ⟦c1:30⟧;color:var(--text-color);padding:15px;text-shadow:1px 1px 3px ⟦c10:90⟧;}\nmain::before{display:none !important;}\n.profile .blurbs .heading, .profile .friends .heading, .profile .contact .heading, .profile .table-section .heading, .home-actions .heading{background:linear-gradient(90deg, ⟦c11:90⟧, ⟦c7:90⟧) !important;color:var(--bright-blood) !important;font-family:'Nosifer', cursive;font-size:12px;border-bottom:2px solid var(--blood-red);padding:10px 12px;border-radius:4px 4px 0 0;text-shadow:0 0 8px var(--bright-blood);}\n.profile .contact, .profile .url-info, .profile .table-section, .home-actions, .profile .blurbs .section, .profile .friends .person, .comments-table td, .details-table td{background:linear-gradient(⟦c12:30⟧, ⟦c9:50⟧), url(\"⟦i2⟧\") center center / cover no-repeat fixed !important;border:1px solid ⟦c1:40⟧ !important;color:var(--text-color) !important;border-radius:0 0 4px 4px;text-shadow:1px 1px 2px ⟦c10:90⟧;}\n.details-table td:first-child, .comments-table td:first-child{background:⟦c11:85⟧ !important;color:var(--bright-blood) !important;font-weight:bold;border-right:1px solid var(--blood-red) !important;text-shadow:none;}\n.profile-pic{position:relative;display:inline-block;padding:4px;background:⟦c10:100⟧;border:2px dashed var(--blood-red);border-radius:50%;box-shadow:0 0 15px var(--glow), inset 0 0 10px var(--glow);transition:0.3s;animation:pulseBlood 2s infinite alternate;}\n@keyframes pulseBlood{0%{box-shadow:0 0 10px var(--blood-red), inset 0 0 5px var(--blood-red);}\n100%{box-shadow:0 0 30px var(--bright-blood), inset 0 0 15px var(--bright-blood);}\n}\n.profile-pic:hover{transform:scale(1.05);border-style:solid;border-color:var(--bright-blood);animation:none;}\n.profile-pic img{border-radius:50% !important;display:block;filter:contrast(1.1) sepia(0.2) hue-rotate(-20deg);}\na{color:var(--bright-blood) !important;text-decoration:none;font-weight:bold;transition:0.2s;text-shadow:0 0 5px ⟦c2:80⟧;}\na:hover{color:⟦c13:100⟧ !important;text-shadow:0 0 15px var(--bright-blood);}\nbutton, input[type=\"submit\"], .btn, .home-actions a{background:⟦c14:100⟧ !important;color:var(--bright-blood) !important;border:1px solid var(--blood-red) !important;border-radius:4px !important;font-family:'Nosifer', cursive;font-size:10px;box-shadow:0 0 10px ⟦c1:50⟧;transition:all 0.3s ease;}\nbutton:hover, input[type=\"submit\"]:hover, .btn:hover, .home-actions a:hover{background:var(--bright-blood) !important;color:#ffffff !important;box-shadow:0 0 25px var(--bright-blood);}\nfooter{background:⟦c7:90⟧ !important;color:#888888 !important;border-top:1px solid var(--blood-red);border-bottom:3px solid var(--blood-red);margin-top:20px;}\n*{cursor:url(\"⟦i3⟧\"), auto !important;}\n#vinyl-gallery *{all:unset;}\n#vinyl-gallery{all:initial;width:100%;height:230px;margin:30px 0;display:flex;flex-direction:row;position:relative;margin-left:-6px;}\n#vinyl-gallery .vinyl{perspective:500px !important;width:25px;transition:width 0.5s;cursor:pointer;}\n#vinyl-gallery .vinyl:hover{width:148px;}\n#vinyl-gallery img{image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;backface-visibility:hidden;-webkit-transform-style:preserve-3d;transition:transform 0.5s, width 0.5s, height 0.5s, margin-top 0.5s;width:180px;height:180px;transform:rotateX(0deg) rotateY(25deg);border-radius:4px;border:1px solid var(--blood-red);box-shadow:-5px 0 15px ⟦c10:90⟧;}\n#vinyl-gallery .vinyl:hover img{transform:rotateX(0deg) rotateY(10deg) translateZ(1px);width:188px;height:188px;margin-top:-2px;border-color:var(--bright-blood);box-shadow:-5px 0 25px var(--glow);}\n#vinyl-gallery .title{display:block;visibility:hidden;position:absolute;bottom:0px;text-align:center;width:100%;padding-left:6px;font-family:'Grenze Gotisch', serif;font-size:16px;color:var(--bright-blood);pointer-events:none;text-shadow:1px 1px 3px ⟦c10:100⟧, 0 0 10px var(--bright-blood);}\n#vinyl-gallery .vinyl:hover + .title{visibility:visible;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "blood red",
+      "type": "color",
+      "value": "#d00000"
+    },
+    {
+      "key": "c2",
+      "label": "bright blood",
+      "type": "color",
+      "value": "#ff1a1a"
+    },
+    {
+      "key": "c3",
+      "label": "dark bg",
+      "type": "color",
+      "value": "#0f0000"
+    },
+    {
+      "key": "c4",
+      "label": "card bg",
+      "type": "color",
+      "value": "#190505"
+    },
+    {
+      "key": "c5",
+      "label": "текст",
+      "type": "color",
+      "value": "#f0e6e6"
+    },
+    {
+      "key": "c6",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#050000"
+    },
+    {
+      "key": "c7",
+      "label": "меню: фон",
+      "type": "color",
+      "value": "#0a0000"
+    },
+    {
+      "key": "c8",
+      "label": "меню: текст",
+      "type": "color",
+      "value": "#a0a0a0"
+    },
+    {
+      "key": "c9",
+      "label": "страница: фон",
+      "type": "color",
+      "value": "#140000"
+    },
+    {
+      "key": "c10",
+      "label": "страница: свечение",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c11",
+      "label": "заголовки: фон",
+      "type": "color",
+      "value": "#3c0000"
+    },
+    {
+      "key": "c12",
+      "label": "друзья: фон",
+      "type": "color",
+      "value": "#280000"
+    },
+    {
+      "key": "c13",
+      "label": "ссылки: текст",
+      "type": "color",
+      "value": "#ff6666"
+    },
+    {
+      "key": "c14",
+      "label": "кнопки: фон",
+      "type": "color",
+      "value": "#1a0000"
+    },
+    {
+      "key": "i1",
+      "label": "фон: картинка",
+      "type": "image",
+      "value": "https://i.pinimg.com/originals/1f/a6/d9/1fa6d96a3803bc11c15a383b33335c1f.jpg?nii=t"
+    },
+    {
+      "key": "i2",
+      "label": "страница: картинка",
+      "type": "image",
+      "value": "https://i.ytimg.com/vi/PLqJEAYe1lQ/maxresdefault.jpg"
+    },
+    {
+      "key": "i3",
+      "label": "курсор",
+      "type": "image",
+      "value": "https://cur.cursors-4u.net/holidays/hol-1/hol73.cur"
+    }
+  ],
+  "fonts": [
+    "Nosifer",
+    "Grenze Gotisch"
+  ],
+  "html": "",
+  "id": "44407ac1-57e4-4780-980d-a2d8ed9e4089",
+  "source": "https://144.31.192.138/layouts/44407ac1-57e4-4780-980d-a2d8ed9e4089",
+  "title": "кровавая тема",
+  "type": "theme"
+}

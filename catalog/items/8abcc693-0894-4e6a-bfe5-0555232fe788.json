@@ -1,0 +1,54 @@
+{
+  "author": "black",
+  "css": "html{scrollbar-color:⟦c1:100⟧ ⟦c2:100⟧;}\n.contact .heading{font-size:0;}\n.contact .heading:before{content:\"talk 2 me!\";font-weight:bold;font-size:13px;color:⟦c3:100⟧;}\n.profile{color:⟦c3:100⟧;border:0px none;font-family:\"Courier New\", monospace;font-size:12px;}\n:root{--dark-orange:⟦c3:100⟧;text-shadow:1px 1px ⟦c4:100⟧;}\nmain{background-color:⟦c2:100⟧;border:0px none;}\nbody{background:url(\"⟦i1⟧\");}\nh1{color:⟦c3:100⟧;text-shadow:2px 2px 0px ⟦c4:100⟧;}\n.profile .contact .heading, .profile .table-section .heading, .home-actions .heading{background-color:⟦c5:100⟧;color:⟦c3:100⟧;text-shadow:1px 1px 0px ⟦c4:100⟧;}\n.friends:not(#comments){background:⟦c2:100⟧;}\n.friends .inner .friends-grid .person p{color:⟦c3:100⟧;}\n.friends .inner .friends-grid .person p:hover{color:⟦c4:100⟧;}\n.profile .friends td{background:⟦c2:100⟧;}\n.logo{background:⟦c4:100⟧;}\nnav{background-color:⟦c1:100⟧;}\nnav ul{background:none !important;}\n.top{background:⟦c4:100⟧ !important;}\n.profile .table-section .details-table td{background-color:⟦c5:100⟧;color:⟦c6:100⟧;text-shadow:0px 0px ⟦c2:100⟧;}\n.profile .blurbs .heading, .profile .friends .heading, .blog-preview h4{background-color:⟦c5:100⟧;color:⟦c3:100⟧;text-shadow:1px 1px 0px ⟦c4:100⟧;}\n.online{visibility:hidden;}\n.online img{animation-name:none;visibility:visible;height:20px;width:80px;}\n.friends th, tr, .friends td, th, #comments, main, .comments-table, .friends, .profile-info, .table, .table-section, .contact, .url-info, .mood, .blurbs, .blog-preview, .details, .profile-pic img{border:0px !important;padding:5px;outline:none !important;}\n.friends#comments .inner .comments-table .comment-replies{border:⟦c2:100⟧ solid !important;}\n.profile-pic img{filter:grayscale(50%);transition-duration:1s;}\n.profile-pic img:hover{filter:grayscale(0%);transition-duration:1s;}\nfooter{background-color:⟦c2:100⟧;color:⟦c4:100⟧;padding:5px;}\na{color:⟦c6:100⟧;}\na:hover{color:⟦c3:100⟧;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "фон: текст",
+      "type": "color",
+      "value": "#4a235a"
+    },
+    {
+      "key": "c2",
+      "label": "фон: текст 2",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c3",
+      "label": "заголовки: текст",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c4",
+      "label": "тема: свечение",
+      "type": "color",
+      "value": "#8f00ff"
+    },
+    {
+      "key": "c5",
+      "label": "заголовки: фон",
+      "type": "color",
+      "value": "#121212"
+    },
+    {
+      "key": "c6",
+      "label": "таблицы: текст",
+      "type": "color",
+      "value": "#ee82ee"
+    },
+    {
+      "key": "i1",
+      "label": "фон: картинка",
+      "type": "image",
+      "value": "https://i.pinimg.com/originals/50/32/80/5032807dd0f297c902363205e4e34fee.gif"
+    }
+  ],
+  "fonts": [],
+  "html": "",
+  "id": "8abcc693-0894-4e6a-bfe5-0555232fe788",
+  "source": "https://144.31.192.138/layouts/8abcc693-0894-4e6a-bfe5-0555232fe788",
+  "title": "scene/emo black and purple checker layout",
+  "type": "theme"
+}
