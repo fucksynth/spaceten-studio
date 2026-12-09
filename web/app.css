@@ -662,3 +662,38 @@ summary:hover {
 .it button {
   flex: none;
 }
+
+/* inside spaceten web desktop: the page next to us is the preview */
+.desk body {
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: auto minmax(0,1fr);
+}
+.desk main {
+  order: -1;
+}
+.desk #stage,
+.desk .bar [data-v],
+.desk #who,
+.desk #news {
+  display: none !important;
+}
+.desk aside {
+  border: 0;
+}
+.desk .bar {
+  flex-wrap: wrap;
+  height: auto;
+  min-height: 44px;
+  padding: 8px 16px;
+  row-gap: 4px;
+}
+.desk #notes {
+  order: 9;
+  flex-basis: 100%;
+}
+.desk #notes:empty {
+  display: none;
+}
+.desk #put {
+  margin-left: auto;
+}

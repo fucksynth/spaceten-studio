@@ -2,7 +2,7 @@
 //! the site is open in a second window with its normal login. password and cookies never leave the engine:
 //! the site's own page makes the requests, we only get the answer.
 
-use crate::{collect, data_dir as dir, reverse, theme};
+use crate::{data_dir as dir, theme};
 use serde_json::{json, Value};
 use std::collections::HashMap;
 use std::path::PathBuf;
@@ -404,36 +404,10 @@ pub fn api(action: &str, body: &str) -> R<Value> {
     }
     let now = current(&id)?;
     match action {
-        // what's on the profile right now. stuff uploaded from here opens with all its settings, other code gets
-        // split into fields
+        // what's on the profile right now, see wear
         "current" => {
             let (last, saved) = (read(format!("last-{id}.json")), read(format!("theme-{id}.json")));
-            let same = FIELDS.iter().all(|(_, k, _)| last[*k].as_str().is_none_or(|l| l == text(&now[*k])));
-            // a theme that was once loaded here as a chunk of code hasn't become settings yet
-            let lump = saved["widgets"]
-                .as_array()
-                .into_iter()
-                .flatten()
-                .any(|w| w["kind"] == "html" || w["data"]["source"] == json!(format!("{SITE}/profile/{nick}")));
-            let native = saved.is_object() && last["html_css_code"].is_string() && same;
-            if native && !lump {
-                return Ok(json!({"theme": saved}));
-            }
-            let s = |k: &str| text(&now[k]);
-            if let Some(t) = reverse::read(&s("html_css_code"), &s("about"), &s("meet")) {
-                return Ok(json!({"theme": t}));
-            }
-            if native {
-                return Ok(json!({"theme": saved}));
-            }
-            let mut tpl = collect::adapt(now["html_css_code"].as_str().unwrap_or("")).unwrap_or_default();
-            if tpl.is_object() {
-                tpl["type"] = json!("theme");
-                tpl["title"] = json!(nick);
-                tpl["author"] = json!(nick);
-                tpl["source"] = json!(format!("{SITE}/profile/{nick}"));
-            }
-            Ok(json!({"tpl": tpl, "about": now["about"], "meet": now["meet"]}))
+            return Ok(crate::wear(&now, &last, &saved, &nick));
         }
         "plan" => {
             let c = changes(&v["theme"], &id, &now)?;

@@ -610,6 +610,9 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
         if html.contains("class=\"sw") {
             need(&mut css, BASE);
         }
+        // spaceten web desktop asks for marks while you edit right on the page: that's how a click finds its widget.
+        // they never go up to the profile
+        let html = if t.b("__mark") { format!("<div class=\"stw stw-{i}\">{html}</div>") } else { html };
         let slot = match w.s("slot") {
             "meet" => &mut o.meet,
             "code" => &mut o.code,
@@ -631,6 +634,10 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
         }
     });
     o.css = css.concat();
+    if t.b("__mark") {
+        o.css += ".stw{display:contents}
+";
+    }
     if o.css.contains("class=\"st\"")
         || (!o.css.contains(BASE) && (o.about.contains("class=\"st\"") || o.meet.contains("class=\"st\"")))
     {

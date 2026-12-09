@@ -3,6 +3,14 @@ name = "spaceten-studio"
 version = "0.5.0"
 edition = "2021"
 
+[lib]
+name = "spaceten_studio"
+path = "src/lib.rs"
+
+[[bin]]
+name = "spaceten-studio"
+path = "src/main.rs"
+
 [features]
 default = ["window"]
 # own window and uploading. without it you get the browser editor and the catalog collector

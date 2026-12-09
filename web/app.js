@@ -1,5 +1,18 @@
 (() => {
   const $ = id => document.getElementById(id);
+  // inside spaceten web desktop the editor sits right next to your real profile: that page is the preview,
+  // and saving goes through the app
+  const DESK = !!window.ipc && location.hostname === "studio.localhost";
+  const tell = m => window.ipc.postMessage(JSON.stringify({ t: "studio", ...m }));
+  if (DESK) {
+    document.documentElement.classList.add("desk");
+    // one editor, a few accounts: someone else's unsaved work shouldn't show up in yours
+    const who = new URLSearchParams(location.search).get("a") || "";
+    if (localStorage.desk !== who) {
+      localStorage.clear();
+      localStorage.desk = who;
+    }
+  }
 
   // makes an element. kids that are null just get skipped
   const el = (tag, props = {}, ...kids) => {
@@ -580,7 +593,7 @@
   };
 
   // T is the theme you're working on
-  let T, tab = "themes", built = null, person = null, ready = false, view = "pc", presets = [], catalog = null, openW = -1, openS = "color";
+  let addSlot = "", T, tab = "themes", built = null, person = null, ready = false, view = "pc", presets = [], catalog = null, openW = -1, openS = "color";
   try { T = norm(JSON.parse(localStorage.theme || "null")); } catch { T = norm(null); }
   const back = [], fwd = [];
   let snap = JSON.stringify(T);
@@ -637,7 +650,8 @@
   async function build() {
     const n = ++seq;
     try {
-      const b = await api("/api/build", { method: "POST", body: JSON.stringify(T) });
+      // in the app the page gets marks, so a click on it knows which widget it hit
+      const b = await api("/api/build", { method: "POST", body: JSON.stringify(DESK ? { ...T, __mark: true } : T) });
       if (n !== seq) return;
       built = b;
     } catch (e) {
@@ -656,6 +670,12 @@
 
   // sends the result to the preview
   const show = again => {
+    if (DESK) {
+      // nothing picked yet: the page shows your profile as it is
+      const now = JSON.stringify(T);
+      if (now === JSON.stringify(norm(null))) return tell({ do: "draft", same: true, dirty: false });
+      return built && tell({ do: "draft", code: built.code, about: built.about, meet: built.meet, dirty: now !== localStorage.clean });
+    }
     if (ready && built) $("frame").contentWindow.postMessage(
       {
         type: "render",
@@ -676,6 +696,7 @@
 
   // the preview is always real size, we just scale it to fit
   function fit() {
+    if (DESK) return;
     const s = $("stage"), f = $("frame"), w = view === "pc" ? 1280 : 390;
     const k = Math.min(1, s.clientWidth / w);
     f.style.width = w + "px"; f.style.height = s.clientHeight / k + "px";
@@ -1117,7 +1138,8 @@
         const d = clone(v[1]);
         for (const x of ["title", "text"]) if (d[x]) d[x] = t(d[x]);
         for (const i of d.items || []) if (i.label) i.label = t(i.label);
-        T.widgets.push({ kind: k, slot: "about", ...d });
+        T.widgets.push({ kind: k, slot: addSlot || "about", ...d });
+        addSlot = "";
         openW = T.widgets.length - 1;
         changed(true);
         $("panel").querySelector(".b").scrollIntoView({ block: "center" });
@@ -1678,12 +1700,93 @@
     }));
     $("put").hidden = false;
     draw(); load();
-    if (P.upd) news();
+    if (P.upd && !DESK) news();
     if (!bad) return $("boot").remove();
     $("skip").append(
       el("button", { onclick: boot }, t("ещё раз")),
       el("button", { className: "key", onclick: () => $("boot").remove() }, t("всё равно войти"))
     );
+  }
+  // the app side. it calls these when you click something on the page
+  const INLINE = ["text", "quote", "marquee", "spoiler"];
+  const deskSave = async () => {
+    $("put").disabled = true;
+    try {
+      // the real thing, without the marks
+      const b = await api("/api/build", { method: "POST", body: JSON.stringify(T) });
+      const over = b.stats.find(s => s.len > s.max);
+      if (over) throw new Error(`${over.label}: ${t("не влезает")}, ${over.len} / ${over.max}`);
+      tell({ do: "save", code: b.code, about: b.about, meet: b.meet, theme: T });
+    } catch (e) {
+      toast(e.message);
+      $("put").disabled = false;
+    }
+  };
+  if (DESK) {
+    window.__desk = {
+      pick(m) {
+        const go = (to, s) => {
+          tab = to;
+          if (s !== undefined) openS = s;
+          draw();
+        };
+        if (m.widget != null) {
+          const w = T.widgets[m.widget];
+          if (!w) return;
+          openW = m.widget;
+          go("wid");
+          $("panel").querySelector(".b")?.scrollIntoView({ block: "center" });
+          if (INLINE.includes(w.kind)) tell({ do: "inline", key: "w" + m.widget, text: w.text || "", one: w.kind === "marquee" });
+        } else if (m.label) {
+          go("look", "labels");
+          tell({ do: "inline", key: m.label, text: T[m.label] || m.now || "", one: true });
+        } else if (m.add) {
+          addSlot = m.add;
+          go("wid");
+          [...$("panel").querySelectorAll("h3")].find(h => h.textContent === t("добавить"))?.scrollIntoView({ block: "start" });
+          toast(t(m.add === "meet" ? "выбери, что добавить в «знакомства»" : "выбери, что добавить в «обо мне»"));
+        } else if (m.write) {
+          // an empty blurb: start a text right there
+          T.widgets.push({ kind: "text", slot: m.write, title: "", text: "", plain: true });
+          openW = T.widgets.length - 1;
+          go("wid");
+          changed();
+          tell({ do: "inline", key: "w" + openW, text: "", one: false });
+        } else {
+          const s = { bg: "bg", avatar: "ava", font: "font", blocks: "blocks", page: "page" }[m.area];
+          if (s) go("look", s);
+        }
+      },
+      type(m) {
+        if (m.key.startsWith("w")) {
+          const w = T.widgets[+m.key.slice(1)];
+          if (w) w.text = m.text;
+        } else if (m.key.startsWith("lb_")) T[m.key] = m.text;
+        changed(true);
+      },
+      saved(ok, text) {
+        $("put").disabled = false;
+        toast(text);
+        if (!ok) return;
+        keep();
+        localStorage.clean = snap;
+        stash();
+      },
+      save: deskSave,
+      // the profile went back to how it was, so the theme follows it
+      again: () => wear().then(x => x || (T = norm(null), keep(), changed(true))).catch(e => toast(e.message))
+    };
+    $("put").textContent = t("сохранить в профиль");
+    $("put").onclick = deskSave;
+    $("menu").querySelector("div").append(el("button", { onclick: () => tell({ do: "back" }) }, t("вернуть как было")));
+    $("put").after(el("button", { title: t("закрыть"), onclick: () => tell({ do: "close" }) }, "×"));
+    addEventListener("keydown", e => {
+      if (e.key === "Escape" && !document.querySelector("dialog[open]")) tell({ do: "close" });
+      else if (e.key === "s" && e.ctrlKey) {
+        e.preventDefault();
+        deskSave();
+      } else return;
+    });
   }
   boot();
 })();
