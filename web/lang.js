@@ -29,6 +29,7 @@ const EN = {
   "вставь каждый кусок в поле с таким же названием вот тут:": "paste each piece into the field with the same name over here:",
   "закрыть": "close",
   "сохранить в профиль": "save to profile",
+  "сохранить": "save",
   "не влезает": "doesn't fit",
   "выбери, что добавить в «знакомства»": "pick what goes into \"who i'd like to meet\"",
   "выбери, что добавить в «обо мне»": "pick what goes into \"about me\"",

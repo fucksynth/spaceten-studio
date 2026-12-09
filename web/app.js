@@ -17,6 +17,23 @@
     Object.assign(P, { zoom: "100", upd: false });
     night.onchange = null;
   }
+  // small line icons for the app's version. drawn in the text color
+  const ICONS = {
+    themes: '<path d="M8 2a6 6 0 1 0 0 12c1.1 0 1.5-.8 1-1.6-.5-.9 0-1.9 1.1-1.9H12a2 2 0 0 0 2-2C14 4.6 11.3 2 8 2z"/><circle cx="5" cy="7.5" r=".9"/><circle cx="8" cy="5" r=".9"/><circle cx="11" cy="7" r=".9"/>',
+    wid: '<rect x="2.5" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="9" y="2.5" width="4.5" height="4.5" rx="1"/><rect x="2.5" y="9" width="4.5" height="4.5" rx="1"/><rect x="9" y="9" width="4.5" height="4.5" rx="1"/>',
+    look: '<path d="M2.5 4.5h11M2.5 11.5h11"/><circle cx="6" cy="4.5" r="1.7"/><circle cx="10" cy="11.5" r="1.7"/>',
+    undo: '<path d="M6 3 2.5 6.5 6 10M3 6.5h6.5a3.5 3.5 0 0 1 0 7H7"/>',
+    redo: '<path d="M10 3l3.5 3.5L10 10M13 6.5H6.5a3.5 3.5 0 0 0 0 7H9"/>',
+    more: '<circle cx="3.5" cy="8" r=".6"/><circle cx="8" cy="8" r=".6"/><circle cx="12.5" cy="8" r=".6"/>',
+    shut: '<path d="M4 4l8 8M12 4l-8 8"/>'
+  };
+  const ico = d => {
+    const s = document.createElement("span");
+    s.className = "ico";
+    s.innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true">${d}</svg>`;
+    return s;
+  };
+
   // the app's colors: its card is our background, its background is our fields
   const skin = c => {
     if (!c || !c.text) return;
@@ -676,7 +693,10 @@
     $("notes").textContent = worst ? worst.text : "";
     $("notes").title = built.notes.map(x => x.text).join("\n");
     $("notes").className = worst ? worst.level : "";
-    $("meter").textContent = `${t("место в профиле")}: ${Math.round(Math.max(...built.stats.map(s => s.len / s.max)) * 100)}%`;
+    const used = Math.round(Math.max(...built.stats.map(s => s.len / s.max)) * 100);
+    $("meter").textContent = `${t("место в профиле")}: ${used}%`;
+    $("meter").style.setProperty("--used", Math.min(used, 100) + "%");
+    $("meter").classList.toggle("full", used > 90);
     $("meter").title = built.stats.map(s => `${s.label}: ${s.len} / ${s.max}`).join("\n");
   }
 
@@ -1017,8 +1037,9 @@
       { className: "w" },
       el(
         "button",
-        { className: "s", onclick: () => { openS = openS === id ? "" : id; draw(); } },
-        (openS === id ? "− " : "+ ") + t(name)
+        { className: openS === id ? "s on" : "s", onclick: () => { openS = openS === id ? "" : id; draw(); } },
+        el("i", { className: "sign" }, openS === id ? "− " : "+ "),
+        t(name)
       )
     );
     if (openS === id) {
@@ -1037,7 +1058,7 @@
       { className: "hint" },
       t("каталог не загрузился, остальное работает и без него")
     ));
-    const box = el("div"), q = el("input", { placeholder: t("поиск"), value: found[type] || "" });
+    const box = el("div", { className: "tiles shots" }), q = el("input", { placeholder: t("поиск"), value: found[type] || "" });
     const list = () => {
       found[type] = q.value;
       const s = q.value.toLowerCase(), a = catalog.items.filter(i => i.type === type && (
@@ -1123,13 +1144,13 @@
         el("p", { className: "hint" }, t("берёт цвета, фон, рамки и шрифт. тексты и виджеты останутся твои")),
         el("h3", {}, t("наши"))
       );
-      p.append(...presets.map(x => strip(x.set, t(x.name), () => style(x.set))));
+      p.append(el("div", { className: "tiles" }, ...presets.map(x => strip(x.set, t(x.name), () => style(x.set)))));
       p.append(el("h3", {}, t("от людей с сайта")));
       shelf(p, "theme");
       const pal = catalog && catalog.palettes || [];
       if (pal.length) p.append(
         el("h3", {}, t("только цвета")),
-        ...pal.map((s, i) => strip(s, t("палитра") + " " + (i + 1), () => style(s)))
+        el("div", { className: "tiles" }, ...pal.map((s, i) => strip(s, t("палитра") + " " + (i + 1), () => style(s))))
       );
     },
     wid(p) {
@@ -1145,8 +1166,9 @@
         ),
         field(T, ["live_base", "адрес сервера", "u"])
       );
-      p.append(el("h3", {}, t("добавить")));
-      for (const [k, v] of Object.entries(KINDS)) p.append(row(t(v[0]), t(v[3]), null, () => {
+      const kinds = el("div", { className: "tiles kinds" });
+      p.append(el("h3", {}, t("добавить")), kinds);
+      for (const [k, v] of Object.entries(KINDS)) kinds.append(row(t(v[0]), t(v[3]), null, () => {
         const d = clone(v[1]);
         for (const x of ["title", "text"]) if (d[x]) d[x] = t(d[x]);
         for (const i of d.items || []) if (i.label) i.label = t(i.label);
@@ -1156,7 +1178,8 @@
         changed(true);
         $("panel").querySelector(".b").scrollIntoView({ block: "center" });
       }));
-      p.append(row(t("стикер"), t("картинка сбоку страницы"), null, sticker), el("h3", {}, t("от людей с сайта")));
+      kinds.append(row(t("стикер"), t("картинка сбоку страницы"), null, sticker));
+      p.append(el("h3", {}, t("от людей с сайта")));
       shelf(p, "widget");
     },
     set(p) {
@@ -1329,6 +1352,7 @@
             $("panel").scrollTop = 0;
           }
         },
+        DESK ? ico(ICONS[id]) : null,
         t(name)
       ))
     );
@@ -1788,10 +1812,20 @@
       // the profile went back to how it was, so the theme follows it
       again: () => wear().then(x => x || (T = norm(null), keep(), changed(true))).catch(e => toast(e.message))
     };
-    $("put").textContent = t("сохранить в профиль");
+    $("put").textContent = t("сохранить");
+    $("put").title = t("сохранить в профиль") + " (ctrl+s)";
     $("put").onclick = deskSave;
     $("menu").querySelector("div").append(el("button", { onclick: () => tell({ do: "back" }) }, t("вернуть как было")));
-    $("put").after(el("button", { id: "shut", onclick: () => tell({ do: "close" }) }, t("закрыть")));
+    $("put").after(el("button", { id: "shut", title: t("закрыть") + " (esc)", onclick: () => tell({ do: "close" }) }, ico(ICONS.shut)));
+    // icons instead of words up top, the words go to the tooltips
+    for (const [id, name, key] of [["undo", "назад", "ctrl+z"], ["redo", "вперёд", "ctrl+y"]]) {
+      $(id).replaceChildren(ico(ICONS[id]));
+      $(id).title = t(name) + " (" + key + ")";
+    }
+    const more = $("menu").querySelector("summary");
+    more.replaceChildren(ico(ICONS.more));
+    more.title = t("ещё");
+    $("undo").before(el("b", { id: "ttl" }, t("оформление")));
     window.__desk.look = skin;
     site("look").then(skin).catch(() => {});
     addEventListener("keydown", e => {
@@ -1799,6 +1833,11 @@
       else if (e.key === "s" && e.ctrlKey) {
         e.preventDefault();
         deskSave();
+      } else if (e.ctrlKey && /^[zy]$/i.test(e.key) && !e.target.closest?.("input,textarea,select,[contenteditable]")) {
+        // fields keep their own undo
+        e.preventDefault();
+        const b = $(e.key.toLowerCase() === "y" || e.shiftKey ? "redo" : "undo");
+        if (!b.disabled) b.click();
       } else return;
     });
   }

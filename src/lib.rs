@@ -24,6 +24,7 @@ mod art;
 mod collect;
 mod decor;
 mod fetch;
+pub use fetch::{set_pull, Pull};
 mod icon;
 mod reverse;
 mod theme;

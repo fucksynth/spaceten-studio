@@ -869,3 +869,364 @@ summary:hover {
   color: var(--lk);
   white-space: nowrap;
 }
+
+/* wrappers the app's look uses. in the window they change nothing */
+.tiles {
+  display: contents;
+}
+.s .sign {
+  font-style: normal;
+}
+
+/* the app's version, friendlier: clear buttons, tiles you can't miss, folding cards */
+.desk .bar {
+  gap: 2px;
+  padding: 10px 12px 10px 20px;
+  min-height: 56px;
+}
+.desk #ttl {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.desk .ico {
+  display: inline-grid;
+  place-items: center;
+}
+.desk .ico svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.desk .ico svg circle[r=".6"] {
+  stroke-width: 2.2;
+}
+.desk #undo,
+.desk #redo,
+.desk #menu summary,
+.desk #shut {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--tx);
+}
+.desk #undo:disabled,
+.desk #redo:disabled {
+  color: var(--mu);
+  opacity: .45;
+}
+.desk #undo:hover:not(:disabled),
+.desk #redo:hover:not(:disabled),
+.desk #menu summary:hover,
+.desk #menu[open] summary,
+.desk #shut:hover {
+  background: var(--fl);
+  color: var(--tx);
+}
+.desk #menu>div {
+  top: 38px;
+  border-radius: 10px;
+  padding: 8px;
+  gap: 2px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.16);
+}
+.desk #menu>div button {
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 6px;
+  color: var(--tx);
+}
+.desk #menu>div button:hover {
+  background: var(--fl);
+  text-decoration: none;
+}
+.desk #put {
+  margin: 0 2px 0 6px;
+  padding: 0 14px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--lk);
+  color: #fff;
+  font-weight: 700;
+}
+.desk #put:hover:not(:disabled) {
+  color: #fff;
+  text-decoration: none;
+  filter: brightness(1.08);
+}
+.desk #put:disabled {
+  opacity: .55;
+}
+.desk[data-ui=dark] #put,
+.desk[data-ui=dark] #put:hover:not(:disabled) {
+  color: var(--bg);
+}
+
+/* tabs: one switch with three sides */
+.desk #tabs {
+  height: auto;
+  gap: 2px;
+  margin: 12px 20px 4px;
+  padding: 3px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--fl);
+}
+.desk #tabs button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--mu);
+}
+.desk #tabs button:hover {
+  color: var(--tx);
+}
+.desk #tabs button.on {
+  background: var(--bg);
+  color: var(--tx);
+  box-shadow: 0 1px 3px rgba(0,0,0,.14);
+}
+.desk #tabs button.on .ico {
+  color: var(--lk);
+}
+
+.desk #panel {
+  padding: 8px 20px 28px;
+}
+.desk h3 {
+  margin: 24px 0 10px;
+  color: var(--mu);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.desk .hint {
+  line-height: 1.5;
+}
+
+/* plain lines stay, just softer */
+.desk .row {
+  min-height: 40px;
+  padding: 8px 10px;
+  margin: 0 -10px;
+  width: calc(100% + 20px);
+  border: 0;
+  border-radius: 8px;
+}
+.desk .row:hover {
+  background: var(--fl);
+}
+.desk .row:hover span {
+  text-decoration: none;
+}
+
+/* tiles: two in a row */
+.desk .tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.desk .tiles .row {
+  margin: 0;
+  width: auto;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--ln);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg);
+  transition: border-color .12s, box-shadow .12s;
+}
+.desk .tiles .row:hover {
+  border-color: var(--lk);
+  box-shadow: 0 2px 10px rgba(0,0,0,.08);
+  background: var(--bg);
+}
+/* a theme: its colors on top, the name below */
+.desk .tiles:not(.kinds):not(.shots) .row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0,1fr));
+  grid-template-rows: 34px auto;
+  gap: 0;
+  align-items: stretch;
+}
+.desk .tiles:not(.kinds):not(.shots) .row i {
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  grid-row: 1;
+}
+.desk .tiles:not(.kinds):not(.shots) .row span {
+  grid-row: 2;
+  grid-column: 1/-1;
+  padding: 7px 10px 8px;
+}
+/* something to add: what it is and what it's for */
+.desk .tiles.kinds .row {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 10px 12px;
+  min-height: 62px;
+}
+.desk .tiles.kinds .row span {
+  font-weight: 700;
+}
+.desk .tiles.kinds .row small {
+  max-width: none;
+  white-space: normal;
+  line-height: 1.35;
+  font-size: 11px;
+}
+/* people's work: the picture first */
+.desk .tiles.shots {
+  margin-top: 8px;
+}
+.desk .tiles.shots .row {
+  display: grid;
+  gap: 1px;
+  align-content: start;
+  padding-bottom: 8px;
+}
+.desk .tiles.shots .row img,
+.desk .tiles.shots .row .no {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/10;
+  margin-bottom: 6px;
+}
+.desk .tiles.shots .row span,
+.desk .tiles.shots .row small {
+  padding: 0 10px;
+  max-width: none;
+}
+.desk .tiles.shots .row small {
+  font-size: 11px;
+}
+.desk .tiles .hint {
+  grid-column: 1/-1;
+}
+
+/* quick buttons: pills */
+.desk .go {
+  gap: 6px;
+}
+.desk .go button {
+  padding: 6px 12px;
+  border: 1px solid var(--ln);
+  border-radius: 999px;
+}
+.desk .go button:hover:not(:disabled) {
+  border-color: var(--lk);
+  text-decoration: none;
+}
+.desk .it button {
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--fl);
+  border: 1px solid var(--ln);
+}
+.desk .it button:hover:not(:disabled) {
+  border-color: var(--lk);
+  text-decoration: none;
+}
+
+/* fields: round corners */
+.desk input:not([type]),
+.desk input[type=text],
+.desk input[type=number],
+.desk input[type=url],
+.desk input[type=date],
+.desk select,
+.desk textarea {
+  border-radius: 6px;
+}
+.desk input:focus,
+.desk select:focus,
+.desk textarea:focus {
+  outline: 2px solid color-mix(in srgb, var(--lk) 35%, transparent);
+  outline-offset: 0;
+  border-color: var(--lk);
+}
+
+/* folding sections and widgets: cards */
+.desk .w {
+  margin: 0 0 8px;
+  padding: 0;
+  border: 1px solid var(--ln);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.desk .w>.s {
+  display: flex;
+  align-items: center;
+  padding: 11px 14px;
+  color: var(--tx);
+  font-weight: 700;
+}
+.desk .w>.s:hover {
+  background: var(--fl);
+  text-decoration: none;
+}
+.desk .w>.s .sign {
+  display: none;
+}
+.desk .w>.s::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: -3px 2px 0 auto;
+  border: solid var(--mu);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  transition: transform .15s;
+}
+.desk .w>.s.on::after {
+  margin-top: 3px;
+  transform: rotate(-135deg);
+}
+.desk .w>.h {
+  padding: 10px 14px;
+}
+.desk .w .b {
+  padding: 4px 14px 14px;
+}
+.desk .w.off {
+  opacity: .7;
+}
+
+/* how full the profile is: a bar */
+.desk #meter {
+  position: relative;
+  padding: 10px 20px 14px;
+}
+.desk #meter::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 7px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--lk) var(--used, 0%), var(--ln) 0);
+}
+.desk #meter.full::after {
+  background: linear-gradient(90deg, var(--bad) var(--used, 0%), var(--ln) 0);
+}

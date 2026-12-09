@@ -36,22 +36,42 @@ fn agent() -> &'static ureq::Agent {
     })
 }
 
+/// asks the site through someone else: path in, body or http status out (0 means no connection).
+/// none means they can't right now, then we go ourselves
+pub type Pull = fn(&str) -> Option<Result<Vec<u8>, u16>>;
+static PULL: OnceLock<Pull> = OnceLock::new();
+
+/// spaceten web desktop already has the site open, with your login, your proxy and a browser that trusts the site.
+/// so the site's api goes through it: closed profiles of your friends open, and nothing depends on windows certificates
+pub fn set_pull(f: Pull) {
+    let _ = PULL.set(f);
+}
+
+fn fail(code: u16) -> String {
+    match code {
+        0 => tr!("до сервиса не достучаться, проверь инет", "can't reach the service, check your internet").to_string(),
+        404 => tr!("ничего не нашлось", "nothing found").to_string(),
+        403 | 429 => {
+            tr!("сервис просит притормозить, попробуй чуть позже", "the service says slow down, try a bit later").to_string()
+        }
+        c => tf!("сервис выдал ошибку {c}", "the service threw error {c}"),
+    }
+}
+
 fn bytes(url: &str, max: u64) -> R<(String, Vec<u8>)> {
+    if let (Some(f), Some(path)) = (PULL.get(), url.strip_prefix(SITE).filter(|p| p.starts_with("/api/v1/") && !p.starts_with("/api/v1/media/"))) {
+        if let Some(r) = f(path) {
+            return r.map(|b| ("application/json".into(), b)).map_err(fail);
+        }
+    }
     let mut q = agent().get(url).set("Accept-Language", "en,ru;q=0.8");
     // github only gives the activity graph to this kind of request, and telegram changes its answer because of it
     if url.starts_with("https://github.com/") {
         q = q.set("X-Requested-With", "XMLHttpRequest");
     }
     let r = q.call().map_err(|e| match e {
-        ureq::Error::Status(404, _) => tr!("ничего не нашлось", "nothing found").to_string(),
-        ureq::Error::Status(403 | 429, _) => {
-            tr!("сервис просит притормозить, попробуй чуть позже", "the service says slow down, try a bit later")
-                .to_string()
-        }
-        ureq::Error::Status(c, _) => tf!("сервис выдал ошибку {c}", "the service threw error {c}"),
-        ureq::Error::Transport(_) => {
-            tr!("до сервиса не достучаться, проверь инет", "can't reach the service, check your internet").to_string()
-        }
+        ureq::Error::Status(c, _) => fail(c),
+        ureq::Error::Transport(_) => fail(0),
     })?;
     let ct = r.content_type().to_string();
     let mut v = vec![];
@@ -631,12 +651,15 @@ pub fn profile(user: &str) -> R<Value> {
 pub fn like(user: &str) -> R<Value> {
     let u = handle(user, "-_.")?;
     let p = get_json(&format!("{SITE}/api/v1/people/{u}"))?;
-    if p["private"] == json!(true) {
-        return Err(tr!("этот профиль закрыт", "that profile is private").into());
-    }
     let code = p["html_css_code"].as_str().unwrap_or("");
     if code.trim().is_empty() {
-        return Err(tr!("у этого профиля нет своей темы", "that profile has no theme of its own").into());
+        // a closed profile shows its code to friends only
+        return Err(if p["private"] == json!(true) {
+            tr!("этот профиль закрыт", "that profile is private")
+        } else {
+            tr!("у этого профиля нет своей темы", "that profile has no theme of its own")
+        }
+        .into());
     }
     let mut t = match crate::reverse::read(code, "", "") {
         Some(t) => t,
