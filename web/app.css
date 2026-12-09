@@ -663,10 +663,11 @@ summary:hover {
   flex: none;
 }
 
-/* inside spaceten web desktop: the page next to us is the preview */
+/* inside spaceten web desktop: the page next to us is the preview, and we dress like the app */
 .desk body {
   grid-template-columns: minmax(0,1fr);
   grid-template-rows: auto minmax(0,1fr);
+  font: 12px/1.45 Verdana,Tahoma,sans-serif;
 }
 .desk main {
   order: -1;
@@ -683,17 +684,188 @@ summary:hover {
 .desk .bar {
   flex-wrap: wrap;
   height: auto;
-  min-height: 44px;
-  padding: 8px 16px;
+  min-height: 52px;
+  padding: 10px 20px;
   row-gap: 4px;
+  gap: 18px;
+  border-color: var(--ln);
+}
+.desk .bar button,
+.desk summary {
+  color: var(--mu);
+}
+.desk .bar button:hover:not(:disabled),
+.desk summary:hover {
+  color: var(--tx);
+  text-decoration: none;
 }
 .desk #notes {
   order: 9;
   flex-basis: 100%;
+  color: var(--mu);
+  font-size: 11px;
+}
+.desk #notes.bad {
+  color: var(--bad);
 }
 .desk #notes:empty {
   display: none;
 }
 .desk #put {
   margin-left: auto;
+  border: 0;
+  padding: 0;
+  color: var(--lk);
+  font-weight: 700;
+}
+.desk #put:hover:not(:disabled) {
+  color: var(--lk);
+  text-decoration: underline;
+}
+.desk #menu>div {
+  background: var(--bg);
+  border: 1px solid var(--ln);
+}
+/* tabs like the app's settings: quiet, the open one in bold */
+.desk #tabs {
+  height: 42px;
+  gap: 22px;
+  padding: 0 20px;
+  border-color: var(--ln);
+}
+.desk #tabs button {
+  color: var(--mu);
+}
+.desk #tabs button:hover {
+  color: var(--tx);
+  text-decoration: none;
+}
+.desk #tabs button.on {
+  color: var(--tx);
+  font-weight: 700;
+  text-decoration: none;
+}
+.desk #panel {
+  padding: 14px 20px 28px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ln) transparent;
+}
+.desk #meter {
+  padding: 10px 20px;
+  color: var(--mu);
+  font-size: 11px;
+  border-color: var(--ln);
+}
+.desk h3 {
+  color: var(--tx);
+  font-weight: 700;
+  margin: 22px 0 6px;
+}
+.desk .hint,
+.desk .row small {
+  color: var(--mu);
+  font-size: 11px;
+}
+.desk .row {
+  min-height: 38px;
+  padding: 7px 0;
+}
+.desk .row:hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.desk .go button {
+  color: var(--lk);
+}
+.desk .h button {
+  color: var(--mu);
+}
+.desk .f {
+  min-height: 38px;
+  border-bottom: 1px solid var(--ln);
+  padding: 4px 0;
+}
+.desk .f.wide {
+  border: 0;
+}
+/* fields in a box, like the app */
+.desk input:not([type]),
+.desk input[type=text],
+.desk input[type=number],
+.desk input[type=url],
+.desk input[type=date],
+.desk select,
+.desk textarea {
+  background: var(--fl);
+  border: 1px solid var(--ln);
+  padding: 5px 8px;
+  min-height: 30px;
+}
+.desk input:hover,
+.desk select:hover,
+.desk textarea:hover {
+  border-color: var(--mu);
+}
+.desk select option {
+  background: var(--fl);
+}
+.desk input[type=checkbox] {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 1px solid var(--mu);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  background: none;
+  padding: 0;
+  min-height: 0;
+}
+.desk input[type=checkbox]:checked {
+  background: var(--tx);
+  border-color: var(--tx);
+}
+.desk input[type=checkbox]:checked::after {
+  content: "";
+  width: 8px;
+  height: 4px;
+  border: solid var(--bg);
+  border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg);
+}
+.desk input[type=range]::-webkit-slider-runnable-track {
+  height: 3px;
+  background: var(--ln);
+}
+.desk input[type=range]::-webkit-slider-thumb {
+  width: 5px;
+  height: 13px;
+  margin-top: -5px;
+}
+.desk input[type=color] {
+  width: 26px;
+  height: 20px;
+  border-color: var(--mu);
+  background: none;
+  padding: 0;
+  min-height: 0;
+}
+.desk dialog {
+  background: var(--bg);
+  color: var(--tx);
+  border: 1px solid var(--ln);
+}
+.desk #toast {
+  background: var(--bg);
+  color: var(--tx);
+  border: 1px solid var(--ln);
+  box-shadow: 0 6px 24px rgba(0,0,0,.18);
+}
+.desk #boot {
+  background: var(--bg);
+}
+.desk .it button {
+  color: var(--lk);
+  white-space: nowrap;
 }

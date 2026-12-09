@@ -7,12 +7,24 @@
   if (DESK) {
     document.documentElement.classList.add("desk");
     // one editor, a few accounts: someone else's unsaved work shouldn't show up in yours
-    const who = new URLSearchParams(location.search).get("a") || "";
+    const q = new URLSearchParams(location.search), who = q.get("a") || "";
     if (localStorage.desk !== who) {
       localStorage.clear();
       localStorage.desk = who;
     }
+    // language, size and updates belong to the app here
+    if (q.get("l")) P.lang = q.get("l");
+    Object.assign(P, { zoom: "100", upd: false });
+    night.onchange = null;
   }
+  // the app's colors: its card is our background, its background is our fields
+  const skin = c => {
+    if (!c || !c.text) return;
+    const r = document.documentElement;
+    const map = { bg: c.card, tx: c.text, mu: c.muted, ln: c.line, fl: c.bg, rs: c.raised, lk: c.link };
+    for (const [k, v] of Object.entries(map)) r.style.setProperty("--" + k, v);
+    r.dataset.ui = c.dark ? "dark" : "light";
+  };
 
   // makes an element. kids that are null just get skipped
   const el = (tag, props = {}, ...kids) => {
@@ -1307,7 +1319,7 @@
   // redraws the left side and keeps the scroll where it was
   function draw() {
     $("tabs").replaceChildren(
-      ...[["themes", "темы"], ["wid", "виджеты"], ["look", "стиль"], ["set", "настройки"]].map(([id, name]) => el(
+      ...[["themes", "темы"], ["wid", "виджеты"], ["look", "стиль"], ...(DESK ? [] : [["set", "настройки"]])].map(([id, name]) => el(
         "button",
         {
           className: id === tab ? "on" : "",
@@ -1779,7 +1791,9 @@
     $("put").textContent = t("сохранить в профиль");
     $("put").onclick = deskSave;
     $("menu").querySelector("div").append(el("button", { onclick: () => tell({ do: "back" }) }, t("вернуть как было")));
-    $("put").after(el("button", { title: t("закрыть"), onclick: () => tell({ do: "close" }) }, "×"));
+    $("put").after(el("button", { id: "shut", onclick: () => tell({ do: "close" }) }, t("закрыть")));
+    window.__desk.look = skin;
+    site("look").then(skin).catch(() => {});
     addEventListener("keydown", e => {
       if (e.key === "Escape" && !document.querySelector("dialog[open]")) tell({ do: "close" });
       else if (e.key === "s" && e.ctrlKey) {
