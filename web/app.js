@@ -1126,7 +1126,8 @@
           placeholder: t("ник или ссылка на профиль"),
           value: found.like || "",
           oninput: e => found.like = e.target.value,
-          onkeydown: e => e.key === "Enter" && like(e)
+          // a handler that returns false cancels the key, so no bare && here
+          onkeydown: e => { if (e.key === "Enter") like(e); }
         }
       );
       const like = async () => {
