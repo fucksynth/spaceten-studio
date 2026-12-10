@@ -98,6 +98,7 @@ const CHOICES: &[(&str, &[&str])] = &[
 const FLAGS: &[&str] = &[
     "hide_url",
     "hide_blog",
+    "hide_bulletins",
     "head_upper",
     "friends_same",
     "scanlines",

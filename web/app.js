@@ -86,6 +86,7 @@
     columns: "classic",
     hide_url: false,
     hide_blog: false,
+    hide_bulletins: false,
     header_mode: "theme",
     header_image: "",
     nav_style: "bar",
@@ -359,7 +360,8 @@
         ["logo_image", "свой логотип", "u"],
         ["nav_sep", "между пунктами меню", "s", O("none=палочка|✦=✦|✧=✧|★=★|♥=♥|♡=♡|✝=✝|☾=☾|❖=❖|•=•|✿=✿|⚡=⚡")],
         ["hide_url", "убрать адрес", "b"],
-        ["hide_blog", "убрать блог", "b"]
+        ["hide_blog", "убрать блог", "b"],
+        ["hide_bulletins", "убрать бюллетени", "b"]
       ]
     ],
     [
@@ -448,7 +450,7 @@
 
   // these hide under "more settings" so the list doesn't look scary
   const RARE = new Set(
-    "hover head_text border panel_a card_a bg_angle bg_fit pattern_color pattern_a pattern_size name_size avatar_anim friends_same border_w border_style head_upper head_size head_space blur icons hover_fx header_mode header_image nav_style hide_url hide_blog fx_density fx_speed fx_front scanlines vignette ava_over_size friend_style img_hover long_box long_h taskbar nav_sep noise_a sel_fx scroll_fx logo_image icon_color slot live plain artist cover autoplay repeat fonts offset rot".split(" ")
+    "hover head_text border panel_a card_a bg_angle bg_fit pattern_color pattern_a pattern_size name_size avatar_anim friends_same border_w border_style head_upper head_size head_space blur icons hover_fx header_mode header_image nav_style hide_url hide_blog hide_bulletins fx_density fx_speed fx_front scanlines vignette ava_over_size friend_style img_hover long_box long_h taskbar nav_sep noise_a sel_fx scroll_fx logo_image icon_color slot live plain artist cover autoplay repeat fonts offset rot".split(" ")
   );
   const SLOT = ["slot", "где показать", "s", O("about=about me|meet=who i'd like to meet")];
   const SLOT3 = ["slot", "где показать", "s", O("about=about me|meet=who i'd like to meet|code=внизу страницы")];

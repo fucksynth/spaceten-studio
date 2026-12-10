@@ -725,22 +725,37 @@ fn pull_site_css() -> Option<Value> {
         let names = between(&js, &format!("@layer {layer} {{\"+"), "+\"}")?;
         let mut o = String::new();
         for n in names.split('+') {
-            let at = [format!("const {n}="), format!(",{n}=")]
-                .iter()
-                .filter_map(|k| {
-                    js.match_indices(k.as_str())
-                        .map(|(i, _)| i + k.len())
-                        .find(|i| js[*i..].starts_with(['"', '\'', '`']))
-                })
-                .min();
-            if let Some(i) = at {
-                o += &js_string(&js[i..])?;
+            if let Some(v) = js_const(&js, n) {
+                o += &v;
             }
         }
         (!o.is_empty()).then_some(o)
     };
+    // the profile chunk hands in a bit more (the bulletins box) as `foundation`
+    let more = main
+        .match_indices("assets/profile-")
+        .map(|(i, _)| main[i..].chars().take_while(|c| c.is_ascii_alphanumeric() || "/-_.".contains(*c)).collect())
+        .find(|n: &String| n.len() == "assets/profile-".len() + 11 && n.ends_with(".js"))
+        .and_then(|n| text(&format!("{SITE}/{n}")).ok())
+        .and_then(|p| {
+            let i = p.find("foundation:")? + "foundation:".len();
+            let n: String = p[i..].chars().take_while(|c| c.is_ascii_alphanumeric() || "_$".contains(*c)).collect();
+            js_const(&p, &n)
+        })
+        .unwrap_or_default();
     let fix = |s: String| s.replace("url(/", &format!("url({SITE}/")).replace("url(\"/", &format!("url(\"{SITE}/"));
-    Some(json!({"base": fix(part("spaceten-layout-base")?), "mobile": fix(part("spaceten-responsive")?)}))
+    Some(json!({"base": fix(part("spaceten-layout-base")? + &more), "mobile": fix(part("spaceten-responsive")?)}))
+}
+
+/// the string a minified `const name="…"` holds
+fn js_const(js: &str, n: &str) -> Option<String> {
+    let at = [format!("const {n}="), format!(",{n}=")]
+        .iter()
+        .filter_map(|k| {
+            js.match_indices(k.as_str()).map(|(i, _)| i + k.len()).find(|i| js[*i..].starts_with(['"', '\'', '`']))
+        })
+        .min()?;
+    js_string(&js[at..])
 }
 
 /// the site's own profile styles for the preview. the last good copy sits in the temp folder

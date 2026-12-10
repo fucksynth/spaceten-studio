@@ -86,7 +86,13 @@ impl Notes {
     }
 }
 
-pub const CARDS: &str = ".profile :is(.mood,.contact,.url-info,.table-section,.blog-preview,.blurbs,.friends)";
+pub const CARDS: &str =
+    ".profile :is(.mood,.contact,.url-info,.table-section,.blog-preview,.profile-bulletins,.blurbs,.friends)";
+
+/// section headers. the bulletins box has a bare h4 instead of .heading, :where keeps the weight the same
+const HEAD: &str = ".profile :is(.heading,:where(.profile-bulletins)>.section-header)";
+/// the bulletins header on its own
+const BHEAD: &str = ".profile :where(.profile-bulletins)>.section-header";
 
 const CORE: &str = r#"body{color:var(--tx);font-family:var(--fb)}
 .container{width:var(--w);position:relative;z-index:1;padding:14px 0}
@@ -101,6 +107,10 @@ const CORE: &str = r#"body{color:var(--tx);font-family:var(--fb)}
 .profile :is(.mood,.url-info,.blog-preview){padding:9px 11px}
 .profile :is(.mood,.url-info,.blog-preview) p:last-child{margin-bottom:0}
 .blurbs .section h4,.friends .count{color:var(--at)}
+.profile :where(.profile-bulletins)>.section-header{display:block;margin:0;font-weight:700}
+.profile .bulletins-table{width:calc(100% - 18px);margin:9px;border-collapse:separate;border-spacing:2px}
+.profile .bulletins-table :is(th,td){border:0;background:var(--c1);color:var(--tx);border-radius:calc(var(--rd)/3)}
+.profile .bulletins-table th{background:var(--c2);color:var(--at);font-weight:700}
 .details-table td,.comments-table td{background:var(--c1);border-radius:calc(var(--rd)/3)}
 .details-table td:first-child,.comments-table td:first-child{background:var(--c2)}
 .st-comment-reply{background:var(--c1)}
@@ -231,7 +241,7 @@ pub fn build(v: &Value) -> Value {
     let foreign =
         t.list("widgets").iter().any(|w| w["kind"] == "tpl" && w["off"] != json!(true) && w["data"]["type"] == "theme");
     if !foreign {
-        css += CORE;
+        css += &CORE.replace(".profile .heading", HEAD);
 
         background(&t, &mut css, &mut notes, &bg1, &bg2, &bg3);
         header(&t, &mut css, &mut notes, &ac, &a2);
@@ -247,6 +257,9 @@ pub fn build(v: &Value) -> Value {
         }
         if t.b("hide_blog") {
             css += ".profile .blog-preview{display:none}\n";
+        }
+        if t.b("hide_bulletins") {
+            css += ".profile .profile-bulletins{display:none}\n";
         }
 
         // blocks
@@ -264,7 +277,7 @@ pub fn build(v: &Value) -> Value {
         if t.s("card_style") == "paper" {
             css += ".profile .table-section,.profile .blurbs{transform:rotate(-.5deg)}\n.profile .contact,.profile .friends{transform:rotate(.4deg)}\n";
         }
-        css += match t.s("head_style") {
+        let head = match t.s("head_style") {
             "gradient" => ".profile .heading{background:linear-gradient(90deg,var(--ac),var(--a2))}\n",
             "glass" => ".profile .heading{background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.12) 49%,rgba(0,0,0,.08) 51%,rgba(255,255,255,.18)),var(--ac);text-shadow:0 1px 2px rgba(0,0,0,.45)}\n",
             "outline" => ".profile .heading{background:none;color:var(--at);border-bottom:var(--bd)}\n",
@@ -278,8 +291,12 @@ pub fn build(v: &Value) -> Value {
 .profile .heading a{color:var(--at)}\n",
             _ => ".profile .heading{background:var(--ac)}\n",
         };
+        css += &head.replace(".profile .heading", HEAD);
+        if t.s("head_style") == "terminal" {
+            css += &format!("{BHEAD}::before{{content:\"> \"}}\n");
+        }
         if t.b("head_upper") {
-            css += ".profile .heading h4{text-transform:uppercase}\n";
+            css += &format!(".profile .heading h4,{BHEAD}{{text-transform:uppercase}}\n");
         }
 
         name_and_avatar(&t, &mut css);

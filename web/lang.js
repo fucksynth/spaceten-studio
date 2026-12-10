@@ -219,6 +219,7 @@ const EN = {
   "кнопки": "buttons",
   "убрать адрес": "hide the url box",
   "убрать блог": "hide the blog",
+  "убрать бюллетени": "hide the bulletins",
   "эффекты и курсор": "effects and cursor",
   "что летает": "what's flying",
   "снег": "snow",
