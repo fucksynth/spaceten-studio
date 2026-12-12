@@ -3,6 +3,8 @@
   // inside spaceten web desktop the editor sits right next to your real profile: that page is the preview,
   // and saving goes through the app
   const DESK = !!window.ipc && location.hostname === "studio.localhost";
+  // the friendly look is on everywhere now, the app only adds its own layout on top
+  document.documentElement.classList.add("fx");
   const tell = m => window.ipc.postMessage(JSON.stringify({ t: "studio", ...m }));
   if (DESK) {
     document.documentElement.classList.add("desk");
@@ -25,7 +27,10 @@
     undo: '<path d="M6 3 2.5 6.5 6 10M3 6.5h6.5a3.5 3.5 0 0 1 0 7H7"/>',
     redo: '<path d="M10 3l3.5 3.5L10 10M13 6.5H6.5a3.5 3.5 0 0 0 0 7H9"/>',
     more: '<circle cx="3.5" cy="8" r=".6"/><circle cx="8" cy="8" r=".6"/><circle cx="12.5" cy="8" r=".6"/>',
-    shut: '<path d="M4 4l8 8M12 4l-8 8"/>'
+    shut: '<path d="M4 4l8 8M12 4l-8 8"/>',
+    set: '<circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.8M8 12.4v1.8M1.8 8h1.8M12.4 8h1.8M3.6 3.6l1.3 1.3M11.1 11.1l1.3 1.3M3.6 12.4l1.3-1.3M11.1 4.9l1.3-1.3"/>',
+    pc: '<rect x="2" y="3" width="12" height="8" rx="1"/><path d="M6 14h4M8 11v3"/>',
+    phone: '<rect x="4.5" y="1.8" width="7" height="12.4" rx="1.5"/><path d="M7.3 12h1.4"/>'
   };
   const ico = d => {
     const s = document.createElement("span");
@@ -539,6 +544,41 @@
       ],
       "список с shikimori или anilist",
       "впиши ссылку на профиль shikimori или anilist"
+    ],
+    presence: [
+      "дискорд-статус",
+      { q: "", title: "" },
+      [["q", "твой id в дискорде", "t", "go"], TITLE2],
+      "во что играешь и что слушаешь прямо сейчас",
+      "сначала зайди на сервер discord.gg/lanyard, он и рисует карточку. id: настройки → расширенные → режим разработчика, потом пкм по себе → копировать id"
+    ],
+    films: [
+      "letterboxd",
+      { q: "", title: "", count: 4 },
+      [["q", "ник", "t", "go"], ["count", "сколько фильмов", "r", 1, 12], TITLE2],
+      "последние фильмы с оценками",
+      "впиши ник или ссылку на профиль letterboxd"
+    ],
+    bluesky: [
+      "bluesky",
+      { q: "", title: "", post: true },
+      [["q", "ник", "t", "go"], ["post", "последний пост", "b"], TITLE2],
+      "подписчики и свежий пост",
+      "впиши ник вроде name.bsky.social или ссылку на профиль"
+    ],
+    chess: [
+      "шахматы",
+      { q: "", title: "" },
+      [["q", "ник", "t", "go"], TITLE2],
+      "рейтинг в пуле, блице и рапиде",
+      "впиши ник или ссылку с chess.com или lichess"
+    ],
+    minecraft: [
+      "minecraft",
+      { q: "", title: "" },
+      [["q", "ник", "t", "go"], TITLE2],
+      "твой скин во весь рост",
+      "впиши ник из лицензии. сменишь скин в игре — он сам сменится и в профиле"
     ],
     date: [
       "отсчёт",
@@ -1096,6 +1136,23 @@
   // the tabs on the left
   const PAGES = {
     themes(p) {
+      // the first time: three steps and that's it. gone for good once closed
+      if (!P.tipped && !DESK) p.append(el(
+        "div",
+        { className: "tip" },
+        el("b", {}, t("как это работает")),
+        el(
+          "ol",
+          {},
+          el("li", {}, t("ткни в тему: справа сразу видно, как будет")),
+          el("li", {}, t("во «виджетах» накидай плеер, соцсети и что угодно")),
+          el("li", {}, t("жми «залить в профиль» сверху справа"))
+        ),
+        el("button", {
+          title: t("понятно"),
+          onclick: () => { P.tipped = true; localStorage.prefs = JSON.stringify(P); stash(); draw(); }
+        }, ico(ICONS.shut))
+      ));
       p.append(el(
         "p",
         { className: "hint" },
@@ -1355,7 +1412,7 @@
             $("panel").scrollTop = 0;
           }
         },
-        DESK ? ico(ICONS[id]) : null,
+        ico(ICONS[id]),
         t(name)
       ))
     );
@@ -1443,7 +1500,12 @@
     acc = a;
     app = true;
     $("who").hidden = false;
-    $("who").textContent = mine() ? mine().nick : t("войти");
+    // a round picture and the nick, like the app's corner
+    const me = mine();
+    $("who").replaceChildren(
+      me && me.avatar ? el("img", { src: me.avatar, alt: "" }) : el("i"),
+      el("span", {}, me ? me.nick : t("войти"))
+    );
     if (tab === "set" || tab === "themes") draw();
   };
 
@@ -1615,6 +1677,21 @@
   };
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.textContent));
+  // icons up top, the words go to the tooltips where it gets tight
+  for (const b of document.querySelectorAll("[data-v]")) b.prepend(ico(ICONS[b.dataset.v]));
+  for (const [id, name, key] of [["undo", "назад", "ctrl+z"], ["redo", "вперёд", "ctrl+y"]]) {
+    $(id).replaceChildren(ico(ICONS[id]));
+    $(id).title = t(name) + " (" + key + ")";
+  }
+  $("menu").querySelector("summary").replaceChildren(ico(ICONS.more));
+  $("menu").querySelector("summary").title = t("ещё");
+  addEventListener("keydown", e => {
+    if (DESK || !e.ctrlKey || !/^[zy]$/i.test(e.key) || e.target.closest?.("input,textarea,select,[contenteditable]")) return;
+    // fields keep their own undo
+    e.preventDefault();
+    const b = $(e.key.toLowerCase() === "y" || e.shiftKey ? "redo" : "undo");
+    if (!b.disabled) b.click();
+  });
   $("undo").onclick = () => step(back, fwd);
   $("redo").onclick = () => step(fwd, back);
 
@@ -1664,6 +1741,7 @@
   const STEPS = [
     ["запускаю редактор", async () => {
       version = await api("/api/version");
+      $("ver").textContent = version;
       await build();
       if (!built) throw new Error(t("не собралась тема"));
       return version;
@@ -1820,14 +1898,6 @@
     $("put").onclick = deskSave;
     $("menu").querySelector("div").append(el("button", { onclick: () => tell({ do: "back" }) }, t("вернуть как было")));
     $("put").after(el("button", { id: "shut", title: t("закрыть") + " (esc)", onclick: () => tell({ do: "close" }) }, ico(ICONS.shut)));
-    // icons instead of words up top, the words go to the tooltips
-    for (const [id, name, key] of [["undo", "назад", "ctrl+z"], ["redo", "вперёд", "ctrl+y"]]) {
-      $(id).replaceChildren(ico(ICONS[id]));
-      $(id).title = t(name) + " (" + key + ")";
-    }
-    const more = $("menu").querySelector("summary");
-    more.replaceChildren(ico(ICONS.more));
-    more.title = t("ещё");
     $("undo").before(el("b", { id: "ttl" }, t("оформление")));
     window.__desk.look = skin;
     site("look").then(skin).catch(() => {});

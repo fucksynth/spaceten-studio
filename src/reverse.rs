@@ -531,6 +531,21 @@ fn widget(n: &str, base: &mut String) -> Option<Value> {
         w["count"] = json!(between(n, "<div class=\"al\">", "</div>").map_or(0, |l| l.matches("<img").count()));
         return Some(w);
     }
+    if n.starts_with("<div class=\"sw pr\">") {
+        let id = id("href=\"https://discord.com/users/")?;
+        return Some(json!({"kind": "presence", "q": id, "title": title, "data": {"id": id}}));
+    }
+    if n.starts_with("<div class=\"sw mc\">") {
+        let name = id("href=\"https://namemc.com/profile/")?;
+        let uuid = id("src=\"https://mc-heads.net/body/")?;
+        return Some(json!({"kind": "minecraft", "q": name, "title": title, "data": {"name": name, "uuid": uuid}}));
+    }
+    if n.starts_with("<div class=\"sw lb\">") {
+        let q = between(n, "href=\"https://letterboxd.com/", "/")?.to_string();
+        let mut w = card("films", q.clone(), fetch::films(&q))?;
+        w["count"] = json!(n.matches("<img").count());
+        return Some(w);
+    }
     if n.starts_with("<div class=\"sw dt\">") {
         let z = between(n, "img.shields.io/date/", "?").and_then(number)? / 86_400 + 719_468;
         let era = z.div_euclid(146_097);
@@ -557,6 +572,15 @@ fn widget(n: &str, base: &mut String) -> Option<Value> {
         }
         if let Some(q) = id("class=\"bt\" href=\"https://discord.gg/") {
             return card("discord", q.clone(), fetch::discord(&q));
+        }
+        if let Some(q) = id("class=\"bt\" href=\"https://bsky.app/profile/") {
+            let mut w = card("bluesky", q.clone(), fetch::bluesky(&q))?;
+            w["post"] = json!(n.contains("<div class=\"ps\">"));
+            return Some(w);
+        }
+        if n.contains(" · шахматы</div>") || n.contains(" · chess</div>") {
+            let q = plain(between(n, "<b><a href=\"", "\"")?);
+            return card("chess", q.clone(), fetch::chess(&q));
         }
         if n.contains("<div class=\"sm\">Steam · ") {
             let q = plain(between(n, "href=\"", "\"")?);

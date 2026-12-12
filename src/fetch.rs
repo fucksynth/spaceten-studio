@@ -52,14 +52,17 @@ fn fail(code: u16) -> String {
         0 => tr!("до сервиса не достучаться, проверь инет", "can't reach the service, check your internet").to_string(),
         404 => tr!("ничего не нашлось", "nothing found").to_string(),
         403 | 429 => {
-            tr!("сервис просит притормозить, попробуй чуть позже", "the service says slow down, try a bit later").to_string()
+            tr!("сервис просит притормозить, попробуй чуть позже", "the service says slow down, try a bit later")
+                .to_string()
         }
         c => tf!("сервис выдал ошибку {c}", "the service threw error {c}"),
     }
 }
 
 fn bytes(url: &str, max: u64) -> R<(String, Vec<u8>)> {
-    if let (Some(f), Some(path)) = (PULL.get(), url.strip_prefix(SITE).filter(|p| p.starts_with("/api/v1/") && !p.starts_with("/api/v1/media/"))) {
+    if let (Some(f), Some(path)) =
+        (PULL.get(), url.strip_prefix(SITE).filter(|p| p.starts_with("/api/v1/") && !p.starts_with("/api/v1/media/")))
+    {
         if let Some(r) = f(path) {
             return r.map(|b| ("application/json".into(), b)).map_err(fail);
         }
@@ -68,6 +71,10 @@ fn bytes(url: &str, max: u64) -> R<(String, Vec<u8>)> {
     // github only gives the activity graph to this kind of request, and telegram changes its answer because of it
     if url.starts_with("https://github.com/") {
         q = q.set("X-Requested-With", "XMLHttpRequest");
+    }
+    // chess.com's shield blocks a browser name coming from something that isn't a browser, an honest name goes through
+    if url.starts_with("https://api.chess.com/") {
+        q = q.set("User-Agent", concat!("spaceten-studio/", env!("CARGO_PKG_VERSION")));
     }
     let r = q.call().map_err(|e| match e {
         ureq::Error::Status(c, _) => fail(c),
@@ -102,20 +109,21 @@ pub fn inline_image(url: &str) -> Option<String> {
 }
 
 pub fn cached(key: &str, secs: u64, f: impl FnOnce() -> R<Value>) -> R<Value> {
-    static C: OnceLock<Mutex<HashMap<String, (Instant, Value)>>> = OnceLock::new();
+    // failures are remembered too, for a minute: a dead service shouldn't make every edit wait for its timeout
+    static C: OnceLock<Mutex<HashMap<String, (Instant, R<Value>)>>> = OnceLock::new();
     let c = C.get_or_init(Default::default);
     if let Some((t, v)) = c.lock().unwrap().get(key) {
-        if t.elapsed().as_secs() < secs {
-            return Ok(v.clone());
+        if t.elapsed().as_secs() < if v.is_ok() { secs } else { secs.min(60) } {
+            return v.clone();
         }
     }
-    let v = f()?;
+    let v = f();
     let mut m = c.lock().unwrap();
     if m.len() > 400 {
         m.clear();
     }
     m.insert(key.to_string(), (Instant::now(), v.clone()));
-    Ok(v)
+    v
 }
 
 fn between<'a>(s: &'a str, a: &str, b: &str) -> Option<&'a str> {
@@ -385,6 +393,137 @@ pub fn anime(q: &str) -> R<Value> {
         } else {
             shikimori(&u).or_else(|_| anilist(&u))
         }
+    })
+}
+
+/// discord status through lanyard: it only knows people who joined its server, so we check that first
+pub fn presence(q: &str) -> R<Value> {
+    let id = handle(q, "")?;
+    if !(17..=20).contains(&id.len()) || !id.bytes().all(|b| b.is_ascii_digit()) {
+        return Err(tr!(
+            "нужен id из дискорда: настройки → расширенные → режим разработчика, потом пкм по себе → копировать id",
+            "you need your discord id: settings → advanced → developer mode, then right click yourself → copy id"
+        )
+        .into());
+    }
+    cached(&format!("ly:{id}"), 300, || {
+        let v = get_json(&format!("https://api.lanyard.rest/v1/users/{id}")).map_err(|_| {
+            tr!(
+                "сначала зайди на сервер lanyard: discord.gg/lanyard",
+                "join the lanyard server first: discord.gg/lanyard"
+            )
+        })?;
+        if v["success"] != json!(true) {
+            return Err(tr!(
+                "сначала зайди на сервер lanyard: discord.gg/lanyard",
+                "join the lanyard server first: discord.gg/lanyard"
+            )
+            .into());
+        }
+        Ok(json!({"id": id, "name": v["data"]["discord_user"]["username"]}))
+    })
+}
+
+/// the latest films from the letterboxd feed, it's open for everyone
+pub fn films(q: &str) -> R<Value> {
+    let u =
+        handle(q.trim().trim_end_matches('/').trim_end_matches("/films").trim_end_matches("/rss"), "_")?.to_lowercase();
+    cached(&format!("lb:{u}"), 900, || {
+        let x = text(&format!("https://letterboxd.com/{u}/rss/"))?;
+        if !x.contains("<rss") {
+            return Err(tr!("такого профиля на letterboxd нет", "no such profile on letterboxd").into());
+        }
+        let name = between(&x, "<title>Letterboxd - ", "</title>").map(plain).unwrap_or_else(|| u.clone());
+        let items: Vec<Value> = x
+            .split("<item>")
+            .skip(1)
+            .filter(|i| i.contains("<letterboxd:filmTitle>"))
+            .filter_map(|i| {
+                let t = |k: &str| between(i, &format!("<{k}>"), &format!("</{k}>")).map(plain).unwrap_or_default();
+                let img = between(i, "<img src=\"", "\"")?;
+                Some(json!({
+                    "label": cut(&format!("{} ({})", t("letterboxd:filmTitle"), t("letterboxd:filmYear")), 60),
+                    "url": img,
+                    "href": t("link"),
+                    "stars": t("letterboxd:memberRating").parse::<f64>().unwrap_or(0.0)
+                }))
+            })
+            .take(12)
+            .collect();
+        Ok(json!({"user": u, "name": name, "url": format!("https://letterboxd.com/{u}/"), "items": items}))
+    })
+}
+
+/// bluesky has an open api for profiles and posts, no login needed
+pub fn bluesky(q: &str) -> R<Value> {
+    let h = handle(q, "-.:")?.to_lowercase();
+    let h = if h.contains('.') || h.starts_with("did:") { h } else { format!("{h}.bsky.social") };
+    cached(&format!("bs:{h}"), 900, || {
+        const API: &str = "https://public.api.bsky.app/xrpc";
+        let p = get_json(&format!("{API}/app.bsky.actor.getProfile?actor={h}"))
+            .map_err(|_| tr!("такого профиля в bluesky нет", "no such profile on bluesky"))?;
+        let handle = p["handle"].as_str().ok_or(tr!("такого профиля в bluesky нет", "no such profile on bluesky"))?;
+        let feed = get_json(&format!("{API}/app.bsky.feed.getAuthorFeed?actor={h}&limit=10&filter=posts_no_replies"))
+            .unwrap_or_default();
+        let post = feed["feed"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter(|i| i["reason"].is_null())
+            .find_map(|i| i["post"]["record"]["text"].as_str().filter(|s| !s.trim().is_empty()))
+            .unwrap_or("");
+        Ok(json!({
+            "handle": handle,
+            "title": cut(p["displayName"].as_str().filter(|s| !s.is_empty()).unwrap_or(handle), 60),
+            "about": cut(p["description"].as_str().unwrap_or(""), 200),
+            "avatar": p["avatar"],
+            "followers": p["followersCount"],
+            "posts": p["postsCount"],
+            "post": cut(post, 280)
+        }))
+    })
+}
+
+/// ratings from chess.com or lichess. with just a nick we try chess.com first
+pub fn chess(q: &str) -> R<Value> {
+    let link = q.to_lowercase();
+    let u = handle(q, "-_")?;
+    let lichess = || -> R<Value> {
+        let p = get_json(&format!("https://lichess.org/api/user/{u}"))?;
+        let r = |k: &str| p["perfs"][k]["rating"].clone();
+        Ok(
+            json!({"site": "lichess", "user": p["username"].as_str().unwrap_or(&u), "url": format!("https://lichess.org/@/{u}"), "avatar": "", "bullet": r("bullet"), "blitz": r("blitz"), "rapid": r("rapid")}),
+        )
+    };
+    let chesscom = || -> R<Value> {
+        let l = u.to_lowercase();
+        let p = get_json(&format!("https://api.chess.com/pub/player/{l}"))?;
+        let s = get_json(&format!("https://api.chess.com/pub/player/{l}/stats")).unwrap_or_default();
+        let r = |k: &str| s[format!("chess_{k}")]["last"]["rating"].clone();
+        Ok(
+            json!({"site": "chess.com", "user": p["username"].as_str().unwrap_or(&l), "url": format!("https://www.chess.com/member/{l}"), "avatar": p["avatar"], "bullet": r("bullet"), "blitz": r("blitz"), "rapid": r("rapid")}),
+        )
+    };
+    cached(&format!("ch:{link}"), 900, || {
+        if link.contains("lichess.org") {
+            lichess()
+        } else if link.contains("chess.com") {
+            chesscom()
+        } else {
+            chesscom().or_else(|_| lichess())
+        }
+        .map_err(|_| tr!("такого шахматиста не нашлось", "couldn't find that chess player").into())
+    })
+}
+
+/// minecraft: mojang says if the nick is real, the skin picture is drawn live by mc-heads
+pub fn minecraft(q: &str) -> R<Value> {
+    let u = handle(q, "_")?;
+    cached(&format!("mc:{u}"), 3600, || {
+        let p = get_json(&format!("https://api.mojang.com/users/profiles/minecraft/{u}"))
+            .map_err(|_| tr!("такого ника в minecraft нет", "no such minecraft nick"))?;
+        let name = p["name"].as_str().ok_or(tr!("такого ника в minecraft нет", "no such minecraft nick"))?;
+        Ok(json!({"name": name, "uuid": p["id"]}))
     })
 }
 

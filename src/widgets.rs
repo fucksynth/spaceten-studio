@@ -408,6 +408,109 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
                 );
                 tf!("<div class=\"sw an {show}\">{title}{head}<div class=\"sm\">просмотрено: {}</div></div></div>{list}</div>", "<div class=\"sw an {show}\">{title}{head}<div class=\"sm\">watched: {}</div></div></div>{list}</div>", num(&d["done"]))
             }
+            "presence" if d["id"].is_string() => {
+                need(&mut css, ".pr img{display:block;width:100%;height:auto}\n");
+                // lanyard draws the card itself and keeps it live, we only pass the colors
+                let dark = art::rgb(panel).map_or(true, |(r, g, b)| (r as u32 * 3 + g as u32 * 6 + b as u32) < 1280);
+                let src = format!(
+                    "https://lanyard.cnrad.dev/api/{}?theme={}&bg={}&borderRadius=0px&animated=false&hideDiscrim=true&idleMessage=chilling",
+                    ds("id"),
+                    if dark { "dark" } else { "light" },
+                    &panel[1..]
+                );
+                format!(
+                    "<div class=\"sw pr\">{title}{}</div>",
+                    a(
+                        &format!("https://discord.com/users/{}", ds("id")),
+                        "",
+                        &format!("<img alt=\"discord\" src=\"{}\">", esc(&src))
+                    )
+                )
+            }
+            "films" if d["user"].is_string() => {
+                need(&mut css, ".lb .al{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}\n.lb .al a{width:calc(25% - 6px);font-size:85%;overflow:hidden}\n.lb .al img{display:block;width:100%!important;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:calc(var(--rd)/2)}\n.lb .al i{display:block;font-style:normal;color:var(--at)}\n");
+                let list: String = d["items"]
+                    .as_array()
+                    .into_iter()
+                    .flatten()
+                    .take(w.n("count", 1, 12, 4) as usize)
+                    .filter_map(|x| {
+                        let x = V(x);
+                        let st = x.0["stars"].as_f64().unwrap_or(0.0);
+                        let stars = if st > 0.0 {
+                            "★".repeat(st as usize) + if st.fract() > 0.0 { "½" } else { "" }
+                        } else {
+                            String::new()
+                        };
+                        Some(a(
+                            x.s("href"),
+                            "",
+                            &format!(
+                                "<img alt=\"\" src=\"{}\"><span>{}</span><i>{stars}</i>",
+                                esc(&img_url(x.s("url"))?),
+                                esc(x.s("label"))
+                            ),
+                        ))
+                    })
+                    .collect();
+                if list.is_empty() {
+                    notes.warn(tr!("letterboxd: в дневнике пока пусто", "letterboxd: the diary is empty for now"));
+                    continue;
+                }
+                tf!(
+                    "<div class=\"sw lb\">{title}<div class=\"sm\">недавно смотрел · {}</div><div class=\"al\">{list}</div></div>",
+                    "<div class=\"sw lb\">{title}<div class=\"sm\">recently watched · {}</div><div class=\"al\">{list}</div></div>",
+                    a(ds("url"), "", "letterboxd")
+                )
+            }
+            "bluesky" if d["handle"].is_string() => {
+                let url = format!("https://bsky.app/profile/{}", ds("handle"));
+                let mut h = tf!(
+                    "<div class=\"rw\">{}<div class=\"gr\"><b>{}</b><div class=\"sm\">@{} · Bluesky</div><div class=\"nu\"><span><b>{}</b> подписчиков</span><span><b>{}</b> постов</span></div></div></div>",
+                    "<div class=\"rw\">{}<div class=\"gr\"><b>{}</b><div class=\"sm\">@{} · Bluesky</div><div class=\"nu\"><span><b>{}</b> followers</span><span><b>{}</b> posts</span></div></div></div>",
+                    pic(ds("avatar")),
+                    esc(ds("title")),
+                    esc(ds("handle")),
+                    num(&d["followers"]),
+                    num(&d["posts"])
+                );
+                if w.b("post") && !ds("post").is_empty() {
+                    need(&mut css, ".sw .ps{margin-top:9px;padding:8px 11px;border-left:3px solid var(--ac);background:var(--c1)}\n");
+                    h += &format!("<div class=\"ps\">{}</div>", esc(ds("post")));
+                } else if !ds("about").is_empty() {
+                    h += &format!("<div>{}</div>", esc(ds("about")));
+                }
+                format!(
+                    "<div class=\"sw\">{title}{h}{}</div>",
+                    a(&url, "bt", tr!("открыть в bluesky", "open in bluesky"))
+                )
+            }
+            "chess" if d["user"].is_string() => {
+                let r = |k: &str| d[k].as_i64().map_or("—".to_string(), |n| n.to_string());
+                tf!(
+                    "<div class=\"sw\">{title}<div class=\"rw\">{}<div class=\"gr\"><b>{}</b><div class=\"sm\">{} · шахматы</div><div class=\"nu\"><span><b>{}</b> пуля</span><span><b>{}</b> блиц</span><span><b>{}</b> рапид</span></div></div></div></div>",
+                    "<div class=\"sw\">{title}<div class=\"rw\">{}<div class=\"gr\"><b>{}</b><div class=\"sm\">{} · chess</div><div class=\"nu\"><span><b>{}</b> bullet</span><span><b>{}</b> blitz</span><span><b>{}</b> rapid</span></div></div></div></div>",
+                    pic(ds("avatar")),
+                    a(ds("url"), "", &esc(ds("user"))),
+                    esc(ds("site")),
+                    r("bullet"),
+                    r("blitz"),
+                    r("rapid")
+                )
+            }
+            "minecraft" if d["name"].is_string() => {
+                need(&mut css, ".mc{text-align:center}\n.mc img{display:inline-block;width:auto;height:160px;image-rendering:pixelated}\n.mc b{display:block;margin-top:6px;font-family:var(--fh)}\n");
+                // the skin is drawn live, change it in the game and the profile follows
+                format!(
+                    "<div class=\"sw mc\">{title}{}<b>{}</b></div>",
+                    a(
+                        &format!("https://namemc.com/profile/{}", ds("name")),
+                        "",
+                        &format!("<img alt=\"\" src=\"https://mc-heads.net/body/{}/160\">", esc(ds("uuid")))
+                    ),
+                    esc(ds("name"))
+                )
+            }
             "date" => {
                 let Some((day, at)) = date(w.s("date")) else {
                     notes.warn(tr!("отсчёт: выбери дату", "countdown: pick a date"));
@@ -416,7 +519,8 @@ pub fn render(t: &V, notes: &mut Notes, panel: &str, tx: &str, ac: &str) -> Out 
                 need(&mut css, ".dt{text-align:center}\n.dt b{display:block;font:700 150% var(--fh);color:var(--at)}\n.dt img{display:inline-block;width:auto;height:26px;margin-top:8px}\n");
                 format!("<div class=\"sw dt\">{title}<b>{day}</b><img alt=\"\" src=\"https://img.shields.io/date/{at}?label=&amp;style=flat-square&amp;color={}\"></div>", &ac[1..])
             }
-            "github" | "telegram" | "discord" | "steam" | "lastfm" | "anime" => {
+            "github" | "telegram" | "discord" | "steam" | "lastfm" | "anime" | "presence" | "films" | "bluesky"
+            | "chess" | "minecraft" => {
                 if !w.s("q").is_empty() {
                     notes.warn(tr!(
                         "одна карточка пустая: впиши в неё ник или ссылку",

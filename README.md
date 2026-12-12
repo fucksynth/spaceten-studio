@@ -44,6 +44,8 @@ changed your mind? "put it back" is in the same place.
   and steam
 - last.fm, an anime list from shikimori or anilist, and a countdown. tracks and the
   countdown update on their own
+- discord status (what you're playing right now), films from letterboxd, bluesky,
+  chess ratings from chess.com or lichess and your minecraft skin
 - "i want theirs": type someone's nick and grab their colors, background and font
 - the preview shows your real profile: friends, comments, blog
 - socials, cover shelf, gallery, bars, tags, quotes, marquee, spoilers, stickers,
@@ -82,9 +84,10 @@ adding an account opens the regular spaceten login page in a separate window.
 don't feel like signing in? no worries: "more" → "grab the code", then paste it
 yourself.
 
-the last.fm card and the countdown are pictures from other people's services
-([one](https://github.com/JeffreyCA/lastfm-recently-played-readme),
-[two](https://shields.io)). if those go down, the pictures do too.
+the last.fm card, the countdown, discord status and the minecraft skin are pictures
+from other people's services ([one](https://github.com/JeffreyCA/lastfm-recently-played-readme),
+[two](https://shields.io), [three](https://github.com/cnrad/lanyard-profile-readme),
+[four](https://mc-heads.net)). if those go down, the pictures do too.
 
 ## catalog
 
