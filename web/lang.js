@@ -12,6 +12,12 @@ paint();
 
 // russian → english. no translation? you'll see russian
 const EN = {
+  "найти тему, виджет или настройку": "find a theme, widget or setting",
+  "нашлось": "found",
+  "виджет": "widget",
+  "написать сюда": "write here",
+  "+ добавить сюда": "+ add here",
+  "щёлкни по профилю, чтобы поправить это место": "click the profile to change that spot",
   "как это работает": "how it works",
   "ткни в тему: справа сразу видно, как будет": "tap a theme: you see it on the right right away",
   "во «виджетах» накидай плеер, соцсети и что угодно": "in \"widgets\" throw in a player, socials, whatever",

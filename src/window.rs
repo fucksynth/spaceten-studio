@@ -204,9 +204,17 @@ fn read(name: String) -> Value {
     std::fs::read_to_string(dir().join(name)).ok().and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default()
 }
 
+/// one writer at a time, so two saves can't land on the same temp file
+static WRITING: Mutex<()> = Mutex::new(());
+
+/// write next to it, then swap it in: a crash or a second save mid-write can't leave half a file and lose your work
 fn write(name: String, v: &Value) -> R<()> {
+    let p = dir().join(name);
+    let tmp = p.with_extension("tmp");
+    let _g = WRITING.lock().unwrap_or_else(|e| e.into_inner());
     std::fs::create_dir_all(dir())
-        .and_then(|_| std::fs::write(dir().join(name), v.to_string()))
+        .and_then(|_| std::fs::write(&tmp, v.to_string()))
+        .and_then(|_| std::fs::rename(&tmp, &p).inspect_err(|_| drop(std::fs::remove_file(&tmp))))
         .map_err(|e| tf!("не вышло сохранить копию профиля: {e}", "couldn't save a copy of the profile: {e}"))
 }
 
@@ -283,6 +291,10 @@ pub fn api(action: &str, body: &str) -> R<Value> {
         "accounts" => return Ok(people()),
         // theme and settings also live in a file: the engine's storage is tied to the port, and the port can be taken
         "load" => return Ok(read("state.json".into())),
+        // nothing sensible inside: keep the saved work instead of writing null over it
+        "save" if !v.is_object() => {
+            return Err(tr!("битые данные, сохранённое не тронуто", "broken data, the saved stuff is untouched").into())
+        }
         "save" => return write("state.json".into(), &v).map(|_| Value::Null),
         "folder" => {
             let _ = std::fs::create_dir_all(dir());

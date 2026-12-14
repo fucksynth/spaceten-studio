@@ -30,6 +30,7 @@
     shut: '<path d="M4 4l8 8M12 4l-8 8"/>',
     set: '<circle cx="8" cy="8" r="2.2"/><path d="M8 1.8v1.8M8 12.4v1.8M1.8 8h1.8M12.4 8h1.8M3.6 3.6l1.3 1.3M11.1 11.1l1.3 1.3M3.6 12.4l1.3-1.3M11.1 4.9l1.3-1.3"/>',
     pc: '<rect x="2" y="3" width="12" height="8" rx="1"/><path d="M6 14h4M8 11v3"/>',
+    find: '<circle cx="7" cy="7" r="4.5"/><path d="M10.4 10.4 14 14"/>',
     phone: '<rect x="4.5" y="1.8" width="7" height="12.4" rx="1.5"/><path d="M7.3 12h1.4"/>'
   };
   const ico = d => {
@@ -722,7 +723,8 @@
     const n = ++seq;
     try {
       // in the app the page gets marks, so a click on it knows which widget it hit
-      const b = await api("/api/build", { method: "POST", body: JSON.stringify(DESK ? { ...T, __mark: true } : T) });
+      // the preview gets marks too: a click on it knows which widget it hit
+      const b = await api("/api/build", { method: "POST", body: JSON.stringify({ ...T, __mark: true }) });
       if (n !== seq) return;
       built = b;
     } catch (e) {
@@ -765,7 +767,10 @@
     );
   };
   addEventListener("message", e => {
-    if (e.origin === location.origin && e.data.type === "ready") { ready = true; show(); }
+    if (e.origin !== location.origin) return;
+    if (e.data.type === "ready") { ready = true; show(); }
+    // a click on the profile in the preview: open what it was
+    if (e.data.type === "pick") pick(e.data);
   });
 
   // the preview is always real size, we just scale it to fit
@@ -1133,6 +1138,49 @@
     $("panel").scrollTop = 1e6;
   };
 
+  // puts a fresh widget on the profile and opens it
+  function addKind(k) {
+    const d = clone(KINDS[k][1]);
+    for (const x of ["title", "text"]) if (d[x]) d[x] = t(d[x]);
+    for (const i of d.items || []) if (i.label) i.label = t(i.label);
+    T.widgets.push({ kind: k, slot: addSlot || "about", ...d });
+    addSlot = "";
+    openW = T.widgets.length - 1;
+    tab = "wid";
+    clearFind();
+    changed(true);
+    $("panel").querySelector(".w .b")?.scrollIntoView({ block: "center" });
+    $("panel").querySelector(".w .b input, .w .b textarea")?.focus();
+  }
+
+  // one box that finds everything: themes, widgets and every setting by its name
+  let query = "";
+  const clearFind = () => { query = ""; $("find").value = ""; };
+  const hit = (...s) => s.some(x => x && x.toLowerCase().includes(query));
+  function findPage(p) {
+    const out = [];
+    const add = (where, what, go) => out.push(row(what, where, null, go));
+    for (const x of presets) if (hit(t(x.name), x.name)) add(t("тема"), t(x.name), () => { clearFind(); style(x.set); });
+    for (const [k, v] of Object.entries(KINDS)) if (hit(t(v[0]), t(v[3]), v[0], k)) add(t("виджет"), t(v[0]), () => addKind(k));
+    for (const s of TABS) for (const f of s[2] || []) {
+      if (!hit(part(f[1]), f[1], t(s[1]))) continue;
+      add(t("стиль") + " · " + t(s[1]), part(f[1]), () => {
+        clearFind();
+        tab = "look";
+        openS = s[0];
+        if (RARE.has(f[0])) opened.add(s[0]);
+        draw();
+        const lb = [...$("panel").querySelectorAll(".f > span")].find(x => x.textContent === part(f[1]));
+        lb?.scrollIntoView({ block: "center" });
+        lb?.parentElement.querySelector("input,select,textarea")?.focus();
+      });
+    }
+    for (const i of catalog?.items || []) if (hit(i.title, i.author, ...(i.tags || []))) add(
+      t("от людей с сайта") + (i.author ? " · " + i.author : ""), i.title, e => { clearFind(); add_(i, e.currentTarget); }
+    );
+    p.append(el("h3", {}, out.length ? t("нашлось") + ": " + out.length : t("ничего не нашлось")), ...out.slice(0, 60));
+  }
+
   // the tabs on the left
   const PAGES = {
     themes(p) {
@@ -1228,16 +1276,7 @@
       );
       const kinds = el("div", { className: "tiles kinds" });
       p.append(el("h3", {}, t("добавить")), kinds);
-      for (const [k, v] of Object.entries(KINDS)) kinds.append(row(t(v[0]), t(v[3]), null, () => {
-        const d = clone(v[1]);
-        for (const x of ["title", "text"]) if (d[x]) d[x] = t(d[x]);
-        for (const i of d.items || []) if (i.label) i.label = t(i.label);
-        T.widgets.push({ kind: k, slot: addSlot || "about", ...d });
-        addSlot = "";
-        openW = T.widgets.length - 1;
-        changed(true);
-        $("panel").querySelector(".b").scrollIntoView({ block: "center" });
-      }));
+      for (const [k, v] of Object.entries(KINDS)) kinds.append(row(t(v[0]), t(v[3]), null, () => addKind(k)));
       kinds.append(row(t("стикер"), t("картинка сбоку страницы"), null, sticker));
       p.append(el("h3", {}, t("от людей с сайта")));
       shelf(p, "widget");
@@ -1387,6 +1426,7 @@
   };
 
   // puts something from the catalog on your profile
+  const add_ = (i, btn) => add(i, btn);
   async function add(i, btn) {
     btn.disabled = true;
     try {
@@ -1400,25 +1440,34 @@
   }
 
   // redraws the left side and keeps the scroll where it was
+  const NAMES = { themes: "темы", wid: "виджеты", look: "стиль", set: "настройки" };
   function draw() {
+    const open = id => {
+      tab = id;
+      clearFind();
+      draw();
+      $("panel").scrollTop = 0;
+    };
+    // how many widgets are on: a little pill on the rail, like unread chats in the app
+    const many = T.widgets.filter(w => !isTheme(w) && !w.off).length;
     $("tabs").replaceChildren(
-      ...[["themes", "темы"], ["wid", "виджеты"], ["look", "стиль"], ...(DESK ? [] : [["set", "настройки"]])].map(([id, name]) => el(
+      ...["themes", "wid", "look", ...(DESK ? [] : [])].map(id => el(
         "button",
-        {
-          className: id === tab ? "on" : "",
-          onclick: () => {
-            tab = id;
-            draw();
-            $("panel").scrollTop = 0;
-          }
-        },
+        { className: id === tab ? "on" : "", title: t(NAMES[id]), onclick: () => open(id) },
         ico(ICONS[id]),
-        t(name)
+        el("span", {}, t(NAMES[id])),
+        id === "wid" && many && !DESK ? el("b", { className: "pill" }, String(many)) : null
       ))
     );
+    if (!DESK) {
+      $("gear").classList.toggle("on", tab === "set");
+      $("gear").onclick = () => open(tab === "set" ? "themes" : "set");
+      $("where").textContent = query ? t("поиск") : t(NAMES[tab]);
+    }
     const p = $("panel"), y = p.scrollTop;
     p.replaceChildren();
-    PAGES[tab](p);
+    if (query) findPage(p);
+    else PAGES[tab](p);
     p.scrollTop = y;
   }
 
@@ -1433,8 +1482,9 @@
   };
   const code = async () => {
     $("menu").open = false;
-    await build();
-    if (!built) return;
+    // what goes into the profile, without the marks the preview uses
+    let built;
+    try { built = await api("/api/build", { method: "POST", body: JSON.stringify(T) }); } catch (e) { return toast(e.message); }
     $("issues").replaceChildren(...built.notes.map(n => el("div", { className: "iss " + n.level }, n.text)));
     $("fields").replaceChildren(...built.stats.filter(s => s.len).map(s => el(
       "div",
@@ -1677,8 +1727,36 @@
   };
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.textContent));
+  // the window gets the app's rail: sections on top, settings and you at the bottom
+  if (!DESK) {
+    $("nav").append($("tabs"));
+    $("foot").append(
+      el("button", { id: "gear", title: t("настройки") }, ico(ICONS.set)),
+      $("who")
+    );
+    $("find").placeholder = t($("find").dataset.p);
+    $("find").oninput = () => {
+      query = $("find").value.trim().toLowerCase();
+      draw();
+      $("panel").scrollTop = 0;
+    };
+    $("find").onkeydown = e => {
+      if (e.key === "Enter") $("panel").querySelector(".row")?.click();
+      if (e.key === "Escape") { clearFind(); draw(); }
+    };
+    addEventListener("keydown", e => {
+      if (e.ctrlKey && e.key.toLowerCase() === "f" || e.ctrlKey && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        $("find").focus();
+        $("find").select();
+      }
+    });
+  }
   // icons up top, the words go to the tooltips where it gets tight
-  for (const b of document.querySelectorAll("[data-v]")) b.prepend(ico(ICONS[b.dataset.v]));
+  for (const b of document.querySelectorAll("[data-v]")) {
+    b.title = b.textContent;
+    b.replaceChildren(ico(ICONS[b.dataset.v]), el("span", {}, b.textContent));
+  }
   for (const [id, name, key] of [["undo", "назад", "ctrl+z"], ["redo", "вперёд", "ctrl+y"]]) {
     $(id).replaceChildren(ico(ICONS[id]));
     $(id).title = t(name) + " (" + key + ")";
@@ -1826,6 +1904,51 @@
   }
   // the app side. it calls these when you click something on the page
   const INLINE = ["text", "quote", "marquee", "spoiler"];
+  // a click on the profile opens what you clicked. in the app texts are written right on the page,
+  // in the window the field gets the cursor
+  function pick(m) {
+    const go = (to, s) => {
+      tab = to;
+      clearFind();
+      if (s !== undefined) openS = s;
+      draw();
+    };
+    const focus = sel => setTimeout(() => $("panel").querySelector(sel)?.focus(), 30);
+    if (m.widget != null) {
+      const w = T.widgets[m.widget];
+      if (!w) return;
+      openW = m.widget;
+      go(isTheme(w) ? "look" : "wid");
+      $("panel").querySelector(".w .b")?.scrollIntoView({ block: "center" });
+      if (DESK && INLINE.includes(w.kind)) tell({ do: "inline", key: "w" + m.widget, text: w.text || "", one: w.kind === "marquee" });
+      else focus(".w .b textarea, .w .b input:not([type=checkbox]):not([type=range]):not([type=color])");
+    } else if (m.label) {
+      go("look", "labels");
+      if (DESK) tell({ do: "inline", key: m.label, text: T[m.label] || m.now || "", one: true });
+      else {
+        const f = TABS.find(s => s[0] === "labels")[2].find(x => x[0] === m.label);
+        const lb = f && [...$("panel").querySelectorAll(".f > span")].find(x => x.textContent === part(f[1]));
+        lb?.scrollIntoView({ block: "center" });
+        setTimeout(() => lb?.parentElement.querySelector("input")?.focus(), 30);
+      }
+    } else if (m.add) {
+      addSlot = m.add;
+      go("wid");
+      [...$("panel").querySelectorAll("h3")].find(h => h.textContent === t("добавить"))?.scrollIntoView({ block: "start" });
+      toast(t(m.add === "meet" ? "выбери, что добавить в «знакомства»" : "выбери, что добавить в «обо мне»"));
+    } else if (m.write) {
+      // an empty blurb: start a text right there
+      T.widgets.push({ kind: "text", slot: m.write, title: "", text: "", plain: true });
+      openW = T.widgets.length - 1;
+      go("wid");
+      changed();
+      if (DESK) tell({ do: "inline", key: "w" + openW, text: "", one: false });
+      else focus(".w .b textarea");
+    } else {
+      const s = { bg: "bg", avatar: "ava", font: "font", blocks: "blocks", page: "page" }[m.area];
+      if (s) go("look", s);
+    }
+  }
   const deskSave = async () => {
     $("put").disabled = true;
     try {
@@ -1841,39 +1964,7 @@
   };
   if (DESK) {
     window.__desk = {
-      pick(m) {
-        const go = (to, s) => {
-          tab = to;
-          if (s !== undefined) openS = s;
-          draw();
-        };
-        if (m.widget != null) {
-          const w = T.widgets[m.widget];
-          if (!w) return;
-          openW = m.widget;
-          go("wid");
-          $("panel").querySelector(".b")?.scrollIntoView({ block: "center" });
-          if (INLINE.includes(w.kind)) tell({ do: "inline", key: "w" + m.widget, text: w.text || "", one: w.kind === "marquee" });
-        } else if (m.label) {
-          go("look", "labels");
-          tell({ do: "inline", key: m.label, text: T[m.label] || m.now || "", one: true });
-        } else if (m.add) {
-          addSlot = m.add;
-          go("wid");
-          [...$("panel").querySelectorAll("h3")].find(h => h.textContent === t("добавить"))?.scrollIntoView({ block: "start" });
-          toast(t(m.add === "meet" ? "выбери, что добавить в «знакомства»" : "выбери, что добавить в «обо мне»"));
-        } else if (m.write) {
-          // an empty blurb: start a text right there
-          T.widgets.push({ kind: "text", slot: m.write, title: "", text: "", plain: true });
-          openW = T.widgets.length - 1;
-          go("wid");
-          changed();
-          tell({ do: "inline", key: "w" + openW, text: "", one: false });
-        } else {
-          const s = { bg: "bg", avatar: "ava", font: "font", blocks: "blocks", page: "page" }[m.area];
-          if (s) go("look", s);
-        }
-      },
+      pick,
       type(m) {
         if (m.key.startsWith("w")) {
           const w = T.widgets[+m.key.slice(1)];

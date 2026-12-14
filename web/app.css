@@ -1256,7 +1256,183 @@ summary:hover {
 }
 
 .fx:not(.desk) body {
-  grid-template-columns: calc(360px*var(--z)) minmax(0,1fr);
+  grid-template-columns: calc(76px*var(--z)) calc(340px*var(--z)) minmax(0,1fr);
+}
+
+/* the app's rail: sections on top, settings and you at the bottom */
+#side {
+  display: none;
+}
+
+.fx:not(.desk) #side {
+  zoom: var(--z);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 0;
+  padding: 12px 8px;
+  background: var(--fl);
+  border-right: 1px solid var(--ln);
+}
+
+#side>img {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  image-rendering: pixelated;
+}
+
+#side .gap {
+  flex: 1;
+}
+
+#nav,
+#foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+#foot {
+  padding-top: 8px;
+  border-top: 1px solid var(--ln);
+}
+
+.fx:not(.desk) #tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.fx:not(.desk) #tabs button,
+#gear {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 100%;
+  height: auto;
+  padding: 9px 0 7px;
+  border-radius: 10px;
+  color: var(--mu);
+  font-size: 10px;
+  text-decoration: none;
+  box-shadow: none;
+}
+
+.fx:not(.desk) #tabs button .ico svg,
+#gear .ico svg {
+  width: 20px;
+  height: 20px;
+}
+
+.fx:not(.desk) #tabs button:hover,
+#gear:hover {
+  background: var(--rs);
+  color: var(--tx);
+}
+
+.fx:not(.desk) #tabs button.on,
+#gear.on {
+  background: var(--bg);
+  color: var(--tx);
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgba(0,0,0,.12);
+}
+
+.fx:not(.desk) #tabs button.on .ico,
+#gear.on .ico {
+  color: var(--lk);
+}
+
+/* the open one gets a little bar of the accent color, like in the app */
+.fx:not(.desk) #tabs button.on::before,
+#gear.on::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: calc(50% - 9px);
+  width: 3px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--lk);
+}
+
+#gear {
+  padding: 8px 0;
+}
+
+/* a number in a little pill */
+.pill {
+  position: absolute;
+  top: 3px;
+  right: 6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--lk);
+  color: #fff;
+  font: 700 10px/18px Verdana,sans-serif;
+  text-align: center;
+}
+
+.fx[data-ui=dark] .pill {
+  color: var(--bg);
+}
+
+.fx:not(.desk) #foot #who {
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  max-width: none;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.fx:not(.desk) #foot #who img,
+.fx:not(.desk) #foot #who i {
+  width: 34px;
+  height: 34px;
+}
+
+.fx:not(.desk) #foot #who span {
+  display: none;
+}
+
+/* the search box: finds a theme, a widget or any setting */
+#seek {
+  display: none;
+}
+
+.fx:not(.desk) #seek {
+  display: block;
+  flex: none;
+  padding: 12px 20px 4px;
+}
+
+.fx:not(.desk) #seek input {
+  width: 100%;
+  border: 1px solid transparent;
+  height: 36px;
+  padding: 0 12px 0 34px;
+  border-radius: 10px;
+  background: var(--fl) no-repeat 11px 50%/15px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23888' stroke-width='1.5' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='4.5'/%3E%3Cpath d='M10.4 10.4 14 14'/%3E%3C/svg%3E");
+}
+
+#seek input::-webkit-search-cancel-button {
+  cursor: pointer;
 }
 
 /* top of the left side: who we are */
@@ -1281,7 +1457,7 @@ summary:hover {
 }
 
 #brand b {
-  font-size: 13px;
+  font-size: 15px;
 }
 
 #brand small {
@@ -1487,4 +1663,63 @@ summary:hover {
 
 .fx #line {
   background: var(--lk);
+}
+
+#who[hidden] {
+  display: none !important;
+}
+
+.fx:not(.desk) #seek input:hover {
+  border-color: var(--ln);
+}
+
+/* a narrow window: the bar keeps the icons and the main button, the words go to the tooltips */
+.fx:not(.desk) main {
+  container-type: inline-size;
+}
+
+@container (max-width: 640px) {
+  .fx:not(.desk) #dev button span,
+  .fx:not(.desk) #notes {
+    display: none;
+  }
+
+  .fx:not(.desk) #dev button {
+    padding: 0 8px;
+  }
+
+  .fx:not(.desk) #put {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 10px;
+  }
+}
+
+@container (max-width: 420px) {
+  .fx:not(.desk) #undo,
+  .fx:not(.desk) #redo {
+    display: none;
+  }
+}
+
+/* "new version" gives way first when it gets tight, the buttons keep their size */
+.fx:not(.desk) .bar > * {
+  flex: none;
+}
+
+.fx:not(.desk) .bar > #notes:not(:empty) {
+  flex: 1 1 0;
+}
+
+.fx:not(.desk) #news {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fx:not(.desk) #dev {
+  flex: 0 1 auto;
+  min-width: 0;
 }

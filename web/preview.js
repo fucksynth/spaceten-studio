@@ -228,6 +228,59 @@
     if (a && !a.target) e.preventDefault();
   });
   root.addEventListener("submit", e => e.preventDefault());
+
+  // the preview is a canvas, like the profile inside the app: hover shows what a click opens, the click tells the editor.
+  // the site's own classes, see spaceten-docs/frontend.md
+  const LABELS = [["lb_contact", ".contact .heading"], ["lb_interests", ".interests-section .heading"], ["lb_links", ".table-section:not(.interests-section) .heading"],
+    ["lb_blurbs", ".blurbs .heading"], ["lb_friends", ".friends:not(.st-profile-comments) .heading"], ["lb_comments", ".st-profile-comments .heading"],
+    ["lb_about", ".blurbs .section:nth-child(1) .blurb-header"], ["lb_meet", ".blurbs .section:nth-child(2) .blurb-header"],
+    ...["general", "music", "movies", "tv", "books", "heroes"].map((k, i) => ["lb_" + k, `.interests-table tr:nth-child(${i + 1}) .label-col`])];
+  const BOX = ".blurbs,.friends,.contact,.table-section,.st-profile-box,.user-details-box,.blog-preview,.profile-bulletins,.st-profile-comments,.profile-info,.mood,.url-info";
+  const BG = ".st-profile-page,main,.container,body,html";
+  function target(e) {
+    const path = e.composedPath().filter(n => n instanceof Element);
+    // spoilers and drawers still open by hand
+    if (path.some(n => n.matches("summary,iframe,audio,video"))) return null;
+    for (const n of path) {
+      const m = [...n.classList].join(" ").match(/\bstw-(\d+)\b/);
+      if (m) return { el: n.firstElementChild ?? n, name: tr("виджет", "widget"), pick: { widget: +m[1] } };
+      const lb = LABELS.find(([, sel]) => n.matches(sel));
+      if (lb) return { el: n, name: tr("надпись", "label"), pick: { label: lb[0], now: n.textContent.trim().replace(/:$/, "") } };
+      if (n.matches("[data-x]")) {
+        const slot = n.dataset.x, empty = !n.textContent.trim() && !n.querySelector("img,iframe,video");
+        return { el: n.closest(".section") || n, name: empty ? tr("написать сюда", "write here") : tr("+ добавить сюда", "+ add here"), pick: empty ? { write: slot } : { add: slot } };
+      }
+      if (n.matches(".profile-pic,.st-profile-name")) return { el: n, name: tr("имя и ава", "name and pic"), pick: { area: "avatar" } };
+      if (n.matches(BOX)) return { el: n, name: tr("блоки", "boxes"), pick: { area: "blocks" } };
+      if (n.matches(BG)) return { el: null, name: tr("фон", "background"), pick: { area: "bg" } };
+    }
+    return null;
+  }
+  const aim = document.createElement("div");
+  aim.id = "aim";
+  aim.hidden = true;
+  aim.append(document.createElement("span"));
+  document.body.append(aim);
+  const look = document.createElement("style");
+  look.textContent = "#aim{position:fixed;z-index:9;pointer-events:none;border:2px solid #3b78e7;border-radius:6px;background:rgba(59,120,231,.06)}#aim[hidden]{display:none}#aim span{position:absolute;left:-2px;top:-24px;padding:0 8px;border-radius:6px 6px 6px 0;background:#3b78e7;color:#fff;font:700 11px/22px Verdana,sans-serif;white-space:nowrap}#aim.under span{top:2px;left:2px;border-radius:4px}";
+  document.head.append(look);
+  const point = t => {
+    aim.hidden = !t;
+    if (!t) return;
+    const r = t.el ? t.el.getBoundingClientRect() : { left: 6, top: 6, width: innerWidth - 12, height: innerHeight - 12 };
+    Object.assign(aim.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
+    aim.firstChild.textContent = t.name;
+    aim.classList.toggle("under", r.top < 26);
+  };
+  root.addEventListener("pointermove", e => point(target(e)));
+  document.documentElement.addEventListener("pointerleave", () => point(null));
+  addEventListener("scroll", () => { aim.hidden = true; }, true);
+  root.addEventListener("click", e => {
+    const t = target(e);
+    if (!t) return;
+    e.preventDefault();
+    parent.postMessage({ type: "pick", ...t.pick }, location.origin);
+  });
   window.addEventListener("message", e => {
     if (e.origin === location.origin && e.data && e.data.type === "render") render(e.data);
   });

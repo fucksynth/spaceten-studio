@@ -34,6 +34,10 @@ there's nothing to install.
 
 changed your mind? "put it back" is in the same place.
 
+not sure where something lives? click right on the profile on the right: the pic,
+a heading, a box or the background, and the matching setting opens. the search box
+up top (ctrl+k) finds a theme, a widget or any setting by name.
+
 ## what's inside
 
 - 16 ready themes, palettes and a "surprise me" button
