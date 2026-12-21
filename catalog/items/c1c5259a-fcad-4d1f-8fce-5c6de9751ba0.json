@@ -1,0 +1,96 @@
+{
+  "author": "Gabuk",
+  "css": "body{background-color:#484f4b;background-image:radial-gradient( ellipse at center, rgba(145,151,140,0.12), transparent 75% ), repeating-linear-gradient( 0deg, ⟦c3:2⟧ 0px, ⟦c3:2⟧ 1px, transparent 1px, transparent 5px ), linear-gradient( 135deg, #626a63 0%, #4b534e 50%, #3d4541 100% );background-size:auto, 100% 5px, cover;background-attachment:fixed;}\nbody::before{opacity:0.17;background:repeating-linear-gradient( to bottom, ⟦c7:10⟧ 0px, ⟦c7:10⟧ 1px, transparent 1px, transparent 4px );mix-blend-mode:multiply;}\nbody::after{box-shadow:inset 0 0 100px ⟦c7:17⟧, inset 0 0 30px ⟦c7:8⟧;}\n.container{width:min(94%, 820px) !important;max-width:820px !important;background:#c9c8bd;border:1px solid #f4f1e7;box-shadow:0 0 0 1px #666a62, 3px 4px 0 ⟦c7:35⟧, 8px 12px 24px ⟦c7:22⟧;}\n.top{background:repeating-linear-gradient( 135deg, ⟦c3:2⟧ 0px, ⟦c3:2⟧ 1px, transparent 1px, transparent 4px ), linear-gradient( to bottom, #65716a 0%, #505b54 45%, #39443e 100% );border-top:1px solid #91998f;border-bottom:2px solid ⟦c15:100⟧;padding:9px 12px;box-shadow:inset 0 1px ⟦c3:12⟧, inset 0 -1px ⟦c7:20⟧;}\n.top a{color:#eeece1;text-shadow:1px 1px 1px ⟦c15:100⟧;}\n.top a:hover{color:#e2c99e;}\n.logo{filter:saturate(0.55) contrast(1.05);}\nnav .links{background:linear-gradient( to bottom, #d9d8cd, #c1c0b5 50%, ⟦c20:100⟧ ) !important;border-top:1px solid #fffef4;border-bottom:1px solid ⟦c22:100⟧;padding:5px 7px;gap:4px;}\nnav .links a{background:linear-gradient( to bottom, #eeede4 0%, ⟦c24:100⟧ 48%, ⟦c25:100⟧ 100% );border:1px solid;border-color:⟦c26:100⟧ ⟦c27:100⟧ ⟦c27:100⟧ ⟦c26:100⟧;box-shadow:inset 0 1px ⟦c3:60⟧, 1px 1px ⟦c7:8⟧;transition:none;}\nnav .links a:hover{background:linear-gradient( to bottom, #e0e5e3, #bcc9c8 );border-color:⟦c3:100⟧ ⟦c30:100⟧ ⟦c30:100⟧ ⟦c3:100⟧;}\nnav .links a:active{background:⟦c25:100⟧;box-shadow:inset 1px 1px 2px ⟦c7:25⟧;}\nmain{background:linear-gradient( to bottom, ⟦c24:100⟧, #d1d0c5 );padding:14px;color:#292c29;}\nmain a{color:#315b7b;}\nmain a:hover{color:#895d35;}\n.heading, .profile .contact .heading, .profile .table-section .heading, .profile .friends .heading, .profile .blurbs .heading, .home-actions .heading, .blog-preview h4, .profile .url-info .heading{background:linear-gradient( to bottom, #ded1b8 0%, #c5b28f 48%, #a38d6c 100% );color:#292b27;border:1px solid;border-color:⟦c39:100⟧ ⟦c40:100⟧ ⟦c40:100⟧ ⟦c39:100⟧;text-shadow:1px 1px ⟦c3:35⟧;padding:5px 8px;box-shadow:inset 0 1px ⟦c3:20⟧;}\n.profile .contact, .profile .url-info, .profile .table-section, .profile .friends, .profile .blurbs, .home-actions, .blog-preview{background:linear-gradient( to bottom, #d4d3c8, #c5c5b9 );border:1px solid;border-color:⟦c43:100⟧ ⟦c44:100⟧ ⟦c44:100⟧ ⟦c43:100⟧;box-shadow:inset 0 1px ⟦c3:40⟧, 1px 2px 2px ⟦c7:8⟧;margin-bottom:12px;}\ntable{border-spacing:1px;}\ntd, th{background:#dfded4;border:1px solid ⟦c20:100⟧;padding:6px;}\n.details-table td:first-child, .comments-table td:first-child, .music-table td:first-child{background:linear-gradient( to right, #c9c3b1, #d0cbbb );border-right:1px solid #aaa493;color:#33352f;}\ntd img{max-width:100%;}\nbutton, input[type=\"submit\"], input[type=\"button\"], .button{background:linear-gradient( to bottom, #f3f1e8 0%, #deddd3 50%, #c5c3b8 100% );border:2px solid;border-color:⟦c3:100⟧ ⟦c27:100⟧ ⟦c27:100⟧ ⟦c3:100⟧;box-shadow:inset 0 1px ⟦c3:70⟧, 1px 1px 1px ⟦c7:12⟧;text-shadow:1px 1px ⟦c3:50⟧;}\nbutton:hover, input[type=\"submit\"]:hover, input[type=\"button\"]:hover{background:linear-gradient( to bottom, #e8ece8, #c4cfcc );}\nbutton:active, input[type=\"submit\"]:active, input[type=\"button\"]:active{background:#c4c3b8;box-shadow:inset 1px 1px 3px ⟦c7:25⟧;transform:translate(1px, 1px);}\ninput:not([type=\"checkbox\"]):not([type=\"radio\"]):not([type=\"submit\"]):not([type=\"button\"]), textarea, select{background:#f0efe7;border:2px inset ⟦c20:100⟧;color:#292b29;}\ninput:focus, textarea:focus, select:focus{outline:1px dotted #315d83;outline-offset:-4px;}\nimg{image-rendering:auto;}\n.profile-pic img, .profile .friends img, .friends-grid img{border:2px solid;border-color:⟦c3:100⟧ ⟦c22:100⟧ ⟦c22:100⟧ ⟦c3:100⟧;padding:2px;background:#d3d2c7;box-shadow:1px 1px 2px ⟦c7:15⟧;}\nimg.pixelated{image-rendering:pixelated;}\nh1, h2, h3, h4{color:#303630;text-shadow:1px 1px ⟦c3:35⟧;}\np{color:#30312e;}\nsmall{color:#66675e;}\na{transition:color 0.1s linear;}\na:focus-visible, button:focus-visible{outline:1px dotted #315d83;outline-offset:2px;}\nfooter{background:linear-gradient( to bottom, #626d65, #414a44 ) !important;border-top:2px solid #e8e5d9;box-shadow:inset 0 1px ⟦c3:10⟧;}\n::-webkit-scrollbar{width:14px;height:14px;}\n::-webkit-scrollbar-track{background:#b7b6ab;border:1px solid ⟦c22:100⟧;}\n::-webkit-scrollbar-thumb{background:linear-gradient( to right, #e1e0d6, #c6c5ba 50%, #b1b0a5 );border:2px solid;border-color:⟦c3:100⟧ ⟦c27:100⟧ ⟦c27:100⟧ ⟦c3:100⟧;}\n@media screen and (max-width: 700px){.container{width:98% !important;margin:5px auto !important;}\nmain{padding:8px;}\n.profile .col.w-40, .profile .col.w-60{width:100% !important;}\nnav .links{gap:3px;}\n}\n",
+  "fields": [
+    {
+      "key": "c3",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c7",
+      "label": "фон страницы 2",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c15",
+      "label": "top: рамка",
+      "type": "color",
+      "value": "#303a34"
+    },
+    {
+      "key": "c20",
+      "label": "меню: фон",
+      "type": "color",
+      "value": "#aaa99e"
+    },
+    {
+      "key": "c22",
+      "label": "меню: рамка",
+      "type": "color",
+      "value": "#77786e"
+    },
+    {
+      "key": "c24",
+      "label": "меню: фон 2",
+      "type": "color",
+      "value": "#deddd2"
+    },
+    {
+      "key": "c25",
+      "label": "меню: фон 3",
+      "type": "color",
+      "value": "#c0bfb4"
+    },
+    {
+      "key": "c26",
+      "label": "меню: рамка 2",
+      "type": "color",
+      "value": "#fffef5"
+    },
+    {
+      "key": "c27",
+      "label": "меню: рамка 3",
+      "type": "color",
+      "value": "#77786d"
+    },
+    {
+      "key": "c30",
+      "label": "меню: рамка 4",
+      "type": "color",
+      "value": "#69766f"
+    },
+    {
+      "key": "c39",
+      "label": "заголовки: рамка",
+      "type": "color",
+      "value": "#f4ecdc"
+    },
+    {
+      "key": "c40",
+      "label": "заголовки: рамка 2",
+      "type": "color",
+      "value": "#776d5b"
+    },
+    {
+      "key": "c43",
+      "label": "друзья: рамка",
+      "type": "color",
+      "value": "#f4f2e8"
+    },
+    {
+      "key": "c44",
+      "label": "друзья: рамка 2",
+      "type": "color",
+      "value": "#84847b"
+    }
+  ],
+  "fonts": [],
+  "html": "",
+  "id": "c1c5259a-fcad-4d1f-8fce-5c6de9751ba0",
+  "source": "https://144.31.192.138/layouts/c1c5259a-fcad-4d1f-8fce-5c6de9751ba0",
+  "title": "Something between CDE and Windows 98",
+  "type": "theme"
+}

@@ -1,0 +1,30 @@
+{
+  "author": "Cofifun",
+  "css": "@keyframes nyan-right-1{0%{top:8%;left:-300px;transform:scaleX(1);}\n49.9%{top:8%;left:105vw;transform:scaleX(1);}\n50%{top:58%;left:105vw;transform:scaleX(-1);}\n99.9%{top:58%;left:-300px;transform:scaleX(-1);}\n100%{top:8%;left:-300px;transform:scaleX(1);}\n}\n@keyframes nyan-left-2{0%{top:22%;left:105vw;transform:scaleX(-1);}\n49.9%{top:22%;left:-300px;transform:scaleX(-1);}\n50%{top:75%;left:-300px;transform:scaleX(1);}\n99.9%{top:75%;left:105vw;transform:scaleX(1);}\n100%{top:22%;left:105vw;transform:scaleX(-1);}\n}\n@keyframes nyan-diag-3{0%{top:5%;left:-300px;transform:scaleX(1);}\n49.9%{top:45%;left:105vw;transform:scaleX(1);}\n50%{top:85%;left:105vw;transform:scaleX(-1);}\n99.9%{top:35%;left:-300px;transform:scaleX(-1);}\n100%{top:5%;left:-300px;transform:scaleX(1);}\n}\n@keyframes nyan-diag-4{0%{top:80%;left:105vw;transform:scaleX(-1);}\n49.9%{top:30%;left:-300px;transform:scaleX(-1);}\n50%{top:15%;left:-300px;transform:scaleX(1);}\n99.9%{top:65%;left:105vw;transform:scaleX(1);}\n100%{top:80%;left:105vw;transform:scaleX(-1);}\n}\n.nyan-cat, .friends-grid .person, .friends .person{position:fixed !important;width:250px !important;height:95px !important;margin:0 !important;padding:0 !important;pointer-events:none;animation-timing-function:linear !important;animation-iteration-count:infinite !important;}\n.nyan-cat{z-index:9998 !important;object-fit:fill !important;}\n.friends-grid .person, .friends .person{z-index:9999 !important;}\n.friends-grid .person img, .friends .person img{position:absolute !important;bottom:48px !important;right:36px !important;width:38px !important;height:38px !important;border-radius:50% !important;object-fit:cover !important;border:2px solid ⟦c1:100⟧ !important;box-shadow:0 0 8px ⟦c2:100⟧;}\n.friends-grid .person p, .friends .person p{display:none !important;}\n.nyan-1, .friends-grid .person:nth-child(1), .friends .person:nth-child(1){animation-name:nyan-right-1 !important;animation-duration:11.3s !important;animation-delay:-1.1s !important;}\n.nyan-2, .friends-grid .person:nth-child(2), .friends .person:nth-child(2){animation-name:nyan-left-2 !important;animation-duration:13.7s !important;animation-delay:-4.2s !important;}\n.nyan-3, .friends-grid .person:nth-child(3), .friends .person:nth-child(3){animation-name:nyan-diag-3 !important;animation-duration:15.1s !important;animation-delay:-7.5s !important;}\n.nyan-4, .friends-grid .person:nth-child(4), .friends .person:nth-child(4){animation-name:nyan-diag-4 !important;animation-duration:12.9s !important;animation-delay:-2.8s !important;}\n.nyan-5, .friends-grid .person:nth-child(5), .friends .person:nth-child(5){animation-name:nyan-diag-3 !important;animation-duration:16.3s !important;animation-delay:-9.4s !important;}\n.nyan-6, .friends-grid .person:nth-child(6), .friends .person:nth-child(6){animation-name:nyan-diag-4 !important;animation-duration:14.3s !important;animation-delay:-5.6s !important;}\n.nyan-7, .friends-grid .person:nth-child(7), .friends .person:nth-child(7){animation-name:nyan-right-1 !important;animation-duration:17.9s !important;animation-delay:-11.2s !important;}\n.nyan-8, .friends-grid .person:nth-child(8), .friends .person:nth-child(8){animation-name:nyan-left-2 !important;animation-duration:10.7s !important;animation-delay:-3.3s !important;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "друзья: рамка",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c2",
+      "label": "друзья: свечение",
+      "type": "color",
+      "value": "#ff69b4"
+    },
+    {
+      "key": "i1",
+      "label": "картинка",
+      "type": "image",
+      "value": "https://i.pinimg.com/originals/4c/d9/ce/4cd9ce636c6d5f23688f0fda99cd81cf.gif"
+    }
+  ],
+  "fonts": [],
+  "html": "<img class=\"nyan-cat nyan-1\" src=\"⟦i1⟧\"><img class=\"nyan-cat nyan-2\" src=\"⟦i1⟧\"><img class=\"nyan-cat nyan-3\" src=\"⟦i1⟧\"><img class=\"nyan-cat nyan-4\" src=\"⟦i1⟧\"><img class=\"nyan-cat nyan-5\" src=\"⟦i1⟧\"><img class=\"nyan-cat nyan-6\" src=\"⟦i1⟧\"><img class=\"nyan-cat nyan-7\" src=\"⟦i1⟧\"><img class=\"nyan-cat nyan-8\" src=\"⟦i1⟧\">",
+  "id": "70a223d8-5fa0-42dc-a0d9-491509e6f8dd",
+  "source": "https://144.31.192.138/layouts/70a223d8-5fa0-42dc-a0d9-491509e6f8dd",
+  "title": "Ваши friends на котах?",
+  "type": "widget"
+}

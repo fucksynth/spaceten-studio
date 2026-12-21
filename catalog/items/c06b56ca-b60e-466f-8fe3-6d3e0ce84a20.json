@@ -1,0 +1,84 @@
+{
+  "author": "Cofifun",
+  "css": ".pvz-lawn{position:relative;width:100%;max-width:720px;height:270px;margin:20px auto;border:4px solid ⟦c1:100⟧;border-radius:12px;overflow:hidden;box-shadow:0 8px 20px ⟦c2:70⟧;background-color:⟦c3:100⟧;background-image:linear-gradient(45deg, ⟦c4:100⟧ 25%, transparent 25%), linear-gradient(-45deg, ⟦c4:100⟧ 25%, transparent 25%), linear-gradient(45deg, transparent 75%, ⟦c4:100⟧ 75%), linear-gradient(-45deg, transparent 75%, ⟦c4:100⟧ 75%);background-size:160px 180px;background-position:0 0, 0 90px, 80px -90px, -80px 0;}\n.pvz-lane{position:relative;width:100%;height:90px;border-bottom:1px dashed ⟦c5:15⟧;}\n.pvz-lane:last-child{border-bottom:none;}\n.pvz-plant, .pvz-zombie{position:absolute;bottom:8px;height:75px;width:auto;image-rendering:pixelated;pointer-events:none;}\n.col-1{left:20px;}\n.col-2{left:100px;}\n.pvz-pea{position:absolute;top:26px;left:145px;width:16px;height:16px;background:radial-gradient(circle at 30% 30%, ⟦c6:100⟧, ⟦c7:100⟧ 65%, ⟦c8:100⟧);border-radius:50%;border:1px solid ⟦c8:100⟧;box-shadow:0 2px 4px ⟦c2:40⟧;animation:shootPea 2.2s linear infinite;}\n.delay-1{animation-delay:0.7s;}\n.delay-2{animation-delay:1.4s;}\n.pvz-zombie{height:85px;right:-80px;animation:walkZombie 16s linear infinite;}\n.z-delay-1{animation-delay:3s;}\n.z-delay-2{animation-delay:8s;}\n@keyframes shootPea{0%{transform:translateX(0);opacity:1;}\n75%{opacity:1;}\n80%{transform:translateX(480px);opacity:0;}\n100%{transform:translateX(0);opacity:0;}\n}\n@keyframes walkZombie{0%{right:-80px;opacity:1;}\n85%{right:520px;opacity:1;}\n92%{right:530px;opacity:0;}\n100%{right:-80px;opacity:0;}\n}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "pvz lawn: рамка",
+      "type": "color",
+      "value": "#3e2723"
+    },
+    {
+      "key": "c2",
+      "label": "pvz lawn: свечение",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c3",
+      "label": "pvz lawn: фон",
+      "type": "color",
+      "value": "#4caf50"
+    },
+    {
+      "key": "c4",
+      "label": "pvz lawn: фон 2",
+      "type": "color",
+      "value": "#43a047"
+    },
+    {
+      "key": "c5",
+      "label": "pvz lane: рамка",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c6",
+      "label": "pvz pea: фон",
+      "type": "color",
+      "value": "#b9f6ca"
+    },
+    {
+      "key": "c7",
+      "label": "pvz pea: фон 2",
+      "type": "color",
+      "value": "#00c853"
+    },
+    {
+      "key": "c8",
+      "label": "pvz pea: фон 3",
+      "type": "color",
+      "value": "#1b5e20"
+    },
+    {
+      "key": "i1",
+      "label": "картинка",
+      "type": "image",
+      "value": "https://i.pinimg.com/originals/90/12/5b/90125b8532787fb2c534366f609e0797.gif"
+    },
+    {
+      "key": "i2",
+      "label": "картинка 2",
+      "type": "image",
+      "value": "https://gifius.ru/instruments/gif_animator/server/php/files/ok83mlq0216cnm8gjroo4sbg31/peashooter-plants-vs-zombies.gif"
+    },
+    {
+      "key": "i3",
+      "label": "картинка 3",
+      "type": "image",
+      "value": "https://gifius.ru/instruments/gif_animator/server/php/files/ok83mlq0216cnm8gjroo4sbg31/pvz-zombie.gif"
+    },
+    {
+      "key": "i4",
+      "label": "картинка 4",
+      "type": "image",
+      "value": "https://gifius.ru/instruments/gif_animator/server/php/files/ok83mlq0216cnm8gjroo4sbg31/wall-nut.gif"
+    }
+  ],
+  "fonts": [],
+  "html": "<div class=\"pvz-lawn\"><div class=\"pvz-lane\"><img class=\"pvz-plant col-1\" alt=\"Sunflower\" src=\"⟦i1⟧\"><img class=\"pvz-plant col-2\" alt=\"Peashooter\" src=\"⟦i2⟧\"><div class=\"pvz-pea\"></div><img class=\"pvz-zombie\" alt=\"Zombie\" src=\"⟦i3⟧\"></div><div class=\"pvz-lane\"><img class=\"pvz-plant col-1\" alt=\"Sunflower\" src=\"⟦i1⟧\"><img class=\"pvz-plant col-2\" alt=\"Peashooter\" src=\"⟦i2⟧\"><div class=\"pvz-pea delay-1\"></div><img class=\"pvz-zombie z-delay-1\" alt=\"Zombie\" src=\"⟦i3⟧\"></div><div class=\"pvz-lane\"><img class=\"pvz-plant col-1\" alt=\"Wall-nut\" src=\"⟦i4⟧\"><img class=\"pvz-plant col-2\" alt=\"Peashooter\" src=\"⟦i2⟧\"><div class=\"pvz-pea delay-2\"></div><img class=\"pvz-zombie z-delay-2\" alt=\"Zombie\" src=\"⟦i3⟧\"></div></div>",
+  "id": "c06b56ca-b60e-466f-8fe3-6d3e0ce84a20",
+  "source": "https://144.31.192.138/layouts/c06b56ca-b60e-466f-8fe3-6d3e0ce84a20",
+  "title": "Pvz",
+  "type": "widget"
+}

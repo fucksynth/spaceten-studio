@@ -1,0 +1,66 @@
+{
+  "author": "Chocola",
+  "css": ":root{--bg:⟦c1:100⟧;--panel:⟦c2:100⟧;--panel2:⟦c3:100⟧;--border:⟦c4:100⟧;--gold:⟦c5:100⟧;--gold2:⟦c6:100⟧;--text:⟦c7:100⟧;--muted:⟦c8:100⟧;--comment-side:⟦c9:100⟧;}\nhtml, body{background:var(--bg) !important;color:var(--text) !important;font-family:Arial, Helvetica, sans-serif !important;}\nnav .top, nav .links{background:var(--panel) !important;color:var(--gold) !important;border:1px solid var(--border) !important;border-radius:0 !important;font-family:Arial, Helvetica, sans-serif !important;}\nnav .links{border-top:none !important;}\nnav a{color:var(--gold) !important;}\nnav a:hover{color:var(--gold2) !important;}\nmain{background:var(--panel) !important;color:var(--text) !important;border:1px solid var(--border) !important;border-radius:0 !important;box-shadow:none !important;font-family:Arial, Helvetica, sans-serif !important;}\n.blog-sidebar, .blog-sidebar-box, .author-details, .publish-info, .blog-sidebar .profile-pic, .st-theme-boundary, .blog-container{background:var(--panel) !important;color:var(--text) !important;border-color:var(--border) !important;font-family:Arial, Helvetica, sans-serif !important;}\n.blog-sidebar-box, .author-details, .publish-info{background:var(--panel2) !important;border:1px solid var(--border) !important;}\n.blog-sidebar a{color:var(--gold) !important;}\n.blog-sidebar a:hover{color:var(--gold2) !important;}\n.blog-content, .blog-entry, .st-blog-theme{background:var(--panel) !important;color:var(--text) !important;font-family:Arial, Helvetica, sans-serif !important;}\n.comments-section, .st-comments, .st-comment, .st-comment-thread, .st-comment-main, .comments-header, .st-comment-reply, .st-reply-list, .st-reply-branch, .comments-table, .comments-table td, .st-profile-comments, .friends.st-profile-comments{background:var(--panel) !important;color:var(--text) !important;border-color:var(--border) !important;font-family:Arial, Helvetica, sans-serif !important;}\n.st-comment, .st-comment-reply, .comments-table td{background:var(--panel2) !important;border:1px solid var(--border) !important;margin-bottom:8px !important;outline:none !important;box-shadow:none !important;}\n.st-comment aside, .st-comment .st-comment-aside, .st-byline, .comments-table td:first-child{background:var(--comment-side) !important;color:var(--text) !important;}\n.st-body, .st-actions{background:transparent !important;color:var(--text) !important;}\n.st-comment a, .st-comment-reply a{color:var(--gold) !important;}\n.st-comment a:hover, .st-comment-reply a:hover{color:var(--gold2) !important;}\n#profile-comment-editor, .st-form, textarea, textarea[name=\"body\"], .st-form textarea{background:var(--panel2) !important;color:var(--text) !important;border:1px solid var(--border) !important;border-radius:0 !important;outline:none !important;box-shadow:none !important;font-family:Arial, Helvetica, sans-serif !important;}\n.st-form label, .st-form small, .st-field-limit{color:var(--muted) !important;}\n.st-form button, .st-form input[type=\"submit\"], .st-actions button{background:var(--panel2) !important;color:var(--gold) !important;border:1px solid var(--border) !important;border-radius:0 !important;}\n.profile .blurbs .heading, .profile .friends .heading, .profile .contact .heading, .profile .table-section .heading, .profile .links .heading, .home-actions .heading, .setting-section .heading, .heading-blue-dark, .heading-orange, .comments-header{background:var(--panel2) !important;color:var(--gold) !important;border:1px solid var(--border) !important;border-radius:0 !important;font-family:Arial, Helvetica, sans-serif !important;}\n.profile .contact, .profile .url-info, .profile .table-section, .profile .links, .home-actions, .setting-section, .profile .blurbs .section, .st-profile-box{background:var(--panel) !important;border:1px solid var(--border) !important;color:var(--text) !important;border-radius:0 !important;font-family:Arial, Helvetica, sans-serif !important;}\n.details-table td{background:var(--panel) !important;color:var(--text) !important;border-color:var(--border) !important;font-family:Arial, Helvetica, sans-serif !important;}\n.details-table td:first-child{background:var(--panel2) !important;color:var(--gold) !important;font-weight:bold;}\n.profile .blurbs b, .profile .blurbs strong, .blurbs b, .blurbs strong{color:var(--gold) !important;}\n.profile-pic img, .general-about .profile-pic img, .blog-sidebar .profile-pic img{border-radius:0 !important;border:1px solid var(--border) !important;box-shadow:none !important;}\na{color:var(--gold) !important;text-decoration:none !important;font-family:Arial, Helvetica, sans-serif !important;}\na:hover{color:var(--gold2) !important;}\nbutton, input[type=\"submit\"], .btn, .home-actions a, .contact .inner a, .profile .right > div{background:var(--panel2) !important;color:var(--gold) !important;border:1px solid var(--border) !important;border-radius:0 !important;box-shadow:none !important;font-family:Arial, Helvetica, sans-serif !important;}\nfooter{background:var(--panel) !important;border:1px solid var(--border) !important;color:var(--muted) !important;border-radius:0 !important;font-family:Arial, Helvetica, sans-serif !important;}\nfooter a{color:var(--gold) !important;}\n*{border-radius:0 !important;font-family:Arial, Helvetica, sans-serif !important;}\n.row{background:transparent !important;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "фон",
+      "type": "color",
+      "value": "#1a1410"
+    },
+    {
+      "key": "c2",
+      "label": "panel",
+      "type": "color",
+      "value": "#141210"
+    },
+    {
+      "key": "c3",
+      "label": "panel2",
+      "type": "color",
+      "value": "#1c1814"
+    },
+    {
+      "key": "c4",
+      "label": "border",
+      "type": "color",
+      "value": "#2e2720"
+    },
+    {
+      "key": "c5",
+      "label": "gold",
+      "type": "color",
+      "value": "#c9a84c"
+    },
+    {
+      "key": "c6",
+      "label": "gold2",
+      "type": "color",
+      "value": "#d4b45a"
+    },
+    {
+      "key": "c7",
+      "label": "текст",
+      "type": "color",
+      "value": "#c8b8a0"
+    },
+    {
+      "key": "c8",
+      "label": "muted",
+      "type": "color",
+      "value": "#8a7c68"
+    },
+    {
+      "key": "c9",
+      "label": "comment side",
+      "type": "color",
+      "value": "#2c241b"
+    }
+  ],
+  "fonts": [],
+  "html": "",
+  "id": "fa970457-5a0b-4e68-91d8-5d050fb0c020",
+  "source": "https://144.31.192.138/layouts/fa970457-5a0b-4e68-91d8-5d050fb0c020",
+  "title": "тЕРМИНАЛ ФСБ",
+  "type": "theme"
+}

@@ -1,0 +1,108 @@
+{
+  "author": "suicide",
+  "css": "html{background:⟦c1:100⟧ !important;cursor:url(\"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='28'%3E%3Cpath fill='%23e0182b' d='M10 1C10 1 2 13 2 18a8 8 0 0 0 16 0C18 13 10 1 10 1Z'/%3E%3C/svg%3E\") 10 2, auto;}\nbody{background:radial-gradient(ellipse at 50% -10%, #6b0b15 0, transparent 55%), radial-gradient(ellipse at 0% 100%, #35060b 0, transparent 50%), radial-gradient(ellipse at 100% 55%, #45070d 0, transparent 45%), linear-gradient(180deg, ⟦c1:100⟧, ⟦c5:100⟧ 60%, #050102) fixed !important;color:⟦c7:100⟧ !important;font-family:\"IM Fell English\", Georgia, serif !important;font-size:15px;}\nbody > div, main, .content, #content, .container, .wrapper{background-color:⟦c8:84⟧ !important;box-shadow:0 0 60px ⟦c9:28⟧, inset 0 0 90px ⟦c10:55⟧ !important;border-left:1px solid ⟦c10:100⟧ !important;border-right:1px solid ⟦c10:100⟧ !important;}\nmain, main div, main section, main table, main tr, main td, main th, main p, main span, main ul, main li{background-color:transparent !important;color:⟦c7:100⟧;}\nbody::before{content:\"\";position:fixed;top:0;left:0;right:0;height:115px;z-index:52;pointer-events:none;background:url(\"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='110'%3E%3Cpath fill='%23c01625' d='M0 0H260V12C248 12 249 34 244 34C239 34 241 12 226 12C214 12 215 72 209 72C203 72 205 12 188 12C170 12 171 44 165 44C159 44 160 12 142 12C122 12 125 100 118 100C111 100 114 12 92 12C76 12 77 52 71 52C65 52 67 12 48 12C32 12 33 26 27 26C21 26 22 12 0 12Z'/%3E%3C/svg%3E\") repeat-x top left / 260px 110px;filter:drop-shadow(0 4px 6px ⟦c9:55⟧);animation:drip 8s ease-in-out infinite;}\nbody::after{content:\"\";position:fixed;top:0;left:0;right:0;height:175px;z-index:51;pointer-events:none;background:url(\"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='170'%3E%3Cpath fill='%234a0a10' d='M0 0H340V20C326 20 327 70 320 70C313 70 316 20 296 20C280 20 282 120 274 120C266 120 270 20 246 20C228 20 230 50 223 50C216 50 219 20 196 20C178 20 180 150 171 150C162 150 166 20 140 20C122 20 124 60 117 60C110 60 113 20 90 20C72 20 74 100 66 100C58 100 62 20 38 20C20 20 22 44 15 44C8 44 12 20 0 20Z'/%3E%3C/svg%3E\") repeat-x top left / 340px 170px;opacity:.9;animation:drip 13s ease-in-out infinite reverse;}\n@keyframes drip{0%,100%{transform:translateY(-10px);}\n50%{transform:translateY(0);}\n}\nhtml::before{content:\"\";position:fixed;bottom:0;left:0;right:0;height:60px;z-index:51;pointer-events:none;background:url(\"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='60'%3E%3Cpath fill='%234a0a10' d='M0 30C40 10 60 40 100 25C140 10 170 40 210 25C250 12 270 35 300 28V60H0Z'/%3E%3C/svg%3E\") repeat-x bottom / 300px 60px;box-shadow:0 -20px 40px -20px ⟦c9:35⟧;}\nhtml::after{content:\"\";position:fixed;inset:0;z-index:60;pointer-events:none;background:repeating-linear-gradient(0deg, ⟦c11:18⟧ 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 45%, ⟦c11:70⟧ 100%);animation:crt 6s steps(1) infinite;}\n@keyframes crt{0%,92%,100%{opacity:1;}\n93%{opacity:.7;}\n95%{opacity:1;}\n97%{opacity:.8;}\n}\nnav, .nav, #nav, .top, header{background:linear-gradient(180deg, #5c0a12, ⟦c5:100⟧) !important;border-bottom:2px solid ⟦c9:100⟧ !important;box-shadow:0 6px 22px ⟦c9:45⟧ !important;}\nnav a, .nav a, header a{color:⟦c13:100⟧ !important;font-family:\"Special Elite\", monospace !important;text-decoration:none !important;}\nnav a:hover, .nav a:hover, header a:hover{color:⟦c14:100⟧ !important;text-shadow:0 0 10px ⟦c9:100⟧;}\nhtml body nav, html body .nav, html body #nav, html body .navbar, html body .nav-bar, html body .menu, html body div[class*=\"nav\"], html body ul[class*=\"nav\"], html body [id*=\"nav\"], html body [class*=\"blue\"], html body header nav, html body .top nav, html body .container nav{background:linear-gradient(180deg, #7a0d18 0%, #3a060c 55%, #150205 100%) !important;border-top:1px solid ⟦c9:100⟧ !important;border-bottom:2px solid ⟦c9:100⟧ !important;box-shadow:0 0 22px ⟦c9:50⟧, inset 0 1px 0 rgba(255,120,130,0.35) !important;}\nhtml body nav *, html body .nav *, html body #nav *, html body .navbar *, html body .nav-bar *, html body div[class*=\"nav\"] *, html body [id*=\"nav\"] *{background:transparent !important;color:⟦c13:100⟧ !important;border-color:⟦c9:45⟧ !important;text-shadow:0 0 8px ⟦c9:60⟧;}\nhtml body nav a:hover, html body [class*=\"nav\"] a:hover{color:⟦c19:100⟧ !important;text-shadow:0 0 12px ⟦c9:100⟧, 0 0 22px ⟦c9:100⟧;}\nhtml body [style*=\"blue\"], html body [style*=\"#b\"], html body [style*=\"#c\"], html body [style*=\"#d\"], html body [style*=\"#e\"], html body [style*=\"rgb(1\"], html body [style*=\"rgb(2\"]{background:rgba(58,6,12,0.75) !important;color:⟦c13:100⟧ !important;}\nhtml body tr:nth-child(even) td, html body tr:hover td{background:⟦c20:12⟧ !important;}\n.profile-info, .general-about, .blurbs, .contact, .table-section, .comments, .friends, .details-table, .url, .left > div, .right > div{background-color:rgba(18,2,6,0.82) !important;background-image:linear-gradient(160deg, ⟦c20:16⟧, transparent 40%, ⟦c10:30⟧) !important;border:1px solid ⟦c22:100⟧ !important;border-radius:2px 14px 3px 10px / 10px 3px 14px 2px !important;box-shadow:0 0 18px ⟦c9:30⟧, inset 0 0 28px ⟦c10:65⟧, 4px 4px 0 ⟦c20:30⟧ !important;}\n.heading, h1, h2, h3, h4{font-family:\"Special Elite\", monospace !important;letter-spacing:2px;color:⟦c13:100⟧ !important;background-color:transparent !important;background-image:radial-gradient(ellipse at 15% 130%, ⟦c19:20⟧, transparent 50%), linear-gradient(100deg, ⟦c23:100⟧, ⟦c24:100⟧ 52%, ⟦c23:100⟧) !important;padding:6px 12px 13px !important;clip-path:polygon(0 0,100% 0,100% 78%,96% 92%,90% 76%,83% 100%,74% 80%,66% 94%,57% 78%,47% 100%,38% 82%,29% 95%,20% 77%,11% 98%,4% 80%,0 90%);text-shadow:2px 0 ⟦c13:35⟧, -2px 0 ⟦c9:90⟧, 0 0 12px ⟦c9:80⟧;animation:glitch 5s steps(1) infinite;}\nh1{font-family:\"UnifrakturCook\", \"Special Elite\", serif !important;font-size:30px !important;letter-spacing:3px;}\n@keyframes glitch{0%,90%,100%{transform:none;}\n91%{transform:translate(-2px, 0) skewX(-4deg);}\n93%{transform:translate(2px, 1px);}\n95%{transform:translate(-1px, -1px) skewX(3deg);}\n}\na{color:⟦c14:100⟧ !important;text-decoration:underline wavy ⟦c9:60⟧ !important;text-underline-offset:3px;text-shadow:0 0 8px ⟦c9:45⟧;}\na:hover{color:⟦c19:100⟧ !important;text-shadow:0 0 12px ⟦c9:100⟧, 0 0 24px ⟦c9:100⟧;}\nb, strong{color:⟦c19:100⟧ !important;}\ntable td, table th{border-color:⟦c20:50⟧ !important;}\ntd:first-child, th{color:#ff6b78 !important;}\nth{background-image:linear-gradient(180deg, ⟦c20:50⟧, ⟦c23:50⟧) !important;}\n.profile-pic, .profile-pic img, img.pfp{border:3px solid ⟦c5:100⟧ !important;outline:2px solid ⟦c9:100⟧;outline-offset:2px;animation:pulse 2.4s ease-in-out infinite;}\n@keyframes pulse{0%,100%{box-shadow:0 0 0 0 ⟦c9:0⟧;}\n15%{box-shadow:0 0 20px 6px ⟦c9:70⟧;}\n30%{box-shadow:0 0 0 0 ⟦c9:0⟧;}\n45%{box-shadow:0 0 14px 3px ⟦c9:50⟧;}\n}\nimg{filter:grayscale(.8) contrast(1.15) brightness(.9);transition:filter .6s;}\nimg:hover{filter:grayscale(0) sepia(.5) saturate(3) hue-rotate(-20deg) brightness(1);}\niframe{border:1px solid ⟦c20:100⟧ !important;box-shadow:0 0 24px ⟦c9:50⟧;filter:contrast(1.1) saturate(.8);}\nbutton, input[type=\"submit\"], .btn{background:linear-gradient(180deg, ⟦c23:100⟧, ⟦c1:100⟧) !important;color:⟦c14:100⟧ !important;border:1px solid ⟦c24:100⟧ !important;border-radius:2px 10px 2px 10px !important;font-family:\"Special Elite\", monospace !important;transition:all .25s;}\nbutton:hover, input[type=\"submit\"]:hover, .btn:hover{background:⟦c24:100⟧ !important;color:⟦c19:100⟧ !important;box-shadow:0 0 18px ⟦c9:100⟧;}\ninput, textarea, select{background:⟦c8:90⟧ !important;border:1px solid ⟦c22:100⟧ !important;color:⟦c13:100⟧ !important;}\ninput:focus, textarea:focus{outline:2px solid ⟦c9:100⟧ !important;box-shadow:0 0 14px ⟦c9:60⟧;}\n::selection{background:⟦c9:100⟧;color:⟦c19:100⟧;}\n::-webkit-scrollbar{width:10px;}\n::-webkit-scrollbar-track{background:⟦c1:100⟧;}\n::-webkit-scrollbar-thumb{background:linear-gradient(⟦c9:100⟧, ⟦c10:100⟧);border:2px solid ⟦c1:100⟧;}\nhr{border:0;height:6px;background:radial-gradient(circle at 50% 0, ⟦c24:100⟧ 3px, transparent 4px) 0 0/28px 6px repeat-x;}\n.knees-box{text-align:center;padding:14px 10px 6px;}\n.knees-box .big{font-family:\"UnifrakturCook\", serif;font-size:34px;color:⟦c13:100⟧;letter-spacing:3px;text-shadow:0 0 14px ⟦c9:100⟧, 3px 3px 0 ⟦c10:100⟧;}\n.knees-box .small{color:#8d8a89;font-style:italic;margin-top:4px;}\n.knees-box .drops{height:34px;margin-top:8px;background:radial-gradient(circle at 50% 0, ⟦c9:100⟧ 3px, transparent 4px) 0 0/22px 14px repeat-x, radial-gradient(circle at 50% 0, ⟦c22:100⟧ 2px, transparent 3px) 11px 10px/22px 14px repeat-x;}\n@media (prefers-reduced-motion: reduce){*, *::before, *::after{animation:none !important;transition:none !important;}\n}\n@media (max-width: 700px){body::before{height:70px;background-size:180px 70px;}\nbody::after{height:110px;}\n}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#0b0204"
+    },
+    {
+      "key": "c5",
+      "label": "фон страницы 2",
+      "type": "color",
+      "value": "#1a0408"
+    },
+    {
+      "key": "c7",
+      "label": "фон: текст",
+      "type": "color",
+      "value": "#e8dada"
+    },
+    {
+      "key": "c8",
+      "label": "страница: фон",
+      "type": "color",
+      "value": "#0a0104"
+    },
+    {
+      "key": "c9",
+      "label": "страница: свечение",
+      "type": "color",
+      "value": "#e0182b"
+    },
+    {
+      "key": "c10",
+      "label": "страница: свечение 2",
+      "type": "color",
+      "value": "#4a0a10"
+    },
+    {
+      "key": "c11",
+      "label": "фон страницы 3",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c13",
+      "label": "меню: текст",
+      "type": "color",
+      "value": "#f1e6e3"
+    },
+    {
+      "key": "c14",
+      "label": "меню: текст 2",
+      "type": "color",
+      "value": "#ff4d5e"
+    },
+    {
+      "key": "c19",
+      "label": "меню: текст 3",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c20",
+      "label": "таблицы: фон",
+      "type": "color",
+      "value": "#a3121f"
+    },
+    {
+      "key": "c22",
+      "label": "друзья: рамка",
+      "type": "color",
+      "value": "#6b1019"
+    },
+    {
+      "key": "c23",
+      "label": "заголовки: фон",
+      "type": "color",
+      "value": "#2a0508"
+    },
+    {
+      "key": "c24",
+      "label": "заголовки: фон 2",
+      "type": "color",
+      "value": "#c01625"
+    },
+    {
+      "key": "t1",
+      "label": "текст",
+      "type": "text",
+      "value": "scraped knees"
+    },
+    {
+      "key": "t2",
+      "label": "текст 2",
+      "type": "text",
+      "value": "под красным слоем всё ещё белая бумага"
+    }
+  ],
+  "fonts": [],
+  "html": "<div class=\"knees-box\"><div class=\"big\">⟦t1⟧</div><div class=\"small\">⟦t2⟧</div><div class=\"drops\"></div></div>",
+  "id": "1f4e0468-955c-478c-8fd2-cbf03acab0d9",
+  "source": "https://144.31.192.138/layouts/1f4e0468-955c-478c-8fd2-cbf03acab0d9",
+  "title": "Blood Theme",
+  "type": "theme"
+}

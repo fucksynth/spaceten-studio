@@ -1,0 +1,204 @@
+{
+  "author": "voider",
+  "css": "body, html{background-color:⟦c1:100⟧ !important;color:⟦c2:100⟧ !important;font-family:\"Courier New\", Courier, monospace !important;overflow-x:hidden !important;}\nbody::before{content:\"\";position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:9998;background:radial-gradient(circle, ⟦c2:4⟧ 45%, ⟦c3:85⟧ 100%), repeating-linear-gradient(0deg, ⟦c4:25⟧ 0px, ⟦c4:25⟧ 1px, transparent 1px, transparent 3px);}\nnav, nav .top, nav .links, header, footer, .footer, table, tbody, tr, td, th, .details-table td, .comments-table td, .comments-table td:first-child, .blurbs, .friends, .contact, .table-section, .blog-preview, .url-info, .box{background:⟦c5:86⟧ !important;background-color:⟦c5:86⟧ !important;background-image:none !important;color:⟦c2:100⟧ !important;border-color:⟦c2:100⟧ !important;}\ntable, td, th{border:1px solid ⟦c2:45⟧ !important;}\nmain, .container, .profile, .left, .right, .col{background:transparent !important;border:none !important;box-shadow:none !important;position:relative;z-index:10;}\n.blurbs, .friends, .contact, .table-section, .blog-preview, .url-info, nav, footer{border:1px solid ⟦c2:100⟧ !important;box-shadow:0 0 10px ⟦c2:20⟧ !important;margin-bottom:14px !important;}\n.heading, .blurbs .heading, .friends .heading, .contact .heading, .table-section .heading{background:⟦c6:100⟧ !important;border-bottom:1px solid ⟦c2:100⟧ !important;color:⟦c7:100⟧ !important;font-weight:bold !important;text-transform:uppercase;letter-spacing:2px;padding:4px 8px !important;text-shadow:0 0 5px ⟦c2:100⟧;}\ninput, button, select, textarea{background-color:⟦c8:100⟧ !important;color:⟦c2:100⟧ !important;border:1px solid ⟦c2:100⟧ !important;font-family:\"Courier New\", monospace !important;}\nbutton:hover, input[type=\"submit\"]:hover{background-color:⟦c2:100⟧ !important;color:⟦c3:100⟧ !important;cursor:pointer;}\nimg, .logo{filter:grayscale(100%) sepia(100%) hue-rotate(85deg) saturate(350%) contrast(115%) !important;}\n.profile-pic img, .friends img, .comments-table img{border:1px solid ⟦c2:100⟧ !important;box-shadow:0 0 8px ⟦c2:35⟧;}\na{color:⟦c9:100⟧ !important;text-decoration:none !important;text-shadow:0 0 4px ⟦c2:50⟧;}\na:hover{background:⟦c2:100⟧ !important;color:⟦c3:100⟧ !important;}\n.profile h1{color:⟦c2:100⟧ !important;text-shadow:0 0 10px ⟦c2:100⟧ !important;letter-spacing:3px;}\n.matrix-rain{position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:1;overflow:hidden;}\n.m-col{position:absolute;top:-120%;width:22px;font-size:21px;font-weight:bold;line-height:22px;word-wrap:break-word;color:⟦c2:100⟧;text-shadow:0 0 10px ⟦c2:100⟧, 0 0 4px ⟦c7:100⟧;opacity:0.72;animation:matrix-fall linear infinite;}\n@keyframes matrix-fall{0%{transform:translateY(-20%);opacity:0;}\n10%{opacity:0.85;}\n85%{opacity:0.75;}\n100%{transform:translateY(230vh);opacity:0;}\n}\n.hacker-terminal{position:fixed;bottom:0;left:0;right:0;background:⟦c8:100⟧;border-top:1px solid ⟦c2:100⟧;color:⟦c2:100⟧;font-size:12px;padding:4px 12px;z-index:9999;letter-spacing:1px;text-shadow:0 0 5px ⟦c2:100⟧;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#020802"
+    },
+    {
+      "key": "c2",
+      "label": "фон: текст",
+      "type": "color",
+      "value": "#00ff41"
+    },
+    {
+      "key": "c3",
+      "label": "фон страницы 2",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c4",
+      "label": "фон страницы 3",
+      "type": "color",
+      "value": "#000f00"
+    },
+    {
+      "key": "c5",
+      "label": "друзья: фон",
+      "type": "color",
+      "value": "#000e02"
+    },
+    {
+      "key": "c6",
+      "label": "заголовки: фон",
+      "type": "color",
+      "value": "#002b0b"
+    },
+    {
+      "key": "c7",
+      "label": "заголовки: текст",
+      "type": "color",
+      "value": "#b8ffca"
+    },
+    {
+      "key": "c8",
+      "label": "кнопки: фон",
+      "type": "color",
+      "value": "#001403"
+    },
+    {
+      "key": "c9",
+      "label": "ссылки: текст",
+      "type": "color",
+      "value": "#7dff9b"
+    },
+    {
+      "key": "t1",
+      "label": "текст",
+      "type": "text",
+      "value": "10110010100111010010110101001011010110"
+    },
+    {
+      "key": "t2",
+      "label": "текст 2",
+      "type": "text",
+      "value": "01001110101011001011100101011010110010"
+    },
+    {
+      "key": "t3",
+      "label": "текст 3",
+      "type": "text",
+      "value": "11010010110101011001010111010011001011"
+    },
+    {
+      "key": "t4",
+      "label": "текст 4",
+      "type": "text",
+      "value": "00101101011100101011010010110101101001"
+    },
+    {
+      "key": "t5",
+      "label": "текст 5",
+      "type": "text",
+      "value": "10101100101101010011101010110010011101"
+    },
+    {
+      "key": "t6",
+      "label": "текст 6",
+      "type": "text",
+      "value": "01110100101101010010110101110010101101"
+    },
+    {
+      "key": "t7",
+      "label": "текст 7",
+      "type": "text",
+      "value": "11001010111010011010010110101011010010"
+    },
+    {
+      "key": "t8",
+      "label": "текст 8",
+      "type": "text",
+      "value": "01011010010110101001110101011001110100"
+    },
+    {
+      "key": "t9",
+      "label": "текст 9",
+      "type": "text",
+      "value": "10110101110010101101001011010100101101"
+    },
+    {
+      "key": "t10",
+      "label": "текст 10",
+      "type": "text",
+      "value": "00111010101100101101010011101010010110"
+    },
+    {
+      "key": "t11",
+      "label": "текст 11",
+      "type": "text",
+      "value": "11010101100101011101001101001011101011"
+    },
+    {
+      "key": "t12",
+      "label": "текст 12",
+      "type": "text",
+      "value": "01001011010111001010110100101101011101"
+    },
+    {
+      "key": "t13",
+      "label": "текст 13",
+      "type": "text",
+      "value": "10110010100111010010110101001011110010"
+    },
+    {
+      "key": "t14",
+      "label": "текст 14",
+      "type": "text",
+      "value": "01001110101011001011100101011010010110"
+    },
+    {
+      "key": "t15",
+      "label": "текст 15",
+      "type": "text",
+      "value": "11010010110101011001010111010011101101"
+    },
+    {
+      "key": "t16",
+      "label": "текст 16",
+      "type": "text",
+      "value": "00101101011100101011010010110101001110"
+    },
+    {
+      "key": "t17",
+      "label": "текст 17",
+      "type": "text",
+      "value": "10101100101101010011101010110010110101"
+    },
+    {
+      "key": "t18",
+      "label": "текст 18",
+      "type": "text",
+      "value": "01110100101101010010110101110010010010"
+    },
+    {
+      "key": "t19",
+      "label": "текст 19",
+      "type": "text",
+      "value": "11001010111010011010010110101011101100"
+    },
+    {
+      "key": "t20",
+      "label": "текст 20",
+      "type": "text",
+      "value": "01011010010110101001110101011001010011"
+    },
+    {
+      "key": "t21",
+      "label": "текст 21",
+      "type": "text",
+      "value": "10110101110010101101001011010100110100"
+    },
+    {
+      "key": "t22",
+      "label": "текст 22",
+      "type": "text",
+      "value": "00111010101100101101010011101010001011"
+    },
+    {
+      "key": "t23",
+      "label": "текст 23",
+      "type": "text",
+      "value": "root@spaceten:~# ACCESS GRANTED // IP: 144.31.192.138 // SYSTEM_OVERRIDE: ACTIVE_"
+    }
+  ],
+  "fonts": [],
+  "html": "<div class=\"matrix-rain\"><div class=\"m-col\" style=\"left:1%;animation-duration:4.5s;animation-delay:0s;\">⟦t1⟧</div><div class=\"m-col\" style=\"left:5%;animation-duration:6.2s;animation-delay:-2.1s;\">⟦t2⟧</div><div class=\"m-col\" style=\"left:9%;animation-duration:4.8s;animation-delay:-3.5s;\">⟦t3⟧</div><div class=\"m-col\" style=\"left:13%;animation-duration:7.0s;animation-delay:-1.2s;\">⟦t4⟧</div><div class=\"m-col\" style=\"left:17%;animation-duration:5.1s;animation-delay:-4.0s;\">⟦t5⟧</div><div class=\"m-col\" style=\"left:21%;animation-duration:4.3s;animation-delay:-2.7s;\">⟦t6⟧</div><div class=\"m-col\" style=\"left:25%;animation-duration:6.5s;animation-delay:-5.1s;\">⟦t7⟧</div><div class=\"m-col\" style=\"left:29%;animation-duration:5.4s;animation-delay:-1.8s;\">⟦t8⟧</div><div class=\"m-col\" style=\"left:33%;animation-duration:6.8s;animation-delay:-3.9s;\">⟦t9⟧</div><div class=\"m-col\" style=\"left:37%;animation-duration:4.7s;animation-delay:-0.9s;\">⟦t10⟧</div><div class=\"m-col\" style=\"left:41%;animation-duration:5.9s;animation-delay:-4.4s;\">⟦t11⟧</div><div class=\"m-col\" style=\"left:45%;animation-duration:4.9s;animation-delay:-2.3s;\">⟦t12⟧</div><div class=\"m-col\" style=\"left:50%;animation-duration:6.1s;animation-delay:-1.5s;\">⟦t13⟧</div><div class=\"m-col\" style=\"left:54%;animation-duration:4.6s;animation-delay:-3.8s;\">⟦t14⟧</div><div class=\"m-col\" style=\"left:58%;animation-duration:7.2s;animation-delay:-2.0s;\">⟦t15⟧</div><div class=\"m-col\" style=\"left:62%;animation-duration:5.2s;animation-delay:-4.7s;\">⟦t16⟧</div><div class=\"m-col\" style=\"left:66%;animation-duration:4.4s;animation-delay:-1.1s;\">⟦t17⟧</div><div class=\"m-col\" style=\"left:70%;animation-duration:6.4s;animation-delay:-3.2s;\">⟦t18⟧</div><div class=\"m-col\" style=\"left:75%;animation-duration:5.0s;animation-delay:-5.5s;\">⟦t19⟧</div><div class=\"m-col\" style=\"left:79%;animation-duration:6.7s;animation-delay:-2.6s;\">⟦t20⟧</div><div class=\"m-col\" style=\"left:83%;animation-duration:4.8s;animation-delay:-4.1s;\">⟦t21⟧</div><div class=\"m-col\" style=\"left:87%;animation-duration:5.8s;animation-delay:-1.7s;\">⟦t22⟧</div><div class=\"m-col\" style=\"left:92%;animation-duration:4.5s;animation-delay:-3.4s;\">⟦t11⟧</div><div class=\"m-col\" style=\"left:96%;animation-duration:6.0s;animation-delay:-2.2s;\">⟦t12⟧</div></div><div class=\"hacker-terminal\"> ⟦t23⟧ </div>",
+  "id": "1aa6e7af-fc9f-409d-98d9-7ba4b287c21e",
+  "source": "https://144.31.192.138/layouts/1aa6e7af-fc9f-409d-98d9-7ba4b287c21e",
+  "title": "Matrix",
+  "type": "theme"
+}

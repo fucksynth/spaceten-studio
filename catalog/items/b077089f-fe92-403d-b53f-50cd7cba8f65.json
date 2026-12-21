@@ -1,0 +1,63 @@
+{
+  "author": "QuasarTheAlien",
+  "css": "html body{background-color:⟦c1:100⟧ !important;background-image:radial-gradient(2px 2px at 15px 25px, ⟦c2:100⟧, transparent), radial-gradient(1.5px 1.5px at 60px 90px, ⟦c3:100⟧, transparent), radial-gradient(1px 1px at 110px 40px, ⟦c2:100⟧, transparent), radial-gradient(2px 2px at 150px 130px, ⟦c4:100⟧, transparent), radial-gradient(1px 1px at 30px 160px, ⟦c2:100⟧, transparent), radial-gradient(1.5px 1.5px at 180px 70px, ⟦c2:100⟧, transparent), radial-gradient(1px 1px at 90px 180px, ⟦c5:100⟧, transparent), radial-gradient(2.5px 2.5px at 230px 210px, ⟦c2:100⟧, transparent), radial-gradient(1.5px 1.5px at 280px 30px, ⟦c3:100⟧, transparent), radial-gradient(1px 1px at 320px 260px, ⟦c2:100⟧, transparent), radial-gradient(2px 2px at 40px 300px, ⟦c2:100⟧, transparent), radial-gradient(1px 1px at 200px 320px, ⟦c4:100⟧, transparent) !important;background-size:200px 200px, 200px 200px, 200px 200px, 200px 200px, 200px 200px, 200px 200px, 200px 200px, 340px 340px, 340px 340px, 340px 340px, 340px 340px, 340px 340px !important;background-attachment:fixed !important;color:⟦c5:100⟧ !important;font-family:\"VT323\", \"Courier New\", monospace !important;font-size:18px;}\nbody::before{content:\"\";position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:9998;background:repeating-linear-gradient( 0deg, ⟦c1:28⟧ 0 2px, ⟦c5:4⟧ 2px 4px );}\nbody::after{content:\"\";position:fixed;left:0;right:0;height:120px;top:-120px;pointer-events:none;z-index:9999;background:linear-gradient(transparent, ⟦c5:12⟧, transparent);animation:roll 6s linear infinite;}\n@keyframes roll{to{top:100%;}\n}\nhtml body .container, html body main, html body footer{background:transparent !important;}\n.alien-loader{position:fixed;top:0;left:0;right:0;bottom:0;z-index:10000;background:⟦c1:100⟧;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:⟦c5:100⟧;font-family:\"VT323\", \"Courier New\", monospace;text-align:center;animation:loader-out .6s ease 3s forwards;}\n.alien-loader .ufo{font-size:64px;animation:hover 1.2s ease-in-out infinite;}\n.alien-loader .signal{font-size:22px;text-shadow:0 0 8px ⟦c5:100⟧;animation:blink 1s steps(2) infinite;}\n.alien-loader .bar{width:220px;height:14px;border:1px solid ⟦c5:100⟧;box-shadow:0 0 10px ⟦c6:100⟧;}\n.alien-loader .bar span{display:block;height:100%;width:0;background:⟦c5:100⟧;box-shadow:0 0 10px ⟦c5:100⟧;animation:fill 2.8s steps(14) forwards;}\n@keyframes fill{to{width:100%;}\n}\n@keyframes blink{50%{opacity:.3;}\n}\n@keyframes hover{50%{transform:translateY(-10px);}\n}\n@keyframes loader-out{to{opacity:0;visibility:hidden;pointer-events:none;}\n}\nnav .top, nav .links{background:⟦c7:100⟧ !important;border-bottom:1px solid ⟦c6:100⟧;}\n.profile h1{font-family:\"Orbitron\", \"Courier New\", monospace !important;font-weight:800;color:⟦c5:100⟧ !important;text-shadow:0 0 6px ⟦c5:100⟧, 0 0 18px ⟦c6:100⟧;letter-spacing:2px;}\n.general-about .profile-pic img{border-radius:0 !important;border:2px solid ⟦c5:100⟧;box-shadow:0 0 12px ⟦c5:100⟧, 0 0 40px ⟦c6:100⟧;animation:beam 3s ease-in-out infinite;}\n@keyframes beam{0%, 100%{box-shadow:0 0 10px ⟦c5:100⟧, 0 0 30px ⟦c6:100⟧;}\n50%{box-shadow:0 0 20px ⟦c5:100⟧, 0 0 60px ⟦c5:100⟧;}\n}\n.profile .contact, .profile .url-info, .profile .table-section, .profile .blurbs, .profile .friends, .profile .comments-table, .profile table, .profile td, .profile th, .profile tr, .comment-replies, .comment-reply, .comments-table td, .comments-table td > div{background:⟦c1:100⟧ !important;background-color:⟦c1:100⟧ !important;color:⟦c5:100⟧ !important;border-color:⟦c6:100⟧ !important;}\n.profile .contact, .profile .url-info, .profile .table-section, .profile .blurbs, .profile .friends, .profile .comments-table{border:1px solid ⟦c6:100⟧ !important;}\n.profile td{border:1px solid ⟦c6:100⟧ !important;}\n.comment-replies, .comment-reply{border-left:2px solid ⟦c5:100⟧ !important;}\n.profile .heading{background:⟦c5:100⟧ !important;color:⟦c1:100⟧ !important;font-family:\"Orbitron\", \"Courier New\", monospace !important;font-weight:500;font-size:14px;}\n.profile .heading h4, .profile .heading h3{color:⟦c1:100⟧ !important;}\n.profile .blurbs h4, .profile .count, .profile .inner h4, .profile b, .profile strong{color:⟦c5:100⟧ !important;}\n.details-table td:first-child{color:⟦c6:100⟧ !important;}\n.profile .friends .person img{border:1px solid ⟦c5:100⟧;filter:saturate(.6) hue-rotate(60deg);}\n.profile .friends .person img:hover{filter:none;}\nhtml body button, html body input[type=\"submit\"], html body input[type=\"button\"], html body summary, html body a.button, html body a.btn, html body a[class*=\"btn\"], html body a[class*=\"button\"]{background:⟦c1:100⟧ !important;background-color:⟦c1:100⟧ !important;color:⟦c5:100⟧ !important;border:1px solid ⟦c5:100⟧ !important;border-radius:0 !important;font-family:\"VT323\", \"Courier New\", monospace !important;font-size:15px !important;padding:2px 10px !important;height:auto !important;box-shadow:0 0 6px ⟦c6:100⟧;text-shadow:none !important;cursor:pointer;}\nhtml body button *, html body summary *, html body a button{color:⟦c5:100⟧ !important;}\nhtml body button:hover, html body input[type=\"submit\"]:hover, html body input[type=\"button\"]:hover, html body summary:hover{background:⟦c5:100⟧ !important;color:⟦c1:100⟧ !important;box-shadow:0 0 12px ⟦c5:100⟧;}\nhtml body textarea, html body input[type=\"text\"]{background:⟦c1:100⟧ !important;color:⟦c5:100⟧ !important;border:1px solid ⟦c6:100⟧ !important;}\na, a:visited{color:⟦c4:100⟧ !important;}\na:hover{color:⟦c2:100⟧ !important;text-shadow:0 0 6px ⟦c4:100⟧;}\n::-webkit-scrollbar{width:10px;background:⟦c1:100⟧;}\n::-webkit-scrollbar-thumb{background:⟦c6:100⟧;}\n::selection{background:⟦c5:100⟧;color:⟦c1:100⟧;}\n@media (prefers-reduced-motion: reduce){body::after, .general-about .profile-pic img{animation:none;}\n.alien-loader{display:none;}\n}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c2",
+      "label": "фон страницы 2",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c3",
+      "label": "фон страницы 3",
+      "type": "color",
+      "value": "#b9ffb0"
+    },
+    {
+      "key": "c4",
+      "label": "фон страницы 4",
+      "type": "color",
+      "value": "#6fd6ff"
+    },
+    {
+      "key": "c5",
+      "label": "фон страницы 5",
+      "type": "color",
+      "value": "#39ff14"
+    },
+    {
+      "key": "c6",
+      "label": "alien loader: свечение",
+      "type": "color",
+      "value": "#1f8a0f"
+    },
+    {
+      "key": "c7",
+      "label": "меню: фон",
+      "type": "color",
+      "value": "#031a0a"
+    },
+    {
+      "key": "t1",
+      "label": "текст",
+      "type": "text",
+      "value": "establishing communication with the ship..."
+    }
+  ],
+  "fonts": [
+    "Orbitron",
+    "VT323"
+  ],
+  "html": "<div class=\"alien-loader\"><div class=\"ufo\">🛸</div><div class=\"signal\">⟦t1⟧</div><div class=\"bar\"><span></span></div></div>",
+  "id": "b077089f-fe92-403d-b53f-50cd7cba8f65",
+  "source": "https://144.31.192.138/layouts/b077089f-fe92-403d-b53f-50cd7cba8f65",
+  "title": "Alien Old Terminal Computer",
+  "type": "theme"
+}

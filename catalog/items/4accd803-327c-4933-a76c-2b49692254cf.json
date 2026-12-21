@@ -1,0 +1,99 @@
+{
+  "author": "alkopilko",
+  "css": ":root{--text:⟦c1:100⟧;--muted:⟦c2:100⟧;--neon-pink:⟦c3:100⟧;--neon-cyan:⟦c4:100⟧;--neon-purple:⟦c5:100⟧;--neon-yellow:⟦c6:100⟧;--glow-pink:0 0 8px var(--neon-pink), 0 0 20px var(--neon-pink), 0 0 40px ⟦c3:50⟧;--glow-cyan:0 0 8px var(--neon-cyan), 0 0 20px var(--neon-cyan), 0 0 40px ⟦c4:50⟧;--glow-purple:0 0 8px var(--neon-purple), 0 0 20px var(--neon-purple);--panel-bg:⟦c7:85⟧;--panel-bg-dark:⟦c8:90⟧;--radius:12px;--font-display:'Comfortaa', 'Quicksand', sans-serif;--font-body:'Quicksand', 'Comfortaa', sans-serif;}\nbody{font-family:var(--font-body) !important;font-size:98%;color:var(--text) !important;background-color:⟦c9:100⟧ !important;background-size:cover !important;background-position:center top !important;background-attachment:fixed !important;background-repeat:no-repeat !important;position:relative;}\nbody::before{content:\"\";position:fixed;inset:0;pointer-events:none;background:linear-gradient(135deg, ⟦c9:25⟧ 0%, ⟦c10:20⟧ 100%);z-index:9999;}\nnav{border:2px solid var(--neon-cyan) !important;border-radius:var(--radius) !important;background:var(--panel-bg) !important;box-shadow:var(--glow-cyan) !important;backdrop-filter:blur(8px);position:relative;z-index:10;}\nnav .top{background:none !important;height:94px;}\nnav .top .logo img, nav .top img{filter:invert(0.1) sepia(1) hue-rotate(280deg) saturate(3) drop-shadow(0 0 5px var(--neon-pink)) !important;}\nnav .links{background:⟦c11:30⟧ !important;border-top:1px dashed var(--neon-cyan);padding:6px 16px 7px;text-align:center;}\nnav .links li:not(:last-child)::after, footer .links li:not(:last-child)::after{content:\" ⚡ \";color:var(--neon-pink);text-shadow:var(--glow-pink);margin:0 4px;}\nnav .links a{font-family:var(--font-display) !important;color:var(--text) !important;text-decoration:none;font-size:92%;letter-spacing:0.04em;font-weight:700;transition:all 0.3s ease;}\nnav .links a:hover{color:var(--neon-pink) !important;text-shadow:var(--glow-pink);}\nnav .links li.active a{font-weight:700;color:var(--neon-purple) !important;text-shadow:var(--glow-purple);text-decoration:underline wavy var(--neon-purple);}\nbutton, input, nav input[type=\"text\"], nav button{background:⟦c12:100⟧ !important;border:1px solid var(--neon-pink) !important;color:var(--neon-pink) !important;border-radius:8px !important;font-family:var(--font-display) !important;padding:5px 12px !important;font-weight:bold;box-shadow:0 0 5px ⟦c3:50⟧;transition:all 0.3s;position:relative;z-index:10;}\nbutton:hover, nav button:hover{background:var(--neon-pink) !important;color:⟦c13:100⟧ !important;box-shadow:var(--glow-pink) !important;cursor:pointer;}\nmain{margin-top:18px;border:2px solid var(--neon-pink) !important;border-radius:var(--radius) !important;background:var(--panel-bg) !important;backdrop-filter:blur(12px);color:var(--text) !important;padding:12px 0;box-shadow:var(--glow-pink) !important;position:relative;z-index:10;}\na{color:var(--neon-cyan) !important;text-decoration:none;font-weight:700;transition:all 0.2s;}\na:hover, a:active{color:var(--neon-pink) !important;text-shadow:var(--glow-pink);text-decoration:underline;}\n::selection{background:var(--neon-pink);color:⟦c13:100⟧;text-shadow:none;}\n.profile .friends .person img:not(.icon), .general-about .profile-pic img{border:2px solid var(--neon-cyan) !important;border-radius:50% !important;aspect-ratio:1 / 1 !important;object-fit:cover !important;box-shadow:0 0 10px var(--neon-cyan), 0 0 20px var(--neon-pink), inset 0 0 15px ⟦c13:80⟧, inset 5px 5px 15px ⟦c3:50⟧;animation:spinDisco 4s linear infinite !important;transition:box-shadow 0.3s ease;position:relative;z-index:10;}\n.general-about .profile-pic img:hover, .profile .friends .person img:not(.icon):hover{animation-play-state:paused !important;box-shadow:0 0 20px var(--neon-yellow), 0 0 40px var(--neon-yellow), inset 0 0 20px ⟦c13:100⟧ !important;border-color:var(--neon-yellow) !important;}\n@keyframes spinDisco{0%{transform:rotate(0deg);}\n100%{transform:rotate(360deg);}\n}\n.online{font-family:var(--font-display);text-transform:uppercase;font-weight:700;font-size:105%;color:var(--neon-cyan) !important;text-shadow:var(--glow-cyan);}\n.profile .mood, .profile .contact, .profile .table-section, .profile .links, .setting-section, .home-actions, .profile .blurbs, .friends, .blog-preview{border:1.5px solid var(--neon-purple) !important;border-radius:10px !important;background:var(--panel-bg) !important;box-shadow:0 0 12px ⟦c5:60⟧, 0 0 25px ⟦c5:30⟧ !important;backdrop-filter:blur(6px);position:relative;z-index:10;}\n.profile .mood{margin:10px 0 18px;width:100%;padding:8px;text-align:center;font-style:italic;color:var(--text) !important;font-weight:600;}\n.profile-info{border:2px solid var(--neon-cyan) !important;background:var(--panel-bg) !important;padding:12px 8px;margin-bottom:12px;border-radius:var(--radius) !important;box-shadow:var(--glow-cyan) !important;backdrop-filter:blur(6px);position:relative;z-index:10;}\n.profile .contact .heading, .profile .table-section .heading, .profile .links .heading, .setting-section .heading, .home-actions .heading, .profile .blurbs .heading, .profile .friends .heading, .section .heading, table.details-table th{background:⟦c14:100⟧ !important;color:var(--neon-cyan) !important;border-bottom:2px solid var(--neon-cyan) !important;text-align:center;font-family:var(--font-display) !important;font-size:98% !important;letter-spacing:0.06em;padding:8px !important;border-radius:0 !important;clip-path:polygon( 12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px );text-shadow:var(--glow-cyan);box-shadow:0 2px 15px ⟦c4:40⟧;}\nfooter{text-align:center;font-size:80%;margin:12px 0;padding:10px 5px;background:transparent;color:var(--text) !important;font-family:var(--font-display);letter-spacing:0.06em;text-shadow:0 0 8px var(--neon-pink);position:relative;z-index:10;}\n::-webkit-scrollbar{width:10px;}\n::-webkit-scrollbar-track{background:⟦c9:100⟧;border-left:1px solid var(--neon-purple);}\n::-webkit-scrollbar-thumb{background:var(--neon-pink);border-radius:0;box-shadow:inset 0 0 5px var(--neon-pink);}\n::-webkit-scrollbar-thumb:hover{background:var(--neon-cyan);}\n.details-table td img{max-width:100% !important;height:auto !important;display:inline-block;margin:2px;border:1px solid var(--neon-pink) !important;border-radius:4px !important;box-shadow:0 0 8px ⟦c3:70⟧;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "текст",
+      "type": "color",
+      "value": "#f5f5ff"
+    },
+    {
+      "key": "c2",
+      "label": "muted",
+      "type": "color",
+      "value": "#c0b0d0"
+    },
+    {
+      "key": "c3",
+      "label": "neon pink",
+      "type": "color",
+      "value": "#ff007f"
+    },
+    {
+      "key": "c4",
+      "label": "neon cyan",
+      "type": "color",
+      "value": "#00f3ff"
+    },
+    {
+      "key": "c5",
+      "label": "neon purple",
+      "type": "color",
+      "value": "#aa00ff"
+    },
+    {
+      "key": "c6",
+      "label": "neon yellow",
+      "type": "color",
+      "value": "#ffe600"
+    },
+    {
+      "key": "c7",
+      "label": "panel bg",
+      "type": "color",
+      "value": "#0f0519"
+    },
+    {
+      "key": "c8",
+      "label": "panel bg dark",
+      "type": "color",
+      "value": "#0a000f"
+    },
+    {
+      "key": "c9",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#05000a"
+    },
+    {
+      "key": "c10",
+      "label": "фон страницы 2",
+      "type": "color",
+      "value": "#0f0019"
+    },
+    {
+      "key": "c11",
+      "label": "меню: фон",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c12",
+      "label": "меню: фон 2",
+      "type": "color",
+      "value": "#150020"
+    },
+    {
+      "key": "c13",
+      "label": "меню: текст",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c14",
+      "label": "заголовки: фон",
+      "type": "color",
+      "value": "#10001a"
+    }
+  ],
+  "fonts": [
+    "Comfortaa",
+    "Quicksand"
+  ],
+  "html": "",
+  "id": "4accd803-327c-4933-a76c-2b49692254cf",
+  "source": "https://144.31.192.138/layouts/4accd803-327c-4933-a76c-2b49692254cf",
+  "title": "simple neon. Blue, purple, pink",
+  "type": "theme"
+}

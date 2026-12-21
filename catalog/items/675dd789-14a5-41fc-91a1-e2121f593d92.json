@@ -1,0 +1,66 @@
+{
+  "author": "id",
+  "css": "html, body, main, .profile, #container, .container, .wrapper{background-color:⟦c1:100⟧ !important;background-image:none !important;color:⟦c2:100⟧ !important;font-family:'Courier New', monospace !important;font-size:15px;line-height:1.6;}\nheader, nav, .top-bar, #header, #nav, .navbar, .topmenu, .main-header{background-color:⟦c1:100⟧ !important;background-image:none !important;border-bottom:1px solid ⟦c3:100⟧ !important;}\nheader *, nav *, .top-bar *, #header *, #nav *{color:⟦c2:100⟧ !important;}\nheader input[type=\"text\"], header input[type=\"search\"], nav input[type=\"text\"], .search-input{background-color:⟦c4:100⟧ !important;color:⟦c2:100⟧ !important;border:1px solid ⟦c5:100⟧ !important;border-radius:0 !important;padding:5px 10px !important;}\nheader input[type=\"submit\"], header button, nav input[type=\"submit\"], nav button{background-color:⟦c1:100⟧ !important;color:⟦c2:100⟧ !important;border:1px solid ⟦c2:100⟧ !important;border-radius:0 !important;font-weight:bold;padding:5px 15px !important;}\nheader input[type=\"submit\"]:hover, header button:hover{background-color:⟦c2:100⟧ !important;color:⟦c1:100⟧ !important;}\nnav .links, .nav-links, .sub-nav{background-color:⟦c1:100⟧ !important;border-bottom:1px solid ⟦c3:100⟧ !important;}\nnav .links a{color:⟦c2:100⟧ !important;text-decoration:none !important;}\nfooter, .footer, #footer, .site-footer{background-color:⟦c1:100⟧ !important;color:⟦c2:100⟧ !important;border-top:1px solid ⟦c3:100⟧ !important;padding:20px 0 !important;}\nfooter *, .footer *, #footer *{color:⟦c2:100⟧ !important;background-color:transparent !important;}\na{color:⟦c2:100⟧ !important;text-decoration:underline !important;}\na:hover{color:⟦c6:100⟧ !important;text-decoration:none !important;}\ndiv, span, p, table, tbody, tr, td, th, ul, li, form, fieldset{background-color:transparent !important;color:⟦c2:100⟧ !important;}\nh1, h2, h3, h4, .heading{color:⟦c2:100⟧ !important;border-bottom:1px solid ⟦c3:100⟧ !important;padding-bottom:5px;margin-bottom:15px;font-weight:bold;}\n.profile .contact, .profile .url-info, .profile .table-section, .profile .blurbs, .profile .friends, .profile .comments, .profile .latest-blog-entries{border:1px solid ⟦c3:100⟧ !important;border-radius:4px;padding:15px !important;margin-bottom:15px !important;}\n.profile-pic{float:right !important;background:⟦c1:100⟧ !important;padding:4px !important;border:1px solid ⟦c2:100⟧ !important;border-radius:0 !important;margin:0 0 15px 15px !important;max-width:150px;}\n.profile-pic img{display:block;width:100%;}\n.comments-table, .comment, .comments{border:1px solid ⟦c3:100⟧ !important;padding:10px !important;margin-bottom:10px;}\n.comments-table table, .comments-table tbody, .comments-table tr, .comments-table td, .comment table, .comment tbody, .comment tr, .comment td{background-color:transparent !important;background-image:none !important;color:⟦c2:100⟧ !important;border-color:⟦c3:100⟧ !important;}\n.comments-table td table, .comment td table{background-color:⟦c7:100⟧ !important;border-left:3px solid ⟦c2:100⟧ !important;border-top:1px solid ⟦c3:100⟧ !important;border-right:1px solid ⟦c3:100⟧ !important;border-bottom:1px solid ⟦c3:100⟧ !important;padding:10px !important;margin-top:10px !important;}\n.comments-table td table *, .comment td table *{color:⟦c2:100⟧ !important;background-color:transparent !important;}\n.date, small, .text-muted{color:⟦c8:100⟧ !important;font-size:12px;}\nbutton, input[type=\"button\"], input[type=\"submit\"], textarea{background-color:⟦c1:100⟧ !important;color:⟦c2:100⟧ !important;border:1px solid ⟦c2:100⟧ !important;border-radius:0 !important;padding:6px 15px !important;font-family:'Courier New', monospace !important;font-size:14px !important;cursor:pointer;transition:0.2s;}\nbutton:hover, input[type=\"button\"]:hover, input[type=\"submit\"]:hover{background-color:⟦c2:100⟧ !important;color:⟦c1:100⟧ !important;}\ntextarea{width:100%;box-sizing:border-box;cursor:text;}\ntextarea:focus{outline:none;border-color:⟦c8:100⟧ !important;}\n.comments-table .comment-replies, .comments-table .comment-reply, .comments-table .comment-replies table, .comments-table .comment-reply table{background:⟦c9:100⟧ !important;background-color:⟦c9:100⟧ !important;background-image:none !important;color:⟦c2:100⟧ !important;border-color:⟦c3:100⟧ !important;}\n.comments-table .comment-replies td, .comments-table .comment-replies tr, .comments-table .comment-reply td, .comments-table .comment-reply tr{background:⟦c9:100⟧ !important;background-color:⟦c9:100⟧ !important;background-image:none !important;color:⟦c2:100⟧ !important;border-color:⟦c3:100⟧ !important;}\n.comments-table .comment-replies *, .comments-table .comment-reply *{color:⟦c2:100⟧ !important;}\n.comments-table .comment-replies img, .comments-table .comment-reply img{border:1px solid ⟦c5:100⟧ !important;}\n.comments-table .comment-reply:not(:first-child){border-top:1px solid ⟦c3:100⟧ !important;}\n.comments-table .comment-replies{border:1px solid ⟦c3:100⟧ !important;padding:10px !important;border-radius:0 !important;}\nnav, nav .links, nav .links *, .top-bar, #topnav, .navbar, #navbar{background:⟦c1:100⟧ !important;background-color:⟦c1:100⟧ !important;background-image:none !important;color:⟦c2:100⟧ !important;border-color:⟦c2:100⟧ !important;}\nnav .links a, nav a, .top-bar a, #topnav a, .navbar a{background:⟦c1:100⟧ !important;background-color:⟦c1:100⟧ !important;background-image:none !important;color:⟦c2:100⟧ !important;border-right:1px solid ⟦c5:100⟧ !important;text-decoration:none !important;transition:all 0.2s ease !important;}\nnav .links a:hover, nav a:hover, .top-bar a:hover, #topnav a:hover, .navbar a:hover{background:⟦c2:100⟧ !important;background-color:⟦c2:100⟧ !important;color:⟦c1:100⟧ !important;}\nnav a img, nav a svg{filter:grayscale(100%) brightness(2) !important;}\nnav, nav *, .top-bar, .top-bar *{box-shadow:none !important;}\nnav .links{border:1px solid ⟦c5:100⟧ !important;border-radius:0 !important;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "страница: фон",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c2",
+      "label": "страница: текст",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c3",
+      "label": "меню: рамка",
+      "type": "color",
+      "value": "#333333"
+    },
+    {
+      "key": "c4",
+      "label": "меню: фон",
+      "type": "color",
+      "value": "#111111"
+    },
+    {
+      "key": "c5",
+      "label": "меню: рамка 2",
+      "type": "color",
+      "value": "#444444"
+    },
+    {
+      "key": "c6",
+      "label": "ссылки: текст",
+      "type": "color",
+      "value": "#aaaaaa"
+    },
+    {
+      "key": "c7",
+      "label": "комментарии: фон",
+      "type": "color",
+      "value": "#0a0a0a"
+    },
+    {
+      "key": "c8",
+      "label": "date: текст",
+      "type": "color",
+      "value": "#888888"
+    },
+    {
+      "key": "c9",
+      "label": "комментарии: фон 2",
+      "type": "color",
+      "value": "#080808"
+    }
+  ],
+  "fonts": [],
+  "html": "",
+  "id": "675dd789-14a5-41fc-91a1-e2121f593d92",
+  "source": "https://144.31.192.138/layouts/675dd789-14a5-41fc-91a1-e2121f593d92",
+  "title": "blackwork | BLACK-WHITE THEME",
+  "type": "theme"
+}

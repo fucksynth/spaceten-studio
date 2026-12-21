@@ -1,0 +1,96 @@
+{
+  "author": "Inqbator",
+  "css": ":where(body *){background-color:transparent !important;background-image:none !important;}\nhtml{position:relative;background-color:⟦c1:100⟧ !important;background-image:radial-gradient(ellipse at 50% 20%, #241a0f 0%, #120d08 55%, ⟦c4:100⟧ 100%) !important;background-attachment:fixed !important;}\nbody{background:transparent !important;color:⟦c5:100⟧ !important;font-family:Georgia, \"Times New Roman\", serif !important;font-size:13px !important;letter-spacing:.3px;}\nhtml::before{content:\"\";position:absolute;top:0;left:0;right:0;height:95px;z-index:-1;background:linear-gradient(180deg, #3a2c18 0%, ⟦c7:100⟧ 55%, ⟦c1:100⟧ 100%);border-bottom:3px double ⟦c8:100⟧;box-shadow:0 2px 0 ⟦c9:100⟧;}\nbody::after{content:\"\";position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;z-index:9999;background:radial-gradient(ellipse at center, ⟦c9:0⟧ 55%, ⟦c9:70⟧ 100%);}\ntable, td, th, div{color:⟦c5:100⟧ !important;}\nbody *, body *::before, body *::after{border-color:#6b5127 !important;}\nh1, h2, h3, h4, h5{display:block !important;float:none !important;width:auto !important;box-sizing:border-box !important;background:linear-gradient(180deg, ⟦c11:100⟧ 0%, ⟦c12:100⟧ 45%, ⟦c13:100⟧ 100%) !important;color:⟦c14:100⟧ !important;border:2px solid ⟦c15:100⟧ !important;border-radius:12px !important;box-shadow:0 0 0 2px #2a1d0c, inset 0 1px 0 rgba(255,255,255,0.45) !important;font-family:Georgia, \"Times New Roman\", serif !important;font-size:12px !important;font-weight:bold !important;line-height:1.35 !important;letter-spacing:1px !important;text-transform:uppercase;text-align:center !important;white-space:normal !important;word-wrap:break-word !important;overflow-wrap:anywhere !important;padding:5px 10px !important;margin-bottom:8px !important;text-shadow:0 1px 2px ⟦c18:100⟧ !important;}\nh1{font-size:20px !important;letter-spacing:2px !important;}\na, a:link, a:visited{color:⟦c19:100⟧ !important;text-decoration:none !important;border-bottom:1px dotted ⟦c8:100⟧;}\na:hover{color:#1a1208 !important;background:⟦c15:100⟧ !important;}\nimg{filter:sepia(.6) contrast(1.1) brightness(.92);border:3px double ⟦c8:100⟧ !important;}\n.blurbs, .interests, .friendSpace, .friends, .comments, .contactTable{background:radial-gradient(ellipse at 50% 40%, #cdbb8a 0%, #b39e6c 60%, #8a7040 100%) !important;border:3px double ⟦c24:100⟧ !important;box-shadow:inset 0 0 32px rgba(60,35,10,0.65), 0 0 0 2px ⟦c1:100⟧ !important;}\n.blurbs, .blurbs *, .interests, .interests *, .friendSpace, .friendSpace *, .friends, .friends *, .comments, .comments *, .contactTable, .contactTable *{color:#3a2a14 !important;text-shadow:none !important;}\n.blurbs a, .interests a, .friendSpace a, .friends a, .comments a, .contactTable a{color:#7a3b0c !important;border-bottom:1px solid #7a3b0c !important;}\n.blurbs h1, .blurbs h2, .blurbs h3, .interests h2, .friendSpace h2, .friends h2, .comments h2, .contactTable h2{color:⟦c14:100⟧ !important;text-shadow:0 1px 2px ⟦c18:100⟧ !important;}\ntd.text, td.label, .label{background:⟦c24:12⟧ !important;color:⟦c24:100⟧ !important;}\ninput, textarea, select, button{background:⟦c7:100⟧ !important;color:⟦c19:100⟧ !important;border:2px solid ⟦c8:100⟧ !important;border-radius:0 !important;font-family:inherit !important;}\ninput[type=submit], button{background:linear-gradient(180deg, ⟦c11:100⟧ 0%, ⟦c12:100⟧ 50%, ⟦c13:100⟧ 100%) !important;color:⟦c14:100⟧ !important;border:2px solid ⟦c15:100⟧ !important;border-radius:10px !important;font-weight:bold !important;}\ninput[type=submit]:hover, button:hover{background:#4a95d6 !important;}\n::selection{background:⟦c15:100⟧;color:#1a1208;}\n::-webkit-scrollbar{width:10px;background:⟦c4:100⟧;}\n::-webkit-scrollbar-thumb{background:⟦c8:100⟧;}\nhtml, body, body *, a, a *, button, input[type=submit], select, label{cursor:url(\"data:image/png;base64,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\") 1 0, auto !important;}\ninput[type=text], input[type=search], textarea{cursor:text !important;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#0b0805"
+    },
+    {
+      "key": "c4",
+      "label": "фон страницы 2",
+      "type": "color",
+      "value": "#070504"
+    },
+    {
+      "key": "c5",
+      "label": "фон: текст",
+      "type": "color",
+      "value": "#e6d3a0"
+    },
+    {
+      "key": "c7",
+      "label": "фон страницы 3",
+      "type": "color",
+      "value": "#1c140b"
+    },
+    {
+      "key": "c8",
+      "label": "фон: рамка",
+      "type": "color",
+      "value": "#8c6a24"
+    },
+    {
+      "key": "c9",
+      "label": "фон: свечение",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c11",
+      "label": "имя: фон",
+      "type": "color",
+      "value": "#6fb0e6"
+    },
+    {
+      "key": "c12",
+      "label": "имя: фон 2",
+      "type": "color",
+      "value": "#2f77b5"
+    },
+    {
+      "key": "c13",
+      "label": "имя: фон 3",
+      "type": "color",
+      "value": "#1a4f86"
+    },
+    {
+      "key": "c14",
+      "label": "имя: текст",
+      "type": "color",
+      "value": "#f4faff"
+    },
+    {
+      "key": "c15",
+      "label": "имя: рамка",
+      "type": "color",
+      "value": "#d4b45a"
+    },
+    {
+      "key": "c18",
+      "label": "имя: свечение",
+      "type": "color",
+      "value": "#0a2a4a"
+    },
+    {
+      "key": "c19",
+      "label": "ссылки: текст",
+      "type": "color",
+      "value": "#f0c96a"
+    },
+    {
+      "key": "c24",
+      "label": "друзья: рамка",
+      "type": "color",
+      "value": "#4a341a"
+    }
+  ],
+  "fonts": [],
+  "html": "",
+  "id": "35caee52-9a4b-420e-bbc1-f9923d78a42f",
+  "source": "https://144.31.192.138/layouts/35caee52-9a4b-420e-bbc1-f9923d78a42f",
+  "title": "bioshock",
+  "type": "widget"
+}

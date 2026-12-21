@@ -1,0 +1,48 @@
+{
+  "author": "user_1d427ca04e41fb4c",
+  "css": "body{font-family:Courier New, monospace;background-image:url(\"⟦i1⟧\");background-size:cover;background-position:center center;background-attachment:fixed;background-repeat:no-repeat;}\nimg{filter:none );}\nbody::before{content:\" \";display:block;position:fixed;top:0;left:0;bottom:0;right:0;background:linear-gradient(⟦c1:0⟧ 50%, ⟦c2:25⟧ 50%);z-index:2;background-size:100% 2px, 3px 100%;pointer-events:none;}\n.logo{filter:sepia(100%) hue-rotate(10deg) saturate(10);animation-duration:1s;}\n#q, button{color:⟦c2:100⟧;background-color:transparent;border:1px solid ⟦c2:100⟧;font-family:inherit;font-size:20px;}\np, i, b, .count{color:⟦c2:100⟧ !important;}\na, .profile .friends .person p, .logout-btn{color:⟦c2:100⟧ !important;text-decoration:underline !important;}\n.container{margin:0 auto 0;width:1000px;}\n.icon{display:none;}\nnav, nav .links a{color:⟦c2:100⟧;}\nnav .top{margin-top:2px;background:none;background-color:transparent;border:none;border-bottom:none;}\nnav .links{background-color:transparent;border:2px solid ⟦c2:100⟧;}\nmain{background:none;}\n.heading, .url-info{background:⟦c3:100⟧;background-color:transparent !important;border:2px solid ⟦c2:100⟧ !important;}\n.inner{background-color:transparent;color:⟦c3:100⟧ !important;border:2px none;border-top:none;}\n.profile-info{border:2pxnone;}\n.profile-info .inner{border:none;background-color:transparent;}\n.profile-pic img{filter:sepia(100%) hue-rotate(10deg) saturate(2);animation-duration:8s;}\n.friends .inner{color:transparent !important;border-bottom:none;background-color:transparent;}\n.profile .friends .person img{filter:sepia(100%) hue-rotate(10deg) saturate(2);}\n#comments{border-bottom:2px none;overflow-y:scroll;height:200px;}\n.profile .contact, .profile .table-section, .home-actions{border:none !important;}\n.profile .contact .f-row:first-of-type{margin-top:0px;padding-top:7px;}\n.profile .blurbs .section h4{color:⟦c2:100⟧ !important;}\n.details-table{margin:2px;}\n.details-table, td{border:1px none;border-collapse:collapse;}\ntd{color:⟦c2:100⟧ !important;background:none;background-color:transparent!important;}\ntable.details-table{max-width:98%;}\n.profile h1{color:⟦c3:100⟧;font-size:2em;filter:sepia(100%) hue-rotate(15deg) saturate(10);}\nfooter{background:transparent;border:2pxnone;}\nfooter p{}\n.comments-table{border:none;border-collapse:collapse;}\n.comments-table td:first-child img{filter:sepia(100%) hue-rotate(10deg) saturate(2);}\n.comment-replies{border:1px solid ⟦c2:100⟧;margin:2px;}\nnav .info{background:none;}\nh4{filter:sepia(100%) hue-rotate(deg) saturate(10);color:⟦c2:100⟧;}\n.profile .blurbs .heading, .profile .friends .heading{color:⟦c3:100⟧;}\n.profile .blurbs .section h4{filter:none;}\n{animation-name:floating;animation-duration:10s;animation-iteration-count:infinite;animation-timing-function:ease-in-out;max-height:650px;overflow-y:scroll;padding:10px;}\nimg{animation-name:floating;animation-duration:10s;animation-iteration-count:infinite;animation-timing-function:ease-in-out;}\n@keyframes floating{0%{transform:translate(0, 0px);}\n50%{transform:translate(0, 20px);}\n100%{transform:translate(0, -0px);}\n}\n::-webkit-scrollbar{width:0px;}\nimg:hover, .friends:hover{animation:floating 10s;animation-iteration-count:infinite;filter:none;}\n::-webkit-scrollbar{width:10px;height:10px;}\n::-webkit-scrollbar-thumb{background:⟦c4:100⟧;}\n::-webkit-scrollbar-track{background:⟦c5:100⟧;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#121010"
+    },
+    {
+      "key": "c2",
+      "label": "фон страницы 2",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c3",
+      "label": "заголовки: фон",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c4",
+      "label": "webkit scrollbar thumb: фон",
+      "type": "color",
+      "value": "#232800"
+    },
+    {
+      "key": "c5",
+      "label": "webkit scrollbar track: фон",
+      "type": "color",
+      "value": "#505009"
+    },
+    {
+      "key": "i1",
+      "label": "фон: картинка",
+      "type": "image",
+      "value": "https://i.pinimg.com/564x/12/72/aa/1272aabe41d18bf01177ceb841d3227d.jpg"
+    }
+  ],
+  "fonts": [],
+  "html": "",
+  "id": "658c9871-9dbe-4148-aea0-4fe309d9f32f",
+  "source": "https://144.31.192.138/layouts/658c9871-9dbe-4148-aea0-4fe309d9f32f",
+  "title": "weird",
+  "type": "theme"
+}

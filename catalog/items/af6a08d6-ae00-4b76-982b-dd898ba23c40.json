@@ -1,0 +1,102 @@
+{
+  "author": "voider",
+  "css": ":root{--bg-image:url(\"⟦i1⟧\");--np-border:⟦c1:55⟧;--np-mint:⟦c2:100⟧;--np-teal:⟦c3:100⟧;--np-beacon:⟦c4:100⟧;--np-text:#9eb0ad;--np-muted:#627578;}\n@keyframes beaconBlink{0%,100%{opacity:0.9;transform:scale(1);}\n50%{opacity:0.3;transform:scale(0.85);}\n}\n@keyframes mintGlow{0%,100%{text-shadow:0 2px 0 ⟦c7:100⟧,0 0 8px ⟦c2:35⟧;}\n50%{text-shadow:0 2px 0 ⟦c7:100⟧,0 0 14px ⟦c3:65⟧;}\n}\nhtml,body{min-height:100vh;font-family:'Courier New',Courier,monospace !important;color:var(--np-text) !important;background-color:⟦c8:100⟧ !important;background-image:radial-gradient(ellipse at center,⟦c8:35⟧ 0%,rgba(3,5,9,0.88) 100%),var(--bg-image) !important;background-size:cover,cover !important;background-position:center,center !important;background-repeat:no-repeat,no-repeat !important;background-attachment:fixed,fixed !important;}\nbody::before{content:\"\" !important;position:fixed !important;inset:0 !important;pointer-events:none !important;z-index:9999 !important;background:repeating-linear-gradient(0deg,⟦c10:22⟧ 0 1px,transparent 1px 3px) !important;}\nnav,nav::before,nav .top,nav .top::before,nav .top::after,.snow,.snowflake,[class*=\"snow\"]{background-image:none !important;animation:none !important;}\nnav{background:linear-gradient(180deg,rgba(10,18,28,0.92) 0%,⟦c8:96⟧ 100%) !important;border:1px solid var(--np-border) !important;box-shadow:0 0 25px rgba(15,35,55,0.40) !important;border-radius:0 !important;position:relative !important;}\nnav::after{content:\"\" !important;position:absolute !important;top:12px !important;right:16px !important;width:8px !important;height:8px !important;border-radius:50% !important;background:var(--np-beacon) !important;box-shadow:0 0 10px 3px ⟦c4:70⟧ !important;animation:beaconBlink 2.4s ease-in-out infinite !important;}\nnav .top{background:transparent !important;min-height:70px !important;}\nnav .top .logo{position:relative !important;display:inline-flex !important;align-items:center !important;text-decoration:none !important;}\nnav .top .logo img{display:none !important;}\nnav .top .logo::before{content:\"n\" !important;font-family:'Silkscreen','Courier New',monospace !important;font-size:30px !important;color:⟦c13:100⟧ !important;-webkit-text-stroke:1px ⟦c14:100⟧ !important;text-shadow:0 2px 0 var(--np-teal) !important;letter-spacing:-1px !important;}\nnav .top .logo::after{content:\"✦phenia\" !important;font-family:'Silkscreen','Courier New',monospace !important;font-size:30px !important;color:⟦c13:100⟧ !important;-webkit-text-stroke:1px ⟦c14:100⟧ !important;letter-spacing:-1px !important;animation:mintGlow 3.2s infinite !important;}\nnav .links{background:⟦c8:100⟧ !important;border-top:1px solid var(--np-border) !important;padding:5px 0 !important;}\nnav .links a{color:var(--np-muted) !important;font-size:11px !important;letter-spacing:1px !important;text-decoration:none !important;}\nnav .links a:hover{color:var(--np-mint) !important;}\nmain{background:⟦c15:38⟧ !important;border:none !important;outline:none !important;box-shadow:none !important;filter:brightness(0.88) contrast(1.04) !important;margin-top:18px !important;padding:12px 4px !important;}\n.profile .mood,.profile .contact,.profile .table-section,.profile .links,.profile .blurbs,.friends,.blog-preview,.profile-info,table.details-table td,table.details-table td:first-child,table.comments-table td,table.comments-table td:first-child{background:⟦c16:32⟧ !important;background-color:⟦c16:32⟧ !important;box-shadow:none !important;}\nmain,main p,main span,main td,main th,main a,main div{color:var(--np-text) !important;text-shadow:0 1px 3px ⟦c10:100⟧,0 0 6px ⟦c10:100⟧ !important;}\n.profile .mood,.profile .contact,.profile .table-section,.profile .links,.profile .blurbs,.friends,.blog-preview,.profile-info{border:1px solid ⟦c17:45⟧ !important;border-radius:0 !important;}\n.heading,table.details-table th,table th,thead th,.section-header,div[class*=\"heading\"]{background:⟦c18:75⟧ !important;background-color:⟦c18:75⟧ !important;color:var(--np-mint) !important;font-family:'Silkscreen','Courier New',monospace !important;font-size:11px !important;letter-spacing:1.5px !important;text-shadow:0 1px 0 #146b4e !important;border:1px solid ⟦c1:50⟧ !important;padding:6px 8px !important;text-align:center !important;border-radius:0 !important;}\n.general-about .profile-pic img{filter:contrast(1.08) brightness(0.82) !important;border:1px solid ⟦c3:60⟧ !important;box-shadow:0 0 14px ⟦c10:80⟧ !important;border-radius:0 !important;transition:all 0.35s ease !important;}\n.general-about .profile-pic img:hover{border-color:var(--np-beacon) !important;filter:contrast(1.1) brightness(0.92) !important;}\n.profile .friends .person img:not(.icon),.comments-table img{filter:grayscale(0.55) contrast(1.05) brightness(0.78) !important;border:1px solid ⟦c17:50⟧ !important;border-radius:0 !important;}\ntable.details-table td:first-child,table.comments-table td:first-child{color:⟦c20:100⟧ !important;border:1px solid rgba(27,50,71,0.45) !important;}\ntable.details-table td,table.comments-table td{color:var(--np-text) !important;border:1px solid rgba(21,36,51,0.45) !important;}\ntable.comments-table{display:block !important;max-height:350px !important;overflow-y:auto !important;overflow-x:hidden !important;width:100% !important;}\ntable.comments-table tbody{display:table !important;width:100% !important;}\na{color:#5cb896 !important;text-decoration:none !important;}\na:hover{color:#d95b5b !important;}\nbutton,nav button,input[type=\"text\"],textarea{background:rgba(7,12,18,0.85) !important;border:1px solid var(--np-border) !important;color:var(--np-mint) !important;font-family:'Courier New',monospace !important;border-radius:0 !important;}\n.online{color:var(--np-beacon) !important;text-shadow:0 0 6px ⟦c4:60⟧ !important;}\nfooter{background:⟦c15:85⟧ !important;border-top:1px solid var(--np-border) !important;color:var(--np-muted) !important;font-size:11px !important;}\nmain,main div,main table,main tr,main td,main th,main section,.profile .mood,.profile .contact,.profile .table-section,.profile .links,.profile .blurbs,.friends,.blog-preview,.profile-info,.heading,table.details-table th,table th,thead th,.section-header,div[class*=\"heading\"]{border:none !important;outline:none !important;box-shadow:none !important;}\n.profile .blurbs .section h4,.blurbs h4,main h4{color:⟦c20:100⟧ !important;}\nnav,nav .top,nav .links,nav *{border:none !important;outline:none !important;box-shadow:none !important;}\nnav,nav .links{background:transparent !important;background-color:transparent !important;}\nnav .links img,nav .links svg,nav .links i,nav .links .icon{display:none !important;width:0 !important;height:0 !important;margin:0 !important;padding:0 !important;}\nnav .links,nav .links ul{display:flex !important;justify-content:center !important;align-items:center !important;flex-wrap:wrap !important;width:100% !important;margin:0 auto !important;padding:5px 0 !important;text-align:center !important;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "np border",
+      "type": "color",
+      "value": "#23425c"
+    },
+    {
+      "key": "c2",
+      "label": "np mint",
+      "type": "color",
+      "value": "#98c7b8"
+    },
+    {
+      "key": "c3",
+      "label": "np teal",
+      "type": "color",
+      "value": "#239c73"
+    },
+    {
+      "key": "c4",
+      "label": "np beacon",
+      "type": "color",
+      "value": "#c93838"
+    },
+    {
+      "key": "c7",
+      "label": "keyframes: свечение",
+      "type": "color",
+      "value": "#167a58"
+    },
+    {
+      "key": "c8",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#05080d"
+    },
+    {
+      "key": "c10",
+      "label": "фон страницы 2",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c13",
+      "label": "меню: текст",
+      "type": "color",
+      "value": "#cce3db"
+    },
+    {
+      "key": "c14",
+      "label": "меню: текст 2",
+      "type": "color",
+      "value": "#05080c"
+    },
+    {
+      "key": "c15",
+      "label": "страница: фон",
+      "type": "color",
+      "value": "#04070b"
+    },
+    {
+      "key": "c16",
+      "label": "друзья: фон",
+      "type": "color",
+      "value": "#060a10"
+    },
+    {
+      "key": "c17",
+      "label": "друзья: рамка",
+      "type": "color",
+      "value": "#1d364d"
+    },
+    {
+      "key": "c18",
+      "label": "заголовки: фон",
+      "type": "color",
+      "value": "#0a131d"
+    },
+    {
+      "key": "c20",
+      "label": "комментарии: текст",
+      "type": "color",
+      "value": "#7da89e"
+    },
+    {
+      "key": "i1",
+      "label": "тема: картинка",
+      "type": "image",
+      "value": "https://files.catbox.moe/7h3wu8.png"
+    }
+  ],
+  "fonts": [],
+  "html": "",
+  "id": "af6a08d6-ae00-4b76-982b-dd898ba23c40",
+  "source": "https://144.31.192.138/layouts/af6a08d6-ae00-4b76-982b-dd898ba23c40",
+  "title": "n✧phenia",
+  "type": "theme"
+}

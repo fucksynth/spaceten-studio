@@ -1,0 +1,138 @@
+{
+  "author": "LoveTrain",
+  "css": ".saper{width:fit-content;margin:8px auto;padding:4px;background:⟦c1:100⟧;border:3px outset ⟦c2:100⟧;box-shadow:0 4px 14px ⟦c3:47⟧;font:13px Tahoma;user-select:none;}\n.flag-mode{margin-bottom:4px;}\n.flag-mode summary{text-align:center;cursor:pointer;padding:5px;border:3px outset ⟦c2:100⟧;font-weight:bold;list-style:none;}\n.flag-mode summary::-webkit-details-marker,.cell summary::-webkit-details-marker,.flag summary::-webkit-details-marker{display:none;}\n.flag-mode[open] summary{border:2px inset ⟦c4:100⟧;background:⟦c5:100⟧;}\n.saper-head{display:flex;justify-content:space-between;align-items:center;padding:4px;margin-bottom:4px;border:3px inset ⟦c2:100⟧;}\n.saper-counter{background:⟦c3:100⟧;color:⟦c6:100⟧;font:bold 22px 'Courier New';letter-spacing:2px;padding:0 4px;min-width:42px;text-align:center;border:2px inset ⟦c2:100⟧;text-shadow:0 0 6px ⟦c6:100⟧;}\n.saper-face{width:32px;height:32px;border:2px outset ⟦c2:100⟧;display:grid;place-items:center;font-size:22px;}\n.saper-face:after{content:\"🙂\";}\n.saper:has(.s-mine .cell[open]) .saper-face:after{content:\"😵\";}\n.saper-board{display:grid;grid-template-columns:repeat(6,30px);padding:3px;border:3px inset ⟦c2:100⟧;position:relative;}\n.cell-wrap{position:relative;width:30px;height:30px;overflow:hidden;}\n.cell,.flag{position:absolute;inset:0;width:100%;height:100%;}\n.cell{z-index:1;}\n.flag{z-index:2;pointer-events:none;}\n.cell summary{display:grid;place-items:center;box-sizing:border-box;width:100%;height:100%;background:⟦c1:100⟧;border:3px outset ⟦c2:100⟧;cursor:pointer;font:bold 18px Tahoma;color:transparent;list-style:none;padding:0;}\n.cell[open] summary{border:1px solid ⟦c4:100⟧;border-right-color:⟦c2:100⟧;border-bottom-color:⟦c2:100⟧;cursor:default;pointer-events:none;}\n.cell:not([open]) summary:active{border:3px inset ⟦c2:100⟧;}\n.saper:not(:has(.flag-mode[open])) .cell:not([open]) summary:hover{background:⟦c7:100⟧;}\n.flag summary{display:grid;place-items:center;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer;}\n.flag[open] summary:after{content:\"🚩\";font-size:18px;}\n.saper:has(.flag-mode[open]) .flag{pointer-events:auto;}\n.saper:has(.flag-mode[open]) .cell{pointer-events:none;}\n.saper:not(:has(.flag-mode[open])) .flag[open]{pointer-events:auto;}\n.saper:not(:has(.flag-mode[open])) .cell-wrap:has(.flag[open]) .cell{pointer-events:none;}\n.n1 .cell[open] summary:after{content:\"1\";color:⟦c8:100⟧;}\n.n2 .cell[open] summary:after{content:\"2\";color:⟦c9:100⟧;}\n.n3 .cell[open] summary:after{content:\"3\";color:⟦c6:100⟧;}\n.n4 .cell[open] summary:after{content:\"4\";color:⟦c10:100⟧;}\n.s-mine .cell[open] summary{background:⟦c11:100⟧;}\n.s-mine .cell[open] summary:after,.saper:has(.s-mine .cell[open]) .s-mine:not(:has(.flag[open])) .cell summary:after{content:\"💣\";font-size:18px;color:⟦c3:100⟧;}\n.saper-win,.saper-lose{display:none;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;text-align:center;font:bold 20px Tahoma;z-index:10;}\n.saper-win{background:⟦c12:96⟧;color:⟦c13:100⟧;}\n.saper-lose{background:⟦c14:96⟧;color:#8b0000;}\n.saper:has(.s-mine .cell[open]) .saper-lose{display:flex;}\n.saper-win small,.saper-lose small{font-size:12px;font-weight:normal;margin-top:6px;}\n.saper-board:has(.g1.n0 .cell[open]) .g1.s-safe .cell summary,.saper-board:has(.g2.n0 .cell[open]) .g2.s-safe .cell summary{border:1px solid ⟦c4:100⟧;border-right-color:⟦c2:100⟧;border-bottom-color:⟦c2:100⟧;background:⟦c1:100⟧;pointer-events:none;cursor:default;}\n.saper-board:has(.g1.n0 .cell[open]) .g1.n1 .cell summary:after,.saper-board:has(.g2.n0 .cell[open]) .g2.n1 .cell summary:after{content:\"1\";color:⟦c8:100⟧;}\n.saper-board:has(.g1.n0 .cell[open]) .g1.n2 .cell summary:after,.saper-board:has(.g2.n0 .cell[open]) .g2.n2 .cell summary:after{content:\"2\";color:⟦c9:100⟧;}\n.saper-board:has(.g1.n0 .cell[open]) .g1.n3 .cell summary:after,.saper-board:has(.g2.n0 .cell[open]) .g2.n3 .cell summary:after{content:\"3\";color:⟦c6:100⟧;}\n.saper:has(.m1 .flag[open]):has(.m2 .flag[open]):has(.m3 .flag[open]):has(.m4 .flag[open]):has(.m5 .flag[open]):has(.m6 .flag[open]):not(:has(.s-mine .cell[open])) .saper-win{display:flex;}\n.saper:has(.s-mine .cell[open]) .cell:not([open]) summary,.saper:has(.g1.n0 .cell[open]):has(.g2.n0 .cell[open]) .cell:not([open]) summary{pointer-events:none;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "saper: фон",
+      "type": "color",
+      "value": "#c0c0c0"
+    },
+    {
+      "key": "c2",
+      "label": "saper: рамка",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c3",
+      "label": "saper: свечение",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c4",
+      "label": "flag modeopen: рамка",
+      "type": "color",
+      "value": "#808080"
+    },
+    {
+      "key": "c5",
+      "label": "flag modeopen: фон",
+      "type": "color",
+      "value": "#d0d0d0"
+    },
+    {
+      "key": "c6",
+      "label": "saper counter: текст",
+      "type": "color",
+      "value": "#ff0000"
+    },
+    {
+      "key": "c7",
+      "label": "saper: фон 2",
+      "type": "color",
+      "value": "#cacaca"
+    },
+    {
+      "key": "c8",
+      "label": "n1: текст",
+      "type": "color",
+      "value": "#0000ff"
+    },
+    {
+      "key": "c9",
+      "label": "n2: текст",
+      "type": "color",
+      "value": "#008000"
+    },
+    {
+      "key": "c10",
+      "label": "n4: текст",
+      "type": "color",
+      "value": "#000080"
+    },
+    {
+      "key": "c11",
+      "label": "s mine: фон",
+      "type": "color",
+      "value": "#ff4040"
+    },
+    {
+      "key": "c12",
+      "label": "saper win: фон",
+      "type": "color",
+      "value": "#dcffdc"
+    },
+    {
+      "key": "c13",
+      "label": "saper win: текст",
+      "type": "color",
+      "value": "#006400"
+    },
+    {
+      "key": "c14",
+      "label": "saper lose: фон",
+      "type": "color",
+      "value": "#ffdddd"
+    },
+    {
+      "key": "t1",
+      "label": "текст",
+      "type": "text",
+      "value": "🚩 РЕЖИМ ФЛАЖКОВ"
+    },
+    {
+      "key": "t2",
+      "label": "текст 2",
+      "type": "text",
+      "value": "006"
+    },
+    {
+      "key": "t3",
+      "label": "текст 3",
+      "type": "text",
+      "value": "000"
+    },
+    {
+      "key": "t4",
+      "label": "текст 4",
+      "type": "text",
+      "value": "🎉 ПОБЕДА!"
+    },
+    {
+      "key": "t5",
+      "label": "текст 5",
+      "type": "text",
+      "value": "обнови страницу — и заново"
+    },
+    {
+      "key": "t6",
+      "label": "текст 6",
+      "type": "text",
+      "value": "💥 БУМ!"
+    },
+    {
+      "key": "t7",
+      "label": "текст 7",
+      "type": "text",
+      "value": "обнови страницу — и попробуй снова"
+    }
+  ],
+  "fonts": [],
+  "html": "<div class=\"saper\"><details class=\"flag-mode\"><summary>⟦t1⟧</summary></details><div class=\"saper-head\"><div class=\"saper-counter\">⟦t2⟧</div><div class=\"saper-face\"></div><div class=\"saper-counter\">⟦t3⟧</div></div><div class=\"saper-board\"><div class=\"cell-wrap s-safe n0 g1\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n1 g1\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-mine m1\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-mine m2\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n2 g1\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n1 g1\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n0 g1\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n1 g1\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n2 g1\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n3 g1\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-mine m3\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n1 g1\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n0 g1\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n1 g1\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n1 g1\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n2 g1\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n2 g1\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n2 g1\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n0 g2\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n1 g2\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-mine m4\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n1 g2\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n1 g2\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-mine m5\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n0 g2\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n2 g2\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n2 g2\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n2 g2\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n1 g2\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n1 g2\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n0 g2\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n1 g2\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-mine m6\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n1 g2\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n0 g2\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"cell-wrap s-safe n0 g2\"><details class=\"cell\"><summary></summary></details><details class=\"flag\"><summary></summary></details></div><div class=\"saper-win\">⟦t4⟧<small>⟦t5⟧</small></div><div class=\"saper-lose\">⟦t6⟧<small>⟦t7⟧</small></div></div></div>",
+  "id": "c70e2f30-77d6-41ae-a26a-e0d0950b0c69",
+  "source": "https://144.31.192.138/layouts/c70e2f30-77d6-41ae-a26a-e0d0950b0c69",
+  "title": "Сапер",
+  "type": "widget"
+}

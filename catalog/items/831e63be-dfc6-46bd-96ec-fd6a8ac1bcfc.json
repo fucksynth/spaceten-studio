@@ -1,0 +1,45 @@
+{
+  "author": "Didiabob",
+  "css": ".st-profile-theme{--text-1:oklch(95% 0 0);--text-2:oklch(85% 0 0);--text-3:oklch(75% 0 0);--text-4:oklch(60% 0 0);--bg-panel:oklch(19% 0 0 / 0.9);--bg-solid:⟦c1:100⟧;--hover:oklch(54% 0 0 / 0.1);--border:oklch(54% 0 0 / 0.2);--accent:⟦c2:100⟧;--font:\"DM Mono\", \"JetBrains Mono\", monospace;padding:24px 16px;background:⟦c3:100⟧;color:var(--text-3);font-family:var(--font);font-weight:300;}\n.st-profile-theme *{box-sizing:border-box;border-radius:0 !important;font-family:var(--font) !important;}\n.st-profile-theme a{color:var(--text-1);}\n.st-profile-theme a:hover{color:var(--accent);}\n.st-profile-theme .st-profile-name{margin:0 0 16px;font-size:32px;font-weight:400;color:var(--text-1);}\n.st-profile-theme :is(.general-about, .st-profile-index, .contact-box, .st-profile-url, .st-profile-box, .interests-section, .st-profile-edit-box, .st-profile-blogs, .blurbs, .friends){position:relative;margin:0 0 28px;padding:20px;background:var(--bg-panel) !important;border:2px solid var(--border) !important;transition:border-color 0.2s ease;}\n.st-profile-theme :is(.general-about, .st-profile-index, .contact-box, .st-profile-url, .st-profile-box, .interests-section, .st-profile-edit-box, .st-profile-blogs, .blurbs, .friends):hover{border-color:var(--accent) !important;}\n.st-profile-theme .section-header.heading{width:fit-content;margin:0 0 -10px 10px;padding:0 6px;position:relative;z-index:1;background:var(--bg-solid) !important;border:0 !important;color:var(--text-4) !important;font-size:14px;font-weight:500;}\n.st-profile-theme :is(.contact-box, .interests-section, .blurbs, .friends) > .section-header{position:absolute;top:-12px;left:10px;margin:0;}\n.st-profile-theme .section-header :is(h4, a){display:inline;margin:0;font-size:inherit;color:inherit !important;}\n.st-profile-theme :is(.contact-box, .interests-section, .blurbs, .friends):hover > .section-header{color:var(--accent) !important;}\n.st-profile-theme :is(.general-about, .st-profile-url, .st-profile-blogs)::after{position:absolute;top:-12px;left:10px;padding:0 6px;background:var(--bg-solid);color:var(--text-4);font-size:14px;font-weight:500;}\n.st-profile-theme .general-about::after{content:\"Профиль\";}\n.st-profile-theme .st-profile-url::after{content:\"Ссылка\";}\n.st-profile-theme .st-profile-blogs::after{content:\"Блог\";}\n.st-profile-theme .inner, .st-profile-theme .interests-table :is(tr, td){background:transparent !important;border-color:var(--border) !important;color:var(--text-3) !important;}\n.st-profile-theme .interests-table{width:100%;}\n.st-profile-theme .interests-table td{padding:8px;}\n.st-profile-theme .interests-table .label-col{color:var(--text-4) !important;}\n.st-profile-theme .interests-table tr:hover, .st-profile-theme .contact-item:hover{background:var(--hover) !important;}\n.st-profile-theme .blurb-header{margin:0 0 8px;background:transparent !important;color:var(--text-1) !important;font-weight:400;}\n.st-profile-theme img{max-width:100%;}\n.st-profile-theme .st-avatar{border:2px solid var(--border);}\n.st-profile-theme .link-button, .st-profile-theme .st-profile-edit-box a{display:inline-block;padding:8px 16px;background:transparent;border:1px solid var(--border);color:var(--text-2);font-size:14px;cursor:pointer;transition:all 0.15s ease;}\n.st-profile-theme .link-button:hover, .st-profile-theme .st-profile-edit-box a:hover{background:var(--hover);border-color:var(--accent);}\n.st-profile-theme :is(input, textarea){background:transparent;border:1px solid var(--border);color:⟦c2:100⟧;padding:8px 12px;}\n.st-profile-theme :is(input, textarea):focus{outline:none;border-color:var(--accent);}\nbody{background:⟦c3:100⟧ !important;overflow-x:clip;}\n.container{width:810px;max-width:100%;margin:0 auto;}\n.site-header{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;height:60px;padding:0 10px;background:⟦c4:0⟧;color:⟦c2:100⟧;}\n.site-navigation, .site-header.top{overflow:visible !important;}\n.site-header.top::before{left:calc(50% - 50vw) !important;right:calc(50% - 50vw) !important;}\n.site-navigation > .links{display:flex !important;align-items:center !important;justify-content:space-between;margin:0 !important;padding:4px 12px !important;list-style:none !important;background:none !important;border-top:none !important;border-bottom:none !important;}\n@media (min-width: 821px){.site-navigation > .links li:not(:last-child)::after{content:\"|\";color:⟦c5:0⟧;font-size:12px;line-height:1;}\n}\nfooter{padding:10px 5px;text-align:center;background:⟦c2:0⟧;color:⟦c2:100⟧;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "bg solid",
+      "type": "color",
+      "value": "#161618"
+    },
+    {
+      "key": "c2",
+      "label": "accent",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c3",
+      "label": "st profile theme: фон",
+      "type": "color",
+      "value": "#111111"
+    },
+    {
+      "key": "c4",
+      "label": "шапка: фон",
+      "type": "color",
+      "value": "#1d4fd8"
+    },
+    {
+      "key": "c5",
+      "label": "меню: текст",
+      "type": "color",
+      "value": "#376ea9"
+    }
+  ],
+  "fonts": [
+    "DM Mono",
+    "JetBrains Mono"
+  ],
+  "html": "",
+  "id": "831e63be-dfc6-46bd-96ec-fd6a8ac1bcfc",
+  "source": "https://144.31.192.138/layouts/831e63be-dfc6-46bd-96ec-fd6a8ac1bcfc",
+  "title": "Mono Frame",
+  "type": "theme"
+}

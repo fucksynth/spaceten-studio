@@ -1,0 +1,132 @@
+{
+  "author": "pupupu",
+  "css": "body{background-color:⟦c1:100⟧;background-image:url(\"⟦i1⟧\");background-size:cover;background-position:center;background-attachment:fixed;}\n*{color:⟦c2:100⟧;text-shadow:0px 1px 1px ⟦c3:70⟧ !important;}\nbody, p, td, a, div, span{font-family:\"Georgia\", \"Times New Roman\", serif !important;letter-spacing:0.5px !important;}\n.intro-splash{position:fixed !important;top:0 !important;left:0 !important;width:100vw !important;height:100vh !important;background-color:⟦c1:100⟧ !important;background-image:url(\"⟦i2⟧\") !important;background-size:cover !important;background-position:center !important;background-repeat:no-repeat !important;z-index:999999 !important;animation:splash-fade 1.5s forwards !important;pointer-events:none !important;}\n@keyframes splash-fade{0%, 70%{opacity:1;visibility:visible;}\n99%{opacity:0;visibility:visible;}\n100%{opacity:0;visibility:hidden;display:none;}\n}\n.site-header{background-image:url(\"⟦i3⟧\");background-size:cover !important;background-position:center !important;}\n.site-navigation>.links{background:⟦c4:100⟧ !important;border:⟦c4:100⟧;}\n.top-left-gif{position:fixed !important;top:10px !important;left:10px !important;width:420px !important;height:auto !important;z-index:9999 !important;pointer-events:none !important;}\n.right-gif{position:fixed !important;top:10px !important;right:10px !important;width:420px !important;height:auto !important;/\n  z-index:9999 !important;pointer-events:none !important;}\nmain{background-image:url(\"⟦i4⟧\") !important;background-repeat:no-repeat !important;background-position:top center !important;background-size:100% 180px !important;padding-top:195px !important;}\n.st-profile-page, .st-profile-editor{background-color:⟦c5:25⟧ !important;border:1px solid ⟦c6:25⟧ !important;}\n.profile .inner{background-image:linear-gradient(⟦c7:40⟧, ⟦c7:40⟧), background-color: ⟦c8:15⟧ !important;backdrop-filter:blur(4px) !important;border-top:none url(\"⟦i5⟧\") !important;background-size:cover !important;background-position:center !important;}\n.profile .contact, .profile .table-section{background-color:⟦c8:15⟧ !important;backdrop-filter:blur(4px);border:⟦c4:100⟧;url(\"https://i.pinimg.com/1200x/b4/b8/88/b4b888d5cc2e50c64caa2af5b271e05b.jpg\") !important;background-size:cover !important;background-position:center !important;}\n.st-profile-blogs{background-color:⟦c8:15⟧ !important;backdrop-filter:blur(4px);border:⟦c4:100⟧;url(\"https://i.pinimg.com/1200x/b4/b8/88/b4b888d5cc2e50c64caa2af5b271e05b.jpg\") !important;background-size:cover !important;background-position:center !important;}\nsection{background-color:⟦c8:15⟧ !important;backdrop-filter:blur(4px);border:none !important;url(\"https://i.pinimg.com/1200x/b4/b8/88/b4b888d5cc2e50c64caa2af5b271e05b.jpg\") !important;background-size:cover !important;background-position:center !important;}\n.bottom-clouds{position:fixed !important;bottom:0 !important;left:0 !important;width:100vw !important;height:auto !important;max-height:620px !important;object-fit:cover !important;z-index:9998 !important;pointer-events:none !important;}\n.bulletins-table th{background:⟦c4:100⟧ !important;border:none !important;}\n.profile-bulletins>.section-header{background:⟦c4:100⟧ !important;}\n.heading{background-color:⟦c4:100⟧;border:⟦c4:100⟧;}\n.friends .person img{filter:blur(4px) brightness(0.8) !important;transition:all 0.3s ease !important;}\n.friends .person:hover img{filter:blur(0px) brightness(1) !important;transform:scale(1.12) !important;}\nfooter{background-color:⟦c8:15⟧ !important;backdrop-filter:blur(4px);}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c2",
+      "label": "оформление: текст",
+      "type": "color",
+      "value": "#dbc776"
+    },
+    {
+      "key": "c3",
+      "label": "оформление: свечение",
+      "type": "color",
+      "value": "#787050"
+    },
+    {
+      "key": "c4",
+      "label": "меню: фон",
+      "type": "color",
+      "value": "#c2b47e"
+    },
+    {
+      "key": "c5",
+      "label": "st profile page: фон",
+      "type": "color",
+      "value": "#2b0707"
+    },
+    {
+      "key": "c6",
+      "label": "st profile page: рамка",
+      "type": "color",
+      "value": "#140303"
+    },
+    {
+      "key": "c7",
+      "label": "страница: фон",
+      "type": "color",
+      "value": "#0f0205"
+    },
+    {
+      "key": "c8",
+      "label": "страница: фон 2",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "i1",
+      "label": "фон: картинка",
+      "type": "image",
+      "value": "https://i.pinimg.com/1200x/b4/c7/d1/b4c7d11d39d46da9d360503ee3fa4ba1.jpg"
+    },
+    {
+      "key": "i2",
+      "label": "intro splash: картинка",
+      "type": "image",
+      "value": "https://i.pinimg.com/originals/6b/65/ad/6b65adf5b4dca4c0627f00b0365aa021.gif"
+    },
+    {
+      "key": "i3",
+      "label": "шапка: картинка",
+      "type": "image",
+      "value": "https://i.pinimg.com/1200x/fc/7d/89/fc7d89a19eeeae0e1b116f23e7ca0239.jpg"
+    },
+    {
+      "key": "i4",
+      "label": "страница: картинка",
+      "type": "image",
+      "value": "https://i.pinimg.com/originals/68/e7/68/68e7688d4a5e476e13746bcecc40161c.gif"
+    },
+    {
+      "key": "i5",
+      "label": "страница: картинка 2",
+      "type": "image",
+      "value": "https://i.pinimg.com/1200x/b4/b8/88/b4b888d5cc2e50c64caa2af5b271e05b.jpg"
+    },
+    {
+      "key": "i6",
+      "label": "картинка",
+      "type": "image",
+      "value": "https://i.pinimg.com/originals/70/d2/ce/70d2ce7e6ee16296404fac9040409c4f.gif"
+    },
+    {
+      "key": "i7",
+      "label": "картинка 2",
+      "type": "image",
+      "value": "https://i.pinimg.com/originals/c9/7d/cf/c97dcfeb2c2fd32fcc0bd26ea5678174.gif"
+    },
+    {
+      "key": "i8",
+      "label": "картинка 3",
+      "type": "image",
+      "value": "/api/v1/media/34fec4cd-3df8-4e95-be17-55759224e7d7"
+    },
+    {
+      "key": "t1",
+      "label": "текст",
+      "type": "text",
+      "value": "/* это в about me,незнаю как по другому обозначить */"
+    },
+    {
+      "key": "i9",
+      "label": "картинка 4",
+      "type": "image",
+      "value": "https://i.pinimg.com/736x/3c/c5/04/3cc504f19a484abe748ebcc29d618ba8.jpg"
+    },
+    {
+      "key": "t2",
+      "label": "текст 2",
+      "type": "text",
+      "value": "/* а это в каво йа хачу встретить */"
+    },
+    {
+      "key": "i10",
+      "label": "картинка 5",
+      "type": "image",
+      "value": "https://i.pinimg.com/originals/be/2a/4d/be2a4dd1d898a116f42c559eb84f1420.gif"
+    }
+  ],
+  "fonts": [],
+  "html": "<div class=\"intro-splash\"></div><img class=\"top-left-gif\" src=\"⟦i6⟧\"><img class=\"right-gif\" src=\"⟦i7⟧\"><img class=\"bottom-clouds\" src=\"⟦i8⟧\"> ⟦t1⟧ <img src=\"⟦i9⟧\"> ⟦t2⟧ <img src=\"⟦i10⟧\">",
+  "id": "afd0aebb-91a7-444c-8474-3e1246a8ab0a",
+  "source": "https://144.31.192.138/layouts/afd0aebb-91a7-444c-8474-3e1246a8ab0a",
+  "title": "ееее вайб #свэг буда пушин сакура",
+  "type": "theme"
+}

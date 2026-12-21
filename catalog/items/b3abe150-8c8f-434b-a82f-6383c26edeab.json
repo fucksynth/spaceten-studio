@@ -1,0 +1,74 @@
+{
+  "author": "Henry",
+  "css": ":root{--bg:⟦c1:100⟧;--panel:⟦c2:100⟧;--fg:⟦c3:100⟧;--fg-dim:⟦c4:100⟧;--fg-soft:⟦c5:100⟧;--warn:⟦c6:100⟧;--radius:0px;--font:'VT323', 'Courier New', Courier, monospace;}\nbody{font-family:var(--font) !important;font-size:20px;color:var(--fg) !important;background-color:var(--bg) !important;background-image:radial-gradient(ellipse at center, ⟦c7:100⟧ 0%, var(--bg) 70%) !important;background-attachment:fixed !important;text-shadow:0 0 5px ⟦c3:45⟧;cursor:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='20'%3E%3Crect width='12' height='20' fill='%2333ff66'/%3E%3C/svg%3E\") 0 0, auto;}\nbody::before{content:\"\";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg, ⟦c8:28⟧ 0px, ⟦c8:28⟧ 1px, transparent 1px, transparent 3px), radial-gradient(ellipse at center, transparent 60%, ⟦c8:60⟧ 100%);z-index:9999;}\nbody::after{content:\"> _\";white-space:pre;position:fixed;inset:0;background:⟦c8:100⟧;color:var(--fg);font-family:var(--font);font-size:24px;line-height:1.4;padding:10vh 8vw;z-index:10000;pointer-events:none;animation:boot 4.6s forwards;}\n@keyframes boot{0%{content:\"> _\";opacity:1;}\n10%{content:\"SPACETEN BIOS v2.04\\A(c) 2004 RETRO SYSTEMS\\A\\A> _\";}\n28%{content:\"SPACETEN BIOS v2.04\\A(c) 2004 RETRO SYSTEMS\\A\\AMEMORY TEST: 640K OK\\A> _\";}\n46%{content:\"SPACETEN BIOS v2.04\\A(c) 2004 RETRO SYSTEMS\\A\\AMEMORY TEST: 640K OK\\ALOADING KERNEL ....... OK\\A> _\";}\n64%{content:\"SPACETEN BIOS v2.04\\A(c) 2004 RETRO SYSTEMS\\A\\AMEMORY TEST: 640K OK\\ALOADING KERNEL ....... OK\\AMOUNTING PROFILE ..... OK\\A> _\";}\n80%{content:\"SPACETEN BIOS v2.04\\A(c) 2004 RETRO SYSTEMS\\A\\AMEMORY TEST: 640K OK\\ALOADING KERNEL ....... OK\\AMOUNTING PROFILE ..... OK\\A\\AWELCOME, USER.\";opacity:1;}\n100%{content:\"WELCOME, USER.\";opacity:0;visibility:hidden;}\n}\nnav{background:var(--panel) !important;border:2px solid var(--fg) !important;border-radius:var(--radius) !important;box-shadow:0 0 18px ⟦c3:35⟧ !important;margin-top:12px;}\nnav .top{background:⟦c9:100⟧ !important;border-bottom:2px solid var(--fg) !important;height:85px;}\nnav .links{background:⟦c8:100⟧ !important;border-top:1px solid var(--fg-dim) !important;padding:8px 12px;text-align:center;}\nnav .links li:not(:last-child)::after, footer .links li:not(:last-child)::after{content:\" | \";color:var(--fg-dim);margin:0 4px;}\nnav .links a{font-family:var(--font) !important;color:var(--fg) !important;font-size:20px !important;text-decoration:none;transition:none;}\nnav .links a:hover{background:var(--fg) !important;color:⟦c8:100⟧ !important;text-shadow:none;padding:0 4px;}\nnav .links li.active a{color:var(--warn) !important;}\nnav .links li.active a::before{content:\"> \";}\nbutton, nav button, input[type=\"submit\"], input[type=\"button\"]{background:⟦c8:100⟧ !important;border:1px solid var(--fg) !important;color:var(--fg) !important;border-radius:var(--radius) !important;font-family:var(--font) !important;font-size:18px !important;padding:2px 10px !important;box-shadow:none !important;text-transform:uppercase;}\ninput[type=\"text\"], input[type=\"search\"], nav input[type=\"text\"], textarea{background:⟦c8:100⟧ !important;color:var(--fg) !important;border:1px solid var(--fg-dim) !important;border-radius:var(--radius) !important;font-family:var(--font) !important;font-size:18px !important;caret-color:var(--fg);}\nbutton:hover, nav button:hover, input[type=\"submit\"]:hover{background:var(--fg) !important;color:⟦c8:100⟧ !important;text-shadow:none;}\nmain{position:relative !important;margin-top:30px;background:var(--panel) !important;border:2px solid var(--fg) !important;color:var(--fg) !important;padding:44px 16px 16px 16px !important;border-radius:var(--radius) !important;box-shadow:0 0 24px ⟦c3:30⟧, inset 0 0 40px ⟦c8:60⟧ !important;animation:flicker 6s infinite;}\nmain::after{content:\"root@spaceten:~$ cat profile.txt\";position:absolute;top:0;left:0;right:0;padding:8px 14px;font-family:var(--font);font-size:20px;color:⟦c8:100⟧;background:var(--fg);text-shadow:none;}\n@keyframes flicker{0%, 100%{opacity:1;}\n92%{opacity:1;}\n93%{opacity:0.93;}\n94%{opacity:1;}\n97%{opacity:0.96;}\n}\n.container{width:820px;max-width:100%;margin:0 auto 14px;}\na{color:var(--fg-soft) !important;text-decoration:underline;cursor:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='20'%3E%3Crect x='1' y='1' width='12' height='18' fill='none' stroke='%2333ff66' stroke-width='2'/%3E%3C/svg%3E\") 0 0, pointer;}\na:hover, a:active{background:var(--fg);color:⟦c8:100⟧ !important;text-shadow:none;text-decoration:none;}\n::selection{background:var(--fg);color:⟦c8:100⟧;}\n.profile .friends .person img:not(.icon), .general-about .profile-pic img{border:2px solid var(--fg) !important;outline:1px solid var(--fg-dim) !important;outline-offset:3px;border-radius:var(--radius) !important;box-shadow:0 0 14px ⟦c3:45⟧ !important;filter:grayscale(1) sepia(1) hue-rotate(70deg) saturate(2.5) brightness(0.9) contrast(1.1);transition:none;}\n.general-about .profile-pic img:hover, .profile .friends .person img:not(.icon):hover{filter:none;}\n.online{font-family:var(--font) !important;color:var(--warn) !important;animation:blink 1s steps(2, start) infinite;}\n.online::before{content:\"[ONLINE] \";}\n@keyframes blink{to{visibility:hidden;}\n}\n.profile .mood, .profile .contact, .profile .table-section, .profile .links, .setting-section, .home-actions, .profile .blurbs, .friends, .blog-preview{background:⟦c8:100⟧ !important;border:1px solid var(--fg-dim) !important;border-radius:var(--radius) !important;box-shadow:none !important;margin-bottom:16px;}\n.profile .mood{margin:10px 0 16px;width:100%;padding:8px;text-align:center;background:⟦c10:100⟧ !important;color:var(--fg) !important;border:1px dashed var(--fg) !important;}\n.profile-info{border:1px solid var(--fg-dim) !important;background:⟦c8:100⟧ !important;padding:12px 10px;margin-bottom:14px;}\n.profile .contact .heading, .profile .table-section .heading, .profile .links .heading, .setting-section .heading, .home-actions .heading, .profile .blurbs .heading, .profile .friends .heading, .section .heading, table.details-table th, .section-header.heading-blue-dark, .heading-blue-dark{background:⟦c10:100⟧ !important;color:var(--fg) !important;border-bottom:1px solid var(--fg-dim) !important;text-align:left !important;font-family:var(--font) !important;font-size:20px !important;font-weight:normal !important;line-height:1.4 !important;padding:4px 10px !important;text-transform:lowercase;text-shadow:0 0 6px ⟦c3:60⟧ !important;}\n.profile .contact .heading::before, .profile .table-section .heading::before, .profile .links .heading::before, .profile .blurbs .heading::before, .profile .friends .heading::before{content:\"$ cat \";color:var(--fg-dim);}\n.profile .blurbs, .profile .blurbs *, .blog-preview, .blog-preview *, .friends, .friends *, .comments-table, .comments-table *, .profile .contact *, .profile .links *{font-size:18px !important;line-height:1.4;}\n.profile .blurbs h1, .profile .blurbs h2, .profile .blurbs h3, .profile .blurbs h4, .profile .blurbs h5, .profile .blurbs strong, .profile .blurbs b, .profile .blurbs span{color:var(--warn) !important;}\ntable.details-table td, .table-section td, .profile .table-section table td, .comments-table td{background-color:⟦c8:100⟧ !important;color:var(--fg) !important;border:1px solid var(--fg-dim) !important;padding:6px 8px !important;font-family:var(--font) !important;font-size:18px !important;line-height:1.4 !important;}\ntable.details-table td:first-child, .table-section td:first-child{background-color:⟦c10:100⟧ !important;color:var(--warn) !important;min-width:100px;word-break:normal;overflow-wrap:normal;}\np, span, div, td, li{color:var(--fg);}\ntable.details-table td a{color:var(--fg-soft) !important;}\n.details-table td img{max-width:100% !important;height:auto !important;}\nfooter{text-align:center;font-size:18px;margin:18px 0;padding:10px 8px;background:⟦c8:100⟧ !important;border-top:1px solid var(--fg-dim) !important;border-bottom:1px solid var(--fg-dim) !important;color:var(--fg-dim) !important;font-family:var(--font) !important;line-height:1.6;}\nfooter::after{content:\"\\A[ session closed ]\";white-space:pre;}\n::-webkit-scrollbar{width:12px;}\n::-webkit-scrollbar-track{background:⟦c8:100⟧;border-left:1px solid var(--fg-dim);}\n::-webkit-scrollbar-thumb{background:var(--fg-dim);border:1px solid var(--fg);}\n::-webkit-scrollbar-thumb:hover{background:var(--fg);}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "фон",
+      "type": "color",
+      "value": "#020a04"
+    },
+    {
+      "key": "c2",
+      "label": "panel",
+      "type": "color",
+      "value": "#04110a"
+    },
+    {
+      "key": "c3",
+      "label": "fg",
+      "type": "color",
+      "value": "#33ff66"
+    },
+    {
+      "key": "c4",
+      "label": "fg dim",
+      "type": "color",
+      "value": "#1a9a3c"
+    },
+    {
+      "key": "c5",
+      "label": "fg soft",
+      "type": "color",
+      "value": "#a8ffc0"
+    },
+    {
+      "key": "c6",
+      "label": "warn",
+      "type": "color",
+      "value": "#ffd23f"
+    },
+    {
+      "key": "c7",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#06200f"
+    },
+    {
+      "key": "c8",
+      "label": "фон страницы 2",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c9",
+      "label": "меню: фон",
+      "type": "color",
+      "value": "#031208"
+    },
+    {
+      "key": "c10",
+      "label": "настроение: фон",
+      "type": "color",
+      "value": "#031a0b"
+    }
+  ],
+  "fonts": [
+    "VT323"
+  ],
+  "html": "",
+  "id": "b3abe150-8c8f-434b-a82f-6383c26edeab",
+  "source": "https://144.31.192.138/layouts/b3abe150-8c8f-434b-a82f-6383c26edeab",
+  "title": "CRT terminal",
+  "type": "theme"
+}

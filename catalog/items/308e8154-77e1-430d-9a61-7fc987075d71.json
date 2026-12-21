@@ -1,0 +1,120 @@
+{
+  "author": "innkee",
+  "css": ".profile .blurbs,.profile .blurbs .inner,.profile .blurbs .section{overflow:visible!important;}\n.slot-m{position:relative;display:flex;flex-direction:column-reverse;width:230px;background:⟦c1:100⟧;border:2px solid ⟦c2:100⟧;border-radius:16px;padding:14px 14px 58px;text-align:center;font-family:sans-serif;color:⟦c3:100⟧;box-shadow:0 6px 18px ⟦c4:45⟧;user-select:none;margin:22px auto;overflow:visible!important;}\n.s-top{font-weight:800;font-size:14px;letter-spacing:1px;color:⟦c5:100⟧;margin-bottom:10px;}\n.s-win{position:relative;display:flex;justify-content:center;gap:8px;background:⟦c6:100⟧;padding:10px;border-radius:12px;border:1px solid ⟦c5:25⟧;margin-bottom:10px;overflow:hidden;}\n.r-box{width:54px;height:60px;background:⟦c7:100⟧;border-radius:10px;overflow:hidden;box-shadow:inset 0 2px 6px ⟦c4:55⟧;}\n.r-st{display:flex;flex-direction:column;}\n.r-st div{height:60px;line-height:60px;font-size:30px;flex-shrink:0;}\n.s-sub{font-size:11.5px;color:⟦c8:100⟧;margin-bottom:6px;}\n.sb{position:absolute;bottom:14px;left:-9999px;width:202px;height:36px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,⟦c2:100⟧,⟦c9:100⟧)!important;color:⟦c10:100⟧!important;text-decoration:none!important;border-radius:10px!important;font-size:13px!important;font-weight:700!important;outline:none!important;animation:rng .64s steps(1) infinite;}\n.sb:hover{filter:brightness(1.12);}\n.sb:nth-child(2){animation-delay:-.08s;}\n.sb:nth-child(3){animation-delay:-.16s;}\n.sb:nth-child(4){animation-delay:-.24s;}\n.sb:nth-child(5){animation-delay:-.32s;}\n.sb:nth-child(6){animation-delay:-.40s;}\n.sb:nth-child(7){animation-delay:-.48s;}\n.sb:nth-child(8){animation-delay:-.56s;}\n@keyframes rng{0%,12.49%{left:14px;z-index:5;}\n12.5%,100%{left:-9999px;z-index:1;}\n}\n.sb:active~.s-win .r-st,.sb:active~.s-fw .fw,.sb:active~.s-fw .win-tag{animation:none!important;}\n.o1:focus~.s-win .r1{animation:k0 1.3s ease-out forwards;}\n.o1:focus~.s-win .r2{animation:k0 1.8s ease-out forwards;}\n.o1:focus~.s-win .r3{animation:k120 2.3s ease-out forwards;}\n.o2:focus~.s-win .r1{animation:k60 1.3s ease-out forwards;}\n.o2:focus~.s-win .r2{animation:k300 1.8s ease-out forwards;}\n.o2:focus~.s-win .r3{animation:k60 2.3s ease-out forwards;}\n.o3:focus~.s-win .r1{animation:k120 1.3s ease-out forwards;}\n.o3:focus~.s-win .r2{animation:k120 1.8s ease-out forwards;}\n.o3:focus~.s-win .r3{animation:k180 2.3s ease-out forwards;}\n.o4:focus~.s-win .r1{animation:k0 1.3s ease-out forwards;}\n.o4:focus~.s-win .r2{animation:k120 1.8s ease-out forwards;}\n.o4:focus~.s-win .r3{animation:k60 2.3s ease-out forwards;}\n.o5:focus~.s-win .r1{animation:k300 1.3s ease-out forwards;}\n.o5:focus~.s-win .r2{animation:k60 1.8s ease-out forwards;}\n.o5:focus~.s-win .r3{animation:k240 2.3s ease-out forwards;}\n.win:focus~.s-win .r1{animation:k0 1.3s ease-out forwards;}\n.win:focus~.s-win .r2{animation:k120 1.8s ease-out forwards;}\n.win:focus~.s-win .r3{animation:k240 2.3s ease-out forwards;}\n.win2:focus~.s-win .r1{animation:k180 1.3s ease-out forwards;}\n.win2:focus~.s-win .r2{animation:k240 1.8s ease-out forwards;}\n.win2:focus~.s-win .r3{animation:k60 2.3s ease-out forwards;}\n.jp:focus~.s-win .r1{animation:k300 1.3s ease-out forwards;}\n.jp:focus~.s-win .r2{animation:k60 1.8s ease-out forwards;}\n.jp:focus~.s-win .r3{animation:k0 2.3s ease-out forwards;}\n@keyframes k0{0%,25.01%,55.01%{transform:translateY(0);}\n25%,55%{transform:translateY(-360px);}\n100%{transform:translateY(0);}\n}\n@keyframes k60{0%,25.01%,55.01%{transform:translateY(0);}\n25%,55%{transform:translateY(-360px);}\n100%{transform:translateY(-60px);}\n}\n@keyframes k120{0%,25.01%,55.01%{transform:translateY(0);}\n25%,55%{transform:translateY(-360px);}\n100%{transform:translateY(-120px);}\n}\n@keyframes k180{0%,25.01%,55.01%{transform:translateY(0);}\n25%,55%{transform:translateY(-360px);}\n100%{transform:translateY(-180px);}\n}\n@keyframes k240{0%,25.01%,55.01%{transform:translateY(0);}\n25%,55%{transform:translateY(-360px);}\n100%{transform:translateY(-240px);}\n}\n@keyframes k300{0%,25.01%,55.01%{transform:translateY(0);}\n25%,55%{transform:translateY(-360px);}\n100%{transform:translateY(-300px);}\n}\n.s-fw{pointer-events:none;position:absolute;inset:0;z-index:999;overflow:visible!important;}\n.fw{position:absolute;top:40%;left:45%;font-size:32px;opacity:0;}\n.win-tag{position:absolute;top:-16px;left:50%;transform:translateX(-50%) scale(.5);background:linear-gradient(135deg,⟦c11:100⟧,⟦c12:100⟧);color:⟦c13:100⟧;font-weight:900;font-size:15px;padding:6px 20px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 20px ⟦c12:75⟧;opacity:0;}\n.jp:focus~.s-fw .win-tag{background:linear-gradient(135deg,#f59e0b,⟦c15:100⟧)!important;color:#121316!important;box-shadow:0 6px 24px ⟦c15:85⟧!important;}\n.win:focus~.s-fw .win-tag,.win2:focus~.s-fw .win-tag,.jp:focus~.s-fw .win-tag{animation:winPop .4s ease-out 2.3s forwards;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "slot m: фон",
+      "type": "color",
+      "value": "#17212b"
+    },
+    {
+      "key": "c2",
+      "label": "slot m: рамка",
+      "type": "color",
+      "value": "#5288c1"
+    },
+    {
+      "key": "c3",
+      "label": "slot m: текст",
+      "type": "color",
+      "value": "#f5f5f5"
+    },
+    {
+      "key": "c4",
+      "label": "slot m: свечение",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c5",
+      "label": "s top: текст",
+      "type": "color",
+      "value": "#6ab2f2"
+    },
+    {
+      "key": "c6",
+      "label": "s win: фон",
+      "type": "color",
+      "value": "#0e1621"
+    },
+    {
+      "key": "c7",
+      "label": "r box: фон",
+      "type": "color",
+      "value": "#242f3d"
+    },
+    {
+      "key": "c8",
+      "label": "s sub: текст",
+      "type": "color",
+      "value": "#9fb3c8"
+    },
+    {
+      "key": "c9",
+      "label": "sb: фон",
+      "type": "color",
+      "value": "#3b6ea5"
+    },
+    {
+      "key": "c10",
+      "label": "sb: текст",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c11",
+      "label": "win tag: фон",
+      "type": "color",
+      "value": "#22c55e"
+    },
+    {
+      "key": "c12",
+      "label": "win tag: фон 2",
+      "type": "color",
+      "value": "#4ade80"
+    },
+    {
+      "key": "c13",
+      "label": "win tag: текст",
+      "type": "color",
+      "value": "#09150e"
+    },
+    {
+      "key": "c15",
+      "label": "jp: фон",
+      "type": "color",
+      "value": "#fbbf24"
+    },
+    {
+      "key": "t1",
+      "label": "текст",
+      "type": "text",
+      "value": "КРУТИТЬ"
+    },
+    {
+      "key": "t2",
+      "label": "текст 2",
+      "type": "text",
+      "value": "Жми кнопку — испытай удачу!"
+    },
+    {
+      "key": "t3",
+      "label": "текст 3",
+      "type": "text",
+      "value": "🎉 ПОБЕДА! 🎉"
+    },
+    {
+      "key": "t4",
+      "label": "текст 4",
+      "type": "text",
+      "value": "🎰 MINI SLOTS"
+    }
+  ],
+  "fonts": [],
+  "html": "<div class=\"slot-m\"><a class=\"sb o1\">⟦t1⟧</a><a class=\"sb win\">⟦t1⟧</a><a class=\"sb o2\">⟦t1⟧</a><a class=\"sb jp\">⟦t1⟧</a><a class=\"sb o3\">⟦t1⟧</a><a class=\"sb win2\">⟦t1⟧</a><a class=\"sb o4\">⟦t1⟧</a><a class=\"sb o5\">⟦t1⟧</a><div class=\"s-sub\">⟦t2⟧</div><div class=\"s-fw\"><span class=\"fw f1\">✨</span><span class=\"fw f2\">🎉</span><span class=\"fw f3\">💥</span><span class=\"fw f4\">⭐</span><span class=\"fw f5\">✨</span><span class=\"fw f6\">🎊</span><div class=\"win-tag\">⟦t3⟧</div></div><div class=\"s-win\"><div class=\"r-box\"><div class=\"r-st r1\"><div>🍒</div><div>🍋</div><div>🍇</div><div>🔔</div><div>💎</div><div>7️⃣</div><div>🍒</div></div></div><div class=\"r-box\"><div class=\"r-st r2\"><div>💎</div><div>7️⃣</div><div>🍒</div><div>🍋</div><div>🔔</div><div>🍇</div><div>💎</div></div></div><div class=\"r-box\"><div class=\"r-st r3\"><div>7️⃣</div><div>🔔</div><div>🍋</div><div>💎</div><div>🍒</div><div>🍇</div><div>7️⃣</div></div></div></div><div class=\"s-top\">⟦t4⟧</div></div>",
+  "id": "308e8154-77e1-430d-9a61-7fc987075d71",
+  "source": "https://144.31.192.138/layouts/308e8154-77e1-430d-9a61-7fc987075d71",
+  "title": "КАЗИК",
+  "type": "widget"
+}

@@ -1,0 +1,24 @@
+{
+  "author": "ashframe",
+  "css": "",
+  "fields": [
+    {
+      "key": "l1",
+      "label": "ссылка",
+      "type": "link",
+      "value": "https://imgbb.com/"
+    },
+    {
+      "key": "i1",
+      "label": "картинка",
+      "type": "image",
+      "value": "https://i.ibb.co/vPqMQF0/IMG-0303.gif"
+    }
+  ],
+  "fonts": [],
+  "html": "<a href=\"⟦l1⟧\"><img alt=\"IMG-0303\" src=\"⟦i1⟧\"></a>",
+  "id": "d3f1df54-9bd1-46b5-a3ee-3b7926d36e7a",
+  "source": "https://144.31.192.138/layouts/d3f1df54-9bd1-46b5-a3ee-3b7926d36e7a",
+  "title": "kurt cobain gif",
+  "type": "widget"
+}

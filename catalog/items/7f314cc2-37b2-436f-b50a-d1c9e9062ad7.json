@@ -1,0 +1,54 @@
+{
+  "author": "liminalthoughts",
+  "css": "body{background:⟦c1:100⟧;font-family:Arial, Verdana, sans-serif;}\np{color:⟦c2:100⟧;}\na{color:⟦c3:100⟧;}\n.left.col{background:linear-gradient(⟦c4:100⟧ 0%, ⟦c1:100⟧ 2%);border-radius:5px 5px 0px 0px;border:0px;padding:5px;color:⟦c2:100⟧;text-shadow:2px 1px 0px ⟦c1:100⟧;font-size:13px;position:relative;right:4px;}\n.left .heading{background:linear-gradient(⟦c4:100⟧ 0%, ⟦c1:100⟧ 60%) !important;box-shadow:inset 0px 0px 5px 1px ⟦c4:100⟧;border-radius:5px 5px 0px 0px;border-bottom:1px solid ⟦c5:100⟧;color:⟦c2:100⟧;text-shadow:2px 1px 0px ⟦c1:100⟧;font-size:13px;padding:3px !important;}\n.contact .heading{background:none !important;border:none !important;box-shadow:none;color:⟦c2:100⟧;text-shadow:2px 1px 0px ⟦c1:100⟧;font-size:13px;}\n.profile .table-section{border-radius:5px 5px 0px 0px;border:1px solid ⟦c5:100⟧;}\n.details-table td{background:linear-gradient(⟦c4:100⟧ 0%, ⟦c1:100⟧ 60%) !important;box-shadow:inset 0px 0px 0px 1px ⟦c5:100⟧, inset 0px 0px 5px 1px ⟦c4:100⟧, ⟦c1:100⟧ 1px 1px 10px 2px;border-radius:10px 0px;border:0px;padding-left:5px !important;color:⟦c2:100⟧ !important;text-shadow:2px 1px 0px ⟦c1:100⟧;font-size:13px;}\n.profile .contact{border-radius:5px 5px 0px 0px;border:none;background:linear-gradient(⟦c4:100⟧ 0%, ⟦c1:100⟧ 20%);}\n.right.col{background:linear-gradient(⟦c4:100⟧ 0%, ⟦c1:100⟧ 2%);border-radius:5px 5px 0px 0px;border:0px;padding:5px;position:relative;left:4px;margin-left:5px;color:⟦c2:100⟧;text-shadow:2px 1px 0px ⟦c1:100⟧;font-size:13px;}\nmain{border:none;border-radius:5px;padding:10px 15px 10px 15px;background:⟦c1:100⟧;box-shadow:inset 0px 0px 0px 1px ⟦c5:100⟧, inset 0px 0px 10px 2px ⟦c4:100⟧;}\nnav .top{margin-top:10px;border-radius:5px;background:linear-gradient(⟦c4:100⟧ 0%, ⟦c1:100⟧ 69%);box-shadow:inset 0px 0px 0px 1px ⟦c5:100⟧, inset 0px 0px 10px 2px ⟦c4:100⟧;border:0px;padding:4px;}\nnav .links{background:linear-gradient(⟦c4:100⟧ 0%, ⟦c6:100⟧ 60%) !important;box-shadow:inset 0px 0px 0px 1px ⟦c5:100⟧, inset 0px 0px 5px 1px ⟦c4:100⟧, ⟦c1:100⟧ 1px 1px 10px 2px;margin-top:10px;margin-bottom:10px;border-radius:5px;border:0px;padding-left:10px !important;color:⟦c2:100⟧ !important;text-shadow:2px 1px 0px ⟦c1:100⟧;font-size:13px;padding:5px;position:relative;gap:5px;justify-content:center;}\nnav .links a{text-shadow:1px 1px 0px ⟦c1:100⟧;}\nnav .links a:hover{color:⟦c3:100⟧;text-decoration:none;text-shadow:1px 1px 0px ⟦c1:100⟧;}\n.top .right a{text-shadow:1px 1px 0px ⟦c1:100⟧;}\n.logout-btn{text-shadow:1px 1px 0px ⟦c1:100⟧ !important;}\nnav li{font-size:0pt;padding-right:5px;border-right:2px ridge ⟦c7:100⟧;}\n.right .heading{background:linear-gradient(⟦c4:100⟧ 0%, ⟦c1:100⟧ 60%) !important;box-shadow:inset 0px 0px 0px 1px ⟦c5:100⟧, inset 0px 0px 5px 1px ⟦c4:100⟧, ⟦c1:100⟧ 1px 1px 10px 2px;border-radius:50px 0px;border:0px;padding-left:10px !important;color:⟦c2:100⟧ !important;text-shadow:2px 1px 0px ⟦c1:100⟧;font-size:13px;}\n.comments-table{border:0px;}\n.comments-table td{border:0px;background:linear-gradient(⟦c4:100⟧ 0%, ⟦c1:100⟧ 20%) !important;border-radius:5px 5px 0px 0px;border:0px;padding:5px;color:⟦c2:100⟧;text-shadow:2px 1px 0px ⟦c1:100⟧;font-size:13px;top:-32px;}\n.url-info{border:none !important;background:linear-gradient(⟦c4:100⟧ 0%, ⟦c1:100⟧ 40%);border-radius:5px 5px 0px 0px;border:0px;padding:5px;color:⟦c2:100⟧;text-shadow:2px 1px 0px ⟦c1:100⟧;font-size:13px;top:-32px;}\n.comments-table .pfp-fallback{border:2px ridge ⟦c7:100⟧;}\n.person .pfp-fallback{border:2px ridge ⟦c7:100⟧;}\n.profile-pic .pfp-fallback{border:2px ridge ⟦c7:100⟧;}\n.comment-replies{border:none;border-top:2px ridge ⟦c7:100⟧;}\nfooter{background:none;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c2",
+      "label": "p: текст",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c3",
+      "label": "ссылки: текст",
+      "type": "color",
+      "value": "#ff0000"
+    },
+    {
+      "key": "c4",
+      "label": "leftcol: фон",
+      "type": "color",
+      "value": "#535353"
+    },
+    {
+      "key": "c5",
+      "label": "заголовки: рамка",
+      "type": "color",
+      "value": "#808080"
+    },
+    {
+      "key": "c6",
+      "label": "меню: фон",
+      "type": "color",
+      "value": "#222222"
+    },
+    {
+      "key": "c7",
+      "label": "меню: рамка",
+      "type": "color",
+      "value": "#555555"
+    }
+  ],
+  "fonts": [],
+  "html": "",
+  "id": "7f314cc2-37b2-436f-b50a-d1c9e9062ad7",
+  "source": "https://144.31.192.138/layouts/7f314cc2-37b2-436f-b50a-d1c9e9062ad7",
+  "title": "old mobile youtube dark theme",
+  "type": "theme"
+}

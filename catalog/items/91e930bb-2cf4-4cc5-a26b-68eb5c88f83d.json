@@ -1,0 +1,320 @@
+{
+  "author": "bonbibonko",
+  "css": ":root{--st-theme-text:⟦c1:100⟧;--st-theme-muted:⟦c2:100⟧;--st-theme-link:⟦c3:100⟧;--st-theme-surface:⟦c4:100⟧;--st-theme-panel:⟦c5:100⟧;--st-theme-raised:⟦c6:100⟧;--st-theme-border:⟦c7:100⟧;--st-theme-blue-border:⟦c8:100⟧;--st-theme-blue-panel:#dff6ff;--st-theme-blue-subtle:#f2fcff;--st-theme-blue-strong:#a9e6ff;--st-theme-warm-panel:#fff7de;--st-theme-warm-border:#eaca61;--st-theme-danger:#eb5696;--st-theme-success:#78a74d;--water:linear-gradient(#63d4fa 0%,#4abfed 51%,#2e9bd5 52%,#286fac 100%);--gloss:linear-gradient(#e4faff,#7ac5ef 38%,#459fdc 48%,#2a85c7 52%,#6fc6ee 100%);}\nhtml,body{margin:0;min-height:100vh;color:#334958;background:#d2e9e5;}\nbody{font:13px/1.4 Tahoma,Arial,\"Microsoft JhengHei\",sans-serif;background-image:linear-gradient(rgba(208,214,255,0.40) 0,rgba(250,247,238,0.27) 450px,rgba(224,248,236,0.73) 900px,rgba(171,219,204,0.55)),url(\"⟦i1⟧\");background-size:auto,cover;background-position:center top;background-repeat:no-repeat;background-attachment:scroll;}\na{color:#287bad;text-decoration:none;}\na:hover{color:#dc598c;text-decoration:underline;}\n.container{position:relative;width:970px;max-width:calc(100% - 22px);margin:0 auto;padding:386px 0 0;background:none;overflow:visible;}\n.fantasy-hero{position:absolute;top:0;left:0;width:100%;height:390px;overflow:visible;background:linear-gradient(90deg,rgba(109,100,137,0.38),transparent 35%,rgba(230,236,252,0.06) 65%,rgba(81,115,167,0.35)),url(\"⟦i2⟧\") center 45%/cover no-repeat;border-radius:0 0 22px 22px;box-shadow:inset 0 -45px 60px rgba(214,241,228,0.37);}\n.fantasy-brand{position:absolute;z-index:2;left:22px;top:37px;line-height:1;text-align:center;color:#782e88;font:italic 900 55px/1 Georgia,\"Microsoft JhengHei\",serif;letter-spacing:-3px;transform:rotate(-5deg);text-shadow:2px 3px 0 ⟦c4:100⟧,-2px -2px 0 ⟦c4:100⟧,4px 5px ⟦c38:100⟧,-4px -4px ⟦c38:100⟧,0 8px 7px rgba(66,54,80,0.67);}\n.fantasy-brand small{display:block;margin:8px 0 0;letter-spacing:3px;font:bold 14px Tahoma,Arial,sans-serif;color:#fdf6de;text-shadow:1px 1px ⟦c41:100⟧,-1px -1px ⟦c41:100⟧,0 2px 4px #4c307e;}\n.fantasy-figure{position:absolute;z-index:1;bottom:7px;left:30%;height:360px;width:40%;max-width:none;object-fit:contain;filter:drop-shadow(0 0 12px #ffedf3) drop-shadow(4px 8px 6px rgba(81,74,120,0.50));transform:rotate(-4deg);}\n.fantasy-mini{position:absolute;z-index:1;bottom:0;left:8%;height:218px;width:24%;object-fit:contain;filter:drop-shadow(0 0 8px #e2fbff);}\n.fantasy-sign{position:absolute;left:18%;top:194px;z-index:3;background:#fffefa;border:3px double #579bce;padding:8px;border-radius:10px;box-shadow:0 3px 5px rgba(36,76,115,0.50);color:#2e91c5;font:bold 12px Tahoma,Arial,sans-serif;text-align:center;}\n.fantasy-sign a{display:block;border-bottom:1px dashed #a2d6e3;padding:4px 3px;}\n.fantasy-sign a:last-child{border:0;}\n.fantasy-scroll{position:absolute;z-index:2;right:20px;top:144px;width:30%;height:171px;padding:9px 13px;border-radius:9px;border:3px ridge #dfbc5d;background:linear-gradient(90deg,#a2772f,#f6d77a 10%,#987039 18%,#e7c262 82%,#fbe6a1 92%,#a2732c);box-shadow:0 4px 7px rgba(89,71,57,0.70);}\n.fantasy-scroll img{display:block;width:100%;height:100%;object-fit:cover;border:2px groove #624c26;}\n.fantasy-scroll span{position:absolute;bottom:13px;right:18px;font:bold 13px Tahoma;color:#ffed9d;text-shadow:1px 2px #533b24;}\n.fantasy-orb{position:absolute;z-index:6;left:50%;bottom:-47px;transform:translateX(-50%);display:grid;place-content:center;width:100px;height:100px;border:5px double #fff5b4;border-radius:50%;color:⟦c4:100⟧;background:radial-gradient(ellipse at 35% 20%,#fffbd1,#ffdd45 20%,#ed9a03 58%,#f7d63c 75%,#aa6820);box-shadow:0 0 0 6px #588fbc,0 0 0 9px #a4dfec,0 0 16px 8px rgba(181,233,255,0.67),inset 0 0 8px #c98000;font:bold 22px/1.15 \"Microsoft JhengHei\",Tahoma,sans-serif;text-shadow:0 2px 1px #a85d00;text-align:center;text-decoration:none;}\n.fantasy-orb:hover{color:⟦c4:100⟧;filter:brightness(1.12);text-decoration:none;}\n.site-navigation{position:relative;z-index:5;min-height:57px;padding:0 4px 0;background:var(--gloss);border:3px solid #2d89c1;border-radius:11px;box-shadow:inset 0 0 0 2px #a8e3f9,0 3px 4px rgba(51,108,145,0.33);}\n.site-header,nav .top{position:absolute;right:13px;top:-370px;z-index:7;width:260px;min-height:0;height:auto;display:flex;flex-direction:column;gap:4px;align-items:stretch;padding:7px;background:linear-gradient(rgba(247,255,251,0.93),rgba(205,235,255,0.95));border:2px solid #8ec5e0;border-radius:10px;box-shadow:0 2px 6px rgba(54,74,120,0.38);color:#2875ac;text-shadow:none;}\n.site-header::before{display:none;}\n.site-header .logo-area{margin:0;align-self:center;padding:1px 7px;}\n.site-header .logo img{width:120px;height:auto;filter:drop-shadow(0 1px #5e9fbd);}\n.site-header .search-area,.site-header .search-aero-form{min-width:0;width:100%;gap:3px;}\n.site-header .search-aero-field{flex:1;min-width:0;}\n.site-header .search-aero-field input{width:100%;min-width:0;border:1px solid #88b9cf;border-radius:3px;background:⟦c4:100⟧;color:#366286;padding:3px;font-size:11px;}\n.site-header .search-aero-submit{background:var(--gloss);color:⟦c4:100⟧;border:1px solid #4ba3cf;border-radius:3px;font-size:11px;padding:4px;}\n.site-header .top-links,.site-header a,.site-header .top-theme-view button{font:11px Tahoma,Arial,sans-serif;color:#2676a8;text-align:center;}\n.site-navigation>.links{display:grid;grid-template-columns:repeat(4,minmax(0,1.25fr)) 115px repeat(5,minmax(0,1fr));align-items:stretch;min-height:51px;margin:0;padding:0;gap:0;background:none;border:0;}\n.site-navigation>.links li{display:block;min-width:0;border-right:1px solid rgba(30,128,182,0.50);border-left:1px solid rgba(185,230,255,0.55);white-space:normal;}\n.site-navigation>.links li:nth-child(5){grid-column:6;}\n.site-navigation>.links li:first-child,.site-navigation>.links li:nth-child(5){border-left:0;}\n.site-navigation>.links li:nth-child(4),.site-navigation>.links li:last-child{border-right:0;}\n.site-navigation>.links li::after{content:none;}\n.site-navigation>.links li>a{height:100%;display:flex;justify-content:center;align-items:center;gap:3px;text-align:center;color:⟦c4:100⟧;font:bold 12px Tahoma,Arial,sans-serif;text-shadow:0 1px ⟦c88:100⟧,1px 1px ⟦c88:100⟧;padding:4px 1px;}\n.site-navigation>.links li>a:hover{background:rgba(212,248,255,0.33);color:#fff2a6;text-decoration:none;}\n.site-navigation>.links .aero-nav-icon{height:16px;width:16px;filter:drop-shadow(1px 1px 1px #206294);}\nmain.st-profile-page{position:static;display:grid;grid-template-columns:minmax(0,1fr) 184px;gap:10px;width:100%;max-width:none;min-width:0;padding:29px 0 9px;margin:0;background:none;}\n#code{display:contents;}\n.profile{grid-column:1;grid-row:1;display:grid;grid-template-columns:188px minmax(0,1fr);gap:10px;width:100%;min-width:0;align-items:start;font:13px/1.45 Tahoma,Arial,\"Microsoft JhengHei\",sans-serif;}\n.profile>.col{display:flex;flex-direction:column;gap:9px;width:auto;min-width:0;padding:0;margin:0;}\n.profile>.left{grid-column:1;grid-row:1;}\n.profile>.right{grid-column:2;grid-row:1;}\n.profile>.col>*{min-width:0;max-width:100%;margin:0;}\n.profile :is(.general-about,.mood,.url-info,.contact,.table-section,.blurbs,.friends,.profile-info,.blog-preview,.profile-bulletins,.st-profile-box),.fantasy-box{border:2px solid #409dd5;border-radius:12px;background:⟦c4:100⟧;box-shadow:inset 0 0 0 2px #c1eaff,0 2px 2px rgba(50,124,154,0.17);overflow:hidden;}\n.profile :is(.left>.section-header,.heading,.section-header){position:relative;min-height:43px;display:flex;gap:3px;align-items:center;flex-wrap:wrap;padding:11px 9px;margin:0;border:0;border-radius:8px 8px 0 0;background:linear-gradient(#66cdee,#4cbce5 60%,#43b7df);color:⟦c4:100⟧;font:bold 13px Tahoma,Arial,sans-serif;text-shadow:0 1px ⟦c98:100⟧;box-shadow:inset 0 1px #b7efff;}\n.profile .right .heading,.profile .right .section-header{padding-left:72px;min-height:53px;background-image:url(\"⟦i3⟧\"),linear-gradient(⟦c100:100⟧,⟦c101:100⟧);background-repeat:no-repeat;background-position:8px -4px,center;background-size:58px 58px,cover;}\n.profile .right .friends .heading{background-image:url(\"⟦i4⟧\"),linear-gradient(⟦c100:100⟧,⟦c101:100⟧);}\n.profile .right #comments .heading{background-image:url(\"⟦i5⟧\"),linear-gradient(⟦c100:100⟧,⟦c101:100⟧);}\n.profile .heading a,.profile .section-header a{color:⟦c4:100⟧;text-decoration:underline;}\n.profile .heading h4{font-size:inherit;color:inherit;margin:0;}\n.profile .inner{padding:8px 9px;}\n.profile h1,.profile .st-profile-name{display:block;margin:0;padding:9px 9px 10px;min-height:43px;text-align:center;background:var(--water);border:2px solid #398fca;border-radius:10px 10px 0 0;color:⟦c4:100⟧;font:bold 15px/1.45 Tahoma,Arial,sans-serif;text-shadow:0 1px #276a9c;overflow-wrap:break-word;word-break:normal;}\n.profile .verified-badge,.profile .support-badge,.profile .verified-badge:hover,.profile .support-badge:hover{appearance:none;display:inline-block;flex:none;width:1.25em;height:1.25em;inline-size:1.25em;block-size:1.25em;min-width:0;min-height:0;padding:.1em;margin:0 .12em;border:0;background:transparent;box-shadow:none;border-radius:50%;font:inherit;line-height:0;vertical-align:middle;}\n.profile .st-profile-name :is(.verified-badge,.support-badge){vertical-align:-.16em;margin:0 .09em;}\n.profile .verified-badge svg,.profile .support-badge svg{display:block;height:100%;width:100%;overflow:visible;}\n.profile>.left>.general-about{margin-top:-9px;border-radius:0 0 11px 11px;border-top:0;text-align:center;padding:8px;background:⟦c4:100⟧;}\n.profile .profile-pic{float:none;width:100%;max-width:100%;margin:0 0 7px;}\n.profile .profile-pic img{max-width:100%;width:145px;border:2px solid ⟦c4:100⟧;outline:1px solid #a9d3e5;border-radius:4px;}\n.profile .details{font-size:12px;line-height:1.5;color:#456f83;}\n.profile .details p{margin:4px 0;}\n.profile .mood,.profile .url-info,.profile .st-profile-box{padding:8px;overflow-wrap:anywhere;font-size:12px;}\n.profile .mood{background:linear-gradient(#fbffff,#ecf9ff);}\n.profile .contact .heading,.profile .table-section .heading{background:var(--water);}\n.profile .contact .f-row{display:flex;gap:5px;margin:5px 0;align-items:stretch;}\n.profile .contact .f-col{display:flex;flex:1 1 0;min-width:0;padding:0;font-size:11px;}\n.profile .contact .f-col:empty{display:none;}\n.profile .contact .f-col>a,.profile .contact .f-col>button{display:inline-flex;align-items:center;align-self:flex-start;gap:4px;padding:4px 3px;max-width:100%;width:auto;min-width:0;line-height:1.35;overflow-wrap:break-word;word-break:normal;text-align:left;text-decoration:none;}\n.profile .contact .f-col .icon{width:13px;height:13px;flex:0 0 13px;margin:0;object-fit:contain;}\n.profile .contact .inner{padding:8px 6px;}\n.profile .contact .heading{overflow-wrap:anywhere;}\n.profile .contact .f-col>a:hover,.profile .contact .f-col>button:hover{background:#d9f7ff;border-radius:3px;color:#2376a4;text-decoration:underline;}\n.profile .contact .f-col:hover{box-shadow:none;outline:none;background:transparent;}\n.profile .details-table{border-collapse:collapse;margin:3px 0;width:100%;table-layout:fixed;}\n.profile .details-table td{padding:4px;border-bottom:1px solid #b5dff1;background:⟦c4:100⟧;}\n.profile .details-table td:first-child{width:45%;font-size:11px;color:#347eaa;background:#edfaff;overflow-wrap:break-word;word-break:normal;}\n.profile .blog-preview{padding:0;}\n.profile .blog-preview h4{margin:0;background:url(\"⟦i6⟧\") 8px -4px/58px 58px no-repeat,linear-gradient(#73d5ef,#51c2e9);min-height:53px;padding:15px 7px 10px 72px;color:⟦c4:100⟧;font:bold 13px/1.4 Tahoma,Arial,sans-serif;text-shadow:0 1px ⟦c98:100⟧;}\n.profile .blog-preview h4 a{color:⟦c4:100⟧;}\n.profile .blog-preview p{margin:0;padding:6px 9px;color:#2b3f4e;border-bottom:1px solid #b7dfef;line-height:1.35;}\n.profile .blog-preview p:before{content:\"新訊\";display:inline-block;border-radius:9px;padding:0 5px;margin-right:7px;background:#e9ad21;color:⟦c4:100⟧;font:10px/1.6 \"Microsoft JhengHei\",Arial,sans-serif;}\n.profile .blog-preview p:nth-child(3n){background:⟦c5:100⟧;}\n.profile .blog-preview p:nth-child(3n):before{background:#ed67a5;}\n.profile .profile-info .inner{padding:3px;text-align:center;background:linear-gradient(⟦c4:100⟧,#e5f5ff);}\n.profile .profile-info h2{font:bold 12px Tahoma,Arial,sans-serif;margin:0;}\n.profile .profile-info a{display:block;padding:2px;color:#277eb4;}\n.profile .profile-info a:hover{background:#fff5ce;}\n.profile .blurbs .section h4{font:bold 12px Tahoma,Arial,sans-serif;color:#3983a9;margin:0 0 4px;padding-bottom:3px;border-bottom:1px dotted #79b9db;}\n.profile .blurbs .section{margin:0 0 7px;overflow-wrap:anywhere;}\n.profile .blurbs .section:last-child{margin-bottom:0;}\n.profile .blurbs .section p{margin:3px 0;}\n.profile .profile-bulletins table,.profile .comments-table{width:100%;border-collapse:collapse;table-layout:fixed;}\n.profile .profile-bulletins :is(th,td),.profile .comments-table td{padding:5px;background:⟦c4:100⟧;border-bottom:1px solid #90cfed;color:#31576d;font-size:12px;}\n.profile .profile-bulletins th{background:#e5f7ff;color:#367da6;font-weight:bold;}\n.profile .friends-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;}\n.profile .friends-grid .person{min-width:0;padding:3px;border:1px solid #d0eaf4;border-radius:3px;background:⟦c4:100⟧;color:#1a6b9e;}\n.profile .friends-grid .person img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid #aad5e9;border-radius:2px;}\n.profile .friends-grid .person p{margin:3px 0;font-size:11px;overflow-wrap:anywhere;}\n.profile .friends .count{color:#ed579b;}\n#comments .comments-table td:first-child{width:25%;background:#ebf9ff;}\n#comments .comments-table td img{max-width:100%;border-radius:3px;}\n#comments .st-comment-main,#comments .st-comment-reply{color:#35454f;background:⟦c4:100⟧;}\n#comments .st-comment-actions,#comments .st-comment-interactions{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-width:0;}\n#comments .st-comment-actions button{white-space:nowrap;overflow-wrap:normal;min-width:0;width:auto;}\n.profile .st-classic-button{border:1px solid #4e9ccb;border-radius:5px;padding:4px 8px;background:linear-gradient(⟦c4:100⟧,#e6f8ff,#c6eaff);box-shadow:inset 0 0 0 1px ⟦c4:100⟧;color:#267fb1;font:12px Tahoma,Arial,sans-serif;}\n.profile .st-classic-button:hover{background:#fff0b3;color:#a97623;}\n.profile :is(input,textarea,select){border:1px solid #a0cbdf;border-radius:3px;background:⟦c4:100⟧;color:#3c6073;font-family:Tahoma,Arial,sans-serif;}\n.fantasy-rail{grid-row:1;grid-column:2;align-self:start;display:flex;flex-direction:column;gap:12px;min-width:0;}\n.fantasy-box{border-color:#3d91c8;}\n.fantasy-title{min-height:49px;display:flex;align-items:center;justify-content:center;gap:5px;background:linear-gradient(#67b7e3,#318acf);color:⟦c4:100⟧;text-shadow:0 1px #3678aa;font:bold 14px \"Microsoft JhengHei\",Tahoma,Arial,sans-serif;padding:6px 6px 6px 61px;position:relative;overflow-wrap:break-word;}\n.fantasy-title img{position:absolute;width:56px;height:56px;object-fit:contain;left:4px;bottom:-2px;filter:drop-shadow(0 0 3px #7bcef0);}\n.fantasy-box-body{padding:6px;background:⟦c4:100⟧;}\n.fantasy-banners a{height:46px;position:relative;display:block;margin:3px 0 5px;border:1px solid #89bde2;border-radius:3px;overflow:hidden;background:#74bfd4;}\n.fantasy-banners a img{width:100%;height:100%;object-fit:cover;}\n.fantasy-banners a span{position:absolute;bottom:0;left:0;width:100%;padding:3px;background:linear-gradient(90deg,rgba(27,118,171,0.75),transparent);font:bold 12px \"Microsoft JhengHei\",Tahoma;color:⟦c4:100⟧;text-shadow:1px 1px #165a89;}\n.fantasy-links{list-style:none;margin:0;padding:5px;}\n.fantasy-links li{border-bottom:1px solid #a5d8ed;}\n.fantasy-links li:last-child{border:0;}\n.fantasy-links a{display:block;padding:6px 4px;color:#377cac;font-size:12px;}\n.fantasy-links a:hover{background:#e9f8ff;}\n.fantasy-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;}\n.fantasy-tiles a{text-align:center;font:11px Tahoma,Arial,sans-serif;color:#3885b0;}\n.fantasy-tiles img{display:block;width:100%;aspect-ratio:1;object-fit:cover;}\n.fantasy-rail-button{display:block;background:linear-gradient(#ffefa9,#e8a41d 47%,#db9507 53%,#ffd779);color:⟦c4:100⟧;border:2px solid #f8d36d;border-radius:8px;box-shadow:0 2px 3px rgba(122,101,27,0.25);padding:10px;text-align:center;font:bold 13px Tahoma,Arial,sans-serif;text-shadow:0 1px #a0771d;}\n.fantasy-rail-button:hover{color:⟦c4:100⟧;}\n.fantasy-copyright{font:10px Tahoma,Arial;color:#4b8389;line-height:1.4;padding:3px;text-align:center;}\nfooter{margin:7px 0 0;padding:19px 8px;min-height:70px;color:#447c86;background:linear-gradient(rgba(224,255,244,0.73),rgba(197,234,205,0.73)),url(\"⟦i7⟧\") center/cover;border-radius:16px 16px 0 0;border-top:2px solid #a2ddcc;font:11px Tahoma,Arial,sans-serif;text-align:center;}\nfooter a{color:#347d96;}\n@media(max-width:860px){.container{max-width:calc(100% - 10px);padding-top:330px;}\n.fantasy-hero{height:333px;}\n.fantasy-figure{height:300px;}\n.fantasy-brand{font-size:42px;}\n.fantasy-scroll{width:30%;top:135px;height:145px;}\n.fantasy-mini{height:180px;}\n.fantasy-sign{top:167px;left:8%;font-size:10px;}\n.site-header{top:-317px;width:205px;right:7px;}\n.site-navigation>.links{grid-template-columns:repeat(4,minmax(0,1.25fr)) 84px repeat(5,minmax(0,1fr));}\n.site-navigation>.links li>a{font-size:10px;}\n.fantasy-orb{width:74px;height:74px;bottom:-34px;font-size:18px;}\nmain.st-profile-page{grid-template-columns:minmax(0,1fr) 150px;gap:6px;padding-top:16px;}\n.profile{grid-template-columns:165px minmax(0,1fr);gap:6px;}\n.fantasy-title{font-size:11px;}\n}\n@media(max-width:700px){body{background:#e4f4fa;}\n.container{width:100%;max-width:100%;padding-top:200px;}\n.fantasy-hero{height:200px;border-radius:0;overflow:hidden;}\n.fantasy-brand{top:15px;left:9px;font-size:31px;letter-spacing:-2px;}\n.fantasy-brand small{font-size:10px;letter-spacing:1px;}\n.fantasy-figure{height:175px;width:54%;left:29%;bottom:0;}\n.fantasy-mini{height:105px;left:6%;}\n.fantasy-sign,.fantasy-orb{display:none;}\n.fantasy-scroll{top:105px;right:5px;width:32%;height:83px;padding:4px;border-radius:0;}\n.fantasy-scroll span{font-size:9px;right:7px;bottom:5px;}\n.site-navigation{padding:0;border-width:1px 0;border-radius:0;min-height:0;}\n.site-navigation .site-header{position:relative;top:auto;right:auto;width:100%;height:auto;display:grid;grid-template-columns:1fr auto auto;gap:3px;padding:4px 8px;border:0;border-radius:0;background:#d6effa;}\n.site-header .logo-area{grid-area:1/1;justify-self:start;margin:0;}\n.site-header .logo img{width:106px;}\n.site-header .mobile-search-toggle{grid-area:1/2;}\n.site-header .mobile-nav-toggle{grid-area:1/3;}\n.site-header :is(.mobile-nav-toggle,.mobile-search-toggle){display:inline-flex;color:#276d9a;background:#e3f7ff;border:1px solid #8abed4;border-radius:0;}\n.site-header .top-links{grid-area:2/1/3/-1;width:100%;text-align:center;}\n.site-header .search-area{display:none;grid-area:3/1/4/-1;width:100%;}\n.site-header .search-area[data-open=true]{display:block;}\n.site-navigation>.links{display:none;grid-template-columns:repeat(3,1fr);min-height:0;}\n.site-navigation>.links[data-open=true]{display:grid;}\n.site-navigation>.links li:nth-child(5){grid-column:auto;}\n.site-navigation>.links li>a{min-height:34px;font-size:12px;}\nmain.st-profile-page,.profile{display:flex;flex-direction:column;gap:4px;}\nmain.st-profile-page{padding:5px 0;}\n.profile>.col>*{width:100%;margin:0 0 5px;}\n.profile>.left>span{display:block;margin:0;}\n.profile>.left>.general-about{display:flex;align-items:center;gap:12px;text-align:left;padding:8px;margin:0 0 5px;}\n.profile .profile-pic{width:90px;flex:0 0 90px;margin:0;}\n.profile .profile-pic img{width:90px;}\n.profile .st-profile-details{min-width:0;overflow-wrap:anywhere;}\n.profile .st-profile-name{min-height:35px;padding:6px 8px;}\n.profile .right .heading,.profile .right .section-header,.profile .blog-preview h4{min-height:40px;padding:10px 7px 9px 55px;background-size:42px 42px,cover;}\n.fantasy-rail{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;width:100%;}\n.fantasy-rail :is(.fantasy-rail-button,.fantasy-box:last-of-type,.fantasy-copyright){grid-column:1/-1;align-self:start;}\n.profile :is(.general-about,.mood,.url-info,.contact,.table-section,.blurbs,.friends,.profile-info,.blog-preview,.profile-bulletins,.st-profile-box,.heading,.section-header,h1,input,textarea,select,.st-classic-button,.profile-pic img,.friends-grid .person,.friends-grid img),.fantasy-box,.fantasy-rail-button,.fantasy-banners a,footer{border-radius:0;box-shadow:none;}\nfooter{margin:0;padding:10px 5px;}\n}\n.profile .blog-preview h4,.profile .heading,.profile .section-header{overflow-wrap:anywhere;line-height:1.35;}\n.profile .profile-pic img{height:auto;object-fit:cover;}\n.profile .friends-grid .person p{line-height:1.35;}\n.profile .url-info a{overflow-wrap:anywhere;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "st theme text",
+      "type": "color",
+      "value": "#264052"
+    },
+    {
+      "key": "c2",
+      "label": "st theme muted",
+      "type": "color",
+      "value": "#718c99"
+    },
+    {
+      "key": "c3",
+      "label": "st theme link",
+      "type": "color",
+      "value": "#196da9"
+    },
+    {
+      "key": "c4",
+      "label": "st theme surface",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c5",
+      "label": "st theme panel",
+      "type": "color",
+      "value": "#f7fcff"
+    },
+    {
+      "key": "c6",
+      "label": "st theme raised",
+      "type": "color",
+      "value": "#effaff"
+    },
+    {
+      "key": "c7",
+      "label": "st theme border",
+      "type": "color",
+      "value": "#9ed2f0"
+    },
+    {
+      "key": "c8",
+      "label": "st theme blue border",
+      "type": "color",
+      "value": "#54b5e5"
+    },
+    {
+      "key": "c38",
+      "label": "fantasy brand: свечение",
+      "type": "color",
+      "value": "#393358"
+    },
+    {
+      "key": "c41",
+      "label": "fantasy brand: свечение 2",
+      "type": "color",
+      "value": "#5e2c73"
+    },
+    {
+      "key": "c88",
+      "label": "меню: свечение",
+      "type": "color",
+      "value": "#1b6295"
+    },
+    {
+      "key": "c98",
+      "label": "заголовки: свечение",
+      "type": "color",
+      "value": "#328cb5"
+    },
+    {
+      "key": "c100",
+      "label": "заголовки: фон",
+      "type": "color",
+      "value": "#76d7ef"
+    },
+    {
+      "key": "c101",
+      "label": "заголовки: фон 2",
+      "type": "color",
+      "value": "#51c4e9"
+    },
+    {
+      "key": "i1",
+      "label": "фон: картинка",
+      "type": "image",
+      "value": "https://www.x-legend.com/online/grandfantasia/assets/images/features-bg.jpg"
+    },
+    {
+      "key": "i2",
+      "label": "fantasy hero: картинка",
+      "type": "image",
+      "value": "https://www.x-legend.com/online/grandfantasia/assets/images/kv-bg.jpg"
+    },
+    {
+      "key": "i3",
+      "label": "заголовки: картинка",
+      "type": "image",
+      "value": "https://www.x-legend.com/online/grandfantasia/assets/images/classes/archer-thumbs.png"
+    },
+    {
+      "key": "i4",
+      "label": "заголовки: картинка 2",
+      "type": "image",
+      "value": "https://www.x-legend.com/online/grandfantasia/assets/images/classes/mage-thumbs.png"
+    },
+    {
+      "key": "i5",
+      "label": "заголовки: картинка 3",
+      "type": "image",
+      "value": "https://www.x-legend.com/online/grandfantasia/assets/images/classes/priest-thumbs.png"
+    },
+    {
+      "key": "i6",
+      "label": "страница: картинка",
+      "type": "image",
+      "value": "https://www.x-legend.com/online/grandfantasia/assets/images/classes/warrior-thumbs.png"
+    },
+    {
+      "key": "i7",
+      "label": "подвал: картинка",
+      "type": "image",
+      "value": "https://www.x-legend.com/online/grandfantasia/assets/images/news-bg.jpg"
+    },
+    {
+      "key": "t1",
+      "label": "текст",
+      "type": "text",
+      "value": "靈境傳說"
+    },
+    {
+      "key": "t2",
+      "label": "текст 2",
+      "type": "text",
+      "value": "SPACE TEN • FANTASY REALM"
+    },
+    {
+      "key": "i8",
+      "label": "картинка",
+      "type": "image",
+      "value": "https://www.x-legend.com/online/grandfantasia/assets/images/classes/warrior.png"
+    },
+    {
+      "key": "i9",
+      "label": "картинка 2",
+      "type": "image",
+      "value": "https://www.x-legend.com/online/grandfantasia/assets/images/classes/mage.png"
+    },
+    {
+      "key": "t3",
+      "label": "текст 3",
+      "type": "text",
+      "value": "玩家社群"
+    },
+    {
+      "key": "t4",
+      "label": "текст 4",
+      "type": "text",
+      "value": "造型設計"
+    },
+    {
+      "key": "t5",
+      "label": "текст 5",
+      "type": "text",
+      "value": "冒險指南"
+    },
+    {
+      "key": "l1",
+      "label": "ссылка",
+      "type": "link",
+      "value": "https://www.x-legend.com/online/grandfantasia/?hl=en"
+    },
+    {
+      "key": "i10",
+      "label": "картинка 3",
+      "type": "image",
+      "value": "https://www.x-legend.com/online/grandfantasia/assets/images/sprites/sprites_img_2.png"
+    },
+    {
+      "key": "t6",
+      "label": "текст 6",
+      "type": "text",
+      "value": "✦ 精靈物語 ✦"
+    },
+    {
+      "key": "t7",
+      "label": "текст 7",
+      "type": "text",
+      "value": "開始"
+    },
+    {
+      "key": "t8",
+      "label": "текст 8",
+      "type": "text",
+      "value": "冒險"
+    },
+    {
+      "key": "t9",
+      "label": "текст 9",
+      "type": "text",
+      "value": "會員"
+    },
+    {
+      "key": "t10",
+      "label": "текст 10",
+      "type": "text",
+      "value": "討論區"
+    },
+    {
+      "key": "t11",
+      "label": "текст 11",
+      "type": "text",
+      "value": "版面"
+    },
+    {
+      "key": "t12",
+      "label": "текст 12",
+      "type": "text",
+      "value": "公告"
+    },
+    {
+      "key": "t13",
+      "label": "текст 13",
+      "type": "text",
+      "value": "活動專區"
+    },
+    {
+      "key": "i11",
+      "label": "картинка 4",
+      "type": "image",
+      "value": "https://www.x-legend.com/online/grandfantasia/assets/images/sprites/sprites_img_1.png"
+    },
+    {
+      "key": "t14",
+      "label": "текст 14",
+      "type": "text",
+      "value": "精靈冒險物語"
+    },
+    {
+      "key": "t15",
+      "label": "текст 15",
+      "type": "text",
+      "value": "造型設計大賞"
+    },
+    {
+      "key": "t16",
+      "label": "текст 16",
+      "type": "text",
+      "value": "冒險者交流區"
+    },
+    {
+      "key": "t17",
+      "label": "текст 17",
+      "type": "text",
+      "value": "尋找冒險夥伴 ›"
+    },
+    {
+      "key": "t18",
+      "label": "текст 18",
+      "type": "text",
+      "value": "◆ 玩家搜尋"
+    },
+    {
+      "key": "t19",
+      "label": "текст 19",
+      "type": "text",
+      "value": "◆ 社群討論"
+    },
+    {
+      "key": "t20",
+      "label": "текст 20",
+      "type": "text",
+      "value": "◆ 個人造型"
+    },
+    {
+      "key": "t21",
+      "label": "текст 21",
+      "type": "text",
+      "value": "◆ 使用說明"
+    },
+    {
+      "key": "t22",
+      "label": "текст 22",
+      "type": "text",
+      "value": "Art ©"
+    },
+    {
+      "key": "t23",
+      "label": "текст 23",
+      "type": "text",
+      "value": "X-LEGEND"
+    },
+    {
+      "key": "t24",
+      "label": "текст 24",
+      "type": "text",
+      "value": "靈境傳說 • SpaceTen"
+    },
+    {
+      "auto": true,
+      "key": "m1",
+      "label": "трек",
+      "loop": true,
+      "type": "music",
+      "value": "https://www.youtube.com/watch?v=GKrIjpqNfLY"
+    }
+  ],
+  "fonts": [],
+  "html": "<div class=\"fantasy-hero\"><div class=\"fantasy-brand\">⟦t1⟧<small>⟦t2⟧</small></div><img class=\"fantasy-figure\" alt=\"Fantasy warrior\" src=\"⟦i8⟧\"><img class=\"fantasy-mini\" alt=\"Fantasy mage\" src=\"⟦i9⟧\"><div class=\"fantasy-sign\"><a>⟦t3⟧</a><a>⟦t4⟧</a><a>⟦t5⟧</a></div><a class=\"fantasy-scroll\" href=\"⟦l1⟧\"><img alt=\"Fantasy sprites\" src=\"⟦i10⟧\"><span>⟦t6⟧</span></a><a class=\"fantasy-orb\">⟦t7⟧<br>⟦t8⟧</a></div><aside class=\"fantasy-rail\"><section class=\"fantasy-box\"><div class=\"fantasy-title\"><img alt=\"\" src=\"⟦i5⟧\">⟦t3⟧</div><div class=\"fantasy-box-body fantasy-tiles\"><a><img alt=\"\" src=\"⟦i6⟧\">⟦t9⟧</a><a><img alt=\"\" src=\"⟦i3⟧\">⟦t10⟧</a><a><img alt=\"\" src=\"⟦i4⟧\">⟦t11⟧</a><a><img alt=\"\" src=\"⟦i5⟧\">⟦t12⟧</a></div></section><section class=\"fantasy-box fantasy-banners\"><div class=\"fantasy-title\"><img alt=\"\" src=\"⟦i4⟧\">⟦t13⟧</div><div class=\"fantasy-box-body\"><a href=\"⟦l1⟧\"><img alt=\"\" src=\"⟦i11⟧\"><span>⟦t14⟧</span></a><a><img alt=\"\" src=\"⟦i10⟧\"><span>⟦t15⟧</span></a><a><img alt=\"\" src=\"⟦i2⟧\"><span>⟦t16⟧</span></a></div></section><a class=\"fantasy-rail-button\">⟦t17⟧</a><section class=\"fantasy-box\"><div class=\"fantasy-title\"><img alt=\"\" src=\"⟦i3⟧\">⟦t5⟧</div><ul class=\"fantasy-links\"><li><a>⟦t18⟧</a></li><li><a>⟦t19⟧</a></li><li><a>⟦t20⟧</a></li><li><a>⟦t21⟧</a></li></ul></section><p class=\"fantasy-copyright\">⟦t22⟧ <a href=\"⟦l1⟧\">⟦t23⟧</a><br>⟦t24⟧</p></aside><iframe width=\"0\" height=\"0\" title=\"Grand Fantasia - Siwa Island\" src=\"⟦m1⟧\"></iframe>",
+  "id": "91e930bb-2cf4-4cc5-a26b-68eb5c88f83d",
+  "source": "https://144.31.192.138/layouts/91e930bb-2cf4-4cc5-a26b-68eb5c88f83d",
+  "title": "Spirit Realm Online — 靈境傳說 MMORPG",
+  "type": "theme"
+}

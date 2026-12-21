@@ -1,0 +1,69 @@
+{
+  "author": "sever",
+  "css": "html, body, body.profile, .master-container, main, .container, .wrapper, .page{background-color:transparent !important;background-image:none !important;font-family:'VT323', monospace;font-size:18px;color:⟦c1:100⟧ !important;overflow-x:hidden;}\nbody::before{content:\"\";position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-1;background-image:url(\"⟦i1⟧\");background-size:cover;background-position:center center;background-repeat:no-repeat;opacity:1;pointer-events:none;}\nmain, .container{position:relative;z-index:10;}\n.profile-pic{position:relative !important;z-index:20 !important;margin-top:20px;margin-bottom:14px;}\n.profile-info{width:100% !important;margin-left:0 !important;color:⟦c1:100⟧ !important;position:relative;z-index:20 !important;}\n.profile .table-section{width:100% !important;margin-right:0 !important;position:relative;z-index:20 !important;margin-bottom:24px !important;}\n.profile .blurbs{position:relative !important;width:100% !important;margin-left:0 !important;z-index:20 !important;margin-top:20px !important;padding-bottom:20px !important;}\n.profile .blurbs, .profile .friends, .profile .table-section, .contact, .url-info, .f-col, .profile-info{position:relative;background:⟦c1:85⟧ !important;backdrop-filter:blur(8px) !important;-webkit-backdrop-filter:blur(8px) !important;color:⟦c2:100⟧ !important;border:1px solid ⟦c3:60⟧ !important;border-radius:8px !important;box-shadow:0 8px 32px ⟦c4:40⟧ !important;animation:none !important;}\nnav .top, .contact .heading, .profile .contact .heading, .f-col .heading, .profile .blurbs .heading, .profile .friends .heading, .profile .table-section .heading{background:⟦c3:90⟧ !important;color:⟦c1:100⟧ !important;font-family:'Silkscreen', monospace;font-size:11px;padding:8px 12px;border-bottom:1px solid ⟦c5:80⟧ !important;border-radius:6px 6px 0 0 !important;}\n.profile .blurbs .heading h4::before, .profile .table-section .heading h4::before{content:\"† ✧ \";color:⟦c6:100⟧;}\n.profile .blurbs .heading h4::after, .profile .table-section .heading h4::after{content:\" ✧ †\";color:⟦c6:100⟧;}\n.profile h1{font-family:'Silkscreen', monospace;font-size:22px;color:⟦c1:100⟧ !important;text-shadow:2px 2px 0px ⟦c3:100⟧ !important;}\n.blog-preview, .blog-preview p, .mood, .mood p, footer, footer p{color:⟦c1:100⟧ !important;}\n.profile-pic img{display:block !important;max-width:100% !important;border:2px solid ⟦c3:100⟧ !important;filter:contrast(105%) grayscale(20%);box-shadow:0 0 15px ⟦c3:50⟧ !important;border-radius:8px !important;animation:flipHorizontal 6s linear infinite !important;}\n@keyframes flipHorizontal{0%{transform:perspective(600px) rotateY(0deg);}\n100%{transform:perspective(600px) rotateY(360deg);}\n}\n.details-table td:first-child{background:transparent !important;color:⟦c7:100⟧ !important;font-weight:bold;border-bottom:1px solid ⟦c8:50⟧;}\n.details-table td{background:transparent !important;color:⟦c3:100⟧ !important;border-bottom:1px solid ⟦c8:50⟧;}\na{color:⟦c3:100⟧ !important;text-decoration:none;border-bottom:1px dashed ⟦c3:100⟧;}\na:hover{color:⟦c1:100⟧ !important;background:⟦c3:100⟧ !important;border-bottom:1px solid ⟦c3:100⟧;border-radius:2px;}\nnav .top a, .heading a{color:⟦c1:100⟧ !important;border-bottom:none;}\ninput[type=\"submit\"], input[type=\"button\"], button, .btn, .button, .submit, .action-button{background:⟦c3:10⟧ !important;color:⟦c3:100⟧ !important;border:1px solid ⟦c3:100⟧ !important;padding:6px 14px !important;font-family:'Silkscreen', monospace !important;font-size:10px !important;text-transform:uppercase !important;letter-spacing:1px !important;border-radius:4px !important;cursor:pointer !important;box-shadow:inset 0 0 5px ⟦c3:20⟧ !important;}\nhtml body::after{content:\"\";position:fixed;inset:0;pointer-events:none;z-index:99999;background-image:radial-gradient(3px 3px at 90px 30px, ⟦c1:100⟧ 80%, transparent), radial-gradient(4px 4px at 25px 160px, ⟦c1:100⟧ 90%, transparent), radial-gradient(2.5px 2.5px at 175px 180px, ⟦c1:100⟧ 80%, transparent), radial-gradient(3.5px 3.5px at 110px 110px, ⟦c1:100⟧ 85%, transparent) !important;background-repeat:repeat;background-size:250px 250px;animation:snowVoidFall 10s linear infinite;}\n@keyframes snowVoidFall{0%{background-position:0 0;}\n100%{background-position:50px 250px;}\n}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "страница: текст",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c2",
+      "label": "друзья: текст",
+      "type": "color",
+      "value": "#0f172a"
+    },
+    {
+      "key": "c3",
+      "label": "друзья: рамка",
+      "type": "color",
+      "value": "#dc2626"
+    },
+    {
+      "key": "c4",
+      "label": "друзья: свечение",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c5",
+      "label": "заголовки: рамка",
+      "type": "color",
+      "value": "#991b1b"
+    },
+    {
+      "key": "c6",
+      "label": "заголовки: текст",
+      "type": "color",
+      "value": "#fecaca"
+    },
+    {
+      "key": "c7",
+      "label": "таблицы: текст",
+      "type": "color",
+      "value": "#b91c1c"
+    },
+    {
+      "key": "c8",
+      "label": "таблицы: рамка",
+      "type": "color",
+      "value": "#fca5a5"
+    },
+    {
+      "key": "i1",
+      "label": "фон: картинка",
+      "type": "image",
+      "value": "https://i.ibb.co/CK2jNPst/Picsart-26-12-10-01-16-01-638.jpg"
+    }
+  ],
+  "fonts": [
+    "VT323",
+    "Silkscreen"
+  ],
+  "html": "",
+  "id": "8b81d23d-a39a-4237-96bf-c9a5b0fad40b",
+  "source": "https://144.31.192.138/layouts/8b81d23d-a39a-4237-96bf-c9a5b0fad40b",
+  "title": "red_snow theme",
+  "type": "theme"
+}

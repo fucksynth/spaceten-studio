@@ -1,0 +1,96 @@
+{
+  "author": "Userok",
+  "css": "body{background:linear-gradient(180deg, ⟦c1:100⟧ 0%, ⟦c2:100⟧ 45%, ⟦c3:100⟧ 85%, ⟦c4:100⟧ 100%) fixed;font-family:'Segoe UI', 'Open Sans', Tahoma, sans-serif;color:⟦c5:100⟧;}\nmain, .container, .profile-container{background:⟦c6:55⟧ !important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid ⟦c6:85⟧ !important;border-radius:16px !important;box-shadow:0 8px 32px ⟦c7:25⟧, inset 0 1px 1px ⟦c6:90⟧ !important;padding:15px;}\nh1, h2, h3, .heading, .box-title{background:linear-gradient(180deg, ⟦c8:100⟧ 0%, ⟦c9:100⟧ 49%, ⟦c10:100⟧ 51%, ⟦c11:100⟧ 100%) !important;color:⟦c6:100⟧ !important;text-shadow:0 1px 2px ⟦c12:70⟧;border:1px solid #006bbd !important;border-radius:10px !important;padding:6px 14px !important;box-shadow:0 2px 5px rgba(0,100,180,0.30), inset 0 1px 0 ⟦c6:80⟧;}\n.box, .card, .section, .blurbs, .friends{background:linear-gradient(180deg, ⟦c6:85⟧ 0%, rgba(230,247,255,0.75) 100%) !important;border:1px solid rgba(130,205,255,0.80) !important;border-radius:12px !important;box-shadow:0 4px 12px rgba(0,110,190,0.15);margin-bottom:15px;}\n.avatar img, .profile-pic img{border-radius:14px !important;border:3px solid ⟦c6:100⟧ !important;box-shadow:0 0 0 2px #29a3ff, 0 6px 16px rgba(0,119,204,0.40) !important;}\nbutton, .btn, a.button{background:linear-gradient(180deg, #b5f59c 0%, #5cd638 49%, #38b017 51%, #7ae854 100%) !important;color:⟦c6:100⟧ !important;font-weight:bold;text-shadow:0 1px 2px rgba(15,75,0,0.70);border:1px solid #2b8a10 !important;border-radius:20px !important;padding:6px 16px !important;box-shadow:0 3px 6px rgba(40,140,20,0.35), inset 0 1px 1px ⟦c6:90⟧;transition:transform 0.2s ease, filter 0.2s ease;cursor:pointer;}\nbutton:hover, .btn:hover{filter:brightness(1.08);transform:translateY(-1px);}\na{color:#0066cc;text-decoration:none;font-weight:600;}\na:hover{color:#0099ff;text-shadow:0 0 8px rgba(0,170,255,0.50);}\n::-webkit-scrollbar{width:12px;}\n::-webkit-scrollbar-track{background:⟦c30:100⟧;}\n::-webkit-scrollbar-thumb{background:linear-gradient(90deg, ⟦c31:100⟧, #0088ee, ⟦c31:100⟧);border-radius:6px;border:2px solid ⟦c30:100⟧;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#0078d7"
+    },
+    {
+      "key": "c2",
+      "label": "фон страницы 2",
+      "type": "color",
+      "value": "#38b6ff"
+    },
+    {
+      "key": "c3",
+      "label": "фон страницы 3",
+      "type": "color",
+      "value": "#8ce99a"
+    },
+    {
+      "key": "c4",
+      "label": "фон страницы 4",
+      "type": "color",
+      "value": "#40c057"
+    },
+    {
+      "key": "c5",
+      "label": "фон: текст",
+      "type": "color",
+      "value": "#0b2e46"
+    },
+    {
+      "key": "c6",
+      "label": "страница: фон",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c7",
+      "label": "страница: свечение",
+      "type": "color",
+      "value": "#005596"
+    },
+    {
+      "key": "c8",
+      "label": "заголовки: фон",
+      "type": "color",
+      "value": "#89d4ff"
+    },
+    {
+      "key": "c9",
+      "label": "заголовки: фон 2",
+      "type": "color",
+      "value": "#34a8ff"
+    },
+    {
+      "key": "c10",
+      "label": "заголовки: фон 3",
+      "type": "color",
+      "value": "#0082e6"
+    },
+    {
+      "key": "c11",
+      "label": "заголовки: фон 4",
+      "type": "color",
+      "value": "#3ec1ff"
+    },
+    {
+      "key": "c12",
+      "label": "заголовки: свечение",
+      "type": "color",
+      "value": "#003264"
+    },
+    {
+      "key": "c30",
+      "label": "webkit scrollbar track: фон",
+      "type": "color",
+      "value": "#d9f2ff"
+    },
+    {
+      "key": "c31",
+      "label": "webkit scrollbar thumb: фон",
+      "type": "color",
+      "value": "#6cc4ff"
+    }
+  ],
+  "fonts": [],
+  "html": "",
+  "id": "a85c85f2-a1a6-4cc3-9eb4-0a2a71187d09",
+  "source": "https://144.31.192.138/layouts/a85c85f2-a1a6-4cc3-9eb4-0a2a71187d09",
+  "title": "что-то типо frutiger aero",
+  "type": "theme"
+}

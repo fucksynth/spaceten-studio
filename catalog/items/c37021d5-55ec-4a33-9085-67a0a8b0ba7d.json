@@ -1,0 +1,126 @@
+{
+  "author": "grinch",
+  "css": "body{background-color:⟦c1:100⟧ !important;background-image:linear-gradient(⟦c2:55⟧, rgba(14,13,11,0.72)), url(\"⟦i1⟧\") !important;background-size:cover !important;background-position:center center !important;background-attachment:fixed !important;color:#cfc8b8 !important;font-family:'Lora', 'Georgia', serif !important;font-size:13px;line-height:1.5;}\nmain, .container{background-color:rgba(24,22,19,0.94) !important;background-image:repeating-linear-gradient(0deg, ⟦c6:2⟧ 0px, ⟦c6:2⟧ 1px, transparent 1px, transparent 3px) !important;border:4px double ⟦c7:100⟧ !important;box-shadow:0 15px 40px ⟦c8:95⟧ !important;padding:18px !important;}\nnav, header, .top, div[class*=\"header\"], div[class*=\"nav\"]{background:#171513 !important;border-bottom:3px double #6e1a1a !important;color:⟦c11:100⟧ !important;}\nnav .links, .links, .subnav, nav ul, ul.links, div[class*=\"links\"], div[class*=\"menu\"]{background:⟦c12:100⟧ !important;background-color:⟦c12:100⟧ !important;border-top:1px solid ⟦c13:100⟧ !important;border-bottom:2px solid ⟦c13:100⟧ !important;}\nnav .links li, .links li{border-right:1px solid ⟦c13:100⟧ !important;}\nnav a, header a, .top a, .links a, nav .links a{color:⟦c11:100⟧ !important;font-family:'Courier Prime', monospace !important;text-transform:uppercase;font-size:11px;letter-spacing:1px;}\nnav a:hover, header a:hover, .top a:hover, .links a:hover, nav .links a:hover{color:#c93838 !important;text-decoration:underline !important;}\nnav input[type=\"text\"], header input[type=\"text\"], .top input{background-color:⟦c2:100⟧ !important;border:1px solid ⟦c7:100⟧ !important;color:⟦c11:100⟧ !important;font-family:'Courier Prime', monospace !important;}\nnav button, header button, .top button, input[type=\"submit\"], button{background-color:#5e1414 !important;border:1px solid #8a7f6d !important;color:#e8e2d5 !important;font-family:'Courier Prime', monospace !important;text-transform:uppercase;font-size:11px;cursor:pointer;}\nnav button:hover, header button:hover, .top button:hover, button:hover{background-color:#7d1b1b !important;}\n.general-about, .profile .left > div:first-child{position:relative;background-color:#23201b !important;background-image:radial-gradient(circle, ⟦c6:3⟧ 0%, ⟦c8:30⟧ 100%) !important;border:2px dashed #7a7160 !important;box-shadow:4px 6px 18px ⟦c8:85⟧, inset 0 0 25px ⟦c8:60⟧ !important;padding:12px !important;margin-bottom:16px !important;transform:rotate(-0.8deg);}\n.general-about::before, .profile .left > div:first-child::before{content:\"★ WANTED // FBI & NJ STATE POLICE ★\";display:block;background-color:#6e1414;color:#efe9dc;font-family:'Playfair Display', serif;font-weight:900;font-size:13px;letter-spacing:1.5px;text-align:center;padding:4px 6px;margin-bottom:10px;border-top:2px solid ⟦c23:100⟧;border-bottom:2px solid ⟦c23:100⟧;text-shadow:1px 1px 2px ⟦c8:100⟧;}\n.general-about::after, .profile .left > div:first-child::after{content:\"REWARD: $50,000 • ARMED & DANGEROUS\";display:block;margin-top:10px;padding-top:5px;border-top:1px double #635b4d;font-family:'Courier Prime', monospace;font-size:10px;font-weight:bold;color:#b54545;text-align:center;letter-spacing:1px;}\n.general-about h1, .profile h1{background:none !important;border:none !important;border-bottom:2px solid ⟦c7:100⟧ !important;padding:0 0 4px 0 !important;margin-bottom:8px !important;font-family:'Playfair Display', serif !important;font-size:22px !important;font-weight:900 !important;text-transform:uppercase;letter-spacing:2px;color:#ebe4d5 !important;text-align:center;}\n.general-about .details, .general-about p, .profile-info{font-family:'Courier Prime', monospace !important;font-size:11px !important;color:#bfb7a6 !important;}\n.heading, h2, h3, h4, .title{background:transparent !important;background-color:#24211d !important;color:⟦c29:100⟧ !important;font-family:'Playfair Display', 'Times New Roman', serif !important;font-weight:900 !important;letter-spacing:1px;text-transform:uppercase;padding:6px 10px !important;border-top:2px solid ⟦c30:100⟧ !important;border-bottom:2px solid ⟦c30:100⟧ !important;border-left:5px solid ⟦c31:100⟧ !important;border-right:none !important;}\ndiv, section, aside, article, table, td, th, fieldset, .box, .card, .profile-info, .contact, .url-info, .table-section{border-color:#454037 !important;}\n.profile-info, .contact, .url-info, .table-section{background-color:#1f1d1a !important;border:1px solid ⟦c34:100⟧ !important;}\n.details-table td, .comments-table td, .blurbs, .friends{background-color:#1c1a17 !important;border:1px solid #3d3830 !important;color:#c7bfb0 !important;text-align:justify;}\n.details-table td:first-child{background-color:#26231f !important;color:#a39a89 !important;font-family:'Courier Prime', monospace !important;text-transform:uppercase;font-size:11px;}\nfooter, .footer, div[class*=\"footer\"], #footer{background:⟦c1:100⟧ !important;background-color:⟦c1:100⟧ !important;color:⟦c40:100⟧ !important;border-top:3px double ⟦c34:100⟧ !important;font-family:'Courier Prime', monospace !important;padding:15px !important;}\nfooter p, .footer p, footer span, .footer span{color:⟦c40:100⟧ !important;}\na{color:#c49a6c !important;text-decoration:none;transition:0.2s;}\na:hover{color:#d93838 !important;text-decoration:underline;}\nimg{border:1px solid ⟦c7:100⟧ !important;padding:2px;background-color:#2b2823;filter:grayscale(85%) contrast(125%) sepia(15%) brightness(88%);transition:0.3s;}\nimg:hover{filter:grayscale(15%) contrast(110%) brightness(98%);border-color:⟦c31:100⟧ !important;}\nnav img, header img, .top img{filter:grayscale(100%) contrast(130%) brightness(95%) !important;border:none !important;background:none !important;}\n::-webkit-scrollbar{width:8px;}\n::-webkit-scrollbar-track{background:⟦c2:100⟧;}\n::-webkit-scrollbar-thumb{background:⟦c34:100⟧;}\n.newspaper-header{border-top:3px double ⟦c30:100⟧;border-bottom:3px double ⟦c30:100⟧;padding:8px 0;margin-bottom:12px;text-align:center;}\n.newspaper-title{font-family:'Playfair Display', serif;font-size:22px;font-weight:900;letter-spacing:2px;text-transform:uppercase;color:⟦c29:100⟧;}\n.newspaper-meta{font-family:'Courier Prime', monospace;font-size:10px;color:#8f8779;border-top:1px solid #3d3830;margin-top:5px;padding-top:4px;text-transform:uppercase;}\n.sopranos-article{font-family:'Lora', serif;text-align:justify;color:#c7bfb0;padding:5px 0;}\n.sopranos-article::first-letter{float:left;font-family:'Playfair Display', serif;font-size:42px;line-height:36px;padding-right:8px;padding-top:2px;color:#9e2424;font-weight:900;}\n.sopranos-sign{text-align:right;font-family:'Courier Prime', monospace;font-size:11px;color:⟦c40:100⟧;border-top:1px dashed #454037;padding-top:6px;margin-top:10px;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#141311"
+    },
+    {
+      "key": "c2",
+      "label": "фон страницы 2",
+      "type": "color",
+      "value": "#12110f"
+    },
+    {
+      "key": "c6",
+      "label": "страница: фон",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c7",
+      "label": "страница: рамка",
+      "type": "color",
+      "value": "#595347"
+    },
+    {
+      "key": "c8",
+      "label": "страница: свечение",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c11",
+      "label": "меню: текст",
+      "type": "color",
+      "value": "#d8d0c1"
+    },
+    {
+      "key": "c12",
+      "label": "меню: фон",
+      "type": "color",
+      "value": "#211f1c"
+    },
+    {
+      "key": "c13",
+      "label": "меню: рамка",
+      "type": "color",
+      "value": "#4a453b"
+    },
+    {
+      "key": "c23",
+      "label": "страница: рамка 2",
+      "type": "color",
+      "value": "#9e8f76"
+    },
+    {
+      "key": "c29",
+      "label": "заголовки: текст",
+      "type": "color",
+      "value": "#e6dfd1"
+    },
+    {
+      "key": "c30",
+      "label": "заголовки: рамка",
+      "type": "color",
+      "value": "#6e6759"
+    },
+    {
+      "key": "c31",
+      "label": "заголовки: рамка 2",
+      "type": "color",
+      "value": "#7a1c1c"
+    },
+    {
+      "key": "c34",
+      "label": "блок контактов: рамка",
+      "type": "color",
+      "value": "#4d473d"
+    },
+    {
+      "key": "c40",
+      "label": "подвал: текст",
+      "type": "color",
+      "value": "#857e71"
+    },
+    {
+      "key": "i1",
+      "label": "фон: картинка",
+      "type": "image",
+      "value": "https://i.postimg.cc/54SZsBDb/Granzevaa-kriminal%27naa-hronika.png"
+    },
+    {
+      "key": "t1",
+      "label": "текст",
+      "type": "text",
+      "value": "THE NEW JERSEY LEDGER"
+    },
+    {
+      "key": "t2",
+      "label": "текст 2",
+      "type": "text",
+      "value": "VOL. XCIX • NORTH CALDWELL EDITION • WEATHER: OVERCAST & COLD • PRICE: 50¢"
+    },
+    {
+      "key": "t3",
+      "label": "текст 3",
+      "type": "text",
+      "value": "Ни один человек не может долго быть двуличным — иметь одно лицо для себя, а другое для толпы. В конце концов он сам перестанет понимать, какое из них подлинное."
+    },
+    {
+      "key": "t4",
+      "label": "текст 4",
+      "type": "text",
+      "value": "BY STAFF REPORTER // ARCHIVE FILE #402-NJ"
+    }
+  ],
+  "fonts": [],
+  "html": "<div class=\"newspaper-header\"><div class=\"newspaper-title\">⟦t1⟧</div><div class=\"newspaper-meta\">⟦t2⟧</div></div><div class=\"sopranos-article\"> ⟦t3⟧ </div><div class=\"sopranos-sign\">⟦t4⟧</div>",
+  "id": "c37021d5-55ec-4a33-9085-67a0a8b0ba7d",
+  "source": "https://144.31.192.138/layouts/c37021d5-55ec-4a33-9085-67a0a8b0ba7d",
+  "title": "The Sopranos",
+  "type": "theme"
+}

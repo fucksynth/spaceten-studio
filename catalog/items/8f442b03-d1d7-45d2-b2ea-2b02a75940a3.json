@@ -1,0 +1,48 @@
+{
+  "author": "innkee",
+  "css": ".tg-buttons-row{display:flex;gap:8px;align-items:center;margin:8px 0;}\n.tg-inline-btn{position:relative;flex:1;display:inline-flex;align-items:center;justify-content:center;padding:10px 22px;background-color:⟦c1:15⟧ !important;color:⟦c1:100⟧ !important;border:1px solid ⟦c1:25⟧ !important;border-radius:10px;font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;font-size:13.5px;font-weight:600;text-decoration:none !important;white-space:nowrap;transition:background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;}\n.tg-inline-btn::after{content:\"↗\";position:absolute;top:4px;right:7px;font-size:11px;line-height:1;opacity:0.75;}\n.tg-inline-btn:hover{background-color:⟦c1:26⟧ !important;color:⟦c2:100⟧ !important;text-decoration:none !important;}\n.tg-inline-btn:active{transform:scale(0.98);}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "tg inline btn: фон",
+      "type": "color",
+      "value": "#6ab2f2"
+    },
+    {
+      "key": "c2",
+      "label": "tg inline btn: текст",
+      "type": "color",
+      "value": "#8cc5f8"
+    },
+    {
+      "key": "l1",
+      "label": "ссылка",
+      "type": "link",
+      "value": "https://144.31.192.138/layouts/3c53d032-4563-44f2-befe-eb841d29d6d7"
+    },
+    {
+      "key": "t1",
+      "label": "текст",
+      "type": "text",
+      "value": "Тема как у меня"
+    },
+    {
+      "key": "l2",
+      "label": "ссылка 2",
+      "type": "link",
+      "value": "https://144.31.192.138/layouts/041f2201-db00-42ae-a6e4-e7324a8c5692"
+    },
+    {
+      "key": "t2",
+      "label": "текст 2",
+      "type": "text",
+      "value": "Розовая тема"
+    }
+  ],
+  "fonts": [],
+  "html": "<div class=\"tg-buttons-row\"><a class=\"tg-inline-btn\" href=\"⟦l1⟧\">⟦t1⟧</a><a class=\"tg-inline-btn\" href=\"⟦l2⟧\">⟦t2⟧</a></div>",
+  "id": "8f442b03-d1d7-45d2-b2ea-2b02a75940a3",
+  "source": "https://144.31.192.138/layouts/8f442b03-d1d7-45d2-b2ea-2b02a75940a3",
+  "title": "TWO BUTTONS TELEGRAM CLASSIC THEME",
+  "type": "widget"
+}

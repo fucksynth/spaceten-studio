@@ -1,0 +1,18 @@
+{
+  "author": "Sulik",
+  "css": "",
+  "fields": [
+    {
+      "key": "i1",
+      "label": "картинка",
+      "type": "image",
+      "value": "https://www.image2url.com/r2/default/images/1797161377848-0110d96c-aa4c-483d-afb9-f8efd73fb0f4.jpg"
+    }
+  ],
+  "fonts": [],
+  "html": "<img alt=\"image\" width=\"360\" style=\"max-width:100%;height:auto;\" src=\"⟦i1⟧\">",
+  "id": "e137f207-60de-4473-850a-088aca9857b9",
+  "source": "https://144.31.192.138/layouts/e137f207-60de-4473-850a-088aca9857b9",
+  "title": "Монстр энерджи",
+  "type": "widget"
+}

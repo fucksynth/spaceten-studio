@@ -1,0 +1,320 @@
+{
+  "author": "bonbibonko",
+  "css": ":root{--st-theme-text:⟦c1:100⟧;--st-theme-muted:⟦c2:100⟧;--st-theme-link:⟦c3:100⟧;--st-theme-surface:⟦c4:100⟧;--st-theme-panel:⟦c5:100⟧;--st-theme-raised:⟦c6:100⟧;--st-theme-border:⟦c7:100⟧;--st-theme-blue-border:⟦c8:100⟧;--st-theme-blue-panel:⟦c9:100⟧;--st-theme-blue-subtle:⟦c10:100⟧;--st-theme-blue-strong:⟦c11:100⟧;--st-theme-warm-panel:#fff5cc;--st-theme-warm-border:#f6ce70;--st-theme-danger:#e74699;--st-theme-success:#64ac83;--pinkstripe:repeating-linear-gradient(90deg,#ffc1db 0 9px,#fff3f9 9px 18px);--bluestripe:repeating-linear-gradient(90deg,#a8dff3 0 9px,#f4fdff 9px 18px);--pinkshine:linear-gradient(#fff8fe,#ffdceb 32%,#f99dc7 49%,#f271b2 52%,#ffd2e8 100%);}\nhtml,body{margin:0;min-height:100vh;background:⟦c25:100⟧;color:#624873;}\nbody{display:flow-root;font:13px/1.45 Tahoma,Arial,\"Meiryo\",sans-serif;background-color:⟦c25:100⟧;background-image:url(\"⟦i1⟧\");background-position:center top;background-repeat:no-repeat;background-size:auto 1360px;}\na{color:#d64a91;text-decoration:none;}\na:hover{color:#8655b7;text-decoration:underline;}\n.container{position:relative;width:970px;max-width:calc(100% - 22px);margin:0 auto;padding:0 0 9px;background:none;overflow:visible;}\n.site-navigation{position:relative;z-index:5;display:flex;flex-direction:column;gap:1px;padding:3px 5px 29px;background:#f8b5d5 url(\"⟦i2⟧\") repeat-x left bottom;background-size:42px 72px;border:0;border-radius:0;box-shadow:none;}\n.site-header,nav .top{display:flex;flex-direction:row;position:relative;order:1;align-items:center;justify-content:space-between;gap:6px;min-height:0;height:auto;background:linear-gradient(rgba(255,230,242,0.86),rgba(245,190,218,0.84));color:#a54779;padding:4px 6px;border:0;border-radius:0;text-shadow:none;}\n.site-header::before{display:none;}\n.site-header .logo-area{margin:0;padding:2px 6px;background:#f774af;border:1px solid #fff3fc;border-radius:6px;}\n.site-header .logo img{width:107px;height:auto;filter:drop-shadow(0 1px #b54b90);}\n.site-header .search-area,.site-header .search-aero-form{min-width:0;gap:2px;}\n.site-header .search-aero-field{min-width:0;flex:1;}\n.site-header .search-aero-field input{width:100%;min-width:0;padding:3px 4px;border:1px solid #ee9bc5;background:#fffaff;border-radius:3px;color:#a84675;font:11px Tahoma,Arial,sans-serif;}\n.site-header .search-aero-submit{padding:3px 6px;background:var(--pinkshine);border:1px solid #d88bb4;border-radius:4px;color:#8c326d;font-size:11px;}\n.site-header .top-links,.site-header a,.site-header .top-theme-view button{font:11px Tahoma,Arial,sans-serif;color:#9f4277;text-align:right;}\n.site-navigation>.links{order:2;display:flex;gap:3px;justify-content:center;align-items:stretch;margin:0;padding:1px 0 0;background:none;border:0;min-height:27px;}\n.site-navigation>.links li{flex:1 1 auto;min-width:0;display:flex;white-space:normal;}\n.site-navigation>.links li::after{content:none;}\n.site-navigation>.links li>a{display:flex;gap:3px;align-items:center;justify-content:center;width:100%;padding:4px 2px;color:#cb4f8d;font:bold 12px Tahoma,Arial,sans-serif;text-align:center;text-shadow:1px 1px ⟦c4:100⟧,-1px -1px ⟦c4:100⟧,1px -1px ⟦c4:100⟧,-1px 1px ⟦c4:100⟧;}\n.site-navigation>.links li>a::before{content:\"\";width:11px;height:11px;background:url(\"⟦i3⟧\") center/contain no-repeat;flex:0 0 11px;}\n.site-navigation>.links li>a:hover{color:#9049a7;background:⟦c4:47⟧;text-decoration:none;}\n.site-navigation>.links .aero-nav-icon{width:13px;height:13px;}\nmain.st-profile-page{display:flex;flex-direction:column;gap:9px;width:100%;min-width:0;margin:0;padding:5px 0 0;background:transparent;}\n#code{order:0;}\n.profile{order:1;display:grid;grid-template-columns:minmax(0,1fr) 258px;width:100%;min-width:0;gap:10px;align-items:start;font:13px/1.45 Tahoma,Arial,\"Meiryo\",sans-serif;}\n.prism-portal{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:10px;width:100%;min-width:0;}\n.prism-stage{position:relative;min-width:0;height:490px;overflow:visible;isolation:isolate;}\n.prism-stage::before{content:\"\";position:absolute;left:0;top:5%;width:100%;height:92%;background:radial-gradient(ellipse,⟦c4:47⟧ 0%,rgba(255,183,228,0.25) 50%,transparent 75%);z-index:0;}\n.prism-stage img{position:absolute;display:block;max-width:none;object-fit:contain;filter:drop-shadow(0 0 7px ⟦c4:100⟧) drop-shadow(0 0 13px #ffb5df);pointer-events:none;}\n.prism-stage .naru{left:1%;top:8%;width:20%;height:52%;z-index:1;transform:rotate(-7deg);}\n.prism-stage .aira{left:17%;top:0;width:25%;height:56%;z-index:2;transform:rotate(-4deg);}\n.prism-stage .mia{left:34%;top:2%;width:25%;height:53%;z-index:1;transform:rotate(5deg);}\n.prism-stage .sion{left:50%;top:0;width:25%;height:60%;z-index:2;transform:rotate(6deg);}\n.prism-stage .dorothy{right:0;top:0;width:27%;height:60%;z-index:2;transform:rotate(-2deg);}\n.prism-stage .sophie{left:16%;top:19%;width:36%;height:67%;z-index:3;transform:rotate(-8deg);}\n.prism-stage .mirei{left:0;bottom:2%;width:37%;height:67%;z-index:4;transform:rotate(-7deg);}\n.prism-stage .laala{right:1%;bottom:0;width:63%;height:79%;z-index:4;transform:rotate(5deg);}\n.prism-stage .bear{left:26%;bottom:1%;width:20%;height:23%;z-index:6;transform:rotate(-10deg);}\n.prism-stage .rabbit{right:1%;top:40%;width:20%;height:24%;z-index:5;transform:rotate(6deg);}\n.prism-stage .prism-message{position:absolute;z-index:7;bottom:5%;left:0;width:100%;text-align:center;color:#e44091;font:bold 25px/1.3 Tahoma,Arial,\"Meiryo\",sans-serif;text-shadow:2px 2px ⟦c47:100⟧,-2px -2px ⟦c47:100⟧,2px -2px ⟦c47:100⟧,-2px 2px ⟦c47:100⟧,0 4px ⟦c4:100⟧,0 0 8px ⟦c4:100⟧;transform:rotate(-5deg);letter-spacing:.3px;}\n.prism-stage .prism-message small{display:block;font-size:16px;color:#915fb8;text-shadow:1px 1px ⟦c4:100⟧,-1px -1px ⟦c4:100⟧,0 0 6px ⟦c4:100⟧;}\n.prism-right{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;}\n.prism-logo{display:block;width:100%;max-width:298px;height:250px;object-fit:contain;transform:scale(1.1);filter:drop-shadow(0 0 4px ⟦c4:100⟧);}\n.prism-title{margin:-7px 0 2px;text-align:center;color:#df4e96;font:bold 25px/1.15 Tahoma,Arial,\"Meiryo\",sans-serif;text-shadow:2px 2px ⟦c4:100⟧,-2px -2px ⟦c4:100⟧,2px -2px ⟦c4:100⟧,-2px 2px ⟦c4:100⟧,0 3px #b55ca6;}\n.prism-title small{display:block;color:#659fc7;font:bold 12px Tahoma,Arial,sans-serif;text-shadow:1px 1px ⟦c4:100⟧,-1px -1px ⟦c4:100⟧;letter-spacing:1px;margin:5px 0;}\n.prism-trailer{position:relative;width:100%;padding:26px 9px 9px;background:url(\"⟦i4⟧\") center/100% 100% no-repeat;}\n.prism-trailer a{display:block;position:relative;background:#211b34;border:2px solid #986b55;box-shadow:0 0 0 1px #fff3d1;overflow:hidden;}\n.prism-trailer img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;}\n.prism-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:32px;border:1px solid ⟦c4:60⟧;border-radius:7px;background:rgba(48,36,56,0.87);display:grid;place-items:center;box-shadow:0 2px 5px rgba(0,0,0,0.40);}\n.prism-play::before{content:\"\";width:0;height:0;border:8px solid transparent;border-right:0;border-left:13px solid ⟦c4:100⟧;margin-left:3px;}\n.prism-trailer a:hover .prism-play{background:#e34b9d;}\n.prism-promo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:6px 0 4px;}\n.prism-promo-grid>a{display:block;position:relative;min-width:0;height:auto;background:linear-gradient(135deg,⟦c58:85⟧,rgba(255,235,247,0.67));border:3px solid #fff1f7;border-radius:10px;box-shadow:0 0 0 1px #f38cb8,0 0 9px ⟦c4:53⟧;overflow:hidden;}\n.prism-promo-grid>a img{display:block;width:100%;height:230px;object-fit:contain;}\n.prism-promo-grid>a:hover{box-shadow:0 0 0 2px ⟦c4:100⟧,0 0 13px ⟦c4:100⟧;}\n.prism-mini-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:4px 3px;margin:0 0 3px;}\n.prism-mini-bar a{display:block;min-width:0;border:1px solid ⟦c4:100⟧;box-shadow:0 1px 2px rgba(210,120,173,0.33);}\n.prism-mini-bar img{display:block;width:100%;height:auto;}\n.prism-credit{margin:0 0 4px;text-align:right;color:#b44f87;font:10px Tahoma,Arial,sans-serif;}\n.profile>.col{display:flex;flex-direction:column;gap:9px;min-width:0;width:auto;padding:0;margin:0;}\n.profile>.left{grid-column:2;grid-row:1;}\n.profile>.right{grid-column:1;grid-row:1;}\n.profile>.col>*{min-width:0;width:100%;margin:0;}\n.profile :is(.general-about,.mood,.url-info,.contact,.table-section,.blurbs,.friends,.profile-info,.blog-preview,.profile-bulletins,.st-profile-box){border:4px solid #fff6fc;border-radius:8px;background:#fffafd;box-shadow:0 0 0 1px #e99abf,0 2px 4px rgba(197,93,145,0.23),inset 0 0 0 1px #f7c7df;overflow:hidden;}\n.profile :is(.heading,.section-header){display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-height:37px;padding:7px 9px;margin:0;border:0;border-bottom:2px dotted #f5a8bd;border-radius:3px 3px 0 0;background:var(--pinkstripe);color:#d95497;font:bold 15px/1.35 Tahoma,Arial,\"Meiryo\",sans-serif;text-shadow:1px 1px ⟦c4:100⟧,-1px -1px ⟦c4:100⟧,1px -1px ⟦c4:100⟧,-1px 1px ⟦c4:100⟧;overflow-wrap:anywhere;}\n.profile .heading::before,.profile .section-header::before{content:\"♪\";font:bold 19px Tahoma,Arial,sans-serif;color:#f59d55;text-shadow:1px 1px ⟦c4:100⟧,-1px -1px ⟦c4:100⟧;}\n.profile .heading h4{margin:0;font:inherit;color:inherit;}\n.profile .heading a,.profile .section-header a{font:bold 11px Tahoma,Arial,sans-serif;color:#d04b8b;text-shadow:none;text-decoration:underline;}\n.profile .right .friends .heading,.profile .right .profile-bulletins .section-header{background:var(--bluestripe);color:#259bc5;border-color:#a3d6e5;}\n.profile .right .friends .heading a{color:#318fb7;}\n.profile .st-profile-name,.profile h1{display:block;margin:0;padding:9px 7px;min-height:40px;text-align:center;background:var(--pinkshine);border:3px solid #fff3fb;border-radius:8px 8px 0 0;box-shadow:0 0 0 1px #e78db7;color:#b54881;font:bold 16px/1.4 Tahoma,Arial,sans-serif;text-shadow:0 1px ⟦c4:100⟧;overflow-wrap:anywhere;}\n.profile .verified-badge,.profile .support-badge,.profile .verified-badge:hover,.profile .support-badge:hover{appearance:none;display:inline-block;flex:none;width:1.25em;height:1.25em;inline-size:1.25em;block-size:1.25em;min-width:0;min-height:0;padding:.1em;margin:0 .1em;border:0;background:transparent;box-shadow:none;border-radius:50%;font:inherit;line-height:0;vertical-align:-.16em;}\n.profile .verified-badge svg,.profile .support-badge svg{display:block;height:100%;width:100%;overflow:visible;}\n.profile>.left>.general-about{margin-top:-9px;padding:8px;text-align:center;background:radial-gradient(circle at 50% 0,⟦c4:100⟧,#fff0f9);border-radius:0 0 8px 8px;}\n.profile .profile-pic{float:none;width:100%;max-width:100%;margin:0 0 8px;}\n.profile .profile-pic img{width:156px;height:auto;max-width:100%;border:3px solid ⟦c4:100⟧;outline:1px solid #f1a9cc;border-radius:8px;object-fit:cover;box-shadow:0 1px 4px rgba(217,144,176,0.33);}\n.profile .details{color:#8b5181;font:12px/1.5 Tahoma,Arial,sans-serif;overflow-wrap:anywhere;}\n.profile .details p{margin:4px 0;}\n.profile .mood,.profile .url-info,.profile .st-profile-box{padding:7px 8px;font-size:12px;overflow-wrap:anywhere;}\n.profile .mood{background:#fff9e8;box-shadow:0 0 0 1px #f1c57d,inset 0 0 0 1px #fae7bc;}\n.profile .inner{padding:8px 9px;}\n.profile .contact .inner{padding:7px;}\n.profile .contact .f-row{display:flex;gap:4px;margin:4px 0;}\n.profile .contact .f-col{display:flex;flex:1 1 0;min-width:0;padding:0;font-size:11px;}\n.profile .contact .f-col:empty{display:none;}\n.profile .contact .f-col>a,.profile .contact .f-col>button{display:inline-flex;align-items:center;align-self:flex-start;gap:4px;padding:4px 3px;max-width:100%;width:auto;min-width:0;line-height:1.3;overflow-wrap:break-word;text-align:left;}\n.profile .contact .f-col .icon{width:13px;height:13px;flex:0 0 13px;margin:0;}\n.profile .contact .f-col>a:hover,.profile .contact .f-col>button:hover{background:#ffe2f2;color:#c3548f;border-radius:3px;}\n.profile .contact .f-col:hover{background:transparent;outline:none;box-shadow:none;}\n.profile .details-table{table-layout:fixed;border-collapse:collapse;width:100%;}\n.profile .details-table td{background:⟦c4:100⟧;border-bottom:1px solid #f2d5e7;padding:4px;color:#744e77;font-size:11px;overflow-wrap:anywhere;}\n.profile .details-table td:first-child{width:44%;font-weight:bold;color:#b75485;background:#ffe9f5;}\n.profile .blog-preview{padding:0;background:⟦c4:100⟧;}\n.profile .blog-preview h4{margin:0;padding:8px 8px;min-height:37px;background:var(--pinkstripe);color:#dc659d;font:bold 15px Tahoma,Arial,sans-serif;text-shadow:1px 1px ⟦c4:100⟧,-1px -1px ⟦c4:100⟧;overflow-wrap:anywhere;}\n.profile .blog-preview h4 a{color:#bc4a89;font:11px Tahoma,Arial,sans-serif;text-shadow:none;}\n.profile .blog-preview p{margin:0;padding:8px 7px;border-bottom:1px solid #f0d2e4;background:⟦c4:100⟧;color:#754f7d;font-size:12px;}\n.profile .blog-preview p:nth-child(odd){background:⟦c58:100⟧;}\n.profile .blog-preview p:before{content:\"♡\";display:inline-block;color:#e95c9d;margin-right:6px;font-weight:bold;}\n.profile .profile-info .inner{padding:4px;text-align:center;background:#fff0f7;}\n.profile .profile-info h2{margin:0;font:bold 12px Tahoma,Arial,sans-serif;}\n.profile .profile-info a{display:block;padding:4px;border:1px solid #ffc2db;background:linear-gradient(⟦c4:100⟧,#ffdeed);color:#bd5087;}\n.profile .blurbs .section{margin:0 0 8px;overflow-wrap:anywhere;}\n.profile .blurbs .section h4{margin:0 0 4px;padding:3px 0;border-bottom:1px dotted #e8a8c6;color:#d35b98;font:bold 12px Tahoma,Arial,sans-serif;}\n.profile .blurbs .section p{margin:4px 0;}\n.profile .blurbs .section:last-child{margin-bottom:0;}\n.profile .profile-bulletins :is(td,th){padding:5px;border-bottom:1px solid #cbe6f5;background:⟦c4:100⟧;color:#497e9f;font-size:12px;}\n.profile .profile-bulletins th{background:#edf8ff;color:#398eb3;}\n.profile .friends-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;}\n.profile .friends-grid .person{min-width:0;padding:4px;background:#fff5fb;border:1px solid #edbad4;border-radius:5px;}\n.profile .friends-grid .person img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:2px solid ⟦c4:100⟧;outline:1px solid #edb9d0;border-radius:5px;}\n.profile .friends-grid .person p{margin:3px 0;font-size:11px;overflow-wrap:anywhere;}\n.profile .friends .count{color:#f16cac;}\n#comments .comments-table{width:100%;table-layout:fixed;border-collapse:collapse;}\n#comments .comments-table td{padding:5px;background:⟦c4:100⟧;border-bottom:1px solid #e5d1e5;color:#74547d;overflow-wrap:anywhere;}\n#comments .comments-table td:first-child{width:25%;background:#f2fbff;border-right:1px solid #cfedf8;}\n#comments .comments-table img{max-width:100%;border-radius:4px;}\n#comments .st-comment-main,#comments .st-comment-reply{background:⟦c4:100⟧;color:#704e77;}\n#comments .st-comment-actions,#comments .st-comment-interactions{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-width:0;}\n#comments .st-comment-actions button{white-space:nowrap;overflow-wrap:normal;min-width:0;width:auto;}\n.profile .st-classic-button{background:linear-gradient(#fffafc,#ffdaed);border:1px solid #ea9dc6;border-radius:4px;padding:4px 7px;color:#be4f86;font:12px Tahoma,Arial,sans-serif;box-shadow:inset 0 1px ⟦c4:100⟧;}\n.profile .st-classic-button:hover{background:#fff2c4;color:#ba7442;}\n.profile :is(input,textarea,select){border:1px solid #e5abd0;border-radius:3px;background:⟦c4:100⟧;color:#74476d;font:12px Tahoma,Arial,sans-serif;}\nfooter{padding:15px 5px;margin:8px 0 0;color:#c75c8c;background:⟦c25:100⟧;border-top:2px dotted #fff3b9;font:11px Tahoma,Arial,sans-serif;text-align:center;}\nfooter a{color:#bc5782;}\n@media(max-width:820px){body{background-size:auto 1050px;background-position:center top;}\n.container{width:100%;max-width:100%;padding:0;}\n.site-navigation{padding:3px 4px 13px;background-size:32px 55px;}\n.site-navigation .site-header{display:grid;grid-template-columns:1fr auto auto;gap:3px;height:auto;padding:4px;background:#ffd0e5;}\n.site-header .logo-area{grid-area:1/1;justify-self:start;margin:0;border-radius:0;}\n.site-header .logo img{width:98px;}\n.site-header .mobile-search-toggle{grid-area:1/2;}\n.site-header .mobile-nav-toggle{grid-area:1/3;}\n.site-header :is(.mobile-search-toggle,.mobile-nav-toggle){display:inline-flex;background:#fff3fa;color:#ce4c91;border:1px solid #e7acca;border-radius:0;}\n.site-header .top-links{grid-area:2/1/3/-1;width:100%;text-align:center;}\n.site-header .search-area{display:none;grid-area:3/1/4/-1;width:100%;}\n.site-header .search-area[data-open=true]{display:block;}\n.site-navigation>.links{display:none;grid-template-columns:repeat(3,minmax(0,1fr));min-height:0;}\n.site-navigation>.links[data-open=true]{display:grid;}\n.site-navigation>.links li>a{font-size:11px;min-height:29px;}\nmain.st-profile-page{padding:4px 0;gap:5px;}\n.prism-portal{display:flex;flex-direction:column;gap:4px;padding:0 4px;}\n.prism-stage{height:300px;}\n.prism-stage .prism-message{font-size:14px;letter-spacing:0;text-shadow:1px 1px ⟦c4:100⟧,-1px -1px ⟦c4:100⟧;}\n.prism-stage .prism-message small{font-size:10px;}\n.prism-right{display:grid;grid-template-columns:1fr 1fr;gap:3px;justify-content:center;align-items:center;}\n.prism-right>a{grid-column:1;grid-row:1;}\n.prism-logo{height:105px;transform:none;}\n.prism-title{grid-column:1;grid-row:2;font-size:13px;margin:0;text-shadow:1px 1px ⟦c4:100⟧,-1px -1px ⟦c4:100⟧;}\n.prism-title small{font-size:8px;margin:2px 0;letter-spacing:0;}\n.prism-trailer{grid-column:2;grid-row:1/3;padding:12px 4px 4px;}\n.prism-play{width:34px;height:24px;border-radius:0;}\n.prism-promo-grid{gap:4px;padding:0 3px;margin:3px 0;}\n.prism-promo-grid>a{border-radius:0;border-width:1px;box-shadow:none;}\n.prism-promo-grid>a img{height:auto;}\n.prism-mini-bar{gap:3px;padding:2px 3px;}\n.prism-credit{padding:0 4px;overflow-wrap:anywhere;}\n.profile>.col>*{width:100%;margin:0 0 5px;}\n.profile>.left>span{display:block;margin:0;}\n.profile>.left>.general-about{display:flex;align-items:center;gap:10px;text-align:left;margin:0 0 5px;padding:8px;}\n.profile .profile-pic{width:90px;flex:0 0 90px;margin:0;}\n.profile .profile-pic img{width:90px;}\n.profile .details{min-width:0;overflow-wrap:anywhere;}\n.profile :is(.general-about,.mood,.url-info,.contact,.table-section,.blurbs,.friends,.profile-info,.blog-preview,.profile-bulletins,.st-profile-box,.heading,.section-header,h1,.profile-pic img,.friends-grid .person,.friends-grid img,input,textarea,select,.st-classic-button){border-radius:0;box-shadow:none;}\n.profile :is(.heading,.section-header),.profile .blog-preview h4{font-size:13px;min-height:31px;padding:6px 7px;}\nfooter{margin:0;padding:10px 5px;}\n}\n@media(max-width:370px){.prism-stage{height:265px;}\n.prism-logo{height:90px;}\n}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "st theme text",
+      "type": "color",
+      "value": "#634b78"
+    },
+    {
+      "key": "c2",
+      "label": "st theme muted",
+      "type": "color",
+      "value": "#ac739e"
+    },
+    {
+      "key": "c3",
+      "label": "st theme link",
+      "type": "color",
+      "value": "#ca438b"
+    },
+    {
+      "key": "c4",
+      "label": "st theme surface",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c5",
+      "label": "st theme panel",
+      "type": "color",
+      "value": "#fff4fb"
+    },
+    {
+      "key": "c6",
+      "label": "st theme raised",
+      "type": "color",
+      "value": "#fff8eb"
+    },
+    {
+      "key": "c7",
+      "label": "st theme border",
+      "type": "color",
+      "value": "#f1a9cf"
+    },
+    {
+      "key": "c8",
+      "label": "st theme blue border",
+      "type": "color",
+      "value": "#83d1ea"
+    },
+    {
+      "key": "c9",
+      "label": "st theme blue panel",
+      "type": "color",
+      "value": "#e1f7ff"
+    },
+    {
+      "key": "c10",
+      "label": "st theme blue subtle",
+      "type": "color",
+      "value": "#f3fbff"
+    },
+    {
+      "key": "c11",
+      "label": "st theme blue strong",
+      "type": "color",
+      "value": "#b9e8ff"
+    },
+    {
+      "key": "c25",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#ffe783"
+    },
+    {
+      "key": "c47",
+      "label": "prism stage: свечение",
+      "type": "color",
+      "value": "#fff3a5"
+    },
+    {
+      "key": "c58",
+      "label": "prism promo grid: фон",
+      "type": "color",
+      "value": "#fff8fb"
+    },
+    {
+      "key": "i1",
+      "label": "фон: картинка",
+      "type": "image",
+      "value": "https://pp-movie.com/01/common/images/bg.jpg"
+    },
+    {
+      "key": "i2",
+      "label": "меню: картинка",
+      "type": "image",
+      "value": "https://pp-movie.com/01/common/images/header_bg01.png"
+    },
+    {
+      "key": "i3",
+      "label": "меню: картинка 2",
+      "type": "image",
+      "value": "https://pp-movie.com/01/common/images/point.png"
+    },
+    {
+      "key": "i4",
+      "label": "prism trailer: картинка",
+      "type": "image",
+      "value": "https://pp-movie.com/01/common/images/mov_bg.png"
+    },
+    {
+      "key": "i5",
+      "label": "картинка",
+      "type": "image",
+      "value": "https://pp-movie.com/01/common/images/main/naru.png"
+    },
+    {
+      "key": "i6",
+      "label": "картинка 2",
+      "type": "image",
+      "value": "https://pp-movie.com/01/common/images/main/aira.png"
+    },
+    {
+      "key": "i7",
+      "label": "картинка 3",
+      "type": "image",
+      "value": "https://pp-movie.com/01/common/images/main/mia.png"
+    },
+    {
+      "key": "i8",
+      "label": "картинка 4",
+      "type": "image",
+      "value": "https://pp-movie.com/01/common/images/main/sion.png"
+    },
+    {
+      "key": "i9",
+      "label": "картинка 5",
+      "type": "image",
+      "value": "https://pp-movie.com/01/common/images/main/dorothy.png"
+    },
+    {
+      "key": "i10",
+      "label": "картинка 6",
+      "type": "image",
+      "value": "https://pp-movie.com/01/common/images/main/sophie.png"
+    },
+    {
+      "key": "i11",
+      "label": "картинка 7",
+      "type": "image",
+      "value": "https://pp-movie.com/01/common/images/main/mirei.png"
+    },
+    {
+      "key": "i12",
+      "label": "картинка 8",
+      "type": "image",
+      "value": "https://pp-movie.com/01/common/images/main/laala.png"
+    },
+    {
+      "key": "i13",
+      "label": "картинка 9",
+      "type": "image",
+      "value": "https://pp-movie.com/01/common/images/main/bear.png"
+    },
+    {
+      "key": "i14",
+      "label": "картинка 10",
+      "type": "image",
+      "value": "https://pp-movie.com/01/common/images/main/rabbit.png"
+    },
+    {
+      "key": "t1",
+      "label": "текст",
+      "type": "text",
+      "value": "み〜んなトモダチ！ み〜んなアイドル！"
+    },
+    {
+      "key": "t2",
+      "label": "текст 2",
+      "type": "text",
+      "value": "SpaceTen プリズム☆ファンパーク"
+    },
+    {
+      "key": "l1",
+      "label": "ссылка",
+      "type": "link",
+      "value": "https://pp-movie.com/01/"
+    },
+    {
+      "key": "i15",
+      "label": "картинка 11",
+      "type": "image",
+      "value": "https://pp-movie.com/01/common/images/logo.png"
+    },
+    {
+      "key": "t3",
+      "label": "текст 3",
+      "type": "text",
+      "value": "プリズム☆ドリーム"
+    },
+    {
+      "key": "t4",
+      "label": "текст 4",
+      "type": "text",
+      "value": "PRISM DREAM 2015 FAN PORTAL"
+    },
+    {
+      "key": "l2",
+      "label": "ссылка 2",
+      "type": "link",
+      "value": "https://www.youtube.com/watch?v=e3Ax1IIo74U"
+    },
+    {
+      "key": "i16",
+      "label": "картинка 12",
+      "type": "image",
+      "value": "https://i.ytimg.com/vi/e3Ax1IIo74U/hqdefault.jpg"
+    },
+    {
+      "key": "l3",
+      "label": "ссылка 3",
+      "type": "link",
+      "value": "https://pp-movie.com/01/ticket.php"
+    },
+    {
+      "key": "i17",
+      "label": "картинка 13",
+      "type": "image",
+      "value": "https://pp-movie.com/01/common/images/ticket_info.png"
+    },
+    {
+      "key": "i18",
+      "label": "картинка 14",
+      "type": "image",
+      "value": "https://pp-movie.com/01/common/images/present.png"
+    },
+    {
+      "key": "l4",
+      "label": "ссылка 4",
+      "type": "link",
+      "value": "https://avex.jp/pripara/1st/"
+    },
+    {
+      "key": "i19",
+      "label": "картинка 15",
+      "type": "image",
+      "value": "https://pp-movie.com/01/common/images/bn_pripara.jpg"
+    },
+    {
+      "key": "l5",
+      "label": "ссылка 5",
+      "type": "link",
+      "value": "https://iris.dive2ent.com/"
+    },
+    {
+      "key": "i20",
+      "label": "картинка 16",
+      "type": "image",
+      "value": "https://pp-movie.com/01/common/images/bn_iris.png"
+    },
+    {
+      "key": "l6",
+      "label": "ссылка 6",
+      "type": "link",
+      "value": "https://avex.jp/prizmmy/"
+    },
+    {
+      "key": "i21",
+      "label": "картинка 17",
+      "type": "image",
+      "value": "https://pp-movie.com/01/common/images/bn_prizmmy.png"
+    },
+    {
+      "key": "i22",
+      "label": "картинка 18",
+      "type": "image",
+      "value": "https://pp-movie.com/01/common/images/bn_prr.png"
+    },
+    {
+      "key": "t5",
+      "label": "текст 5",
+      "type": "text",
+      "value": "Illustrations © T-ARTS / syn Sophia / 劇場版プリパラ ·"
+    },
+    {
+      "key": "t6",
+      "label": "текст 6",
+      "type": "text",
+      "value": "公式サイト"
+    },
+    {
+      "key": "l7",
+      "label": "ссылка 7",
+      "type": "link",
+      "value": "https://www.youtube.com/watch?v=WQ_bFI4RPKM"
+    },
+    {
+      "key": "t7",
+      "label": "текст 7",
+      "type": "text",
+      "value": "♪ Dream Parade"
+    },
+    {
+      "auto": true,
+      "key": "m1",
+      "label": "трек",
+      "loop": true,
+      "type": "music",
+      "value": "https://www.youtube.com/watch?v=WQ_bFI4RPKM"
+    }
+  ],
+  "fonts": [],
+  "html": "<div class=\"prism-portal\"><div class=\"prism-stage\"><img class=\"naru\" alt=\"Naru\" src=\"⟦i5⟧\"><img class=\"aira\" alt=\"Aira\" src=\"⟦i6⟧\"><img class=\"mia\" alt=\"Mia\" src=\"⟦i7⟧\"><img class=\"sion\" alt=\"Sion\" src=\"⟦i8⟧\"><img class=\"dorothy\" alt=\"Dorothy and Reona\" src=\"⟦i9⟧\"><img class=\"sophie\" alt=\"Sophy\" src=\"⟦i10⟧\"><img class=\"mirei\" alt=\"Mirei\" src=\"⟦i11⟧\"><img class=\"laala\" alt=\"Laala\" src=\"⟦i12⟧\"><img class=\"bear\" alt=\"\" src=\"⟦i13⟧\"><img class=\"rabbit\" alt=\"\" src=\"⟦i14⟧\"><div class=\"prism-message\">⟦t1⟧<small>⟦t2⟧</small></div></div><aside class=\"prism-right\"><a href=\"⟦l1⟧\"><img class=\"prism-logo\" alt=\"PriPara Prism Tours\" src=\"⟦i15⟧\"></a><div class=\"prism-title\">⟦t3⟧<small>⟦t4⟧</small></div><div class=\"prism-trailer\"><a href=\"⟦l2⟧\"><img alt=\"PriPara movie trailer\" src=\"⟦i16⟧\"><span class=\"prism-play\"></span></a></div></aside></div><div class=\"prism-promo-grid\"><a href=\"⟦l3⟧\"><img alt=\"PriPara theatrical ticket art\" src=\"⟦i17⟧\"></a><a href=\"⟦l3⟧\"><img alt=\"PriPara promotional presents artwork\" src=\"⟦i18⟧\"></a></div><div class=\"prism-mini-bar\"><a href=\"⟦l4⟧\"><img alt=\"PriPara official DVD and CD\" src=\"⟦i19⟧\"></a><a href=\"⟦l5⟧\"><img alt=\"i☆Ris\" src=\"⟦i20⟧\"></a><a href=\"⟦l6⟧\"><img alt=\"Prizmmy☆\" src=\"⟦i21⟧\"></a><a href=\"⟦l1⟧\"><img alt=\"Pretty Rhythm\" src=\"⟦i22⟧\"></a></div><p class=\"prism-credit\">⟦t5⟧ <a href=\"⟦l1⟧\">⟦t6⟧</a> · <a href=\"⟦l7⟧\">⟦t7⟧</a></p><iframe width=\"0\" height=\"0\" title=\"i☆Ris - Dream Parade (TIF2015)\" src=\"⟦m1⟧\"></iframe>",
+  "id": "4c541cf6-07d0-4c92-b5ba-95ecabd52187",
+  "source": "https://144.31.192.138/layouts/4c541cf6-07d0-4c92-b5ba-95ecabd52187",
+  "title": "Prism☆Dream — プリズム☆ドリーム",
+  "type": "theme"
+}

@@ -1,0 +1,38 @@
+{
+  "author": "sever",
+  "css": ":root{--pixel-font:'Press Start 2P', cursive;}\nhtml, body, #page, #wrapper, .wrapper, .content, .container, #main, .main, #global-container{background:transparent !important;background-color:transparent !important;background-image:none !important;}\nbody{font-family:var(--pixel-font) !important;font-size:10px;line-height:1.8;margin:0;position:relative;min-height:100vh;overflow-x:hidden;}\nhtml::before{content:\"\";position:fixed;inset:0;z-index:-9999;background:url(\"⟦i1⟧\") center center/cover no-repeat;pointer-events:none;filter:contrast(1.1);}\nnav,main,footer{max-width:860px;margin:12px auto;position:relative;z-index:1;}\nnav .top{background:⟦c1:60⟧;border:1px solid ⟦c1:100⟧;border-bottom:none;border-radius:18px 18px 0 0;padding:12px 16px;}\nnav .links{background:⟦c1:80⟧;border:1px solid ⟦c1:100⟧;border-radius:0 0 18px 18px;padding:8px 16px;}\nmain{background:transparent !important;border:none !important;padding:16px;position:relative;z-index:1;}\n.profile .contact,.profile .url-info,.profile .table-section,.profile .blurbs,.profile .friends,.profile-info,.blog-preview{position:relative;background:⟦c1:80⟧ !important;border:1px solid ⟦c1:90⟧;border-radius:20px;margin-bottom:20px;overflow:hidden;}\n.profile .blurbs > *, .profile .friends > *{animation:hard-glitch 3s infinite steps(1);will-change:transform, filter, text-shadow;}\n@keyframes hard-glitch{0%, 85%{transform:translateX(0);filter:none;text-shadow:inherit;}\n86%{transform:translateX(-8px) skewX(5deg);filter:contrast(2) brightness(0.8);text-shadow:4px 0 0 ⟦c2:80⟧, -4px 0 0 ⟦c1:80⟧;}\n88%{transform:translateX(8px) skewX(-5deg);filter:invert(1) contrast(1.5);text-shadow:-4px 0 0 ⟦c2:80⟧, 4px 0 0 ⟦c1:80⟧;}\n90%{transform:translateX(-3px);filter:brightness(0) contrast(2);text-shadow:none;}\n91%, 100%{transform:translateX(0);filter:none;text-shadow:inherit;}\n}\n.profile .blurbs, .profile .friends{animation:flash-dark 3s infinite steps(1);}\n@keyframes flash-dark{0%, 85%{box-shadow:none;}\n86%{box-shadow:inset 0 0 0 100px ⟦c2:20⟧;}\n88%{box-shadow:inset 0 0 0 100px ⟦c2:80⟧;}\n90%{box-shadow:inset 0 0 0 100px ⟦c2:100⟧;}\n91%, 100%{box-shadow:none;}\n}\n.profile .contact .heading, .profile .table-section .heading, .profile .blurbs .heading, .profile .friends .heading{background:⟦c1:60⟧ !important;border-bottom:1px solid ⟦c1:90⟧;border-radius:19px 19px 0 0;padding:9px 14px;font-size:12px !important;-webkit-text-fill-color:initial !important;color:transparent !important;}\n.profile .blurbs .heading h4, .profile .friends .heading h4, .profile .contact .heading h4, .profile .table-section .heading h4{font-size:12px !important;background:linear-gradient(135deg, ⟦c1:100⟧ 0%, ⟦c3:100⟧ 50%, ⟦c1:100⟧ 100%) !important;-webkit-background-clip:text !important;-webkit-text-fill-color:transparent !important;background-clip:text !important;}\n.profile .table-section td{background:⟦c1:40⟧ !important;border-bottom:1px solid ⟦c1:70⟧;padding:8px 10px;font-size:9px !important;}\n.profile .table-section td:first-child{background:⟦c1:60⟧ !important;width:34%;}\n.profile .table-section tr:last-child td{border-bottom:none;}\n.comments-table td{background:⟦c1:50⟧ !important;border:1px solid ⟦c1:80⟧;border-radius:14px;}\na{text-decoration:none;}\na:hover{opacity:0.7;}\nfooter{background:⟦c1:60⟧;border:1px solid ⟦c1:100⟧;border-radius:18px;padding:12px;font-size:10px !important;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "меню: фон",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c2",
+      "label": "keyframes: свечение",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c3",
+      "label": "заголовки: фон",
+      "type": "color",
+      "value": "#cceeff"
+    },
+    {
+      "key": "i1",
+      "label": "фон: картинка",
+      "type": "image",
+      "value": "https://i.ibb.co/twRf4CkP/7511f480360c2cc1071e3e2a93502a6e.jpg"
+    }
+  ],
+  "fonts": [
+    "Press Start 2P"
+  ],
+  "html": "",
+  "id": "7be78242-061c-49e4-a7d3-1e02d85d908e",
+  "source": "https://144.31.192.138/layouts/7be78242-061c-49e4-a7d3-1e02d85d908e",
+  "title": "yumiru",
+  "type": "theme"
+}

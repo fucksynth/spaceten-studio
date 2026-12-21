@@ -1,0 +1,99 @@
+{
+  "author": "suicide",
+  "css": "html body, html body td, html body th, html body p, html body div, html body span, html body li, html body input, html body textarea, html body select, html body button{font-family:\"Comfortaa\", \"Trebuchet MS\", \"Verdana\", sans-serif !important;}\nhtml body h1, html body h2, html body h3, html body h4, html body .heading, html body .heading *, html body .profile-name, html body .username, html body nav a, html body .navbar a, html body header a{font-family:\"Pacifico\", \"Comfortaa\", cursive !important;font-weight:400 !important;letter-spacing:.03em !important;}\nbody{background-color:⟦c1:100⟧ !important;background-image:radial-gradient(ellipse at 12% 8%, ⟦c2:38⟧, transparent 55%), radial-gradient(ellipse at 88% 18%, ⟦c3:45⟧, transparent 55%), radial-gradient(ellipse at 50% 95%, ⟦c4:38⟧, transparent 60%), radial-gradient(ellipse at 18% 72%, ⟦c5:22⟧, transparent 50%), repeating-linear-gradient(0deg, ⟦c6:4⟧ 0 14px, transparent 14px 28px), repeating-linear-gradient(90deg, ⟦c6:4⟧ 0 14px, transparent 14px 28px), linear-gradient(160deg, #080f30 0%, #1c2370 45%, #3a2790 100%) !important;background-attachment:fixed !important;background-size:150% 150%, 150% 150%, 150% 150%, 150% 150%, auto, auto, 100% 100% !important;animation:auraShift 32s ease-in-out infinite alternate;color:⟦c10:100⟧ !important;}\n@keyframes auraShift{0%{background-position:0% 0%, 100% 0%, 50% 100%, 0% 60%, 0 0, 0 0, 0 0;}\n100%{background-position:35% 25%, 65% 35%, 40% 75%, 30% 40%, 0 0, 0 0, 0 0;}\n}\nbody::before{content:\"\";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(2px 2px at 8% 12%, ⟦c6:100⟧, transparent 60%), radial-gradient(1.5px 1.5px at 22% 70%, ⟦c11:100⟧, transparent 60%), radial-gradient(2.5px 2.5px at 35% 30%, ⟦c6:100⟧, transparent 60%), radial-gradient(2px 2px at 48% 85%, ⟦c12:100⟧, transparent 60%), radial-gradient(1.5px 1.5px at 60% 15%, ⟦c6:100⟧, transparent 60%), radial-gradient(2.5px 2.5px at 72% 55%, ⟦c11:100⟧, transparent 60%), radial-gradient(2px 2px at 85% 80%, ⟦c6:100⟧, transparent 60%), radial-gradient(1.5px 1.5px at 93% 35%, ⟦c12:100⟧, transparent 60%), radial-gradient(2px 2px at 15% 45%, ⟦c6:100⟧, transparent 60%), radial-gradient(2px 2px at 66% 92%, ⟦c6:100⟧, transparent 60%);animation:twinkle 8s ease-in-out infinite alternate;}\n@keyframes twinkle{0%{opacity:.35;transform:translateY(0);}\n100%{opacity:1;transform:translateY(-6px);}\n}\nbody::after{content:\"\";position:fixed;inset:-20%;pointer-events:none;z-index:0;background:linear-gradient(115deg, transparent 40%, ⟦c6:8⟧ 50%, transparent 60%);animation:glare 22s ease-in-out infinite;}\n@keyframes glare{0%{transform:translateX(-40%);}\n100%{transform:translateX(40%);}\n}\nhtml::after{content:\"\";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(circle at 6% 30%, ⟦c13:20⟧ 0 40px, transparent 90px), radial-gradient(circle at 94% 55%, ⟦c5:22⟧ 0 50px, transparent 110px), radial-gradient(circle at 10% 88%, ⟦c14:18⟧ 0 45px, transparent 100px), radial-gradient(circle at 92% 12%, ⟦c13:18⟧ 0 35px, transparent 80px), radial-gradient(ellipse at center, transparent 45%, rgba(4,6,26,0.60) 100%);animation:bokeh 14s ease-in-out infinite alternate;}\n@keyframes bokeh{0%{opacity:.75;}\n100%{opacity:1;}\n}\nhtml::before{content:\"\";position:fixed;left:0;right:0;top:0;height:44px;pointer-events:none;z-index:50;background:radial-gradient(circle at 15px 24px, #fff3c4 0 3px, ⟦c13:85⟧ 4px, ⟦c13:0⟧ 15px), radial-gradient(circle at 50px 28px, #ffe0f2 0 3px, ⟦c5:85⟧ 4px, ⟦c5:0⟧ 15px), radial-gradient(circle at 85px 24px, #e0fff3 0 3px, ⟦c19:85⟧ 4px, ⟦c19:0⟧ 15px), radial-gradient(circle at 120px 28px, #e2f9ff 0 3px, ⟦c2:85⟧ 4px, ⟦c2:0⟧ 15px), linear-gradient(⟦c6:30⟧, ⟦c6:30⟧) 0 11px / 100% 1px no-repeat;background-size:140px 44px, 140px 44px, 140px 44px, 140px 44px, 100% 100%;background-repeat:repeat-x, repeat-x, repeat-x, repeat-x, no-repeat;animation:bulbs 5s ease-in-out infinite alternate;}\n@keyframes bulbs{0%{opacity:.65;filter:brightness(.9);}\n100%{opacity:1;filter:brightness(1.25);}\n}\nhtml body main, html body .main, html body #main, html body .content, html body #content, html body .container, html body .page, html body #page, html body .wrapper, html body .main-content{position:relative;z-index:1;background:repeating-linear-gradient(0deg, ⟦c6:4⟧ 0 12px, transparent 12px 24px), repeating-linear-gradient(90deg, ⟦c6:4⟧ 0 12px, transparent 12px 24px), linear-gradient(180deg, rgba(10,16,58,0.90), rgba(40,28,104,0.88)) !important;border-radius:0 0 20px 20px;box-shadow:0 0 40px ⟦c2:30⟧, 0 0 70px ⟦c5:18⟧;color:⟦c10:100⟧ !important;}\nhtml body .left, html body .right, html body .col, html body .column{background:transparent !important;}\nhtml body nav, html body .navbar, html body .top, html body header, html body .nav, html body .subnav{background:repeating-linear-gradient(0deg, ⟦c6:18⟧ 0 6px, transparent 6px 12px), repeating-linear-gradient(90deg, ⟦c6:18⟧ 0 6px, transparent 6px 12px), linear-gradient(90deg, ⟦c23:100⟧, #3aa8d6 40%, #7a4fd8 75%, #c06bd8) !important;border-bottom:3px solid #f3ecff !important;box-shadow:0 4px 22px ⟦c2:50⟧, 0 0 30px ⟦c5:25⟧ !important;}\nhtml body nav a:link, html body nav a:visited, html body .navbar a:link, html body .navbar a:visited, html body .top a:link, html body .top a:visited, html body header a:link, html body header a:visited, html body .nav a:link, html body .nav a:visited, html body .subnav a:link, html body .subnav a:visited{color:⟦c6:100⟧ !important;text-shadow:0 0 8px ⟦c6:80⟧, 0 1px 3px #0f1d52, 0 0 2px #0f1d52 !important;}\nhtml body nav a:hover, html body .navbar a:hover, html body .top a:hover, html body .subnav a:hover{color:⟦c29:100⟧ !important;}\n.contact, .url, .interests, .blurbs, .blog-preview, .friends, .comments, .details-table, .general-about, .table-section, .profile-info, .music, .bulletins, .left .inner, .right .inner{position:relative;border:5px solid transparent !important;border-radius:22px !important;background:repeating-linear-gradient(0deg, ⟦c6:7⟧ 0 9px, transparent 9px 18px) padding-box, repeating-linear-gradient(90deg, ⟦c6:7⟧ 0 9px, transparent 9px 18px) padding-box, linear-gradient(160deg, rgba(8,14,56,0.95), rgba(52,32,120,0.92) 55%, rgba(22,50,140,0.92)) padding-box, linear-gradient(135deg, #fff0fa, ⟦c5:100⟧ 15%, ⟦c2:100⟧ 35%, ⟦c4:100⟧ 50%, #b7a2ff 68%, ⟦c19:100⟧ 85%, #fff0fa) border-box !important;background-size:100% 100%, 100% 100%, 100% 100%, 300% 300% !important;animation:borderFlow 18s ease-in-out infinite alternate;box-shadow:0 0 0 2px ⟦c6:35⟧, 0 8px 26px ⟦c4:40⟧, 0 0 26px ⟦c5:22⟧, inset 0 0 28px ⟦c2:14⟧ !important;color:⟦c10:100⟧ !important;overflow:hidden;margin-bottom:14px;}\n@keyframes borderFlow{0%{background-position:0 0, 0 0, 0 0, 0% 50%;}\n100%{background-position:0 0, 0 0, 0 0, 100% 50%;}\n}\n.contact::before, .url::before, .interests::before, .blurbs::before, .blog-preview::before, .friends::before, .comments::before, .details-table::before, .general-about::before, .table-section::before{content:\"\";position:absolute;left:0;right:0;top:0;height:36%;background:linear-gradient(180deg, ⟦c6:14⟧, ⟦c6:0⟧);border-radius:16px 16px 60% 60% / 16px 16px 30% 30%;pointer-events:none;}\n.contact::after, .interests::after, .blurbs::after, .friends::after, .comments::after{content:\"\";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg, transparent, ⟦c6:18⟧, transparent);pointer-events:none;animation:sheen 16s ease-in-out infinite;}\n@keyframes sheen{0%, 55%{left:-60%;}\n100%{left:130%;}\n}\nhtml body .heading, html body h1, html body h2, html body h3, html body h4, html body .section-heading, html body .blurbs h4, html body .interests h4, html body th{position:relative;background:repeating-linear-gradient(0deg, ⟦c6:24⟧ 0 6px, transparent 6px 12px), repeating-linear-gradient(90deg, ⟦c6:24⟧ 0 6px, transparent 6px 12px), linear-gradient(90deg, ⟦c23:100⟧, #2f9fd0 45%, #6a4bd0 80%, ⟦c3:100⟧) !important;color:⟦c6:100⟧ !important;text-shadow:0 0 8px ⟦c6:55⟧, 0 2px 3px ⟦c1:100⟧, 1px 1px 0 ⟦c1:100⟧, -1px -1px 0 ⟦c1:100⟧, 1px -1px 0 ⟦c1:100⟧, -1px 1px 0 ⟦c1:100⟧ !important;border-bottom:2px solid ⟦c6:75⟧ !important;border-radius:14px 14px 0 0;padding:6px 14px !important;margin:0 !important;}\nhtml body .blurbs .heading, html body .friends .heading, html body .comments .heading, html body .blog-preview .heading, html body .url .heading{background:repeating-linear-gradient(0deg, ⟦c6:26⟧ 0 6px, transparent 6px 12px), repeating-linear-gradient(90deg, ⟦c6:26⟧ 0 6px, transparent 6px 12px), linear-gradient(90deg, #d4559f, #9a6bff 55%, #4f9bff) !important;}\nhtml body .heading a:link, html body .heading a:visited, html body h2 a:link, html body h3 a:link, html body h4 a:link, html body th a:link, html body th a:visited{color:⟦c29:100⟧ !important;}\n.heading::after, h2::after, h3::after{content:\" \\1F98B\";position:absolute;right:10px;top:50%;transform:translateY(-50%);filter:drop-shadow(0 0 6px ⟦c2:90⟧);animation:flutter 7s ease-in-out infinite alternate;}\n@keyframes flutter{0%{transform:translateY(-50%) rotate(-8deg);}\n100%{transform:translateY(-62%) rotate(10deg);}\n}\n.heading::before, h2::before, h3::before{content:\"\\1F339 \";filter:drop-shadow(0 0 5px rgba(212,21,58,0.80));}\ntable, tbody, tr{background:transparent !important;color:⟦c10:100⟧ !important;border-color:⟦c14:40⟧ !important;}\ntd, .details-table td, .interests td{background:repeating-linear-gradient(0deg, ⟦c6:6⟧ 0 6px, transparent 6px 12px), repeating-linear-gradient(90deg, ⟦c6:6⟧ 0 6px, transparent 6px 12px), linear-gradient(135deg, rgba(14,24,86,0.92), rgba(70,46,150,0.86)) !important;color:⟦c10:100⟧ !important;border-color:⟦c14:40⟧ !important;}\ntr:nth-child(even) td{background:repeating-linear-gradient(0deg, ⟦c6:6⟧ 0 6px, transparent 6px 12px), repeating-linear-gradient(90deg, ⟦c6:6⟧ 0 6px, transparent 6px 12px), linear-gradient(135deg, rgba(26,44,124,0.92), rgba(104,66,190,0.86)) !important;}\ntd:first-child, .details-table td:first-child, .label, b, strong{color:#ffe9a8 !important;text-shadow:0 0 6px rgba(255,233,168,0.45);}\n.mood, .status, .view-my, .profile-info, .profile-info span, .general-about, .blog-preview, .bulletins td, small, label, .small, .info{color:⟦c10:100⟧ !important;text-shadow:0 1px 3px rgba(8,14,56,0.95);}\nhtml body a:link, html body a:visited, html body td a:link, html body td a:visited, html body .contact a:link, html body .contact a:visited, html body .url a:link, html body .url a:visited, html body .profile-info a:link, html body .profile-info a:visited, html body .general-about a:link, html body .general-about a:visited, html body .blog-preview a:link, html body .blog-preview a:visited, html body .blurbs a:link, html body .blurbs a:visited, html body .interests a:link, html body .interests a:visited, html body .table-section a:link, html body .table-section a:visited, html body .friends a:link, html body .friends a:visited, html body .comments a:link, html body .comments a:visited{color:#a6f6ff !important;text-decoration:none;text-shadow:0 0 6px ⟦c2:55⟧, 0 1px 2px rgba(5,10,40,0.95) !important;transition:all .7s ease;}\nhtml body a:hover, html body td a:hover, html body .contact a:hover, html body .url a:hover, html body .profile-info a:hover, html body .blog-preview a:hover{color:⟦c29:100⟧ !important;text-shadow:0 0 10px ⟦c29:90⟧ !important;}\n.edit-profile, .edit, a.button, .btn, .button, button, input[type=submit], input[type=button]{background:linear-gradient(180deg, ⟦c6:35⟧, ⟦c6:0⟧ 50%), linear-gradient(90deg, ⟦c23:100⟧, #2f9fd0 50%, #c06bd8) !important;color:⟦c6:100⟧ !important;border:3px solid #f3ecff !important;border-radius:24px !important;text-shadow:0 2px 3px ⟦c1:100⟧, 0 0 8px ⟦c6:50⟧ !important;box-shadow:0 0 16px ⟦c2:60⟧, 0 0 20px ⟦c5:30⟧, inset 0 6px 8px ⟦c6:30⟧;transition:box-shadow .9s ease, transform .9s ease;}\n.edit-profile:hover, a.button:hover, .btn:hover, button:hover, input[type=submit]:hover{box-shadow:0 0 28px ⟦c5:90⟧, inset 0 6px 8px ⟦c6:50⟧;transform:translateY(-1px);}\ninput, textarea, select{background:linear-gradient(135deg, rgba(8,14,56,0.94), rgba(52,32,120,0.92)) !important;color:⟦c10:100⟧ !important;border:2px solid ⟦c14:100⟧ !important;border-radius:14px !important;}\ninput::placeholder, textarea::placeholder{color:#a9d9ff !important;}\n.profile-pic{position:relative;padding:9px !important;border-radius:24px !important;background:repeating-linear-gradient(0deg, ⟦c6:35⟧ 0 5px, transparent 5px 10px), repeating-linear-gradient(90deg, ⟦c6:35⟧ 0 5px, transparent 5px 10px), linear-gradient(135deg, ⟦c12:100⟧, ⟦c14:100⟧ 30%, ⟦c3:100⟧ 55%, ⟦c5:100⟧ 80%, ⟦c12:100⟧) !important;background-size:100% 100%, 100% 100%, 300% 300% !important;animation:avaFlow 14s ease-in-out infinite alternate;box-shadow:0 0 0 3px ⟦c6:100⟧, 0 0 0 6px ⟦c5:75⟧, 0 0 0 9px ⟦c6:85⟧, 0 0 0 11px ⟦c2:85⟧, 0 0 28px ⟦c2:85⟧, 0 0 52px ⟦c5:55⟧ !important;}\n@keyframes avaFlow{0%{background-position:0 0, 0 0, 0% 50%;}\n100%{background-position:0 0, 0 0, 100% 50%;}\n}\n.profile-pic img, .pfp-fallback, .avatar, .pfp{display:block;border:3px solid ⟦c6:100⟧ !important;border-radius:16px !important;box-shadow:0 0 14px ⟦c6:55⟧, inset 0 0 10px ⟦c2:40⟧ !important;}\n.profile-pic::before{content:\"\\1F380\";position:absolute;top:-16px;left:-14px;font-size:28px;z-index:3;filter:drop-shadow(0 0 6px ⟦c5:95⟧);animation:bowFloat 6s ease-in-out infinite alternate;}\n.profile-pic::after{content:\"\\1F98B\";position:absolute;bottom:-14px;right:-12px;font-size:26px;z-index:3;filter:drop-shadow(0 0 6px ⟦c2:95⟧);animation:bowFloat 7s ease-in-out infinite alternate-reverse;}\n@keyframes bowFloat{0%{transform:rotate(-8deg) translateY(0);}\n100%{transform:rotate(8deg) translateY(-4px);}\n}\n.profile h1, .profile-name, .username{color:⟦c6:100⟧ !important;text-shadow:0 0 6px ⟦c6:100⟧, 0 0 18px ⟦c5:100⟧, 0 0 32px ⟦c3:100⟧ !important;animation:nameGlow 8s ease-in-out infinite alternate;}\n@keyframes nameGlow{0%{text-shadow:0 0 4px ⟦c6:100⟧, 0 0 12px ⟦c5:100⟧, 0 0 22px ⟦c3:100⟧;}\n100%{text-shadow:0 0 8px ⟦c6:100⟧, 0 0 24px ⟦c5:100⟧, 0 0 44px ⟦c3:100⟧;}\n}\n.comment, .friend, .friends .person{border:1px solid ⟦c14:40⟧ !important;border-radius:14px;background:repeating-linear-gradient(0deg, ⟦c6:5⟧ 0 6px, transparent 6px 12px), repeating-linear-gradient(90deg, ⟦c6:5⟧ 0 6px, transparent 6px 12px), linear-gradient(135deg, rgba(14,24,86,0.75), rgba(70,46,150,0.65)) !important;}\n.friends img, .comments img, .comment img{border:3px solid ⟦c6:100⟧ !important;border-radius:14px !important;box-shadow:0 0 12px ⟦c5:70⟧;transition:transform .9s ease, box-shadow .9s ease;}\n.friends img:hover, .comments img:hover{transform:scale(1.06);box-shadow:0 0 22px ⟦c2:95⟧;}\n::-webkit-scrollbar{width:12px;}\n::-webkit-scrollbar-track{background:⟦c1:100⟧;}\n::-webkit-scrollbar-thumb{background:linear-gradient(180deg, ⟦c5:100⟧, ⟦c3:100⟧, ⟦c2:100⟧);border-radius:8px;border:2px solid ⟦c1:100⟧;}\n::selection{background:⟦c5:100⟧;color:#1a1040;}\nfooter{color:⟦c11:100⟧ !important;text-shadow:0 0 8px ⟦c2:70⟧;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#0a1236"
+    },
+    {
+      "key": "c2",
+      "label": "фон страницы 2",
+      "type": "color",
+      "value": "#5fe3ff"
+    },
+    {
+      "key": "c3",
+      "label": "фон страницы 3",
+      "type": "color",
+      "value": "#8a6bff"
+    },
+    {
+      "key": "c4",
+      "label": "фон страницы 4",
+      "type": "color",
+      "value": "#3f8cff"
+    },
+    {
+      "key": "c5",
+      "label": "фон страницы 5",
+      "type": "color",
+      "value": "#ff9fd2"
+    },
+    {
+      "key": "c6",
+      "label": "фон страницы 6",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c10",
+      "label": "фон: текст",
+      "type": "color",
+      "value": "#f3f9ff"
+    },
+    {
+      "key": "c11",
+      "label": "фон страницы 7",
+      "type": "color",
+      "value": "#cfeaff"
+    },
+    {
+      "key": "c12",
+      "label": "фон страницы 8",
+      "type": "color",
+      "value": "#ffd1ec"
+    },
+    {
+      "key": "c13",
+      "label": "фон страницы 9",
+      "type": "color",
+      "value": "#ffd88a"
+    },
+    {
+      "key": "c14",
+      "label": "фон страницы 10",
+      "type": "color",
+      "value": "#8ff3ff"
+    },
+    {
+      "key": "c19",
+      "label": "фон страницы 11",
+      "type": "color",
+      "value": "#6ff0b0"
+    },
+    {
+      "key": "c23",
+      "label": "меню: фон",
+      "type": "color",
+      "value": "#2a5fd6"
+    },
+    {
+      "key": "c29",
+      "label": "меню: текст",
+      "type": "color",
+      "value": "#fff3a8"
+    }
+  ],
+  "fonts": [
+    "Pacifico",
+    "Comfortaa"
+  ],
+  "html": "",
+  "id": "75b88e6d-9953-4538-8b53-154542474595",
+  "source": "https://144.31.192.138/layouts/75b88e6d-9953-4538-8b53-154542474595",
+  "title": "Голубоватый профель",
+  "type": "theme"
+}

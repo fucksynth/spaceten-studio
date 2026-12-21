@@ -1,0 +1,96 @@
+{
+  "author": "Henry",
+  "css": ":root{--bg:⟦c1:100⟧;--coal:⟦c2:100⟧;--blood:⟦c3:100⟧;--crimson:⟦c4:100⟧;--ember:⟦c5:100⟧;--fire:⟦c6:100⟧;--bone:⟦c7:100⟧;--ash:#8a7b76;--link:#ff7a3d;--radius:0px;--font-title:Impact, Haettenschweiler, 'Arial Narrow Bold', 'Arial Black', sans-serif;--font-body:'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;}\nbody{font-family:var(--font-body) !important;font-size:17px;color:var(--bone) !important;background-color:var(--bg) !important;background-image:radial-gradient(ellipse at 50% 0%, ⟦c3:20⟧ 0%, transparent 55%) !important;background-attachment:fixed !important;}\nbody::before{content:\"\";position:fixed;left:0;right:0;bottom:0;height:40vh;pointer-events:none;background:linear-gradient(to top, ⟦c5:26⟧ 0%, rgba(160,20,0,0.12) 45%, transparent 100%);z-index:9998;animation:heat 5s ease-in-out infinite;}\nbody::after{content:\"\";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center, transparent 45%, ⟦c11:75⟧ 100%);z-index:9999;}\n@keyframes heat{0%, 100%{opacity:0.85;}\n35%{opacity:1;}\n60%{opacity:0.7;}\n80%{opacity:0.95;}\n}\nnav{background:⟦c12:82⟧ !important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid ⟦c4:60⟧ !important;border-bottom:3px solid var(--crimson) !important;border-radius:var(--radius) !important;box-shadow:0 0 24px ⟦c4:25⟧ !important;margin-top:12px;}\nnav .top{background:linear-gradient(180deg, rgba(40,8,8,0.60) 0%, ⟦c12:30⟧ 100%) !important;border-bottom:1px solid ⟦c4:50⟧ !important;height:85px;}\nnav .links{background:⟦c14:85⟧ !important;border-top:1px solid var(--ember) !important;padding:8px 12px;text-align:center;}\nnav .links li:not(:last-child)::after, footer .links li:not(:last-child)::after{content:\" ▪ \";color:var(--ember);margin:0 6px;}\nnav .links a{font-family:var(--font-title) !important;color:var(--bone) !important;font-size:15px !important;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:color 0.2s, text-shadow 0.2s;}\nnav .links a:hover{color:var(--fire) !important;background:transparent !important;text-shadow:0 0 10px ⟦c6:80⟧;}\nnav .links li.active a{color:var(--ember) !important;text-shadow:0 0 8px ⟦c5:70⟧;}\nbutton, nav button, input[type=\"submit\"], input[type=\"button\"]{background:linear-gradient(180deg, var(--crimson), var(--blood)) !important;border:1px solid var(--ember) !important;color:⟦c15:100⟧ !important;border-radius:var(--radius) !important;font-family:var(--font-title) !important;font-size:14px !important;letter-spacing:2px;text-transform:uppercase;padding:5px 14px !important;box-shadow:0 0 10px ⟦c4:40⟧ !important;}\ninput[type=\"text\"], input[type=\"search\"], nav input[type=\"text\"], textarea{background:⟦c16:90⟧ !important;color:var(--bone) !important;border:1px solid ⟦c4:60⟧ !important;border-radius:var(--radius) !important;font-family:var(--font-body) !important;}\nbutton:hover, nav button:hover, input[type=\"submit\"]:hover{background:linear-gradient(180deg, var(--ember), var(--crimson)) !important;box-shadow:0 0 16px ⟦c5:70⟧ !important;cursor:pointer;}\nmain{position:relative !important;margin-top:34px;background:transparent !important;border:none !important;outline:none !important;box-shadow:none !important;color:var(--bone) !important;padding:52px 18px 18px 18px !important;border-radius:var(--radius) !important;}\nmain::after{content:\"CIRCLE THE FIRST\";position:absolute;top:0;left:0;right:0;padding:10px 0 8px;text-align:center;font-family:var(--font-title);font-size:16px;letter-spacing:10px;color:var(--bone);text-shadow:0 0 12px ⟦c5:80⟧;border-top:1px solid var(--ember);border-bottom:3px solid var(--crimson);background:linear-gradient(90deg, ⟦c17:85⟧, rgba(92,10,10,0.85) 50%, ⟦c17:85⟧);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);}\n.container{width:820px;max-width:100%;margin:0 auto 14px;}\na{color:var(--link) !important;text-decoration:none;transition:color 0.2s, text-shadow 0.2s;}\na:hover, a:active{color:⟦c15:100⟧ !important;background:transparent;text-shadow:0 0 10px ⟦c5:90⟧;text-decoration:none;}\n::selection{background:var(--crimson);color:⟦c15:100⟧;}\n.profile .friends .person img:not(.icon), .general-about .profile-pic img{border:none !important;outline:none !important;border-radius:var(--radius) !important;box-shadow:0 0 22px ⟦c4:40⟧ !important;filter:grayscale(0.7) contrast(1.15) brightness(0.85);transition:filter 0.3s, box-shadow 0.3s;}\n.general-about .profile-pic img:hover, .profile .friends .person img:not(.icon):hover{filter:grayscale(0.2) contrast(1.1) brightness(1);box-shadow:0 0 30px ⟦c5:60⟧ !important;}\n.online{font-family:var(--font-title) !important;font-size:14px !important;letter-spacing:2px;text-transform:uppercase;color:var(--ember) !important;animation:flame 2.4s ease-in-out infinite;}\n.online::before{content:\"▲ \";}\n@keyframes flame{0%, 100%{opacity:1;text-shadow:0 0 8px ⟦c5:80⟧;}\n30%{opacity:0.6;text-shadow:0 0 2px ⟦c5:30⟧;}\n55%{opacity:1;text-shadow:0 0 14px ⟦c6:90⟧;}\n80%{opacity:0.8;text-shadow:0 0 5px ⟦c5:50⟧;}\n}\n.profile .mood, .profile .contact, .profile .table-section, .profile .links, .setting-section, .home-actions, .profile .blurbs, .friends, .blog-preview{background:rgba(16,7,7,0.80) !important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid ⟦c3:70⟧ !important;border-left:4px solid var(--crimson) !important;border-radius:var(--radius) !important;box-shadow:0 0 18px ⟦c4:15⟧, inset 0 0 30px ⟦c11:50⟧ !important;margin-bottom:24px !important;}\n.profile .mood{margin:10px 0 24px;width:100%;padding:8px;text-align:center;background:⟦c14:80⟧ !important;color:var(--bone) !important;font-family:var(--font-title) !important;font-size:14px !important;letter-spacing:1px;}\n.profile-info{border:1px solid ⟦c3:70⟧ !important;background:rgba(10,4,4,0.75) !important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:12px 10px;margin-bottom:20px;box-shadow:none !important;}\n.profile .contact .heading, .profile .table-section .heading, .profile .links .heading, .setting-section .heading, .home-actions .heading, .profile .blurbs .heading, .profile .friends .heading, .section .heading, table.details-table th, .section-header.heading-blue-dark, .heading-blue-dark{background:linear-gradient(90deg, ⟦c17:90⟧, ⟦c21:90⟧ 50%, ⟦c17:90⟧) !important;color:var(--bone) !important;border-bottom:2px solid var(--ember) !important;text-align:center !important;font-family:var(--font-title) !important;font-size:16px !important;font-weight:normal !important;letter-spacing:4px;line-height:1.5 !important;padding:6px 10px !important;text-transform:uppercase;text-shadow:0 0 10px ⟦c5:70⟧, 0 2px 2px ⟦c11:100⟧ !important;box-shadow:0 2px 10px ⟦c5:30⟧;}\n.profile .contact .heading::before, .profile .table-section .heading::before, .profile .links .heading::before, .profile .blurbs .heading::before, .profile .friends .heading::before{content:\"† \";color:var(--ember);}\n.profile .blurbs, .profile .blurbs *, .blog-preview, .blog-preview *, .friends, .friends *, .comments-table, .comments-table *, .profile .contact *, .profile .links *{font-size:16px !important;line-height:1.4;}\n.profile .blurbs h1, .profile .blurbs h2, .profile .blurbs h3, .profile .blurbs h4, .profile .blurbs h5, .profile .blurbs strong, .profile .blurbs b, .profile .blurbs span{color:var(--ember) !important;}\ntable.details-table td, .table-section td, .profile .table-section table td, .comments-table td{background-color:⟦c16:50⟧ !important;color:var(--bone) !important;border:1px solid ⟦c21:85⟧ !important;padding:8px !important;font-family:var(--font-body) !important;font-size:16px !important;line-height:1.5 !important;}\ntable.details-table td:first-child, .table-section td:first-child{background-color:rgba(50,8,8,0.70) !important;color:var(--fire) !important;font-family:var(--font-title) !important;font-size:15px !important;letter-spacing:1px;text-transform:uppercase;min-width:100px;word-break:normal;overflow-wrap:normal;}\np, span, div, td, li{color:var(--bone);}\ntable.details-table td a{color:var(--link) !important;text-decoration:underline !important;}\n.details-table td img{max-width:100% !important;height:auto !important;}\nfooter{text-align:center;font-size:14px;margin:18px 0;padding:14px 8px;background:⟦c12:82⟧ !important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-top:3px solid var(--crimson) !important;border-bottom:1px solid ⟦c3:70⟧ !important;color:var(--ash) !important;font-family:var(--font-body) !important;line-height:1.8;}\n::-webkit-scrollbar{width:12px;}\n::-webkit-scrollbar-track{background:var(--bg);border-left:1px solid ⟦c3:70⟧;}\n::-webkit-scrollbar-thumb{background:var(--blood);border:1px solid var(--ember);}\n::-webkit-scrollbar-thumb:hover{background:var(--crimson);}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "фон",
+      "type": "color",
+      "value": "#080404"
+    },
+    {
+      "key": "c2",
+      "label": "coal",
+      "type": "color",
+      "value": "#120808"
+    },
+    {
+      "key": "c3",
+      "label": "blood",
+      "type": "color",
+      "value": "#8a0f0f"
+    },
+    {
+      "key": "c4",
+      "label": "crimson",
+      "type": "color",
+      "value": "#c4161c"
+    },
+    {
+      "key": "c5",
+      "label": "ember",
+      "type": "color",
+      "value": "#ff4a1c"
+    },
+    {
+      "key": "c6",
+      "label": "fire",
+      "type": "color",
+      "value": "#ff8c1a"
+    },
+    {
+      "key": "c7",
+      "label": "bone",
+      "type": "color",
+      "value": "#e6d8cf"
+    },
+    {
+      "key": "c11",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c12",
+      "label": "меню: фон",
+      "type": "color",
+      "value": "#0e0606"
+    },
+    {
+      "key": "c14",
+      "label": "меню: фон 2",
+      "type": "color",
+      "value": "#3c0808"
+    },
+    {
+      "key": "c15",
+      "label": "меню: текст",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c16",
+      "label": "меню: фон 3",
+      "type": "color",
+      "value": "#060303"
+    },
+    {
+      "key": "c17",
+      "label": "страница: фон",
+      "type": "color",
+      "value": "#140404"
+    },
+    {
+      "key": "c21",
+      "label": "заголовки: фон",
+      "type": "color",
+      "value": "#6e0c0c"
+    }
+  ],
+  "fonts": [],
+  "html": "",
+  "id": "33dbaec1-1f9c-4ca8-a1f0-710a4f35cb47",
+  "source": "https://144.31.192.138/layouts/33dbaec1-1f9c-4ca8-a1f0-710a4f35cb47",
+  "title": "circle the first",
+  "type": "theme"
+}

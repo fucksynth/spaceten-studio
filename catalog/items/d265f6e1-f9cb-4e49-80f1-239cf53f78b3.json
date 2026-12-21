@@ -1,0 +1,96 @@
+{
+  "author": "suicide",
+  "css": ":root{--pink-main:⟦c1:100⟧;--pink-light:⟦c2:100⟧;--pink-soft:⟦c3:100⟧;--pink-border:⟦c4:100⟧;--pink-text:⟦c5:100⟧;--pink-dark:⟦c6:100⟧;}\nbody{background-color:⟦c7:100⟧ !important;color:var(--pink-text) !important;}\n#top, .top, .top .left, .top .center, .top .right{background:⟦c8:100⟧ !important;color:⟦c9:100⟧ !important;}\n#top a, .top a{color:⟦c9:100⟧ !important;}\nnav, nav .links, nav .links a{background:⟦c10:100⟧ !important;color:⟦c5:100⟧ !important;}\nnav{border-bottom:2px solid ⟦c4:100⟧ !important;}\nnav .links a:hover{background:⟦c11:100⟧ !important;color:⟦c9:100⟧ !important;}\nmain, .container, .profile{background-color:#fffafd !important;color:var(--pink-text) !important;}\nh1, h2, h3, h4, .heading, .section-title{color:#bd7f9b !important;}\n.profile .profile-info, .profile .blurbs, .profile .friends, .profile .contact, .profile .url-info, .profile .table-section, .profile .blog-preview, .profile .comments-table, .profile .friends-grid{background:#fff7fa !important;border:1px solid var(--pink-border) !important;border-radius:13px !important;color:var(--pink-text) !important;}\n.heading, .profile .heading, .table-section .heading{background:#f8d9e6 !important;color:⟦c5:100⟧ !important;border-radius:8px !important;}\ntable, td, th, .details-table td, .comments-table td{border-color:#edc9d9 !important;}\ntd{background-color:#fff9fb !important;color:⟦c5:100⟧ !important;}\nth{background-color:#fce5ee !important;color:⟦c19:100⟧ !important;}\na{color:#c27f9e !important;transition:0.25s ease !important;}\na:hover{color:#e49ab8 !important;}\nbutton, input[type=\"submit\"], input[type=\"button\"]{background:#f5d2e1 !important;color:⟦c5:100⟧ !important;border:1px solid #e8b8ce !important;border-radius:15px !important;}\nbutton:hover, input[type=\"submit\"]:hover{background:⟦c24:100⟧ !important;}\ninput, textarea, select{background:#fff6fa !important;color:⟦c5:100⟧ !important;border:1px solid #ebc4d6 !important;border-radius:10px !important;}\n.profile-pic img{border:4px solid ⟦c27:100⟧ !important;box-shadow:0 0 12px #f5d5e3 !important;}\n.profile .friends-grid img{border:2px solid ⟦c27:100⟧ !important;border-radius:10px !important;transition:0.3s ease !important;}\n.profile .friends-grid img:hover{transform:scale(1.05);}\nfooter{background:#f9e0eb !important;color:⟦c19:100⟧ !important;border-color:⟦c4:100⟧ !important;}\n::-webkit-scrollbar{width:9px;}\n::-webkit-scrollbar-track{background:#fff0f5;}\n::-webkit-scrollbar-thumb{background:#edc1d5;border-radius:10px;}\n::selection{background:⟦c24:100⟧;color:⟦c9:100⟧;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "pink main",
+      "type": "color",
+      "value": "#f4c4d8"
+    },
+    {
+      "key": "c2",
+      "label": "pink light",
+      "type": "color",
+      "value": "#fff2f7"
+    },
+    {
+      "key": "c3",
+      "label": "pink soft",
+      "type": "color",
+      "value": "#fce4ed"
+    },
+    {
+      "key": "c4",
+      "label": "pink border",
+      "type": "color",
+      "value": "#edc3d4"
+    },
+    {
+      "key": "c5",
+      "label": "pink text",
+      "type": "color",
+      "value": "#a96e87"
+    },
+    {
+      "key": "c6",
+      "label": "pink dark",
+      "type": "color",
+      "value": "#d99ab5"
+    },
+    {
+      "key": "c7",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#fff5f8"
+    },
+    {
+      "key": "c8",
+      "label": "top: фон",
+      "type": "color",
+      "value": "#f4c5d9"
+    },
+    {
+      "key": "c9",
+      "label": "top: текст",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c10",
+      "label": "меню: фон",
+      "type": "color",
+      "value": "#f9dce8"
+    },
+    {
+      "key": "c11",
+      "label": "меню: фон 2",
+      "type": "color",
+      "value": "#f3bfd3"
+    },
+    {
+      "key": "c19",
+      "label": "th: текст",
+      "type": "color",
+      "value": "#b77994"
+    },
+    {
+      "key": "c24",
+      "label": "кнопки: фон",
+      "type": "color",
+      "value": "#edbfd3"
+    },
+    {
+      "key": "c27",
+      "label": "аватарка: рамка",
+      "type": "color",
+      "value": "#f1c1d5"
+    }
+  ],
+  "fonts": [],
+  "html": "",
+  "id": "d265f6e1-f9cb-4e49-80f1-239cf53f78b3",
+  "source": "https://144.31.192.138/layouts/d265f6e1-f9cb-4e49-80f1-239cf53f78b3",
+  "title": "pink",
+  "type": "theme"
+}

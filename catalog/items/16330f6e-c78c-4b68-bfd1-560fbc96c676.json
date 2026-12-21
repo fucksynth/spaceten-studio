@@ -1,0 +1,404 @@
+{
+  "author": "bonbibonko",
+  "css": ":root{--st-theme-text:⟦c1:100⟧;--st-theme-muted:⟦c2:100⟧;--st-theme-link:⟦c3:100⟧;--st-theme-surface:⟦c4:100⟧;--st-theme-panel:⟦c5:100⟧;--st-theme-raised:⟦c6:100⟧;--st-theme-border:⟦c7:100⟧;--st-theme-blue-border:#7ebce4;--st-theme-blue-panel:#d2e8ff;--st-theme-blue-subtle:#f3f9ff;--st-theme-blue-strong:#a7d7ff;--st-theme-warm-panel:#fff3d4;--st-theme-warm-border:#deb96c;--st-theme-danger:#cc4c81;--st-theme-success:#438944;--glass:linear-gradient(180deg,rgba(197,241,255,0.74) 0%,rgba(108,188,245,0.70) 25%,rgba(34,119,187,0.70) 48%,rgba(20,96,165,0.74) 50%,rgba(104,180,228,0.70) 100%);--silver:linear-gradient(⟦c21:100⟧,#edf6ff 46%,#d5e9fc 48%,#f7fdff 100%);--window:linear-gradient(rgba(252,254,255,0.93),rgba(233,245,255,0.87));}\nhtml,body{margin:0;min-height:100vh;background:#0a72cb;color:⟦c28:100⟧;}\nbody{display:flow-root;font:13px/1.45 Tahoma,Arial,\"Meiryo\",sans-serif;background-image:linear-gradient(125deg,transparent 0 31%,rgba(195,238,255,0.31) 31.5%,transparent 32.5%),linear-gradient(142deg,transparent 0 64%,rgba(136,215,255,0.33) 65%,transparent 67%),radial-gradient(ellipse at 48% 32%,#9befff 0%,#21a4e9 30%,#086cbd 65%,#06478c 100%);background-size:cover;background-attachment:scroll;}\na{color:#246dac;text-decoration:none;}\na:hover{color:#165b9e;text-decoration:underline;}\n.container{position:relative;width:1060px;max-width:calc(100% - 20px);margin:6px auto 0;padding:0;background:transparent;overflow:visible;}\n.site-navigation{display:flex;flex-direction:column;position:relative;z-index:3;gap:2px;padding:3px 4px;background:var(--glass);border:1px solid #b5def9;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(229,247,255,0.56),0 3px 8px rgba(0,46,105,0.27);}\n.site-header,nav .top{display:flex;order:1;flex-direction:row;align-items:center;justify-content:space-between;gap:5px;position:relative;padding:4px 7px;min-height:0;height:auto;background:linear-gradient(rgba(232,247,255,0.72),rgba(159,215,244,0.72));border:1px solid #c6e9ff;border-radius:5px;color:#275681;}\n.site-header::before{display:none;}\n.site-header .logo-area{margin:0;padding:2px 7px;border-radius:4px;background:linear-gradient(#3e9fe2,#1b5595);}\n.site-header .logo img{width:114px;height:auto;}\n.site-header .search-area,.site-header .search-aero-form{gap:3px;min-width:0;}\n.site-header .search-aero-field{min-width:0;flex:1;}\n.site-header .search-aero-field input{min-width:0;width:100%;background:⟦c21:100⟧;color:#305b80;font:11px Tahoma,Arial;border:1px solid #8eb6d1;border-radius:3px;padding:4px;}\n.site-header .search-aero-submit{padding:3px 6px;background:var(--silver);border:1px solid #8fb8d4;border-radius:3px;color:⟦c49:100⟧;font-size:11px;}\n.site-header .top-links,.site-header a,.site-header .top-theme-view button{font:11px Tahoma,Arial;color:⟦c49:100⟧;text-align:right;}\n.site-navigation>.links{order:2;display:flex;justify-content:center;gap:2px;align-items:stretch;padding:0;margin:0;border:0;background:transparent;min-height:29px;}\n.site-navigation>.links li{display:flex;flex:1 1 auto;min-width:0;white-space:normal;}\n.site-navigation>.links li::after{content:none;}\n.site-navigation>.links li>a{display:flex;align-items:center;justify-content:center;gap:3px;width:100%;padding:5px 3px;background:linear-gradient(rgba(211,242,255,0.71),rgba(124,189,236,0.62) 49%,rgba(54,137,208,0.61) 51%,rgba(131,184,228,0.65));border:1px solid #9bd2f5;border-radius:3px;color:⟦c21:100⟧;text-shadow:0 1px #245c93;font:bold 12px Tahoma,Arial;text-align:center;}\n.site-navigation>.links li>a:hover{background:linear-gradient(⟦c21:100⟧,#a9eaff);color:#245d86;text-shadow:none;text-decoration:none;}\n.site-navigation>.links .aero-nav-icon{width:13px;height:13px;}\nmain.st-profile-page{display:flex;flex-direction:column;gap:8px;width:100%;min-width:0;margin:0;padding:5px 0 0;background:transparent;}\n#code{order:0;}\n.profile{order:1;display:grid;grid-template-columns:230px minmax(0,1fr);gap:9px;width:100%;min-width:0;align-items:start;font:13px/1.45 Tahoma,Arial,\"Meiryo\",sans-serif;}\n.aero-desktop{position:relative;isolation:isolate;height:470px;width:100%;min-width:0;overflow:hidden;background:radial-gradient(ellipse at 50% 54%,rgba(221,250,255,0.40),transparent 47%);border-bottom:1px solid #b5e5ff;}\n.aero-lights{position:absolute;z-index:-1;left:42%;top:27%;width:265px;height:228px;transform:rotate(11deg) skewX(-9deg);display:grid;grid-template-columns:repeat(2,1fr);gap:7px;opacity:.75;}\n.aero-lights span{display:block;border-radius:24% 4% 24% 4%;border:1px solid ⟦c21:53⟧;background:radial-gradient(ellipse at 75% 15%,#fdf9d7,#7bd0ff 55%,#1c77c7);}\n.aero-lights span:nth-child(2){background:#9ae8ab;}\n.aero-lights span:nth-child(3){background:#72d1f4;}\n.aero-lights span:nth-child(4){background:#dbedff;}\n.aero-desktop .aero-character{position:absolute;display:block;max-width:none;object-fit:contain;pointer-events:none;filter:drop-shadow(1px 3px 2px rgba(27,86,130,0.49));}\n.aero-character.ch-1{z-index:1;left:0;top:0;width:23%;height:32%;transform:rotate(-4deg);}\n.aero-character.ch-2{z-index:3;left:0;bottom:-3%;width:30%;height:61%;transform:rotate(-5deg);}\n.aero-character.ch-3{z-index:4;left:17%;bottom:-5%;width:28%;height:76%;transform:rotate(-3deg);}\n.aero-character.ch-4{z-index:5;left:35%;bottom:-4%;width:29%;height:79%;transform:rotate(2deg);}\n.aero-character.ch-5{z-index:4;left:54%;bottom:-5%;width:27%;height:77%;transform:rotate(2deg);}\n.aero-character.ch-6{z-index:3;right:-3%;bottom:-4%;width:32%;height:57%;transform:rotate(5deg);}\n.aero-character.ch-7{z-index:2;right:7%;top:14%;width:24%;height:33%;transform:rotate(5deg);}\n.aero-icon-grid{position:absolute;z-index:8;left:2%;top:28%;width:20%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 3px;}\n.aero-icon-grid a{display:flex;min-width:0;flex-direction:column;align-items:center;gap:2px;color:⟦c21:100⟧;font:10px/1.15 Tahoma,Arial;text-align:center;text-shadow:1px 1px #16477c,-1px 0 #24538a;overflow-wrap:anywhere;text-decoration:none;}\n.aero-icon-grid a:hover{background:rgba(228,249,255,0.20);}\n.aero-desk-icon{display:grid;place-content:center;position:relative;width:31px;height:29px;flex:0 0 29px;border:1px solid ⟦c70:100⟧;border-radius:4px;background:linear-gradient(140deg,⟦c21:100⟧,#87c8fc 55%,#1767ac);color:⟦c21:100⟧;font:bold 17px Tahoma,Arial;}\n.aero-desk-icon.folder{height:24px;margin-top:4px;background:linear-gradient(#fff3ab,#efce46 55%,#d2a22b);color:#905c1b;border-color:#e8ba39;text-shadow:none;box-shadow:inset 0 1px #fff5b1,0 2px 3px rgba(25,97,148,0.53);}\n.aero-desk-icon.folder:before{content:\"\";position:absolute;left:2px;top:-4px;width:13px;height:5px;border:1px solid #d4ac35;background:#ffe9a8;border-radius:2px 2px 0 0;}\n.aero-desk-icon.mail{background:#ffdda2;color:#8d5126;}\n.aero-desk-icon.music{background:#e4b5f8;color:#7d43aa;}\n.aero-desk-icon.fav{background:#f7b4d7;color:#d74592;}\n.aero-desk-icon.forum{background:#a4e9b1;color:#367a53;}\n.aero-clock{position:absolute;z-index:7;left:27%;top:4%;width:130px;height:74px;padding:5px 10px;border:2px solid rgba(183,232,255,0.62);border-radius:10px;background:linear-gradient(150deg,rgba(32,101,167,0.71),rgba(27,77,146,0.33));color:⟦c21:100⟧;text-shadow:0 1px #1c4d84;font:bold 11px/1.3 Tahoma,Arial;}\n.aero-clock strong{font-size:28px;letter-spacing:0;line-height:1.05;}\n.aero-clock small{font:10px Tahoma,Arial;color:#d1eaff;}\n.aero-clock span{display:block;}\n.aero-library{position:absolute;z-index:8;right:1%;top:2%;width:29%;display:flex;flex-direction:column;gap:5px;min-width:0;}\n.aero-banner{display:block;position:relative;height:45px;border:2px solid #edfbff;border-radius:3px;background:#e5eeff;overflow:hidden;}\n.aero-banner img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%;}\n.aero-banner span{position:absolute;right:0;bottom:0;padding:3px 5px;background:linear-gradient(90deg,rgba(139,193,233,0.83),rgba(247,250,255,0.93));color:#426a97;font:bold 16px Georgia,serif;text-shadow:0 1px ⟦c21:100⟧;}\n.aero-banner:nth-child(1){background:#fff1f7;}\n.aero-banner:nth-child(1) span{color:#ce5c87;background:linear-gradient(90deg,rgba(248,182,203,0.87),rgba(255,242,248,0.93));}\n.aero-web-badges{position:absolute;z-index:7;left:43%;top:5%;width:19%;display:grid;gap:5px;}\n.aero-web-badges a{display:block;border:1px solid #d7edf7;}\n.aero-web-badges img{display:block;width:100%;height:auto;}\n.aero-postcard{position:absolute;z-index:5;right:1%;top:26%;width:24%;padding:4px;border:2px solid ⟦c21:100⟧;background:#f3faff;box-shadow:0 2px 8px rgba(17,77,138,0.47);transform:rotate(-1deg);}\n.aero-postcard img{display:block;width:100%;height:92px;object-fit:cover;}\n.aero-postcard small{display:block;text-align:center;padding:3px;font:10px Tahoma,Arial;color:#587293;background:#eef5ff;}\n.aero-widget{position:absolute;right:1%;bottom:5%;z-index:9;width:20%;padding:6px;border-radius:9px;border:1px solid #cfebff;background:rgba(219,238,255,0.87);color:⟦c28:100⟧;font:11px Tahoma,Arial;}\n.aero-widget strong{display:block;margin-bottom:4px;font:bold 13px Tahoma,Arial;color:#306b9c;border-bottom:1px solid #9ac4e7;padding-bottom:3px;}\n.aero-widget a{display:flex;justify-content:space-between;gap:4px;padding:3px 0;border-bottom:1px dotted #a8c7dc;color:#2f6496;}\n.aero-widget a:last-child{border:0;}\n.aero-widget a:hover{background:#d6edff;}\n.aero-widget a span{color:#558eb8;}\n.aero-taskbar{display:flex;min-height:39px;gap:4px;align-items:center;padding:4px 6px;background:linear-gradient(rgba(195,233,255,0.80),rgba(108,174,224,0.86) 35%,rgba(41,110,175,0.85) 51%,rgba(24,84,139,0.85) 90%,rgba(103,173,219,0.86));border:1px solid #c2e9ff;border-radius:5px 5px 0 0;box-shadow:inset 0 1px ⟦c70:100⟧,0 2px 5px rgba(9,56,107,0.47);}\n.aero-taskbar a{display:flex;align-items:center;gap:5px;min-width:0;padding:5px 7px;border:1px solid #aedbf4;border-radius:3px;background:linear-gradient(rgba(212,235,255,0.76),rgba(104,154,202,0.54),rgba(66,127,171,0.61));color:⟦c21:100⟧;font:bold 11px Tahoma,Arial;text-shadow:0 1px #1f5084;white-space:nowrap;}\n.aero-taskbar a:hover{background:rgba(185,231,255,0.69);color:#164f83;text-shadow:none;text-decoration:none;}\n.aero-taskbar .aero-start{width:34px;height:31px;flex:0 0 34px;display:grid;place-items:center;padding:0;border:2px solid #e5f9ff;border-radius:50%;background:radial-gradient(ellipse at 30% 20%,#f5ffff,#7ccdef 27%,#2784bd 60%,#236b91);color:⟦c21:100⟧;font:bold 16px Georgia,serif;box-shadow:0 0 5px #aee4ff;}\n.aero-taskbar .aero-tray{margin-left:auto;text-align:right;color:⟦c21:100⟧;font:10px/1.2 Tahoma,Arial;text-shadow:0 1px #184779;white-space:nowrap;}\n.aero-credit{margin:4px 2px 0;text-align:right;color:#e3f6ff;font:10px Tahoma,Arial;text-shadow:0 1px #27588b;}\n.aero-credit a{color:#eefaff;text-decoration:underline;}\n.profile>.col{display:flex;flex-direction:column;gap:8px;width:auto;min-width:0;padding:0;margin:0;}\n.profile>.left{grid-column:1;grid-row:1;}\n.profile>.right{grid-column:2;grid-row:1;}\n.profile>.col>*{min-width:0;width:100%;margin:0;}\n.profile :is(.general-about,.mood,.url-info,.contact,.table-section,.blurbs,.friends,.profile-info,.blog-preview,.profile-bulletins,.st-profile-box){border:1px solid #9ac8ed;border-radius:7px;background:var(--window);box-shadow:inset 0 0 0 2px ⟦c21:56⟧,0 2px 6px rgba(24,84,141,0.33);overflow:hidden;}\n.profile :is(.heading,.section-header){display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-height:33px;margin:0;padding:6px 8px;background:linear-gradient(⟦c70:100⟧,#c7e6ff 38%,#79bdea 48%,#3590d1 51%,#8ac8ef 100%);border:0;border-bottom:1px solid #74b4e1;border-radius:6px 6px 0 0;color:#255b91;font:bold 13px/1.35 Tahoma,Arial;text-shadow:0 1px #f5feff;overflow-wrap:anywhere;}\n.profile .heading h4{margin:0;font:inherit;color:inherit;}\n.profile .heading a,.profile .section-header a{color:#164f85;font:bold 11px Tahoma,Arial;text-decoration:underline;}\n.profile .st-profile-name,.profile h1{display:block;margin:0;padding:8px 6px;min-height:39px;text-align:center;background:var(--glass);border:1px solid #b1def5;border-radius:7px 7px 0 0;color:⟦c21:100⟧;font:bold 16px/1.4 Tahoma,Arial;text-shadow:0 1px #1a61ac;box-shadow:inset 0 0 0 1px rgba(231,249,255,0.62);overflow-wrap:anywhere;}\n.profile .verified-badge,.profile .support-badge,.profile .verified-badge:hover,.profile .support-badge:hover{appearance:none;display:inline-block;flex:none;width:1.25em;height:1.25em;inline-size:1.25em;block-size:1.25em;min-width:0;min-height:0;padding:.1em;margin:0 .1em;border:0;background:transparent;box-shadow:none;border-radius:50%;font:inherit;line-height:0;vertical-align:-.16em;}\n.profile .verified-badge svg,.profile .support-badge svg{display:block;height:100%;width:100%;overflow:visible;}\n.profile>.left>.general-about{margin-top:-8px;padding:9px;text-align:center;border-radius:0 0 7px 7px;background:linear-gradient(rgba(245,252,255,0.92),rgba(203,230,252,0.89));}\n.profile .profile-pic{float:none;width:100%;max-width:100%;margin:0 0 7px;}\n.profile .profile-pic img{width:156px;height:auto;max-width:100%;object-fit:cover;border:3px solid ⟦c21:100⟧;outline:1px solid #9abfe1;border-radius:5px;box-shadow:0 2px 4px rgba(38,109,160,0.29);}\n.profile .details{font:12px/1.5 Tahoma,Arial;color:#315981;overflow-wrap:anywhere;}\n.profile .details p{margin:4px 0;}\n.profile .mood,.profile .url-info,.profile .st-profile-box{padding:7px 8px;font-size:12px;overflow-wrap:anywhere;}\n.profile .inner{padding:8px 9px;}\n.profile .contact .inner{padding:6px;}\n.profile .contact .f-row{display:flex;gap:4px;margin:4px 0;}\n.profile .contact .f-col{display:flex;flex:1 1 0;min-width:0;padding:0;font-size:11px;}\n.profile .contact .f-col:empty{display:none;}\n.profile .contact .f-col>a,.profile .contact .f-col>button{display:inline-flex;align-items:center;align-self:flex-start;gap:4px;padding:4px 3px;max-width:100%;width:auto;min-width:0;line-height:1.3;overflow-wrap:break-word;text-align:left;}\n.profile .contact .f-col .icon{width:13px;height:13px;flex:0 0 13px;margin:0;}\n.profile .contact .f-col>a:hover,.profile .contact .f-col>button:hover{background:#cae8ff;color:#245c91;border-radius:3px;}\n.profile .contact .f-col:hover{background:transparent;outline:none;box-shadow:none;}\n.profile .details-table{width:100%;table-layout:fixed;border-collapse:collapse;}\n.profile .details-table td{padding:4px;background:⟦c4:100⟧;color:#345e83;border-bottom:1px solid #bdd9ed;font-size:11px;overflow-wrap:anywhere;}\n.profile .details-table td:first-child{width:44%;background:#d9eafd;color:#2a628f;}\n.profile .blog-preview{padding:0;background:#f4faff;}\n.profile .blog-preview h4{margin:0;padding:8px 8px;min-height:33px;background:linear-gradient(⟦c166:100⟧,#c4e3fb,#a1c9e8);color:#265f91;font:bold 13px Tahoma,Arial;text-shadow:0 1px ⟦c21:100⟧;overflow-wrap:anywhere;}\n.profile .blog-preview h4 a{color:#1f6fa7;font:11px Tahoma,Arial;}\n.profile .blog-preview p{margin:0;padding:6px 7px;border-bottom:1px solid #c6daef;background:⟦c172:100⟧;color:#345b80;font-size:12px;}\n.profile .profile-info .inner{padding:4px;text-align:center;background:⟦c174:100⟧;}\n.profile .profile-info h2{margin:0;font:bold 12px Tahoma,Arial;}\n.profile .profile-info a{display:block;padding:4px;border:1px solid #a7c5e5;background:var(--silver);color:#25689d;}\n.profile .blurbs .section{margin:0 0 8px;overflow-wrap:anywhere;}\n.profile .blurbs .section h4{margin:0 0 4px;padding:3px 0;border-bottom:1px dotted #9fc4e3;color:#296f9c;font:bold 12px Tahoma,Arial;}\n.profile .blurbs .section p{margin:4px 0;}\n.profile .blurbs .section:last-child{margin-bottom:0;}\n.profile .profile-bulletins :is(th,td){padding:5px;background:⟦c4:100⟧;color:#345c7f;border-bottom:1px solid #c4dbed;font-size:12px;}\n.profile .profile-bulletins th{background:#d9ecff;color:#265f8c;}\n.profile .friends-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;}\n.profile .friends-grid .person{min-width:0;padding:4px;background:⟦c166:100⟧;border:1px solid #a9cde6;border-radius:5px;}\n.profile .friends-grid .person img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:2px solid ⟦c21:100⟧;outline:1px solid #a1c2e1;border-radius:4px;box-shadow:0 1px 3px rgba(70,121,159,0.27);}\n.profile .friends-grid .person p{margin:3px 0;font-size:11px;overflow-wrap:anywhere;}\n#comments .comments-table{width:100%;table-layout:fixed;border-collapse:collapse;}\n#comments .comments-table td{padding:5px;background:#faffff;border-bottom:1px solid #bbd7ee;color:#315a82;overflow-wrap:anywhere;}\n#comments .comments-table td:first-child{width:24%;background:#e0effd;border-right:1px solid #bad5ed;}\n#comments .comments-table img{max-width:100%;border-radius:3px;}\n#comments .st-comment-main,#comments .st-comment-reply{background:⟦c172:100⟧;color:#345b7c;}\n#comments .st-comment-actions,#comments .st-comment-interactions{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-width:0;}\n#comments .st-comment-actions button{white-space:nowrap;overflow-wrap:normal;min-width:0;width:auto;}\n.profile .st-classic-button,#comments .st-comment-reaction-trigger{background:var(--silver);border:1px solid #91b7d7;border-radius:3px;color:#275a85;padding:4px 7px;font:11px Tahoma,Arial;}\n.profile :is(input,textarea,select){background:⟦c21:100⟧;border:1px solid #9bbad3;border-radius:3px;color:#345d80;font:12px Tahoma,Arial;}\nfooter{padding:12px 5px;margin:8px 0 0;border:1px solid #c3e2f7;border-radius:5px 5px 0 0;background:var(--glass);color:⟦c21:100⟧;text-shadow:0 1px #32658d;font:11px Tahoma,Arial;text-align:center;}\nfooter a{color:⟦c174:100⟧;}\n@media(max-width:820px){body{background:linear-gradient(#2f9bdf,#cdeeff);background-attachment:scroll;}\n.container{width:100%;max-width:100%;margin:0;padding:0;}\n.site-navigation{padding:2px;border-radius:0;}\n.site-navigation .site-header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:3px;padding:4px 6px;height:auto;border-radius:0;}\n.site-header .logo-area{grid-area:1/1;justify-self:start;margin:0;border-radius:0;}\n.site-header .logo img{width:98px;}\n.site-header .mobile-search-toggle{grid-area:1/2;}\n.site-header .mobile-nav-toggle{grid-area:1/3;}\n.site-header :is(.mobile-search-toggle,.mobile-nav-toggle){display:inline-flex;background:#effaff;color:#2b79b0;border:1px solid #8ebfe2;border-radius:0;}\n.site-header .top-links{grid-area:2/1/3/-1;width:100%;text-align:center;}\n.site-header .search-area{display:none;grid-area:3/1/4/-1;width:100%;}\n.site-header .search-area[data-open=true]{display:block;}\n.site-navigation>.links{display:none;grid-template-columns:repeat(3,minmax(0,1fr));min-height:0;}\n.site-navigation>.links[data-open=true]{display:grid;}\n.site-navigation>.links li>a{border-radius:0;min-height:29px;font-size:11px;}\nmain.st-profile-page{gap:5px;padding:3px 0;}\n.aero-desktop{height:325px;}\n.aero-lights{left:30%;top:25%;width:140px;height:125px;gap:4px;}\n.aero-icon-grid{left:2%;top:2%;width:30%;gap:4px 3px;grid-template-columns:repeat(2,minmax(0,1fr));}\n.aero-icon-grid a:nth-child(n+5){display:none;}\n.aero-icon-grid a{font-size:9px;}\n.aero-desk-icon{width:24px;height:23px;flex-basis:23px;font-size:13px;}\n.aero-clock{left:33%;top:1%;width:75px;height:55px;padding:3px 5px;border-radius:0;font-size:9px;}\n.aero-clock strong{font-size:19px;}\n.aero-clock small{font-size:8px;}\n.aero-library{right:1%;top:1%;width:36%;gap:3px;}\n.aero-banner{height:29px;border-radius:0;}\n.aero-banner span{font-size:10px;padding:2px;}\n.aero-web-badges{left:35%;top:20%;width:28%;gap:2px;}\n.aero-postcard,.aero-widget,.aero-character.ch-1,.aero-character.ch-7{display:none;}\n.aero-character.ch-2{left:-4%;bottom:-3%;width:38%;height:53%;}\n.aero-character.ch-3{left:12%;width:36%;height:67%;}\n.aero-character.ch-4{left:33%;width:37%;height:75%;}\n.aero-character.ch-5{left:56%;width:35%;height:69%;}\n.aero-character.ch-6{right:-9%;width:39%;height:49%;}\n.aero-taskbar{border-radius:0;gap:2px;padding:3px;}\n.aero-taskbar a{font-size:10px;padding:4px 4px;border-radius:0;}\n.aero-taskbar .aero-start{width:27px;height:27px;flex-basis:27px;}\n.aero-taskbar .aero-tray{display:none;}\n.aero-credit{padding:0 3px;overflow-wrap:anywhere;}\n.profile>.col>*{width:100%;margin:0 0 5px;}\n.profile>.left>span{display:block;margin:0;}\n.profile>.left>.general-about{display:flex;gap:9px;align-items:center;text-align:left;margin:0 0 5px;padding:7px;}\n.profile .profile-pic{width:90px;flex:0 0 90px;margin:0;}\n.profile .profile-pic img{width:90px;}\n.profile .details{min-width:0;}\n.profile :is(.general-about,.mood,.url-info,.contact,.table-section,.blurbs,.friends,.profile-info,.blog-preview,.profile-bulletins,.st-profile-box,.heading,.section-header,h1,.profile-pic img,.friends-grid .person,.friends-grid img,input,textarea,select,.st-classic-button){border-radius:0;box-shadow:none;}\nfooter{margin:0;border-radius:0;padding:9px 5px;}\n}\n@media(max-width:360px){.aero-desktop{height:300px;}\n.aero-taskbar a{padding:4px 2px;font-size:9px;}\n}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "st theme text",
+      "type": "color",
+      "value": "#214065"
+    },
+    {
+      "key": "c2",
+      "label": "st theme muted",
+      "type": "color",
+      "value": "#6d8ba4"
+    },
+    {
+      "key": "c3",
+      "label": "st theme link",
+      "type": "color",
+      "value": "#186aaf"
+    },
+    {
+      "key": "c4",
+      "label": "st theme surface",
+      "type": "color",
+      "value": "#f8fcff"
+    },
+    {
+      "key": "c5",
+      "label": "st theme panel",
+      "type": "color",
+      "value": "#e7f3ff"
+    },
+    {
+      "key": "c6",
+      "label": "st theme raised",
+      "type": "color",
+      "value": "#eef8ff"
+    },
+    {
+      "key": "c7",
+      "label": "st theme border",
+      "type": "color",
+      "value": "#8fb9df"
+    },
+    {
+      "key": "c21",
+      "label": "silver",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c28",
+      "label": "фон: текст",
+      "type": "color",
+      "value": "#244564"
+    },
+    {
+      "key": "c49",
+      "label": "шапка: текст",
+      "type": "color",
+      "value": "#275b86"
+    },
+    {
+      "key": "c70",
+      "label": "aero desk icon: рамка",
+      "type": "color",
+      "value": "#edfaff"
+    },
+    {
+      "key": "c166",
+      "label": "страница: фон",
+      "type": "color",
+      "value": "#f5fbff"
+    },
+    {
+      "key": "c172",
+      "label": "страница: фон 2",
+      "type": "color",
+      "value": "#fafdff"
+    },
+    {
+      "key": "c174",
+      "label": "страница: фон 3",
+      "type": "color",
+      "value": "#eff8ff"
+    },
+    {
+      "key": "i1",
+      "label": "картинка",
+      "type": "image",
+      "value": "https://key.visualarts.co.jp/key25th/common/image/main_img_05.png"
+    },
+    {
+      "key": "i2",
+      "label": "картинка 2",
+      "type": "image",
+      "value": "https://key.visualarts.co.jp/key25th/common/image/main_img_02.png"
+    },
+    {
+      "key": "i3",
+      "label": "картинка 3",
+      "type": "image",
+      "value": "https://www.nitrochiral.com/pc/software/lamento/themes/win10/img/character/konoe.png"
+    },
+    {
+      "key": "i4",
+      "label": "картинка 4",
+      "type": "image",
+      "value": "https://www.nitrochiral.com/pc/togainu/themes/win10/img/character/keisuke.png"
+    },
+    {
+      "key": "i5",
+      "label": "картинка 5",
+      "type": "image",
+      "value": "https://www.nitrochiral.com/pc/togainu/themes/win10/img/character/akira.png"
+    },
+    {
+      "key": "i6",
+      "label": "картинка 6",
+      "type": "image",
+      "value": "https://key.visualarts.co.jp/key25th/common/image/main_img_06.png"
+    },
+    {
+      "key": "i7",
+      "label": "картинка 7",
+      "type": "image",
+      "value": "https://key.visualarts.co.jp/key25th/common/image/main_img_07.png"
+    },
+    {
+      "key": "t1",
+      "label": "текст",
+      "type": "text",
+      "value": "Home"
+    },
+    {
+      "key": "t2",
+      "label": "текст 2",
+      "type": "text",
+      "value": "My Friends"
+    },
+    {
+      "key": "t3",
+      "label": "текст 3",
+      "type": "text",
+      "value": "Messenger"
+    },
+    {
+      "key": "t4",
+      "label": "текст 4",
+      "type": "text",
+      "value": "My Blog"
+    },
+    {
+      "key": "t5",
+      "label": "текст 5",
+      "type": "text",
+      "value": "Bulletins"
+    },
+    {
+      "key": "t6",
+      "label": "текст 6",
+      "type": "text",
+      "value": "Forum"
+    },
+    {
+      "key": "t7",
+      "label": "текст 7",
+      "type": "text",
+      "value": "Layouts"
+    },
+    {
+      "key": "t8",
+      "label": "текст 8",
+      "type": "text",
+      "value": "Favorites"
+    },
+    {
+      "key": "l1",
+      "label": "ссылка",
+      "type": "link",
+      "value": "https://www.youtube.com/watch?v=A_PtfjzETUo"
+    },
+    {
+      "key": "t9",
+      "label": "текст 9",
+      "type": "text",
+      "value": "My Music"
+    },
+    {
+      "key": "t10",
+      "label": "текст 10",
+      "type": "text",
+      "value": "11"
+    },
+    {
+      "key": "t11",
+      "label": "текст 11",
+      "type": "text",
+      "value": "Dec"
+    },
+    {
+      "key": "t12",
+      "label": "текст 12",
+      "type": "text",
+      "value": "2009 ・ Desktop"
+    },
+    {
+      "key": "t13",
+      "label": "текст 13",
+      "type": "text",
+      "value": "ARCHIVE DATE"
+    },
+    {
+      "key": "l2",
+      "label": "ссылка 2",
+      "type": "link",
+      "value": "https://www.nitrochiral.com/"
+    },
+    {
+      "key": "i8",
+      "label": "картинка 8",
+      "type": "image",
+      "value": "https://www.nitrochiral.com/banner/bnr_chiral_black.gif"
+    },
+    {
+      "key": "l3",
+      "label": "ссылка 3",
+      "type": "link",
+      "value": "https://www.nitrochiral.com/pc/software/lamento/"
+    },
+    {
+      "key": "i9",
+      "label": "картинка 9",
+      "type": "image",
+      "value": "https://www.nitrochiral.com/pc/software/lamento/img/bana_02_01m.jpg"
+    },
+    {
+      "key": "l4",
+      "label": "ссылка 4",
+      "type": "link",
+      "value": "https://aquaplus.jp/th2dxp/"
+    },
+    {
+      "key": "i10",
+      "label": "картинка 10",
+      "type": "image",
+      "value": "https://aquaplus.jp/th2dxp/css/bgTop_hom.jpg"
+    },
+    {
+      "key": "t14",
+      "label": "текст 14",
+      "type": "text",
+      "value": "ToHeart2"
+    },
+    {
+      "key": "l5",
+      "label": "ссылка 5",
+      "type": "link",
+      "value": "https://aquaplus.jp/wa/"
+    },
+    {
+      "key": "i11",
+      "label": "картинка 11",
+      "type": "image",
+      "value": "https://aquaplus.jp/wa/css/bg_top.jpg"
+    },
+    {
+      "key": "t15",
+      "label": "текст 15",
+      "type": "text",
+      "value": "WHITE ALBUM"
+    },
+    {
+      "key": "l6",
+      "label": "ссылка 6",
+      "type": "link",
+      "value": "https://www.nitrochiral.com/special/lamento5th/"
+    },
+    {
+      "key": "i12",
+      "label": "картинка 12",
+      "type": "image",
+      "value": "https://www.nitrochiral.com/special/lamento5th/img/mainimg.jpg"
+    },
+    {
+      "key": "t16",
+      "label": "текст 16",
+      "type": "text",
+      "value": "Lamento • 5th Anniversary"
+    },
+    {
+      "key": "t17",
+      "label": "текст 17",
+      "type": "text",
+      "value": "Desktop Gallery"
+    },
+    {
+      "key": "t18",
+      "label": "текст 18",
+      "type": "text",
+      "value": "Skins"
+    },
+    {
+      "key": "t19",
+      "label": "текст 19",
+      "type": "text",
+      "value": "Friends"
+    },
+    {
+      "key": "t20",
+      "label": "текст 20",
+      "type": "text",
+      "value": "Blog"
+    },
+    {
+      "key": "t21",
+      "label": "текст 21",
+      "type": "text",
+      "value": "Music"
+    },
+    {
+      "key": "t22",
+      "label": "текст 22",
+      "type": "text",
+      "value": "Mail"
+    },
+    {
+      "key": "t23",
+      "label": "текст 23",
+      "type": "text",
+      "value": "Themes"
+    },
+    {
+      "key": "t24",
+      "label": "текст 24",
+      "type": "text",
+      "value": "♪ Media"
+    },
+    {
+      "key": "t25",
+      "label": "текст 25",
+      "type": "text",
+      "value": "ENG • SpaceTen"
+    },
+    {
+      "key": "t26",
+      "label": "текст 26",
+      "type": "text",
+      "value": "DESKTOP 2009"
+    },
+    {
+      "key": "t27",
+      "label": "текст 27",
+      "type": "text",
+      "value": "Art:"
+    },
+    {
+      "key": "t28",
+      "label": "текст 28",
+      "type": "text",
+      "value": "Nitro+CHiRAL"
+    },
+    {
+      "key": "l7",
+      "label": "ссылка 7",
+      "type": "link",
+      "value": "https://key.visualarts.co.jp/key25th/index.html"
+    },
+    {
+      "key": "t29",
+      "label": "текст 29",
+      "type": "text",
+      "value": "KEY"
+    },
+    {
+      "key": "l8",
+      "label": "ссылка 8",
+      "type": "link",
+      "value": "https://aquaplus.jp/"
+    },
+    {
+      "key": "t30",
+      "label": "текст 30",
+      "type": "text",
+      "value": "AQUAPLUS"
+    },
+    {
+      "auto": true,
+      "key": "m1",
+      "label": "трек",
+      "loop": true,
+      "type": "music",
+      "value": "https://www.youtube.com/watch?v=A_PtfjzETUo"
+    }
+  ],
+  "fonts": [],
+  "html": "<div class=\"aero-desktop\"><div class=\"aero-lights\"><span></span><span></span><span></span><span></span></div><img class=\"aero-character ch-1\" alt=\"Key character art\" src=\"⟦i1⟧\"><img class=\"aero-character ch-2\" alt=\"Key character art\" src=\"⟦i2⟧\"><img class=\"aero-character ch-3\" alt=\"Konoe\" src=\"⟦i3⟧\"><img class=\"aero-character ch-4\" alt=\"Keisuke\" src=\"⟦i4⟧\"><img class=\"aero-character ch-5\" alt=\"Akira\" src=\"⟦i5⟧\"><img class=\"aero-character ch-6\" alt=\"Key character art\" src=\"⟦i6⟧\"><img class=\"aero-character ch-7\" alt=\"Key character art\" src=\"⟦i7⟧\"><div class=\"aero-icon-grid\"><a><span class=\"aero-desk-icon folder\"></span><span>⟦t1⟧</span></a><a><span class=\"aero-desk-icon\">▤</span><span>⟦t2⟧</span></a><a><span class=\"aero-desk-icon mail\">✉</span><span>⟦t3⟧</span></a><a><span class=\"aero-desk-icon folder\"></span><span>⟦t4⟧</span></a><a><span class=\"aero-desk-icon\">▦</span><span>⟦t5⟧</span></a><a><span class=\"aero-desk-icon forum\">▰</span><span>⟦t6⟧</span></a><a><span class=\"aero-desk-icon folder\"></span><span>⟦t7⟧</span></a><a><span class=\"aero-desk-icon fav\">♥</span><span>⟦t8⟧</span></a><a href=\"⟦l1⟧\"><span class=\"aero-desk-icon music\">♫</span><span>⟦t9⟧</span></a></div><div class=\"aero-clock\"><strong>⟦t10⟧</strong> ⟦t11⟧<span>⟦t12⟧</span><small>⟦t13⟧</small></div><div class=\"aero-web-badges\"><a href=\"⟦l2⟧\"><img alt=\"Nitro+CHiRAL\" src=\"⟦i8⟧\"></a><a href=\"⟦l3⟧\"><img alt=\"Lamento\" src=\"⟦i9⟧\"></a></div><div class=\"aero-library\"><a class=\"aero-banner\" href=\"⟦l4⟧\"><img alt=\"ToHeart2\" src=\"⟦i10⟧\"><span>⟦t14⟧</span></a><a class=\"aero-banner\" href=\"⟦l5⟧\"><img alt=\"White Album\" src=\"⟦i11⟧\"><span>⟦t15⟧</span></a></div><a class=\"aero-postcard\" href=\"⟦l6⟧\"><img alt=\"Lamento anniversary illustration\" src=\"⟦i12⟧\"><small>⟦t16⟧</small></a><div class=\"aero-widget\"><strong>⟦t17⟧</strong><a>⟦t18⟧<span>›</span></a><a>⟦t19⟧<span>›</span></a><a>⟦t20⟧<span>›</span></a><a href=\"⟦l1⟧\">⟦t21⟧<span>♪</span></a></div></div><div class=\"aero-taskbar\"><a class=\"aero-start\">S</a><a>⟦t19⟧</a><a>⟦t22⟧</a><a>⟦t20⟧</a><a>⟦t23⟧</a><a href=\"⟦l1⟧\">⟦t24⟧</a><span class=\"aero-tray\">⟦t25⟧<br>⟦t26⟧</span></div><p class=\"aero-credit\">⟦t27⟧ <a href=\"⟦l2⟧\">⟦t28⟧</a> · <a href=\"⟦l7⟧\">⟦t29⟧</a> · <a href=\"⟦l8⟧\">⟦t30⟧</a></p><iframe width=\"0\" height=\"0\" title=\"Nana Mizuki - Shinai\" src=\"⟦m1⟧\"></iframe>",
+  "id": "16330f6e-c78c-4b68-bfd1-560fbc96c676",
+  "source": "https://144.31.192.138/layouts/16330f6e-c78c-4b68-bfd1-560fbc96c676",
+  "title": "Aero Moe Desktop 2009",
+  "type": "theme"
+}

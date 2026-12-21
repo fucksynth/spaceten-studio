@@ -1,0 +1,18 @@
+{
+  "author": "Sulik",
+  "css": "",
+  "fields": [
+    {
+      "key": "i1",
+      "label": "картинка",
+      "type": "image",
+      "value": "https://www.image2url.com/r2/default/images/1797171480419-b5dc0b07-e5f3-42e0-89fb-68a42e60fd11.gif"
+    }
+  ],
+  "fonts": [],
+  "html": "<img alt=\"image\" src=\"⟦i1⟧\">",
+  "id": "b60bfec3-6270-452c-961d-3ff2cb9443ba",
+  "source": "https://144.31.192.138/layouts/b60bfec3-6270-452c-961d-3ff2cb9443ba",
+  "title": "Виндоус ломание четвёртой стены",
+  "type": "widget"
+}

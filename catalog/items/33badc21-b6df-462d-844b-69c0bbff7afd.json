@@ -1,0 +1,66 @@
+{
+  "author": "god",
+  "css": "@keyframes spinAvatar3d{0%{transform:perspective(600px) rotateY(0deg);}\n50%{transform:perspective(600px) rotateY(180deg);}\n100%{transform:perspective(600px) rotateY(360deg);}\n}\n@keyframes spinWord3d{0%{transform:perspective(650px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) translate3d(0px, 0px, 0px);}\n25%{transform:perspective(650px) rotateX(90deg) rotateY(18deg) rotateZ(4deg) translate3d(2px, -2px, 0px);}\n50%{transform:perspective(650px) rotateX(180deg) rotateY(0deg) rotateZ(0deg) translate3d(-2px, 2px, 0px);}\n75%{transform:perspective(650px) rotateX(270deg) rotateY(-18deg) rotateZ(-4deg) translate3d(2px, 1px, 0px);}\n100%{transform:perspective(650px) rotateX(360deg) rotateY(0deg) rotateZ(0deg) translate3d(0px, 0px, 0px);}\n}\n@keyframes spinButton3d{0%{transform:perspective(500px) rotateY(0deg);}\n50%{transform:perspective(500px) rotateY(180deg);}\n100%{transform:perspective(500px) rotateY(360deg);}\n}\n@keyframes textGrey{0%, 100%{color:⟦c1:100⟧ !important;}\n50%{color:⟦c2:100⟧ !important;}\n}\n*, ::before, ::after{border-color:⟦c3:100⟧ !important;border-image:none !important;outline-color:⟦c3:100⟧ !important;box-shadow:none !important;}\nhtml, body, .container, main, #app, .wrapper, .content{background-color:⟦c4:100⟧ !important;background-image:none !important;color:⟦c1:100⟧ !important;font-family:Arial, Helvetica, sans-serif !important;max-width:100% !important;overflow-x:clip !important;}\n.blurbs, .about-me, .meet, .mood, .status, .blurbs p, .blurbs div, .blurbs span, .blurbs a, .about-me p, .about-me div, .about-me span, .about-me a, .meet p, .meet div, .meet span, .meet a, p, li, label, h1, h2, h3, h4, h5, h6, .heading, .title, .blog-entry, .blog-entries li, .comment-body, .comment-text, .comment-meta, .comment-date, .comment-time, .comment-header{max-width:100% !important;transform-style:preserve-3d !important;will-change:transform !important;animation:textGrey 4.5s ease-in-out infinite, spinWord3d 5.5s linear infinite !important;}\na, a:visited, span, .comment-author, .comment-author a{display:inline-block !important;max-width:100% !important;transform-style:preserve-3d !important;will-change:transform !important;animation:textGrey 4.5s ease-in-out infinite, spinWord3d 5.5s linear infinite !important;}\n.blurbs p:nth-child(2n), .about-me p:nth-child(2n), .meet p:nth-child(2n), p:nth-child(2n), li:nth-child(2n), a:nth-child(2n), span:nth-child(2n){animation-delay:-1.4s !important;}\n.blurbs p:nth-child(3n), .about-me p:nth-child(3n), .meet p:nth-child(3n), p:nth-child(3n), li:nth-child(3n), a:nth-child(3n), span:nth-child(3n){animation-delay:-2.8s !important;}\n.relationships, .relationships *, .relationships ::before, .relationships ::after, [class*=\"relationship\"], [class*=\"relationship\"] *, [class*=\"relationship\"] ::before, [class*=\"relationship\"] ::after, [class*=\"relationships\"], [class*=\"relationships\"] *, [class*=\"relationships\"] ::before, [class*=\"relationships\"] ::after{background-image:none !important;border:1px solid ⟦c3:100⟧ !important;outline:none !important;box-shadow:none !important;}\n[class*=\"relationship\"] img, [class*=\"relationships\"] img{display:block !important;min-width:40px !important;min-height:40px !important;border:none !important;outline:none !important;box-shadow:none !important;transform-style:preserve-3d !important;will-change:transform !important;animation:spinAvatar3d 5s linear infinite !important;}\n.heading, .section-heading, .box-heading, .title, h1, h2, h3, h4, h5, h6{background-color:⟦c5:100⟧ !important;background-image:none !important;color:⟦c6:100⟧ !important;border-color:⟦c7:100⟧ !important;}\n.general-about .profile-pic, .profile-pic, img[class*=\"avatar\"], .friends img, .friends .friend img, .friends figure img, .comment-avatar, .comment img, .comments img{perspective:600px !important;}\n.general-about .profile-pic img, .profile-pic img, img[class*=\"avatar\"], .friends img, .friends .friend img, .friends figure img, .comment-avatar, .comment img, .comments img{border:none !important;outline:none !important;transform-style:preserve-3d !important;will-change:transform !important;animation:spinAvatar3d 5s linear infinite !important;}\nbutton, input[type=\"button\"], input[type=\"submit\"], .btn, .button, input, select, textarea{background-color:⟦c8:100⟧ !important;background-image:none !important;color:⟦c6:100⟧ !important;border:1px solid ⟦c9:100⟧ !important;transform-style:preserve-3d !important;will-change:transform !important;animation:spinButton3d 5.5s linear infinite !important;}\n.general-about, .profile-info, .left, .right, .box, .contact, .table-section, .table-section table, .table-section tbody, .table-section tr, .table-section td, .table-section th, table, tbody, tr, td, th, .friends, .friends-grid, .friends-grid > div, .friend, figure, .comments, .comment, .comment-item, .comment-box, .comment-body, .comment-text, .comment-reply, .replies, .reply, .comment-meta, .comment-date, .comment-time, .comment-header, [class*=\"comment\"], [class*=\"reply\"]{background-color:⟦c4:100⟧ !important;background-image:none !important;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "keyframes: текст",
+      "type": "color",
+      "value": "#d4d4d8"
+    },
+    {
+      "key": "c2",
+      "label": "keyframes: текст 2",
+      "type": "color",
+      "value": "#71717a"
+    },
+    {
+      "key": "c3",
+      "label": "оформление: рамка",
+      "type": "color",
+      "value": "#1f1f24"
+    },
+    {
+      "key": "c4",
+      "label": "страница: фон",
+      "type": "color",
+      "value": "#09090b"
+    },
+    {
+      "key": "c5",
+      "label": "заголовки: фон",
+      "type": "color",
+      "value": "#121215"
+    },
+    {
+      "key": "c6",
+      "label": "заголовки: текст",
+      "type": "color",
+      "value": "#e4e4e7"
+    },
+    {
+      "key": "c7",
+      "label": "заголовки: рамка",
+      "type": "color",
+      "value": "#242429"
+    },
+    {
+      "key": "c8",
+      "label": "кнопки: фон",
+      "type": "color",
+      "value": "#141418"
+    },
+    {
+      "key": "c9",
+      "label": "кнопки: рамка",
+      "type": "color",
+      "value": "#2b2b32"
+    }
+  ],
+  "fonts": [],
+  "html": "",
+  "id": "33badc21-b6df-462d-844b-69c0bbff7afd",
+  "source": "https://144.31.192.138/layouts/33badc21-b6df-462d-844b-69c0bbff7afd",
+  "title": "профиль как у богдана плюшкина",
+  "type": "theme"
+}

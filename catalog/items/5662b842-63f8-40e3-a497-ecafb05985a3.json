@@ -1,0 +1,24 @@
+{
+  "author": "VanillaShooter",
+  "css": "*{cursor:url(\"⟦i1⟧\"), url(\"⟦i2⟧\"), auto !important;}\n",
+  "fields": [
+    {
+      "key": "i1",
+      "label": "курсор",
+      "type": "image",
+      "value": "https://cur.cursors-4u.net/games/gam-10/oth959.ani"
+    },
+    {
+      "key": "i2",
+      "label": "курсор 2",
+      "type": "image",
+      "value": "https://cur.cursors-4u.net/games/gam-10/oth959.png"
+    }
+  ],
+  "fonts": [],
+  "html": "",
+  "id": "5662b842-63f8-40e3-a497-ecafb05985a3",
+  "source": "https://144.31.192.138/layouts/5662b842-63f8-40e3-a497-ecafb05985a3",
+  "title": "Umbrella Cursor",
+  "type": "widget"
+}

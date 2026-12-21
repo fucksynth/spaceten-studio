@@ -1,0 +1,72 @@
+{
+  "author": "Inqbator",
+  "css": ".mole-game{width:300px;max-width:100%;margin:15px auto;padding:15px;box-sizing:border-box;background:⟦c1:100⟧;border:3px solid ⟦c2:100⟧;border-radius:12px;color:⟦c3:100⟧;text-align:center;font-family:Tahoma, sans-serif;}\n.mole-game h2{color:⟦c4:100⟧;margin:5px;}\n.mole-board{display:grid;grid-template-columns:repeat(3, 85px);gap:8px;justify-content:center;padding:12px;}\n.mole-cell{width:85px;height:85px;}\n.mole-cell summary{display:grid;place-items:center;box-sizing:border-box;width:85px;height:85px;background:⟦c5:100⟧;border:3px solid ⟦c6:100⟧;border-radius:50%;cursor:default;list-style:none;font-size:0;pointer-events:none;}\n.mole-cell summary::-webkit-details-marker{display:none;}\n.mole-cell summary:after{content:\"🕳️\";font-size:38px;}\n.mole-cell[open] summary:after{content:\"💥\";}\n.mole-game:not(:has(.h1[open])) .h1 summary:after, .mole-game:has(.h1[open]):not(:has(.h6[open])) .h6 summary:after, .mole-game:has(.h6[open]):not(:has(.h3[open])) .h3 summary:after, .mole-game:has(.h3[open]):not(:has(.h8[open])) .h8 summary:after, .mole-game:has(.h8[open]):not(:has(.h2[open])) .h2 summary:after, .mole-game:has(.h2[open]):not(:has(.h9[open])) .h9 summary:after, .mole-game:has(.h9[open]):not(:has(.h4[open])) .h4 summary:after, .mole-game:has(.h4[open]):not(:has(.h7[open])) .h7 summary:after, .mole-game:has(.h7[open]):not(:has(.h5[open])) .h5 summary:after{content:\"🐹\";}\n.mole-game:not(:has(.h1[open])) .h1 summary, .mole-game:has(.h1[open]):not(:has(.h6[open])) .h6 summary, .mole-game:has(.h6[open]):not(:has(.h3[open])) .h3 summary, .mole-game:has(.h3[open]):not(:has(.h8[open])) .h8 summary, .mole-game:has(.h8[open]):not(:has(.h2[open])) .h2 summary, .mole-game:has(.h2[open]):not(:has(.h9[open])) .h9 summary, .mole-game:has(.h9[open]):not(:has(.h4[open])) .h4 summary, .mole-game:has(.h4[open]):not(:has(.h7[open])) .h7 summary, .mole-game:has(.h7[open]):not(:has(.h5[open])) .h5 summary{pointer-events:auto;cursor:pointer;}\n.mole-win{display:none;padding:12px;color:⟦c4:100⟧;font-size:20px;font-weight:bold;}\n.mole-game:has(.h5[open]) .mole-win{display:block;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "mole game: фон",
+      "type": "color",
+      "value": "#222222"
+    },
+    {
+      "key": "c2",
+      "label": "mole game: рамка",
+      "type": "color",
+      "value": "#55a83d"
+    },
+    {
+      "key": "c3",
+      "label": "mole game: текст",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c4",
+      "label": "mole game: текст 2",
+      "type": "color",
+      "value": "#8be66b"
+    },
+    {
+      "key": "c5",
+      "label": "mole cell: фон",
+      "type": "color",
+      "value": "#49301e"
+    },
+    {
+      "key": "c6",
+      "label": "mole cell: рамка",
+      "type": "color",
+      "value": "#79502e"
+    },
+    {
+      "key": "t1",
+      "label": "текст",
+      "type": "text",
+      "value": "🔨 БЕЙ КРОТА!"
+    },
+    {
+      "key": "t2",
+      "label": "текст 2",
+      "type": "text",
+      "value": "Поймай крота во всех ямках!"
+    },
+    {
+      "key": "t3",
+      "label": "текст 3",
+      "type": "text",
+      "value": "🎉 ТЫ ПОБЕДИЛ!"
+    },
+    {
+      "key": "t4",
+      "label": "текст 4",
+      "type": "text",
+      "value": "Обнови страницу, чтобы сыграть снова."
+    }
+  ],
+  "fonts": [],
+  "html": "<div class=\"mole-game\"><h2>⟦t1⟧</h2><p>⟦t2⟧</p><div class=\"mole-board\"><details class=\"mole-cell h1\"><summary></summary></details><details class=\"mole-cell h2\"><summary></summary></details><details class=\"mole-cell h3\"><summary></summary></details><details class=\"mole-cell h4\"><summary></summary></details><details class=\"mole-cell h5\"><summary></summary></details><details class=\"mole-cell h6\"><summary></summary></details><details class=\"mole-cell h7\"><summary></summary></details><details class=\"mole-cell h8\"><summary></summary></details><details class=\"mole-cell h9\"><summary></summary></details></div><div class=\"mole-win\"> ⟦t3⟧ <div style=\"font-size:12px;font-weight:normal;\"> ⟦t4⟧ </div></div></div>",
+  "id": "f89f95ea-a8dc-479c-ae63-e41a2fba0ea1",
+  "source": "https://144.31.192.138/layouts/f89f95ea-a8dc-479c-ae63-e41a2fba0ea1",
+  "title": "отпизди крота (ЖЕСТКО НАВАЙБКОДИЛ)",
+  "type": "widget"
+}

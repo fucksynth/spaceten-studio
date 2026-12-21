@@ -1,0 +1,248 @@
+{
+  "author": "bonbibonko",
+  "css": ":root{--st-theme-text:⟦c1:100⟧;--st-theme-muted:⟦c2:100⟧;--st-theme-link:⟦c3:100⟧;--st-theme-surface:⟦c4:100⟧;--st-theme-panel:⟦c5:100⟧;--st-theme-raised:⟦c6:100⟧;--st-theme-border:⟦c7:100⟧;--st-theme-blue-border:⟦c8:100⟧;--st-theme-blue-panel:⟦c9:100⟧;--st-theme-blue-subtle:#f4f8ff;--st-theme-blue-strong:#9cbdff;--st-theme-warm-panel:#fff0cf;--st-theme-warm-border:#dc9651;--st-theme-danger:#b52213;--st-theme-success:#17864b;--art:url(\"data:image/webp;base64,UklGRjQXAABXRUJQVlA4ICgXAACwUwCdASrIAH0APyFsrVatJaQjvd6tsaAkCWwAuR472P6uZs/YbppM12E/G+Wr8P35vS3/bt4NzyGm89FF6yn+YtRfhFid6Gwczjey1/cd+P7T4i7uPzzmHX3/5nm3yAeCt+A/8Oz7zxl2gpva9uwmBi1axGT7sdRMou1DmN7QZVhwYeqW2f/jh/W11F3f2FkxTtCswIL9TTKulq+g/z8T91JTig1u3sJ4H5xp+gejAvUYBeA6nHpGIa3Zpd135xnSXkBJJIwxiRwJDzfJzIDO1JvroyoMV0TBmS5cUwb6x7qRPJxsF2Y2vE9TY0bAMuH1T8QT1OUpJnC86Jv747UWw5Za2v1ctqkJ4E+WBhhk+YXus1KV1uUgcC1jEulxqlsSlC3djj5eu4mL+dldxzI1uf2uAPdlnkaBDfsIuLO9h9gsUDa+j51hzVWXxjEIl2nwFv2Pogonnlqx5s7XvRnUb+S3NGYQOer5O5C+dihC8ZnqueSs2oT7//vHUZerZX7zTVcCIdr9Qz8wUfOgSrLersL3w2Pz753tsMTKYbk1QeVs/dGcEOPmdgqW1RRzUOlQ+SApiDVNpBL68I8i5czy+87oHmfIYgNUB3pZTRyXGnv9yMAiide5k3LeZVVGEzzgmniL08ZAb4m2tnP+qslqtGCVHfmIc6Za+3sTxVWKHpUvL3aYPeAH79ZuHo4O1Y4OYZgvQdvNE9t6bVaWchLWNT9O21ccWM6DWKJEXFa7jLnulCtehOk8Te8Eov9U8bzG88rUsZ1/6iqaL609/RlO1kpuU/OMoNznS4Mo3/h5F2gLX10HT86pLeIw1bx6buCgvDr5FW5tVjfm91bc1UN5zHW13ZuZpKwDmun9Rkm+tmKSi0yvprenWn8CN9BTv6KDKB2LEgAA/aej4sfgylIHpIh38I0Xa3dULxqwW3zSiuOF3Jgod+HAUwEt9OqIEzkcJ5GV2aXy4XrXVG1NUUrehsME4aiFYrt8dJrglxFE09vQwK+Gx8rAxeBOu259OhiR8rkh+MlpWwtgf+dACWJafydPey8k8dUnVes+F1MCh6GRM83OiDiUAfrrgt8gkLt06C+hKC6SLYUbvhZImS6UNjj3VwMAsAFtEZSsCmpgtChkrj9Y0uiGUf+TazY+7/j8LJIonAjJuRnCc/TCehSXBU5EYBCNdYsPcNZPCmPSPEvR7Zy1dGsDPvaG3jiIEZYcgj2tbKA8fRUWOwKEAbZo0XWL+pRTwF/PaDcl7geqQ8m3+iWEFtMbYiRB1rM/aTylIcxKswxIHdd0wOC5Xfi/fA6lGAAxWlet3u1tNQZowU8qbLxIqef3DPCe7uQclhwFYdOGJTzYllDd0aeje15JaQ0KfFdh3PsXG2DtHAd71RSmGFE8OnECTDfJ+bZRm+Gj7ackQ7cE9qmXbVlCAwj3gQ+5K1Hz0zJ4GiuS6rEUpgc9nXlTK1nf3zsICRlF9PE4E1zqfRKts2nOEOZ1oyB5aIIBVqgyEh38vfqTLasP7A1oEh0+1WWB9merw9bAlOuMYS1+UjQWVbtZp4cndvIk9Cignn/RgyOaCUWMXt1TBfQ8otrzkg+vgjOMAJEfuEpxqTbgCr5Wxv7Ptl+2q7S0odb/c39h20tt8VFsDXvuTEaqJFUTrjaNbqQI+DseyLToBMZTpyA9aP9yt/nXObWQhANeJTcnzMMYYBJh2m0LOaADA7fBYHrtoEDsEn2IK+9R1kOEHe3tI9Fr62Ovw5Px4J87//RGVk9x/ISva/lWNCfPqq25T1IzI331esoB2lLr/WcNQldApq4oW4hmD+jAWLfCCJTvlMeJOXEbMamWACdWszgQGfxQKuv3P4EeQhfwUe+7an1lsZz4/gYO5YEIIHXvzOgxktVMI5GCBJr37Q7LBhFnhf4p7PpZfoXgqDm10Qgtuqdkqe0aOzVjzrWki6TsVMbswxGaK5OZHdES7CqPxlWGRNjX8u0FRxGs75BeVqUWSq1V19JM9/eMX3DJlwebhUbh9cD4uVs12IkpcZJ/n2Fqx4BA8V7gIsA4b8NecWf49y/l6P+iZaKyrAYsHz+4+dFnUQqPjBY2PXZ/2IYEgy00DO9MEP80dkgtWrqVx4fGHxETg2S5X5+I1Y1UiOLyG0LA9pVNBCoC3pY7GDNsHdw6Cyve0f+3sjZR2fkswgAG7IONixBkanW4x5/VS3IPeoALbyYmH6spIyJ45hnoWFuqhcAOT3WJbHeFEUIXfv29dofWDmjyYb0u1WwPdVflxNpq8gHumRPOtKprfbsncEeVFye1PG7+pSHS95KdqT19o0LVCGjbe6+fnj5QwdEEC8IesVNvzrSQnVoJA0Sd6RarXuANkhar6hasem/hOJKmXCcR/BVHEtzqAicZtuyQvAHeGAe8RQTykW+epEhZMcWQZNLpcO4S6+0kVrepm7KmeRbiSVAThl46AKEWWwMXFiEJ7SE+GA9VhUBtlb6BQjOkhabus4z8UUYOEzqMGDXuML1yq0pO/yDk/L/n18ADnOYvIF/gPGxmclOIG2iVVihV3V/5FsN4Vmk22X5Z8FR24nzEulUP/z/j6m51Ox1RAbph2jIbqhR/mDvlsif9NRBsGfCZwgHbAl1o5vGq6p/8yik/UV7SuS2VwlZlyZuRjU0T1teMaOUEMBvocldJe8JAxr+VN7+v6CVbXFbQh/VE0Ac7jT2aRP7FWFqwfdPSOcYmgrShbYmGrqvTEJWbT8xXqiXCvblSxMkxBqJlXBfbfLgUnTiFyrSSi95CXQllgllVmDUq3P0VWNI5qf97A6HMyad5BPgCLZwtKht45/yepVwBpuLKP6mrmxu7Xqw9cf5Ro/bd0/Vk4CFwZYYZAP7F7+obSINrVmp9pyxoIF3z/etajeliidRe8KV1gt3fArF57vTj/7OSjx129EbGV8gbe06T6CecqErAEp+HTHQSkYzmkt6r4gfTelcmArLmg8cLQBPDPzKc++bI5/7S8VfRiW9r0eKrIaqMrYH+vUygXQTS9vr/zwYvcSc8yQNjoOuQf/hbKPplMVwUfZQu1Ffi+2qYS8IUqk9nJYyqZWCtwzHmi6lig4Th+YRsjdToClI/xrjEzXqVeanzGqew2kO4l5UCkfFGc3MgJ3J2lHduE/NxQmcSUsYOi8atQkFv+cHBr3YzJJOYj8AMwUr8FQtaBiJsK/zedKPCP/f10zhCm9WgoqDijY6XCa98+k1mmictqu1LCbPHdPzT8kEm2U1r6RgYqDjMmco6eg1hOkrfIferEFmgJP1xAOmZfL4vW6LVnZ+54SqBYVO2NZiW+8yGMGOUy0qdH/mvcM43C7U2i5Ev/56m4yn85FuWX5/sVCG2Nhu1Dumx9MW768vC9g8d1DNUEb0Td1Irm2jsRB082Gfv4/zMI2UUDqj6VxhEZvBA2ut4VdBprxQdGSl8Dxjs6jrhGAreS/gE9sgCJ/tNZMZYnbTfBMqKKoDOTKQuU+kmTEseJakbUSHmC7NZzmkofvvzW+dzaY0XO/DuGgXwPvtE7Mcclgy1AQrk9h1+2lwBi0upJ9vhXx/FFcN/qUxl5fJ6BjDCOWNSClFDO4Aj3ew9jsr4aplNl51t5BvisFW49YCPYV4xCT3grxwwz5o0oQbpbwMztGYGEItoZhOS+KicOVp7vEIboJPM0uGFPSLuJFLZIJl8HOp2lvZ0u+yK6cDzsuSGq4UnSpej968FiBaLmx1FLaEdC3oOq0Z3PPMPVxNheIt/XsshbpOELrIHKf0vEQlnPKqcx7T4rnOrdKsgRaKzZWTHkT3Uc/aSZoYxq9nShWHMEXohirPw4k9fwqCBcbQdGSh+HFuvbpaOR7byzHMC5j0kD4btySpFfbnxAsIG4kjiLelgqXBTby3VD7K8kKqMA8gN327bxgWnwEMQ2CdamBep4aALZZuq3Xx5oOlr2YMNKBTa7bZkSWtd7orZHmOYTHJdqKIBynetV1bKeSXSABu30DxzFWHP/IZXyjtIa2ulJAcZYsSUoBLkXg4X1Z02XLqvu3eG6gX7VnubNA4zVZbLvijyMMze9DOLeIOoORZvg0/4c+TMXFogchBDzVdImODJ3WH009R4CMN1uZvPxHuOuXdTz4mH8snVzB6E2Qudj1oW8xqkOEQOZrQQEtEbb1J9gfmyDAsrvJCfDfJT7EU/coFEMc95v3g4aCcxzypSjF090f1Av4pxLh4X/bwN4UOkBi1JOZz6aU22Eaj8PlwQkATFY94tiUHq+73Wr0gYJ+jRxlzinCRc7hBkpz1fYdLbBneYdeo9Wdyp9KHfQIYW/RvC2bMzqa0w5cKweYT6686K0PF+54I3xff4DsHnfzlwjv1+KqdiFFarMESGhJkPadsRD+Ch3bfRlTxJVmfBnCbvLsk4IpRcIZlp6hP1WRk5O47hsXBJ7I6Uxq8WZTmEdn+cFoRwu9aPS+1bu4ZupybLASKvCA6eIVI8h3pz9297JiO810ohtZsIKQVD4H9lLftE93EocuxL/60y1QBH1ndPQPJoaBQmX42KcKzmZkQScyKHMQG+pqZJYIwSQu9lZ2YToMtRLwajLB+ERVxMeigrf46ARxUeGS3rK3TrEa4zG9aS+0UzA/kghdoBaSoBEdrLhTKDPgqdbToWL5oFSXs7SN1Qs4SkBC7UHF0eBtzCzsy3MkCelE7U9EUI/ZJGdUzhw6V7b7GkK7KyssrfkzjQ4XGOBoNPRGNEVxACD7FmOFphOuMnqzTUpjnRggyHAOzYaIv7UOo8BqYiEvi1v0rx7LF9IftLAhBGM9hVWTBh5guRp0lcADziZVJ8DxUMxzZjDS/cgMpIdTQzqWRfnj60GZ4+cydC+yelajC5f/Vuj8sN7gz/9Btmma0jJb0ZoVXjUyEGkagYFtUiYi2e9WzrR7nhWDq5l6y0tZvHpOhzbtKgW1j1gQ/5YiXDBB8SPY00XbXGIFvYyWbCzlRuzDW3M5Q50HHt/pUSNfPWkmyr5h3OzCCZfyMSOju15S2iLRZFFbnKePkw9RhWEisVBPKx3WjW5NeV7MxgvajDYs6C+rOZCw2XFLU87rXhXlnt1dM6f/YtHzUI6siBKFmpY4jDRCUSPJ7ugX1G84eny6YKJjcQ/Bs2ZxBapLBtgrOjy9jMCH/2dftQsh5FmjARMTOzx9aaLl48n3Zn4jsJvPWbW/wXUBygzK/GpY3HJ8aEOJ+pbEFrwnUSzu74YxvFgZ0RmLx2ZBeZUxGwImLszq9NNBS+ElnPOis+c64lHLTVAplKvD3u2Qx4VfS94lkIbDMDOY87mPMXofupthZ5UMtUL1PTAEU8wfXlNGOzIwML5VpJp6BUhCYene+WwkL37iedDuI2oNYkr9Lyzf5RypHCRrsBsYjUkDsc0gaUQ0AEjqZdkIV+DR+Ear1G5J5f/+S2lDDVKemDRoMuM+Y4JWbiI91rf0Ug7A84dOoWa6Vg6zwet3XwLBa/nmhb9IAWRPSYFSwvWaIlZRaLdkoePg3Yskz3E4RDuOwSLjAS8EA7wadKZLCBV+wb4ORRgxod2CmovsMV/WDNkj6UwDZnQDw7LtcAHBfdGPefFyDFR/CKziME7r3O4/aNGXkgyFkY9x1ZEfu6mcZCP0eHaBb1nNRMicVYQgOqfJZQAe6sQhiuixZCDkQsinP9/GQ8RrUtE0C4qdMKqI7S5FS15oB+q7BZC+65mUH73Ktu/iif+mdnkvuYmJTD4ENkEk1Nw1MzhguJX3XzkOVCKz+ZkBFNXT5nls2CZf0d4FzLLjO9TgcW6aWNtfERlMozjmlByR6UxmlgubyH9CFVPkZkGRPa9Sez6aCfkfTpioEwep3J1UCQn/18z8UpANYI1KaKhllhg51Ao3vwiZu77hCeMU80d6LxHZ1Co8Lg73tovFPSCClKYAlnXgn8BP098AgfYU+rlWXdGE1kCcQ1ITzoJwVPiZv+qwev6i5aVSHokzGYhQNoBwydX1Vkz+zR66bOqREIIvqKZn1k5fxxLgO/pHnDtTcmpVRb35/EF/rspSPBfHh/czoWi2DU+JcGUu9Ek15A7kJNlrjgzuhdIdTagQLqPfjtzItuHN4qULQtRLqd5iEuy7u/m/palCtog2YJVPaBmgeLlICd5DtKswuY6hcqGTRUrtcRmjBHI1Pj+Ejk2j3x2iVQhCM3gLDsPjhIBccXKT9Qo9iD3eIZ9+iuUvHW7FHHQMvfKH7Hv9v2cWsMzlgeZkQ4zzTik8kGh8ztAf9E4qhTVbv+IHmuw/NPGXOntq/QFY6fq7vxlgmg8pKH7dQbqZ9uVMG1H8l1xgBNHmmZ15pHufcr3lQ5+kgWsDP/JKY31Ub1h+6tKg29K1z/E9jW/NYZlTaOLVKL9WfOa8a9Rt8HeJPxkqQhOqqvakV3422qiC1IP8jUTGgOBj5AjJfvcUDSy/lNxxva79b8ZYb5ciCEtlRfuCmPF5DN7AIOU/ywXwoep6pZB8nsFUORI1QRKJgRif3mDy+0ZzWts60f7OXSpbuC8bltnSGjnswulvaIldraPuGTlFhwh4lcDbokXqnrM8Tb8xE0K6hMG/osKSK9S9IEprhjnozX3wN3EBIVRzPcwhrKpz+DmXWu8FSh1ONwhMN8DMWMy4G/pRxGVc491crnkdQdEouxTJRJ+phKnfIfExBGgzyAzuMaT54x5qVJp6m35Ab3ZE6BhqeGSxbeQYmFXTBgtzRC9+pU2pawjAxATYNkZbVngIErwqRrGKF4oRe02QeRWMwyTe1OggJYfPyZmBAikpkd8f4rPOqd3EMolJUpLu9AOqgHwcYiDCEZJu+E2YK4NbxPjMIOGYOMznYm3BZPmxRBJSKp7uapD2n8iOXLXg08IsOfF/n7LKggUuV98RSjeg3RTblB0tsqALdI7JA3XUmGJAoEHmD3Ej303wIOYYfCmA578X7w83EwN56LRnYiU0B8nIc9Hr5svlQsCLGOo8mSgM4VXI5CMgH/lq11/cyh5LjVABn/srUj9mxim/1aS84StgRAf9iSmZlJ2CFKtW4aktnz4QKW6XOJKSmdTZmZ8J5OyNgp7Lhn8m3VdbZdXE9fp6b5/+StmbX9Dm0I3qmVGiC57Wbwco8vGEIPKiBNd9/hRYeJUUQLQFHqx3W/Vb9wCVLLdbel7Nxc+TkkFeOxc3IyTksRto1v6yEJi333l9qGrwbNxrY1VqFCtSa7UlfJlCi4yk5AqfievsAgZXifZSaStH979NUR3z3Un2zE4peMnzMwQwpUUrpH9ElKtmN3W9UD1Mbu7NH7oCCyhgw+2lw8kFgaU/VdOCkuAdOrbY7i+xFRwp984tyncCcFgcVtiWmwvsG+utMWe6MJ6zLAhbtoe3vKVcSr5iTlEosp4MdCrWhKs5mzUDPdeQ+ddPvf1TAUzPvqjIEMjkowsKNkl+d8rmEQDE6iKKzomxH4FzGw/BHqJm1iHmNp7Uk2OY1UeIQ+Wtm7DNhg5sWS4bpMl2Yx6c0h5KPUYwGOSW6jJ/tiJIHowvdpIsD5VjdFiLMZHWNpq5CUg4bg/ltyxUtuwy8Zh/HTHk2GiG3q2L/cVZH327FuZDleoGhe3XYCBMsom2w4zI8jwKoSc1anW7nOzy/pSmj0qal0ppmC8DLp8H6THMPbQybjHz6TKvu/v4ZhsbvPFxRtDM4a3+1AygOUjAOU3gzXkem/Z3eO3fvul/sWs1L2iPoJic8HgshjsscaF2AeNg5ydHdkU8fdOvDfgUDMaSdueVWtYdkiSaOUG5rewuXcJlOkSpBbQochFEcd0Y3tgQ6inczr0XQvZn9/agb8ZSnF2bYlMUOsqJC3rkzLDmOk6bEZ4Du+4PZXd+x/1LvR8T9RXL+GiLDQifxEoawemUOtP59kPdGwso6MYCrt7BMsdZMrodm1u3RwAAA=\");--copper:linear-gradient(#f09c55 0 3px,#c46423 3px 6px,#a8420b 6px,#92380a 90%,#63240a);--frame:inset 2px 2px #ffb16a,inset -2px -2px #431707,0 0 0 1px #150e0b;}\nhtml,body{margin:0;min-height:100vh;color:#28180c;background:#110e16;}\nbody{display:flow-root;font:13px/1.45 Tahoma,Arial,\"MS Gothic\",sans-serif;background-image:repeating-linear-gradient(0deg,⟦c26:13⟧ 0 1px,transparent 1px 3px),radial-gradient(ellipse at top,#403328,#100e17 75%);background-attachment:scroll;}\na{color:#1846b8;text-decoration:none;}\na:hover{color:#bc3117;text-decoration:underline;}\n.container{position:relative;width:895px;max-width:calc(100% - 18px);padding:4px;margin:10px auto;background:#783008;border:3px double #f8954d;box-shadow:0 0 0 2px #020203,0 8px 0 ⟦c26:40⟧;}\n.site-navigation{display:flex;flex-direction:column;border:1px solid #1a0702;box-shadow:var(--frame);background:var(--copper);padding:4px;gap:3px;}\n.site-header,nav .top{position:relative;order:1;display:flex;flex-direction:row;gap:7px;align-items:center;justify-content:space-between;padding:5px 7px;min-height:0;height:auto;border:1px solid #542006;border-radius:0;box-shadow:inset 1px 1px #ffbf7d;background:#71300f;color:#fff6c7;text-shadow:none;}\n.site-header::before{display:none;}\n.site-header .logo-area{margin:0;background:#160a08;padding:3px 6px;}\n.site-header .logo img{width:109px;height:auto;}\n.site-header .search-area,.site-header .search-aero-form{min-width:0;gap:2px;}\n.site-header .search-aero-field{min-width:0;flex:1;}\n.site-header .search-aero-field input{width:100%;background:#fffbea;border:1px solid #2e1707;border-radius:0;color:#371b0b;font:12px Tahoma;padding:3px;}\n.site-header .search-aero-submit{border:1px solid #2d1607;border-radius:0;background:#153f9b;color:⟦c45:100⟧;padding:3px;}\n.site-header .top-links,.site-header a,.site-header .top-theme-view button{color:#ffdda4;font:11px Tahoma,Arial;text-align:right;}\n.site-navigation>.links{order:2;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));padding:0;margin:0;background:none;border:0;gap:3px;}\n.site-navigation>.links li{display:block;min-width:0;white-space:normal;}\n.site-navigation>.links li::after{content:none;}\n.site-navigation>.links li>a{display:flex;justify-content:center;align-items:center;gap:3px;min-height:29px;padding:3px 1px;color:#fff1c7;background:#963a0c;border:1px solid #2e1307;box-shadow:inset 1px 1px #e2914f,inset -1px -1px #6d2504;font:bold 11px \"Lucida Console\",Tahoma,Arial,sans-serif;text-align:center;}\n.site-navigation>.links li>a:hover{color:⟦c45:100⟧;background:#143e99;text-decoration:none;}\n.site-navigation>.links .aero-nav-icon{width:12px;height:12px;}\nmain.st-profile-page{display:flex;flex-direction:column;gap:6px;width:100%;min-width:0;margin:0;padding:5px 0;background:transparent;}\n#code{order:0;}\n.profile{order:1;display:grid;grid-template-columns:190px minmax(0,1fr);gap:6px;width:100%;min-width:0;align-items:start;}\n.vn-shell{display:grid;grid-template-columns:145px minmax(0,1fr) 123px;grid-template-rows:minmax(360px,auto) auto;gap:4px;background:#431806;border:1px solid ⟦c26:100⟧;padding:4px;box-shadow:var(--frame);}\n.vn-left,.vn-right{display:flex;flex-direction:column;gap:4px;min-width:0;}\n.vn-title{display:block;padding:11px 2px;text-align:center;background:linear-gradient(#6b0f09,#a72f0a 40%,#400807);border:3px double #ed9c42;color:#ffdc68;font:bold 25px/1 Georgia,\"Times New Roman\",serif;letter-spacing:-1px;text-shadow:2px 2px #210000,0 0 2px ⟦c45:100⟧;}\n.vn-title small{display:block;margin-top:9px;font:bold 10px/1.3 \"Lucida Console\",monospace;letter-spacing:1px;color:#ffe5a8;}\n.vn-menu,.vn-command{padding:5px;background:#973b0c;border:2px ridge #df793a;color:#ffe5b7;font:12px/1.4 \"Lucida Console\",Tahoma,sans-serif;box-shadow:inset 1px 1px #481402;}\n.vn-menu a,.vn-command{display:block;color:#ffe7c2;padding:6px 5px;border-bottom:1px solid #622101;}\n.vn-menu a:last-child{border:0;}\n.vn-menu a:hover,.vn-command:hover{background:#143d96;color:⟦c45:100⟧;text-decoration:none;}\n.vn-command{flex:1;display:flex;align-items:center;justify-content:space-between;gap:3px;font:11px Tahoma,Arial;text-transform:uppercase;}\n.vn-command b{color:#f7bb7b;}\n.vn-screen{position:relative;min-width:0;min-height:360px;background:#1e1636;box-shadow:inset 0 0 0 2px #fff0af,0 0 0 1px #080503;border:2px solid #211006;overflow:hidden;display:flex;flex-direction:column;}\n.vn-art{flex:1;min-height:320px;background-image:var(--art);background-size:cover;background-position:center;image-rendering:pixelated;}\n.vn-caption{padding:3px 6px;background:var(--copper);border-top:2px ridge #febab0;color:#ffdf9a;text-align:center;font:bold 10px \"Lucida Console\",monospace;letter-spacing:2px;}\n.vn-dialog{grid-column:1/3;display:grid;grid-template-columns:74px 1fr;min-width:0;min-height:88px;border:3px ridge #d98649;background:⟦c76:100⟧;box-shadow:var(--frame);}\n.vn-portrait{background:var(--art) 25% 26%/220px auto;image-rendering:pixelated;border-right:3px ridge #bd6e35;}\n.vn-text{padding:8px 9px;font:14px/1.5 Tahoma,\"MS Gothic\",Arial,sans-serif;color:#1d170b;overflow-wrap:anywhere;}\n.vn-text p{margin:0 0 3px;}\n.vn-text b{color:#8b2c0e;font-size:11px;letter-spacing:1px;}\n.vn-clock{display:grid;place-content:center;text-align:center;border:3px ridge #b1b2d5;background:repeating-linear-gradient(45deg,#1849a8 0 2px,#164095 2px 4px);box-shadow:inset 1px 1px #789df0;color:⟦c45:100⟧;font:bold 12px/1.5 \"Lucida Console\",\"MS Gothic\",monospace;text-shadow:1px 1px #07163a;}\n.vn-clock small{font:10px Tahoma,sans-serif;color:#b9d6ff;}\n.profile>.col{display:flex;flex-direction:column;gap:6px;width:auto;min-width:0;padding:0;margin:0;}\n.profile>.left{grid-column:1;grid-row:1;}\n.profile>.right{grid-column:2;grid-row:1;}\n.profile>.col>*{min-width:0;width:100%;margin:0;}\n.profile :is(.general-about,.mood,.url-info,.contact,.table-section,.blurbs,.friends,.profile-info,.blog-preview,.profile-bulletins,.st-profile-box){border:3px ridge #d68a4b;background:#fffaf0;border-radius:0;box-shadow:var(--frame);overflow:hidden;}\n.profile :is(.heading,.section-header){display:flex;align-items:center;flex-wrap:wrap;gap:4px;min-height:29px;margin:0;padding:5px 7px;border:1px solid #3c180b;border-radius:0;background:var(--copper);color:#ffebbc;font:bold 13px/1.3 \"Lucida Console\",Tahoma,Arial,sans-serif;text-shadow:1px 1px #743107;overflow-wrap:anywhere;}\n.profile .right .heading,.profile .right .section-header{background:linear-gradient(#407dc7,#173d9a);border-color:#06163c;text-shadow:1px 1px #111e69;color:⟦c45:100⟧;}\n.profile .heading h4{margin:0;font:inherit;color:inherit;}\n.profile .heading a,.profile .section-header a{color:⟦c45:100⟧;font:11px Tahoma,Arial;text-decoration:underline;}\n.profile .st-profile-name,.profile h1{display:block;margin:0;padding:8px 4px;min-height:36px;text-align:center;border:3px ridge #e7a564;background:var(--copper);font:bold 15px/1.4 Tahoma,Arial,sans-serif;color:#ffffdc;text-shadow:1px 1px #481904;overflow-wrap:anywhere;}\n.profile .verified-badge,.profile .support-badge,.profile .verified-badge:hover,.profile .support-badge:hover{appearance:none;display:inline-block;flex:none;width:1.25em;height:1.25em;min-width:0;min-height:0;padding:.1em;margin:0 .1em;border:0;background:transparent;box-shadow:none;border-radius:50%;font:inherit;line-height:0;vertical-align:-.16em;}\n.profile .verified-badge svg,.profile .support-badge svg{display:block;height:100%;width:100%;overflow:visible;}\n.profile>.left>.general-about{margin-top:-6px;padding:8px;text-align:center;}\n.profile .profile-pic{float:none;width:100%;max-width:100%;margin:0 0 6px;}\n.profile .profile-pic img{width:146px;max-width:100%;height:auto;border:2px ridge #c38644;border-radius:0;object-fit:cover;}\n.profile .details{color:#3a220e;font:12px Tahoma,Arial,sans-serif;overflow-wrap:anywhere;}\n.profile .details p{margin:4px 0;}\n.profile .mood,.profile .url-info,.profile .st-profile-box{padding:7px;font-size:12px;overflow-wrap:anywhere;}\n.profile .inner{padding:8px;}\n.profile .contact .inner{padding:5px;}\n.profile .contact .f-row{display:flex;gap:4px;margin:4px 0;}\n.profile .contact .f-col{display:flex;flex:1 1 0;min-width:0;font-size:10px;padding:0;}\n.profile .contact .f-col:empty{display:none;}\n.profile .contact .f-col>a,.profile .contact .f-col>button{display:inline-flex;align-items:center;gap:3px;padding:4px 2px;max-width:100%;width:auto;line-height:1.3;overflow-wrap:break-word;text-align:left;}\n.profile .contact .f-col .icon{width:13px;height:13px;flex:0 0 13px;margin:0;}\n.profile .contact .f-col>a:hover,.profile .contact .f-col>button:hover{background:#dfe8fc;color:#10369d;}\n.profile .contact .f-col:hover{background:transparent;outline:none;box-shadow:none;}\n.profile .details-table{width:100%;table-layout:fixed;border-collapse:collapse;}\n.profile .details-table td{font-size:11px;background:#fff7e6;border-bottom:1px solid #d1ba98;padding:4px;overflow-wrap:anywhere;}\n.profile .details-table td:first-child{width:45%;background:#e5c9a5;color:#78330d;}\n.profile .blog-preview{padding:0;}\n.profile .blog-preview h4{margin:0;padding:6px;color:⟦c45:100⟧;background:#173f98;border:1px solid #0b2056;font:bold 13px \"Lucida Console\",Tahoma,Arial;overflow-wrap:anywhere;}\n.profile .blog-preview h4 a{color:#d3e3ff;}\n.profile .blog-preview p{padding:5px 7px;margin:0;border-bottom:1px solid ⟦c109:100⟧;background:#fffdf6;color:#241c13;}\n.profile .profile-info .inner{padding:4px;text-align:center;background:#f5dcc1;}\n.profile .profile-info h2{margin:0;font:bold 12px Tahoma,Arial;}\n.profile .profile-info a{display:block;color:#103a9c;border:1px solid #c08749;background:#fff7dd;padding:3px;}\n.profile .blurbs .section{margin:0 0 6px;overflow-wrap:anywhere;}\n.profile .blurbs .section h4{margin:0 0 4px;color:#154398;font:bold 12px Tahoma,Arial;border-bottom:1px dotted #bd8553;padding-bottom:3px;}\n.profile .blurbs .section p{margin:2px 0;}\n.profile .profile-bulletins :is(th,td){padding:5px;background:⟦c118:100⟧;border-bottom:1px solid ⟦c109:100⟧;color:#2b2013;font-size:11px;}\n.profile .profile-bulletins th{background:#dbe5ff;color:#183e97;}\n.profile .friends-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;}\n.profile .friends-grid .person{padding:3px;min-width:0;background:#fff5dd;border:1px solid #b87a40;border-radius:0;}\n.profile .friends-grid .person img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:1px solid #92502b;border-radius:0;}\n.profile .friends-grid .person p{margin:3px 0;font-size:11px;overflow-wrap:anywhere;}\n#comments .comments-table{width:100%;table-layout:fixed;border-collapse:collapse;}\n#comments .comments-table td{padding:5px;background:⟦c118:100⟧;border-bottom:1px solid #cba881;color:#292011;}\n#comments .comments-table td:first-child{width:25%;background:#e1eaff;border-right:1px solid #aabbe2;}\n#comments .comments-table img{max-width:100%;border-radius:0;}\n#comments .st-comment-main,#comments .st-comment-reply{background:⟦c118:100⟧;color:#1a170f;}\n#comments .st-comment-actions,#comments .st-comment-interactions{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-width:0;}\n#comments .st-comment-actions button{white-space:nowrap;min-width:0;width:auto;}\n.profile .st-classic-button{color:#113996;background:#fff3cd;border:2px outset #d39d60;border-radius:0;padding:4px 6px;font:11px Tahoma,Arial;}\n.profile :is(input,textarea,select){border:1px solid #ad7849;border-radius:0;color:#2a2016;background:⟦c76:100⟧;font:12px Tahoma,Arial;}\nfooter{padding:9px 5px;background:var(--copper);border:2px ridge #e38d49;color:#ffe6b7;font:11px Tahoma,Arial;text-align:center;}\nfooter a{color:#fff1c8;}\n@media(max-width:820px){.container{width:100%;max-width:100%;margin:0;padding:2px;border-width:1px;}\n.site-navigation{padding:2px;}\n.site-navigation .site-header{display:grid;grid-template-columns:1fr auto auto;gap:3px;padding:4px 6px;height:auto;}\n.site-header .logo-area{grid-area:1/1;justify-self:start;min-width:0;}\n.site-header .logo img{width:92px;}\n.site-header .mobile-search-toggle{grid-area:1/2;}\n.site-header .mobile-nav-toggle{grid-area:1/3;}\n.site-header :is(.mobile-search-toggle,.mobile-nav-toggle){display:inline-flex;background:#a74d18;border:1px solid #edaa74;color:#fff1bc;border-radius:0;}\n.site-header .top-links{grid-area:2/1/3/-1;width:100%;text-align:center;}\n.site-header .search-area{display:none;grid-area:3/1/4/-1;width:100%;}\n.site-header .search-area[data-open=true]{display:block;}\n.site-navigation>.links{display:none;grid-template-columns:repeat(3,1fr);}\n.site-navigation>.links[data-open=true]{display:grid;}\n.vn-shell{grid-template-columns:1fr 84px;grid-template-rows:auto auto;gap:3px;padding:2px;}\n.vn-left{display:none;}\n.vn-screen{grid-column:1;min-height:165px;}\n.vn-art{min-height:147px;}\n.vn-right{grid-column:2;gap:2px;}\n.vn-command{font-size:9px;padding:3px 2px;}\n.vn-dialog{grid-column:1;grid-template-columns:53px 1fr;min-height:73px;}\n.vn-text{font-size:11px;line-height:1.4;padding:5px;}\n.vn-clock{font-size:10px;}\n.profile>.col>*{width:100%;margin:0 0 5px;}\n.profile>.left>span{display:block;margin:0;}\n.profile>.left>.general-about{display:flex;align-items:center;gap:9px;text-align:left;margin:0 0 5px;}\n.profile .profile-pic{width:90px;flex:0 0 90px;margin:0;}\n.profile .profile-pic img{width:90px;}\n.profile .details{min-width:0;}\n.profile :is(.general-about,.mood,.url-info,.contact,.table-section,.blurbs,.friends,.profile-info,.blog-preview,.profile-bulletins,.st-profile-box,.heading,.section-header,h1){box-shadow:none;border-radius:0;}\nfooter{padding:7px;}\n}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "st theme text",
+      "type": "color",
+      "value": "#2c1c15"
+    },
+    {
+      "key": "c2",
+      "label": "st theme muted",
+      "type": "color",
+      "value": "#88613c"
+    },
+    {
+      "key": "c3",
+      "label": "st theme link",
+      "type": "color",
+      "value": "#1542b8"
+    },
+    {
+      "key": "c4",
+      "label": "st theme surface",
+      "type": "color",
+      "value": "#fffdf5"
+    },
+    {
+      "key": "c5",
+      "label": "st theme panel",
+      "type": "color",
+      "value": "#fff8e8"
+    },
+    {
+      "key": "c6",
+      "label": "st theme raised",
+      "type": "color",
+      "value": "#f7e3c7"
+    },
+    {
+      "key": "c7",
+      "label": "st theme border",
+      "type": "color",
+      "value": "#a65428"
+    },
+    {
+      "key": "c8",
+      "label": "st theme blue border",
+      "type": "color",
+      "value": "#223ea6"
+    },
+    {
+      "key": "c9",
+      "label": "st theme blue panel",
+      "type": "color",
+      "value": "#dbe7ff"
+    },
+    {
+      "key": "c26",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c45",
+      "label": "шапка: текст",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c76",
+      "label": "vn dialog: фон",
+      "type": "color",
+      "value": "#fffdf1"
+    },
+    {
+      "key": "c109",
+      "label": "страница: рамка",
+      "type": "color",
+      "value": "#d2b899"
+    },
+    {
+      "key": "c118",
+      "label": "таблицы: фон",
+      "type": "color",
+      "value": "#fffdf4"
+    },
+    {
+      "key": "t1",
+      "label": "текст",
+      "type": "text",
+      "value": "CAFÉ"
+    },
+    {
+      "key": "t2",
+      "label": "текст 2",
+      "type": "text",
+      "value": "MEMORY"
+    },
+    {
+      "key": "t3",
+      "label": "текст 3",
+      "type": "text",
+      "value": "ＳＰＡＣＥＴＥＮ"
+    },
+    {
+      "key": "t4",
+      "label": "текст 4",
+      "type": "text",
+      "value": "PC-98 EDITION"
+    },
+    {
+      "key": "t5",
+      "label": "текст 5",
+      "type": "text",
+      "value": "› Directory"
+    },
+    {
+      "key": "t6",
+      "label": "текст 6",
+      "type": "text",
+      "value": "› Mail box"
+    },
+    {
+      "key": "t7",
+      "label": "текст 7",
+      "type": "text",
+      "value": "› Extras"
+    },
+    {
+      "key": "t8",
+      "label": "текст 8",
+      "type": "text",
+      "value": "◆ CAFE MEMORY ◆"
+    },
+    {
+      "key": "t9",
+      "label": "текст 9",
+      "type": "text",
+      "value": "Member"
+    },
+    {
+      "key": "t10",
+      "label": "текст 10",
+      "type": "text",
+      "value": "01"
+    },
+    {
+      "key": "t11",
+      "label": "текст 11",
+      "type": "text",
+      "value": "Mail"
+    },
+    {
+      "key": "t12",
+      "label": "текст 12",
+      "type": "text",
+      "value": "02"
+    },
+    {
+      "key": "t13",
+      "label": "текст 13",
+      "type": "text",
+      "value": "Notes"
+    },
+    {
+      "key": "t14",
+      "label": "текст 14",
+      "type": "text",
+      "value": "03"
+    },
+    {
+      "key": "t15",
+      "label": "текст 15",
+      "type": "text",
+      "value": "BBS"
+    },
+    {
+      "key": "t16",
+      "label": "текст 16",
+      "type": "text",
+      "value": "04"
+    },
+    {
+      "key": "t17",
+      "label": "текст 17",
+      "type": "text",
+      "value": "Gallery"
+    },
+    {
+      "key": "t18",
+      "label": "текст 18",
+      "type": "text",
+      "value": "05"
+    },
+    {
+      "key": "t19",
+      "label": "текст 19",
+      "type": "text",
+      "value": "ＣＡＦＥ ＭＥＭＯＲＹ"
+    },
+    {
+      "key": "t20",
+      "label": "текст 20",
+      "type": "text",
+      "value": "いらっしゃいませ！ 今日も素敵な一日を。"
+    },
+    {
+      "key": "t21",
+      "label": "текст 21",
+      "type": "text",
+      "value": "Добро пожаловать в мой маленький мир."
+    },
+    {
+      "key": "t22",
+      "label": "текст 22",
+      "type": "text",
+      "value": "ＰＣ－９８"
+    },
+    {
+      "key": "t23",
+      "label": "текст 23",
+      "type": "text",
+      "value": "１９９４"
+    },
+    {
+      "key": "t24",
+      "label": "текст 24",
+      "type": "text",
+      "value": "ONLINE / 16 BIT"
+    },
+    {
+      "auto": true,
+      "key": "m1",
+      "label": "трек",
+      "loop": true,
+      "type": "music",
+      "value": "https://www.youtube.com/watch?v=MqQvLB50nMs"
+    }
+  ],
+  "fonts": [],
+  "html": "<div class=\"vn-shell\"><aside class=\"vn-left\"><div class=\"vn-title\">⟦t1⟧<br>⟦t2⟧<small>⟦t3⟧<br>⟦t4⟧</small></div><div class=\"vn-menu\"><a>⟦t5⟧</a><a>⟦t6⟧</a><a>⟦t7⟧</a></div></aside><div class=\"vn-screen\"><div class=\"vn-art\"></div><div class=\"vn-caption\">⟦t8⟧</div></div><aside class=\"vn-right\"><a class=\"vn-command\">⟦t9⟧<b>⟦t10⟧</b></a><a class=\"vn-command\">⟦t11⟧<b>⟦t12⟧</b></a><a class=\"vn-command\">⟦t13⟧<b>⟦t14⟧</b></a><a class=\"vn-command\">⟦t15⟧<b>⟦t16⟧</b></a><a class=\"vn-command\">⟦t17⟧<b>⟦t18⟧</b></a></aside><div class=\"vn-dialog\"><div class=\"vn-portrait\"></div><div class=\"vn-text\"><b>⟦t19⟧</b><p>⟦t20⟧<br>⟦t21⟧</p></div></div><div class=\"vn-clock\">⟦t22⟧<br>⟦t23⟧<small>⟦t24⟧</small></div></div><iframe width=\"0\" height=\"0\" title=\"Idol Project - Dont Stop!\" src=\"⟦m1⟧\"></iframe>",
+  "id": "ad2ab21e-d53e-416e-93d8-6ecac6f2d5c6",
+  "source": "https://144.31.192.138/layouts/ad2ab21e-d53e-416e-93d8-6ecac6f2d5c6",
+  "title": "CAFÉ MEMORY / カフェ・メモリー　PC-98",
+  "type": "theme"
+}

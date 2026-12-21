@@ -1,0 +1,108 @@
+{
+  "author": "yanda",
+  "css": ":root{--record-size:190px;--record-speed:6s;--record-text:⟦c1:100⟧;--record-border:⟦c2:100⟧;--record-glow:⟦c3:27⟧;}\n#d-record-player{display:block!important;box-sizing:border-box!important;width:100%!important;max-width:440px;margin:6px auto!important;padding:18px 10px!important;text-align:center!important;border:1px solid var(--record-border)!important;background:radial-gradient(ellipse,⟦c4:100⟧,⟦c5:100⟧ 55%,⟦c6:100⟧)!important;}\n.d-record-title{color:var(--record-text)!important;letter-spacing:3px;font-size:12px;margin-bottom:16px;}\n.d-record-stage{position:relative!important;display:block!important;width:var(--record-size)!important;height:var(--record-size)!important;margin:0 auto!important;border-radius:50%!important;}\n.d-record{position:absolute!important;inset:0!important;box-sizing:border-box!important;border:5px solid var(--record-border)!important;border-radius:50%!important;background:conic-gradient(from 35deg, transparent,⟦c7:13⟧ 45deg, transparent 90deg,transparent 180deg, ⟦c7:9⟧ 225deg,transparent 270deg), repeating-radial-gradient(circle, ⟦c8:100⟧ 0px,⟦c9:100⟧ 3px, ⟦c10:100⟧ 4px,⟦c8:100⟧ 5px)!important;box-shadow:0 0 25px var(--record-glow), inset 0 0 15px ⟦c11:100⟧!important;animation:d-record-spin var(--record-speed) linear infinite;pointer-events:none!important;z-index:1!important;}\n.d-record::before{content:\"\";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:32%;height:32%;border-radius:50%;border:1px solid ⟦c12:100⟧;background:radial-gradient(circle at 35% 30%, ⟦c1:100⟧,⟦c3:100⟧ 45%,⟦c13:100⟧);}\n.d-record::after{content:\"\";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:6px;height:6px;border-radius:50%;background:⟦c14:100⟧;}\n.d-record-stage iframe{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;border:0!important;opacity:.001!important;z-index:2!important;cursor:pointer!important;}\n.d-record-hint{color:var(--record-text)!important;font-size:10px;letter-spacing:2px;margin-top:14px;}\n@keyframes d-record-spin{from{transform:rotate(0deg);}\nto{transform:rotate(360deg);}\n}\n@media(prefers-reduced-motion:reduce){.d-record{animation:none!important;}\n}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "record text",
+      "type": "color",
+      "value": "#e2d6ef"
+    },
+    {
+      "key": "c2",
+      "label": "record border",
+      "type": "color",
+      "value": "#78648e"
+    },
+    {
+      "key": "c3",
+      "label": "record glow",
+      "type": "color",
+      "value": "#a58bbf"
+    },
+    {
+      "key": "c4",
+      "label": "d record player: фон",
+      "type": "color",
+      "value": "#49365e"
+    },
+    {
+      "key": "c5",
+      "label": "d record player: фон 2",
+      "type": "color",
+      "value": "#30213f"
+    },
+    {
+      "key": "c6",
+      "label": "d record player: фон 3",
+      "type": "color",
+      "value": "#1c1526"
+    },
+    {
+      "key": "c7",
+      "label": "d record: фон",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c8",
+      "label": "d record: фон 2",
+      "type": "color",
+      "value": "#111318"
+    },
+    {
+      "key": "c9",
+      "label": "d record: фон 3",
+      "type": "color",
+      "value": "#171a20"
+    },
+    {
+      "key": "c10",
+      "label": "d record: фон 4",
+      "type": "color",
+      "value": "#30343b"
+    },
+    {
+      "key": "c11",
+      "label": "d record: свечение",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c12",
+      "label": "d record: рамка",
+      "type": "color",
+      "value": "#3e2e50"
+    },
+    {
+      "key": "c13",
+      "label": "d record: фон 5",
+      "type": "color",
+      "value": "#59416f"
+    },
+    {
+      "key": "c14",
+      "label": "d record: фон 6",
+      "type": "color",
+      "value": "#141820"
+    },
+    {
+      "key": "t1",
+      "label": "текст",
+      "type": "text",
+      "value": "✦ NOW PLAYING ✦"
+    },
+    {
+      "key": "t2",
+      "label": "текст 2",
+      "type": "text",
+      "value": "✦ CLICK TO PLAY / PAUSE ✦"
+    }
+  ],
+  "fonts": [],
+  "html": "<div id=\"d-record-player\"><div class=\"d-record-title\"> ⟦t1⟧ </div><div class=\"d-record-stage\"><div class=\"d-record\"></div></div><div class=\"d-record-hint\"> ⟦t2⟧ </div></div>",
+  "id": "45a078be-6fea-4d91-9355-bdc764773669",
+  "source": "https://144.31.192.138/layouts/45a078be-6fea-4d91-9355-bdc764773669",
+  "title": "Пластинка(youtube link, fixed)",
+  "type": "widget"
+}

@@ -1,0 +1,18 @@
+{
+  "author": "Tamamo",
+  "css": "body::after{content:\"\";display:block;position:fixed;bottom:10px;right:10px;width:150px;height:150px;background-image:url(\"⟦i1⟧\");background-size:contain;background-repeat:no-repeat;background-position:bottom right;pointer-events:none;z-index:99999;}\n",
+  "fields": [
+    {
+      "key": "i1",
+      "label": "фон: картинка",
+      "type": "image",
+      "value": "https://i.pinimg.com/originals/01/65/f5/0165f5ac3adb73d682a78e6a71a487ac.gif"
+    }
+  ],
+  "fonts": [],
+  "html": "",
+  "id": "0072b289-e35d-46d6-b9f2-392d6166a7b6",
+  "source": "https://144.31.192.138/layouts/0072b289-e35d-46d6-b9f2-392d6166a7b6",
+  "title": "Espeon and Umbreon спизженые",
+  "type": "widget"
+}

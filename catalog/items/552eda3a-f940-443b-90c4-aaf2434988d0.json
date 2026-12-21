@@ -1,0 +1,84 @@
+{
+  "author": "dekavan",
+  "css": "html, body{background-color:⟦c1:100⟧ !important;background-image:url(\"⟦i1⟧\") !important;background-size:cover !important;background-position:center center !important;background-attachment:fixed !important;background-repeat:no-repeat !important;color:⟦c2:100⟧ !important;font-family:\"Courier New\", Courier, monospace !important;margin:0;padding:0;overflow-x:hidden;}\nmain.st-profile-page{background-color:⟦c3:70⟧ !important;border:1px solid ⟦c4:100⟧ !important;border-radius:15px !important;padding:25px !important;box-shadow:0 0 25px ⟦c4:60⟧, inset 0 0 15px ⟦c1:90⟧ !important;position:relative !important;z-index:10 !important;backdrop-filter:blur(5px) !important;}\nimg.st-avatar, .profile-pic img{filter:none !important;opacity:1 !important;border:2px solid ⟦c5:100⟧ !important;border-radius:10px !important;box-shadow:0 0 10px ⟦c5:80⟧ !important;}\nh1, h2, h3, h4, .section-header, b, .st-profile-name{color:⟦c5:100⟧ !important;text-shadow:0 0 5px ⟦c5:50⟧ !important;text-transform:uppercase !important;letter-spacing:2px !important;}\np, span, div.st-layout-text, td, th{color:⟦c6:100⟧ !important;}\na, a:visited{color:⟦c7:100⟧ !important;text-decoration:none !important;transition:all 0.3s ease !important;text-shadow:0 0 5px ⟦c7:30⟧ !important;}\na:hover{color:⟦c8:100⟧ !important;text-shadow:0 0 10px ⟦c7:100⟧, 0 0 20px ⟦c7:100⟧ !important;}\n.edit-link, .profile-info.st-profile-edit-box, .st-profile-details{display:none !important;}\n.contact-box, .table-section, .friends, .blurbs .section{background-color:⟦c9:70⟧ !important;border:1px solid ⟦c10:100⟧ !important;border-radius:8px !important;margin-bottom:15px !important;}\n.heading-blue-dark, .heading-orange{background:linear-gradient(90deg, ⟦c11:100⟧, transparent) !important;border-left:3px solid ⟦c5:100⟧ !important;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c2",
+      "label": "фон: текст",
+      "type": "color",
+      "value": "#a0a0a0"
+    },
+    {
+      "key": "c3",
+      "label": "страница: фон",
+      "type": "color",
+      "value": "#050505"
+    },
+    {
+      "key": "c4",
+      "label": "страница: рамка",
+      "type": "color",
+      "value": "#4a0080"
+    },
+    {
+      "key": "c5",
+      "label": "аватарка: рамка",
+      "type": "color",
+      "value": "#b478ff"
+    },
+    {
+      "key": "c6",
+      "label": "таблицы: текст",
+      "type": "color",
+      "value": "#8c8c8c"
+    },
+    {
+      "key": "c7",
+      "label": "ссылки: текст",
+      "type": "color",
+      "value": "#ff0033"
+    },
+    {
+      "key": "c8",
+      "label": "ссылки: текст 2",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c9",
+      "label": "друзья: фон",
+      "type": "color",
+      "value": "#141414"
+    },
+    {
+      "key": "c10",
+      "label": "друзья: рамка",
+      "type": "color",
+      "value": "#333333"
+    },
+    {
+      "key": "c11",
+      "label": "заголовки: фон",
+      "type": "color",
+      "value": "#1a0b2e"
+    },
+    {
+      "key": "i1",
+      "label": "фон: картинка",
+      "type": "image",
+      "value": "https://i.pinimg.com/originals/da/46/8e/da468ecbfcab67bec3eea7f9d18ef0ac.gif"
+    }
+  ],
+  "fonts": [],
+  "html": "",
+  "id": "552eda3a-f940-443b-90c4-aaf2434988d0",
+  "source": "https://144.31.192.138/layouts/552eda3a-f940-443b-90c4-aaf2434988d0",
+  "title": "Eva violete",
+  "type": "theme"
+}

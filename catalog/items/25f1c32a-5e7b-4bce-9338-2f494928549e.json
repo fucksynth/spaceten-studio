@@ -1,0 +1,117 @@
+{
+  "author": "landodger",
+  "css": ":root{--bg-void:⟦c1:100⟧;--panel:⟦c2:52⟧;--line:⟦c3:22⟧;--line-hi:⟦c3:72⟧;--text:⟦c4:100⟧;--muted:⟦c5:100⟧;}\n*{box-sizing:border-box !important;}\nhtml, body{margin:0 !important;padding:0 !important;background:var(--bg-void) !important;color:var(--text) !important;font-family:'Share Tech Mono', monospace !important;font-size:13px !important;line-height:1.45 !important;overflow-x:hidden !important;}\nbody{background-image:radial-gradient(circle at 50% 20%, transparent 25%, ⟦c6:85⟧ 100%), repeating-linear-gradient( -45deg, ⟦c3:2⟧ 0px, ⟦c3:2⟧ 1px, transparent 1px, transparent 4px ), linear-gradient(⟦c6:58⟧, ⟦c6:72⟧), url(\"⟦i1⟧\") !important;background-position:center !important;background-size:cover !important;background-attachment:fixed !important;}\nbody::before{content:\"\" !important;position:fixed !important;top:0 !important;right:6% !important;width:140px !important;height:150px !important;z-index:999 !important;pointer-events:none !important;background:linear-gradient(to bottom, ⟦c3:70⟧ 0%, ⟦c3:70⟧ 84%, transparent 84%) 50% 0 / 1px 100% no-repeat, radial-gradient(circle at 100% 0%, transparent 0 22px, ⟦c3:28⟧ 22px 23px, transparent 23px 46px, ⟦c3:24⟧ 46px 47px, transparent 47px 74px, ⟦c3:20⟧ 74px 75px, transparent 75px ) !important;}\nbody::after{content:\"\" !important;position:fixed !important;top:102px !important;right:calc(6% + 60px) !important;width:20px !important;height:20px !important;z-index:1000 !important;pointer-events:none !important;background:radial-gradient(circle at 50% 55%, ⟦c4:100⟧ 0 4px, transparent 4px), radial-gradient(circle at 50% 35%, ⟦c4:100⟧ 0 2.5px, transparent 2.5px), linear-gradient(35deg, transparent 46%, ⟦c3:75⟧ 47% 53%, transparent 54%) 0 40% / 100% 6px no-repeat, linear-gradient(-35deg, transparent 46%, ⟦c3:75⟧ 47% 53%, transparent 54%) 0 40% / 100% 6px no-repeat, linear-gradient(15deg, transparent 46%, ⟦c3:75⟧ 47% 53%, transparent 54%) 0 60% / 100% 6px no-repeat, linear-gradient(-15deg, transparent 46%, ⟦c3:75⟧ 47% 53%, transparent 54%) 0 60% / 100% 6px no-repeat !important;}\n.container, main, .profile, .row, .col, .box, .inner, .heading, .profile-info, .blurbs, .friends, .comments-table, table, thead, tbody, tr, th, td{background:transparent !important;border-color:var(--line) !important;box-shadow:none !important;color:var(--text) !important;}\n.mood, .badges, .badge, .contact, .url-info, .online, .add-comment, button, input[type=\"submit\"], .blurbs .section:nth-child(n+2), .blurbs h4 + p:empty, [class*=\"blog\"], [class*=\"meet\"], [class*=\"badge\"], [class*=\"contact\"], [class*=\"interest\"]{display:none !important;}\n.general-about, .blurbs .section:first-child, .friends:not(#comments), #comments, .bulletins, [class*=\"bulletin\"], .manga-panel{background:var(--panel) !important;backdrop-filter:blur(5px) !important;-webkit-backdrop-filter:blur(5px) !important;border:1px solid var(--line) !important;border-radius:0 !important;padding:12px !important;margin:10px auto !important;max-width:520px !important;}\n.general-about{position:relative !important;display:flex !important;flex-direction:column !important;align-items:center !important;text-align:center !important;padding:20px 16px 16px 16px !important;overflow:hidden !important;background:radial-gradient(⟦c3:22⟧ 1px, transparent 1.2px) 0 0 / 7px 7px, repeating-conic-gradient( from 0deg at 50% 42%, ⟦c3:5⟧ 0deg 1.2deg, transparent 1.2deg 6deg ), repeating-linear-gradient( -45deg, ⟦c3:4⟧ 0px, ⟦c3:4⟧ 1px, transparent 1px, transparent 5px ), radial-gradient(circle at 50% 42%, ⟦c3:11⟧ 0%, ⟦c7:72⟧ 52%, ⟦c8:94⟧ 100%), ⟦c2:82⟧ !important;border:1px solid ⟦c3:34⟧ !important;box-shadow:inset 0 0 0 1px ⟦c3:8⟧, inset 0 0 28px ⟦c6:85⟧, 0 8px 24px ⟦c6:70⟧ !important;}\n.general-about::before, .general-about::after{position:absolute !important;top:38% !important;transform:translateY(-50%) !important;pointer-events:none !important;white-space:pre !important;line-height:1.65 !important;font-size:11px !important;letter-spacing:1px !important;color:⟦c3:42⟧ !important;filter:grayscale(100%) contrast(160%) !important;text-shadow:0 0 6px ⟦c6:90⟧ !important;z-index:1 !important;}\n.general-about::before{content:\"† 🕷 †\\A(눈_눈)\\A⛓ ✦ ⛓\" !important;left:12px !important;text-align:left !important;}\n.general-about::after{content:\"† 🕸 †\\A(×_×)\\A⛓ ✦ ⛓\" !important;right:12px !important;text-align:right !important;}\n.general-about > *{position:relative !important;z-index:2 !important;order:2 !important;width:100% !important;text-align:center !important;}\n.general-about .profile-pic{position:relative !important;z-index:2 !important;order:1 !important;float:none !important;width:auto !important;padding:11px !important;margin:2px auto 10px auto !important;text-align:center !important;background:repeating-linear-gradient( 45deg, ⟦c3:14⟧ 0px, ⟦c3:14⟧ 2px, ⟦c9:92⟧ 2px, ⟦c9:92⟧ 7px ) !important;border:1px solid ⟦c3:80⟧ !important;outline:2px solid ⟦c3:24⟧ !important;outline-offset:3px !important;box-shadow:0 0 0 5px ⟦c10:92⟧, 0 0 0 6px ⟦c3:45⟧, inset 0 0 12px ⟦c6:90⟧ !important;transition:box-shadow 0.3s ease, border-color 0.3s ease !important;}\n.general-about .profile-pic:hover{border-color:⟦c3:100⟧ !important;box-shadow:0 0 0 5px ⟦c10:95⟧, 0 0 0 6px ⟦c3:85⟧, 0 0 14px ⟦c3:22⟧, inset 0 0 12px ⟦c6:95⟧ !important;}\n.general-about .profile-pic::before, .general-about .profile-pic::after{content:\"\" !important;position:absolute !important;width:18px !important;height:18px !important;pointer-events:none !important;}\n.general-about .profile-pic::before{top:-6px !important;left:-6px !important;border-top:3px solid ⟦c3:100⟧ !important;border-left:3px solid ⟦c3:100⟧ !important;box-shadow:-2px -2px 0 ⟦c1:100⟧ !important;}\n.general-about .profile-pic::after{bottom:-6px !important;right:-6px !important;border-right:3px solid ⟦c3:100⟧ !important;border-bottom:3px solid ⟦c3:100⟧ !important;box-shadow:2px 2px 0 ⟦c1:100⟧ !important;}\n.general-about .profile-pic img{content:url(\"⟦i2⟧\") !important;width:140px !important;height:140px !important;object-fit:cover !important;border:2px solid ⟦c3:100⟧ !important;outline:1px solid ⟦c6:90⟧ !important;filter:grayscale(100%) contrast(138%) !important;display:block !important;margin:0 auto !important;}\n.general-about .status, .general-about [class*=\"status\"], .general-about > p{position:relative !important;order:2 !important;display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:center !important;width:100% !important;text-align:center !important;margin:6px auto 0 auto !important;padding:5px 24px !important;background:linear-gradient(90deg, transparent 0%, ⟦c6:72⟧ 20%, ⟦c6:72⟧ 80%, transparent 100%) !important;border-top:1px solid ⟦c3:20⟧ !important;border-bottom:1px solid ⟦c3:20⟧ !important;}\n.general-about .status::before, .general-about [class*=\"status\"]::before, .general-about > p::before{content:\"⸸\" !important;position:absolute !important;left:10px !important;top:50% !important;transform:translateY(-50%) !important;color:⟦c3:65⟧ !important;font-size:12px !important;}\n.general-about .status::after, .general-about [class*=\"status\"]::after, .general-about > p::after{content:\"⸸\" !important;position:absolute !important;right:10px !important;top:50% !important;transform:translateY(-50%) !important;color:⟦c3:65⟧ !important;font-size:12px !important;}\n.general-about .status *, .general-about [class*=\"status\"] *, .general-about > p *{display:block !important;text-align:center !important;margin:0 auto !important;}\n.blurbs .section:first-child .heading, .blurbs .section:first-child > h4, .blurbs .section:first-child > h3{display:none !important;}\n.blurbs .section:first-child > *:first-child:not(.manga-about-box){font-size:0 !important;line-height:0 !important;border:none !important;padding:0 !important;margin:0 !important;}\n.blurbs .section:first-child{position:relative !important;display:flex !important;flex-direction:column !important;align-items:center !important;text-align:center !important;padding:24px 16px 26px 16px !important;overflow:hidden !important;background:radial-gradient(⟦c3:22⟧ 1px, transparent 1.2px) 0 0 / 7px 7px, repeating-conic-gradient( from 0deg at 50% 50%, ⟦c3:5⟧ 0deg 1.2deg, transparent 1.2deg 6deg ), repeating-linear-gradient( -45deg, ⟦c3:4⟧ 0px, ⟦c3:4⟧ 1px, transparent 1px, transparent 5px ), radial-gradient(circle at 50% 50%, ⟦c3:11⟧ 0%, ⟦c7:72⟧ 52%, ⟦c8:94⟧ 100%), ⟦c2:82⟧ !important;border:1px solid ⟦c3:34⟧ !important;box-shadow:inset 0 0 0 1px ⟦c3:8⟧, inset 0 0 28px ⟦c6:85⟧, 0 8px 24px ⟦c6:70⟧ !important;}\n.blurbs .section:first-child::before, .blurbs .section:first-child::after{position:absolute !important;left:12px !important;right:12px !important;text-align:center !important;pointer-events:none !important;font-size:12px !important;letter-spacing:2px !important;color:⟦c3:50⟧ !important;filter:grayscale(100%) contrast(160%) !important;text-shadow:0 0 6px ⟦c6:90⟧ !important;z-index:1 !important;}\n.blurbs .section:first-child::before{content:\"† 🕷 † (눈_눈) ⛓ ✦ ⛓\" !important;top:8px !important;}\n.blurbs .section:first-child::after{content:\"† 🕸 † (×_×) ⛓ ✦ ⛓\" !important;bottom:6px !important;}\n.blurbs .section:first-child > *{position:relative !important;z-index:2 !important;width:100% !important;}\n.manga-about-box{position:relative !important;z-index:2 !important;width:100% !important;margin:14px auto 10px auto !important;padding:10px !important;background:repeating-linear-gradient( 45deg, ⟦c3:12⟧ 0px, ⟦c3:12⟧ 2px, ⟦c9:92⟧ 2px, ⟦c9:92⟧ 7px ) !important;border:1px solid ⟦c3:75⟧ !important;box-shadow:0 0 18px ⟦c6:85⟧ !important;}\n.manga-about-media{width:100% !important;overflow:hidden !important;border:2px solid ⟦c3:100⟧ !important;background:⟦c10:100⟧ !important;}\n.manga-about-media img{width:100% !important;height:auto !important;display:block !important;object-fit:cover !important;filter:grayscale(100%) contrast(140%) !important;}\nh1, h2, h3, h4, .heading h4, .heading *{font-family:'DotGothic16', sans-serif !important;font-size:14px !important;font-weight:400 !important;letter-spacing:1.5px !important;text-transform:uppercase !important;color:var(--text) !important;background:transparent !important;}\nh1, h2, h3, h4, .heading h4{border:none !important;border-bottom:1px solid var(--line) !important;padding-bottom:6px !important;margin:0 0 10px 0 !important;}\n.heading h4::before{content:\"◈ \" !important;opacity:0.7 !important;}\n.heading h4::after{content:\" ◈\" !important;opacity:0.7 !important;}\n.friends:not(#comments) .inner > :not(.person):not(.friends-grid), .friends:not(#comments) > p, .friends:not(#comments) .count, .friends:not(#comments) .friends-count{display:none !important;}\n.friends:not(#comments) .inner, .friends:not(#comments) .friends-grid{display:grid !important;grid-template-columns:repeat(2, minmax(0, 1fr)) !important;gap:10px !important;width:100% !important;align-items:start !important;}\n.friends:not(#comments) .person:nth-child(n+3), .friends:not(#comments) .friends-grid > *:nth-child(n+3){display:none !important;}\n.friends:not(#comments) .person{width:100% !important;height:auto !important;min-width:0 !important;margin:0 !important;padding:6px !important;background:⟦c6:35⟧ !important;border:1px solid var(--line) !important;text-align:center !important;}\n.friends:not(#comments) .person p{margin:0 0 6px 0 !important;font-size:12px !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;}\n.friends:not(#comments) .person img, .friends:not(#comments) .friends-grid img{width:100% !important;height:auto !important;min-height:0 !important;max-height:none !important;aspect-ratio:1 / 1 !important;object-fit:cover !important;display:block !important;border:1px solid var(--line) !important;filter:grayscale(100%) contrast(130%) !important;transition:transform 0.28s ease, filter 0.28s ease, border-color 0.28s ease !important;}\n.friends:not(#comments) .person:hover img, .friends:not(#comments) .friends-grid img:hover{transform:scale(1.04) !important;filter:grayscale(0%) contrast(105%) !important;border-color:var(--line-hi) !important;}\ntable, .bulletins table, [class*=\"bulletin\"] table{width:100% !important;border-collapse:collapse !important;color:var(--text) !important;}\ntable th, table td, table th *, table td *, .bulletins th, .bulletins td, [class*=\"bulletin\"] th, [class*=\"bulletin\"] td{color:var(--text) !important;background:transparent !important;border:none !important;border-bottom:1px solid ⟦c3:14⟧ !important;padding:7px 6px !important;text-align:left !important;}\ntable td a, table td a:visited, table td a:link{color:⟦c3:100⟧ !important;text-decoration:none !important;display:inline-block !important;}\n.blurbs img, .blurbs .section img, [class*=\"blurb\"] img{border:none !important;outline:none !important;box-shadow:none !important;padding:0 !important;border-radius:0 !important;}\n.manga-grid{display:grid !important;grid-template-columns:repeat(2, minmax(0, 1fr)) !important;gap:0 !important;}\n.manga-cell{position:relative !important;overflow:hidden !important;background:var(--bg-void) !important;aspect-ratio:16 / 10 !important;border:none !important;}\n.manga-cell-wide{grid-column:span 2 !important;aspect-ratio:16 / 9 !important;margin-top:8px !important;border:1px solid var(--line-hi) !important;}\n.manga-cell img{width:100% !important;height:100% !important;max-width:none !important;object-fit:cover !important;display:block !important;transform:scale(1.16) !important;filter:grayscale(100%) contrast(140%) !important;transition:transform 0.3s ease, filter 0.3s ease !important;}\n.manga-cell-wide img{transform:none !important;filter:grayscale(100%) contrast(135%) !important;}\n.manga-cell:hover img{transform:scale(1.22) !important;filter:grayscale(100%) contrast(155%) brightness(105%) !important;}\n.manga-cell-wide:hover img{transform:scale(1.04) !important;filter:grayscale(100%) contrast(155%) brightness(105%) !important;}\n.manga-num{position:absolute !important;right:4px !important;bottom:4px !important;padding:1px 4px !important;font-size:10px !important;background:⟦c6:82⟧ !important;border:1px solid var(--line) !important;color:⟦c3:100⟧ !important;}\na, a:visited, a:link, a:active, p, span, div, label, small, strong, b, em, i{color:⟦c3:100⟧ !important;}\na{text-decoration:none !important;}\na:hover{background:⟦c3:100⟧ !important;color:⟦c6:100⟧ !important;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "bg void",
+      "type": "color",
+      "value": "#060606"
+    },
+    {
+      "key": "c2",
+      "label": "panel",
+      "type": "color",
+      "value": "#0a0a0a"
+    },
+    {
+      "key": "c3",
+      "label": "line",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c4",
+      "label": "текст",
+      "type": "color",
+      "value": "#f4f4f4"
+    },
+    {
+      "key": "c5",
+      "label": "muted",
+      "type": "color",
+      "value": "#a3a3a3"
+    },
+    {
+      "key": "c6",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c7",
+      "label": "general about: фон",
+      "type": "color",
+      "value": "#0e0e0e"
+    },
+    {
+      "key": "c8",
+      "label": "general about: фон 2",
+      "type": "color",
+      "value": "#040404"
+    },
+    {
+      "key": "c9",
+      "label": "аватарка: фон",
+      "type": "color",
+      "value": "#0c0c0c"
+    },
+    {
+      "key": "c10",
+      "label": "аватарка: свечение",
+      "type": "color",
+      "value": "#050505"
+    },
+    {
+      "key": "i1",
+      "label": "фон: картинка",
+      "type": "image",
+      "value": "https://i.pinimg.com/736x/56/01/90/560190da4acca9b2f630963b09fb27b8.jpg"
+    },
+    {
+      "key": "i2",
+      "label": "аватарка: картинка",
+      "type": "image",
+      "value": "https://i.pinimg.com/originals/10/86/8f/10868ff199db9bfd01fdf0fa307566b9.jpg"
+    },
+    {
+      "key": "i3",
+      "label": "картинка",
+      "type": "image",
+      "value": "https://media1.tenor.com/m/8rYxK22VV8YAAAAC/berserk-guts-berserk.gif"
+    },
+    {
+      "key": "t1",
+      "label": "текст",
+      "type": "text",
+      "value": "01"
+    },
+    {
+      "key": "i4",
+      "label": "картинка 2",
+      "type": "image",
+      "value": "https://media1.tenor.com/m/Djar9IPl014AAAAd/guts-manga.gif"
+    },
+    {
+      "key": "t2",
+      "label": "текст 2",
+      "type": "text",
+      "value": "02"
+    },
+    {
+      "key": "t3",
+      "label": "текст 3",
+      "type": "text",
+      "value": "03"
+    }
+  ],
+  "fonts": [
+    "DotGothic16",
+    "Share Tech Mono"
+  ],
+  "html": "<div class=\"manga-panel\"><div class=\"manga-grid\"><div class=\"manga-cell\"><img alt=\"01\" src=\"⟦i3⟧\"><span class=\"manga-num\">⟦t1⟧</span></div><div class=\"manga-cell\"><img alt=\"02\" src=\"⟦i4⟧\"><span class=\"manga-num\">⟦t2⟧</span></div><div class=\"manga-cell manga-cell-wide\"><img alt=\"03\" src=\"⟦i1⟧\"><span class=\"manga-num\">⟦t3⟧</span></div></div></div>",
+  "id": "25f1c32a-5e7b-4bce-9338-2f494928549e",
+  "source": "https://144.31.192.138/layouts/25f1c32a-5e7b-4bce-9338-2f494928549e",
+  "title": "berserk",
+  "type": "theme"
+}

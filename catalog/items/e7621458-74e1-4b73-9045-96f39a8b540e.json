@@ -1,0 +1,60 @@
+{
+  "author": "sorel",
+  "css": ":root{--glitch-speed:1.5s;--glitch-power:8px;}\n.container, main, .profile, body{animation:hard-lag var(--glitch-speed) infinite steps(1, end);}\n@keyframes hard-lag{0%, 70%, 100%{transform:translate(0,0) skewX(0deg);filter:none;}\n72%{transform:translate(-6px, 3px) skewX(2deg);filter:hue-rotate(90deg) saturate(3);}\n74%{transform:translate(8px, -4px) skewX(-3deg);filter:invert(.3);}\n76%{transform:translate(-4px, 2px);filter:contrast(2) brightness(1.5);}\n78%{transform:translate(5px, -3px) skewX(4deg);}\n80%{transform:translate(-3px, 4px);filter:hue-rotate(180deg);}\n82%{transform:translate(7px, -2px) skewX(-2deg);filter:saturate(4);}\n84%{transform:translate(0,0);}\n}\nh1, h2, h3, h4, a, b, .nickname, p, span{animation:rgb-hard var(--glitch-speed) infinite steps(1, end);}\n@keyframes rgb-hard{0%, 70%, 100%{text-shadow:none;}\n72%{text-shadow:-4px 0 ⟦c1:100⟧, 4px 0 ⟦c2:100⟧, 0 0 8px ⟦c3:100⟧;}\n75%{text-shadow:4px 0 ⟦c1:100⟧,-4px 0 ⟦c2:100⟧;}\n78%{text-shadow:-3px 2px ⟦c4:100⟧, 3px -2px ⟦c5:100⟧;}\n81%{text-shadow:none;}\n}\nhtml::before{content:\"\";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.35;background-image:repeating-linear-gradient(0deg, ⟦c6:40⟧ 0 2px, transparent 2px 4px), repeating-linear-gradient(90deg, ⟦c5:30⟧ 0 3px, transparent 3px 6px), repeating-linear-gradient(45deg, ⟦c7:20⟧ 0 2px, transparent 2px 5px);animation:noise-shift .3s infinite steps(1, end);mix-blend-mode:screen;}\n@keyframes noise-shift{0%{background-position:0 0, 0 0, 0 0;}\n25%{background-position:10px -5px, -8px 12px, 15px 3px;}\n50%{background-position:-12px 8px, 6px -10px, -5px 15px;}\n75%{background-position:8px 12px, -15px -6px, 10px -8px;}\n100%{background-position:0 0, 0 0, 0 0;}\n}\nhtml::after{content:\"\";position:fixed;left:0;right:0;height:120px;z-index:9998;pointer-events:none;background:linear-gradient(90deg, transparent 0%, ⟦c1:100⟧ 10%, ⟦c2:100⟧ 20%, ⟦c4:100⟧ 30%, ⟦c7:100⟧ 40%, ⟦c8:100⟧ 50%, ⟦c1:100⟧ 60%, transparent 100%);animation:glitch-bar-fast 1.2s infinite steps(1, end);mix-blend-mode:difference;opacity:.6;}\n@keyframes glitch-bar-fast{0%, 60%{top:-150px;opacity:0;}\n65%{top:15%;opacity:.8;transform:translateX(-15px) skewX(5deg);}\n70%{top:45%;opacity:.6;transform:translateX(20px) skewX(-4deg);}\n75%{top:70%;opacity:.9;transform:translateX(-10px);}\n80%{top:90%;opacity:.4;}\n85%, 100%{top:120%;opacity:0;}\n}\n.glitch-blocks{position:fixed;inset:0;z-index:9997;pointer-events:none;background:linear-gradient(90deg, transparent 48%, ⟦c1:100⟧ 49%, ⟦c1:100⟧ 51%, transparent 52%), linear-gradient(0deg, transparent 30%, ⟦c2:100⟧ 31%, ⟦c2:100⟧ 33%, transparent 34%), linear-gradient(90deg, transparent 70%, ⟦c4:100⟧ 71%, ⟦c4:100⟧ 74%, transparent 75%);animation:blocks-flash 2s infinite steps(1, end);opacity:0;}\n@keyframes blocks-flash{0%, 80%, 100%{opacity:0;}\n82%{opacity:.7;transform:translate(5px,-3px);}\n85%{opacity:.5;transform:translate(-8px,4px) scale(1.02);}\n88%{opacity:.8;transform:translate(3px,2px);}\n90%{opacity:0;}\n}\n@media (prefers-reduced-motion: reduce){*{animation:none !important;}\n}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "keyframes: свечение",
+      "type": "color",
+      "value": "#ff004c"
+    },
+    {
+      "key": "c2",
+      "label": "keyframes: свечение 2",
+      "type": "color",
+      "value": "#00fff9"
+    },
+    {
+      "key": "c3",
+      "label": "keyframes: свечение 3",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c4",
+      "label": "keyframes: свечение 4",
+      "type": "color",
+      "value": "#ff00ff"
+    },
+    {
+      "key": "c5",
+      "label": "keyframes: свечение 5",
+      "type": "color",
+      "value": "#00ffff"
+    },
+    {
+      "key": "c6",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#ff0080"
+    },
+    {
+      "key": "c7",
+      "label": "фон страницы 2",
+      "type": "color",
+      "value": "#ffff00"
+    },
+    {
+      "key": "c8",
+      "label": "фон страницы 3",
+      "type": "color",
+      "value": "#00ff00"
+    }
+  ],
+  "fonts": [],
+  "html": "<div class=\"glitch-blocks\"></div>",
+  "id": "e7621458-74e1-4b73-9045-96f39a8b540e",
+  "source": "https://144.31.192.138/layouts/e7621458-74e1-4b73-9045-96f39a8b540e",
+  "title": "гличи",
+  "type": "widget"
+}

@@ -1,0 +1,196 @@
+{
+  "author": "coona",
+  "css": "body{background-color:⟦c1:100⟧ !important;background-image:linear-gradient( ⟦c2:30⟧, ⟦c2:48⟧ ), url(\"⟦i1⟧\");background-size:cover !important;background-position:center center !important;background-attachment:fixed !important;background-repeat:no-repeat !important;color:#c9c19a !important;font-family:'Special Elite', monospace !important;}\n#header, #header-top, .site-header, .top-header, header{background-color:⟦c4:100⟧ !important;background-image:linear-gradient( ⟦c5:18⟧, ⟦c5:30⟧ ), url(\"⟦i2⟧\") !important;background-size:cover !important;background-position:center 35% !important;background-repeat:no-repeat !important;border:3px solid ⟦c6:100⟧ !important;box-shadow:0 3px 0 ⟦c7:100⟧ !important;}\n#header a, #header-top a, .site-header a, .top-header a{color:⟦c8:100⟧ !important;text-shadow:1px 1px ⟦c7:100⟧;font-family:'Special Elite', monospace !important;}\n#header input, #header-top input{background:#b6a34b !important;color:⟦c1:100⟧ !important;border:2px solid ⟦c4:100⟧ !important;}\n#header button, #header-top button{background:#84302a !important;color:⟦c8:100⟧ !important;border:2px solid ⟦c6:100⟧ !important;font-family:'Oswald', sans-serif !important;}\n<style> body{background-color:#d6d5cc !important;color:⟦c12:100⟧ !important;font-family:\"Courier New\", monospace !important;}\n.profile{background-color:⟦c13:100⟧ !important;color:⟦c12:100⟧ !important;border:2px solid ⟦c14:100⟧ !important;padding:12px !important;}\n.profile .heading{background-color:⟦c14:100⟧ !important;color:⟦c15:100⟧ !important;border:none !important;border-left:7px solid #d94b3c !important;border-radius:0 !important;padding:9px !important;font-family:\"Courier New\", monospace !important;font-size:14px !important;font-weight:bold !important;text-transform:uppercase;}\n.profile .blurbs{background-color:⟦c15:100⟧ !important;border:1px solid ⟦c14:100⟧ !important;padding:8px !important;}\n.profile .blurbs .heading{background-color:⟦c17:100⟧ !important;color:⟦c18:100⟧ !important;border-left-color:⟦c14:100⟧ !important;}\n.profile .blurbs::after{content:\"\";display:block;width:365px;height:365px;margin:18px auto 5px;background-image:url(\"⟦i3⟧\");background-size:cover;background-position:center;border:3px solid #438e98;outline:1px solid #d94c3e;background-color:#e8ce35;}\n.profile .table-section{background-color:⟦c13:100⟧ !important;border:1px solid ⟦c14:100⟧ !important;padding:5px !important;}\n.profile .details-table td{border:1px solid #b5b2a5 !important;padding:5px !important;}\n.profile .details-table td:first-child{background-color:⟦c17:100⟧ !important;color:⟦c18:100⟧ !important;font-weight:bold !important;}\n.profile .friends{background-color:#d5d4c8 !important;border:1px solid ⟦c14:100⟧ !important;padding:7px !important;}\n.profile .friends .heading{background-color:#d94b3c !important;color:⟦c18:100⟧ !important;border-left-color:⟦c15:100⟧ !important;}\n.profile .friends-grid img{border:3px solid ⟦c14:100⟧ !important;filter:saturate(0.85);transition:0.2s ease;}\n.profile .friends-grid img:hover{filter:saturate(1.3);transform:rotate(-2deg) scale(1.04);}\n.profile .contact{background-color:⟦c17:100⟧ !important;border:1px solid ⟦c14:100⟧ !important;}\n.profile .contact .heading{background-color:⟦c14:100⟧ !important;color:⟦c15:100⟧ !important;}\n.profile .comments-table{background-color:⟦c13:100⟧ !important;border:1px solid ⟦c14:100⟧ !important;}\n.profile .comments-table td{border-color:#b5b2a5 !important;}\n.profile a{color:#b13e30 !important;font-weight:bold !important;text-decoration:none !important;}\n.profile a:hover{color:⟦c17:100⟧ !important;text-decoration:underline !important;}\n.profile h1{color:⟦c14:100⟧ !important;font-family:\"Courier New\", monospace !important;text-transform:uppercase;letter-spacing:-2px;}\n.profile p{line-height:1.5;}\n#vinyl-gallery *{all:unset;}\n#vinyl-gallery{all:initial;width:100%;height:230px;margin:30px 0;display:flex;flex-direction:row;position:relative;margin-left:-6px;}\n#vinyl-gallery .vinyl{perspective:500px !important;width:25px;transition:width 0.5s;cursor:pointer;}\n#vinyl-gallery .vinyl:hover{width:148px;}\n#vinyl-gallery img{image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;backface-visibility:hidden;-webkit-transform-style:preserve-3d;transition:transform 0.5s, width 0.5s, height 0.5s, margin-top 0.5s;width:180px;height:180px;transform:rotateX(0deg) rotateY(25deg);border-radius:4px;border:2px solid ⟦c25:10⟧;box-shadow:-5px 0 15px ⟦c25:20⟧;}\n#vinyl-gallery .vinyl:hover img{transform:rotateX(0deg) rotateY(10deg) translateZ(1px);width:188px;height:188px;margin-top:-2px;}\n#vinyl-gallery .title{display:block;visibility:hidden;position:absolute;bottom:0px;text-align:center;width:100%;padding-left:6px;font-family:sans-serif;font-size:14px;font-weight:bold;color:rgba(255,255,255,0.60);pointer-events:none;text-shadow:1px 1px 2px ⟦c25:30⟧;}\n#vinyl-gallery .vinyl:hover + .title{visibility:visible;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#171b1b"
+    },
+    {
+      "key": "c2",
+      "label": "фон страницы 2",
+      "type": "color",
+      "value": "#0f1110"
+    },
+    {
+      "key": "c4",
+      "label": "шапка: фон",
+      "type": "color",
+      "value": "#9e3029"
+    },
+    {
+      "key": "c5",
+      "label": "шапка: фон 2",
+      "type": "color",
+      "value": "#141714"
+    },
+    {
+      "key": "c6",
+      "label": "шапка: рамка",
+      "type": "color",
+      "value": "#d5ad27"
+    },
+    {
+      "key": "c7",
+      "label": "шапка: свечение",
+      "type": "color",
+      "value": "#70251f"
+    },
+    {
+      "key": "c8",
+      "label": "шапка: текст",
+      "type": "color",
+      "value": "#e0b928"
+    },
+    {
+      "key": "c12",
+      "label": "фон: текст",
+      "type": "color",
+      "value": "#242424"
+    },
+    {
+      "key": "c13",
+      "label": "страница: фон",
+      "type": "color",
+      "value": "#deddd3"
+    },
+    {
+      "key": "c14",
+      "label": "страница: рамка",
+      "type": "color",
+      "value": "#252525"
+    },
+    {
+      "key": "c15",
+      "label": "заголовки: текст",
+      "type": "color",
+      "value": "#e7c92f"
+    },
+    {
+      "key": "c17",
+      "label": "заголовки: фон",
+      "type": "color",
+      "value": "#438d9b"
+    },
+    {
+      "key": "c18",
+      "label": "заголовки: текст 2",
+      "type": "color",
+      "value": "#171717"
+    },
+    {
+      "key": "c25",
+      "label": "картинки: рамка",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "i1",
+      "label": "фон: картинка",
+      "type": "image",
+      "value": "https://static.wikia.nocookie.net/radiohead/images/1/13/Hail_to_the_thief_cover.jpg/revision/latest/scale-to-width-down/1000?cb=20181023003049"
+    },
+    {
+      "key": "i2",
+      "label": "шапка: картинка",
+      "type": "image",
+      "value": "https://upload.wikimedia.org/wikipedia/ru/b/b8/%D0%9E%D0%B1%D0%BB%D0%BE%D0%B6%D0%BA%D0%B0_%D0%B0%D0%BB%D1%8C%D0%B1%D0%BE%D0%BC%D0%B0_Hail_to_the_theif_%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D1%8B_Radiohead.jpg?utm_source=ru.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "key": "i3",
+      "label": "о себе: картинка",
+      "type": "image",
+      "value": "https://files.catbox.moe/jxn0ec.gif"
+    },
+    {
+      "key": "i4",
+      "label": "картинка",
+      "type": "image",
+      "value": "https://m.media-amazon.com/images/I/41UVKIoqAAL._UX358_FMwebp_QL85_.jpg"
+    },
+    {
+      "key": "t1",
+      "label": "текст",
+      "type": "text",
+      "value": "Mindless Self Indulgence - if"
+    },
+    {
+      "key": "i5",
+      "label": "картинка 2",
+      "type": "image",
+      "value": "https://upload.wikimedia.org/wikipedia/ru/3/36/Justice_Cross_Cover_Art.jpg?utm_source=ru.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "key": "t2",
+      "label": "текст 2",
+      "type": "text",
+      "value": "Justice - Cross"
+    },
+    {
+      "key": "i6",
+      "label": "картинка 3",
+      "type": "image",
+      "value": "https://m.media-amazon.com/images/I/5100xIJNZ0L._SX300_SY300_QL70_FMwebp_.jpg"
+    },
+    {
+      "key": "t3",
+      "label": "текст 3",
+      "type": "text",
+      "value": "Radiohead - Kid A"
+    },
+    {
+      "key": "i7",
+      "label": "картинка 4",
+      "type": "image",
+      "value": "https://m.media-amazon.com/images/I/61-XnN2xZ+L._SY300_SX300_QL70_FMwebp_.jpg"
+    },
+    {
+      "key": "t4",
+      "label": "текст 4",
+      "type": "text",
+      "value": "Radiohead - in Rainbows"
+    },
+    {
+      "key": "i8",
+      "label": "картинка 5",
+      "type": "image",
+      "value": "https://m.media-amazon.com/images/I/51Ho1ZD8pLL._SY300_SX300_QL70_FMwebp_.jpg"
+    },
+    {
+      "key": "t5",
+      "label": "текст 5",
+      "type": "text",
+      "value": "Have A Nice Life - Deathconsciousness"
+    },
+    {
+      "key": "i9",
+      "label": "картинка 6",
+      "type": "image",
+      "value": "https://upload.wikimedia.org/wikipedia/ru/a/af/Death_Grips_-_The_Money_Store.jpg?utm_source=ru.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "key": "t6",
+      "label": "текст 6",
+      "type": "text",
+      "value": "Death Grips - The Money Store"
+    },
+    {
+      "key": "t7",
+      "label": "текст 7",
+      "type": "text",
+      "value": "Radiohead - Hail to the Thief"
+    }
+  ],
+  "fonts": [
+    "Special Elite",
+    "Oswald",
+    "Permanent Marker"
+  ],
+  "html": "<div id=\"vinyl-gallery\"><div class=\"vinyl\"><img src=\"⟦i4⟧\"></div><div class=\"title\">⟦t1⟧</div><div class=\"vinyl\"><img src=\"⟦i5⟧\"></div><div class=\"title\">⟦t2⟧</div><div class=\"vinyl\"><img src=\"⟦i6⟧\"></div><div class=\"title\">⟦t3⟧</div><div class=\"vinyl\"><img src=\"⟦i7⟧\"></div><div class=\"title\">⟦t4⟧</div><div class=\"vinyl\"><img src=\"⟦i8⟧\"></div><div class=\"title\">⟦t5⟧</div><div class=\"vinyl\"><img src=\"⟦i9⟧\"></div><div class=\"title\">⟦t6⟧</div><div class=\"vinyl\"><img src=\"⟦i2⟧\"></div><div class=\"title\">⟦t7⟧</div></div>",
+  "id": "bbc60fd5-3732-4cf9-b898-55ffb59f9af8",
+  "source": "https://144.31.192.138/layouts/bbc60fd5-3732-4cf9-b898-55ffb59f9af8",
+  "title": "radiohead - hail to the thief",
+  "type": "theme"
+}

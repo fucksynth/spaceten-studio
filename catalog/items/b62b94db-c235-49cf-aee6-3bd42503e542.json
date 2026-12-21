@@ -1,0 +1,96 @@
+{
+  "author": "Inqbator",
+  "css": ":where(body *){background-color:transparent !important;background-image:none !important;}\nhtml{position:relative;background-color:⟦c1:100⟧ !important;background-image:radial-gradient(ellipse at 50% 35%, ⟦c2:100⟧ 0%, ⟦c3:100⟧ 100%) !important;background-attachment:fixed !important;}\nbody{background:transparent !important;color:⟦c4:100⟧ !important;font-family:Georgia, \"Times New Roman\", serif !important;font-size:13px !important;letter-spacing:.3px;}\nhtml::before{content:\"\";position:absolute;top:0;left:0;right:0;height:95px;z-index:-1;background:linear-gradient(180deg, ⟦c5:100⟧ 0%, ⟦c6:100⟧ 100%);border-bottom:1px solid ⟦c7:100⟧;}\ntable, td, th, div{color:⟦c4:100⟧ !important;}\nbody *, body *::before, body *::after{border-color:⟦c8:100⟧ !important;}\nh1, h2, h3, h4, h5{background:⟦c6:100⟧ !important;color:⟦c9:100⟧ !important;border:0 !important;border-bottom:1px solid ⟦c10:100⟧ !important;font-family:Georgia, \"Times New Roman\", serif !important;font-weight:normal !important;font-style:italic;text-transform:lowercase;letter-spacing:2px;padding:4px 10px !important;}\nh1{font-size:28px !important;}\na, a:link, a:visited{color:⟦c11:100⟧ !important;text-decoration:none !important;border-bottom:1px dotted ⟦c12:100⟧;}\na:hover{color:⟦c4:100⟧ !important;background:⟦c6:100⟧ !important;}\nimg{filter:grayscale(.5) contrast(.95) brightness(1.08);border:1px solid ⟦c8:100⟧ !important;}\n.blurbs, .interests, .friendSpace, .friends, .comments, .contactTable{background:⟦c13:55⟧ !important;border:1px solid ⟦c8:100⟧ !important;}\ntd.text, td.label, .label{background:⟦c14:100⟧ !important;color:⟦c9:100⟧ !important;}\ninput, textarea, select, button{background:#faf6f9 !important;color:⟦c4:100⟧ !important;border:1px solid ⟦c7:100⟧ !important;border-radius:0 !important;font-family:inherit !important;}\ninput[type=submit], button{background:⟦c6:100⟧ !important;}\ninput[type=submit]:hover, button:hover{background:⟦c10:100⟧ !important;color:⟦c13:100⟧ !important;}\n::selection{background:⟦c6:100⟧;color:⟦c4:100⟧;}\n::-webkit-scrollbar{width:10px;background:⟦c1:100⟧;}\n::-webkit-scrollbar-thumb{background:⟦c8:100⟧;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#efe8ee"
+    },
+    {
+      "key": "c2",
+      "label": "фон страницы 2",
+      "type": "color",
+      "value": "#f3eef2"
+    },
+    {
+      "key": "c3",
+      "label": "фон страницы 3",
+      "type": "color",
+      "value": "#e7dde8"
+    },
+    {
+      "key": "c4",
+      "label": "фон: текст",
+      "type": "color",
+      "value": "#5f5b66"
+    },
+    {
+      "key": "c5",
+      "label": "фон страницы 4",
+      "type": "color",
+      "value": "#edd9db"
+    },
+    {
+      "key": "c6",
+      "label": "фон страницы 5",
+      "type": "color",
+      "value": "#e8d2d5"
+    },
+    {
+      "key": "c7",
+      "label": "фон: рамка",
+      "type": "color",
+      "value": "#c9bcc4"
+    },
+    {
+      "key": "c8",
+      "label": "фон: рамка 2",
+      "type": "color",
+      "value": "#d8c9cf"
+    },
+    {
+      "key": "c9",
+      "label": "имя: текст",
+      "type": "color",
+      "value": "#7d7a84"
+    },
+    {
+      "key": "c10",
+      "label": "имя: рамка",
+      "type": "color",
+      "value": "#bcbabf"
+    },
+    {
+      "key": "c11",
+      "label": "ссылки: текст",
+      "type": "color",
+      "value": "#8a6f78"
+    },
+    {
+      "key": "c12",
+      "label": "ссылки: рамка",
+      "type": "color",
+      "value": "#bcaab1"
+    },
+    {
+      "key": "c13",
+      "label": "друзья: фон",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c14",
+      "label": "таблицы: фон",
+      "type": "color",
+      "value": "#f3e6e8"
+    }
+  ],
+  "fonts": [],
+  "html": "",
+  "id": "b62b94db-c235-49cf-aee6-3bd42503e542",
+  "source": "https://144.31.192.138/layouts/b62b94db-c235-49cf-aee6-3bd42503e542",
+  "title": "профиль в стиле альбома адреналин (deftones)",
+  "type": "widget"
+}

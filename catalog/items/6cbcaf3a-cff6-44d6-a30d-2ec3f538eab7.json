@@ -1,0 +1,162 @@
+{
+  "author": "bonbibonko",
+  "css": ":root{--archive-red:#8e1d19;--archive-red-dark:#591616;--archive-orange:#e8892e;--archive-line:#ce775b;--archive-paper:#fff2d8;--archive-grid:rgba(237,189,136,0.23);--archive-tab:linear-gradient(180deg,#ffede8 0%,#ffc3a9 42%,#d57965 49%,#f9d1b5 100%);--st-theme-text:⟦c11:100⟧;--st-theme-muted:#885f55;--st-theme-link:⟦c13:100⟧;--st-theme-surface:⟦c14:100⟧;--st-theme-panel:#ffe3bd;--st-theme-raised:#fff1df;--st-theme-border:#d6a16e;--st-theme-bevel:#f9e1c6;--st-theme-blue-border:#d49a64;--st-theme-blue-panel:#fbd6ae;--st-theme-blue-strong:#e59a70;--st-theme-blue-subtle:#fff0db;--st-theme-warm-panel:#f9dbbc;--st-theme-warm-border:#c88565;--st-theme-danger:#b3221d;}\nhtml,body{min-height:100vh;margin:0;background:#fffef9;color:⟦c11:100⟧;font-family:\"MS PGothic\",\"MS UI Gothic\",Arial,sans-serif;font-size:12px;}\nbody{display:flow-root;padding:5px 0 12px;}\na{color:⟦c13:100⟧;text-decoration:underline;}\na:hover{color:#b71918;}\n.container{width:960px;max-width:calc(100% - 12px);margin:0 auto;padding:5px;border:1px solid #e9d5bb;background:⟦c29:100⟧;display:grid;grid-template-columns:138px minmax(0,1fr);grid-template-rows:auto auto auto;gap:5px 7px;align-items:start;box-shadow:0 0 0 1px ⟦c30:100⟧;}\n.site-navigation{display:contents;}\n.site-header,nav .top{grid-column:2;grid-row:1;min-height:72px;height:auto;padding:7px 8px;gap:4px;border:1px solid #985d4e;border-radius:2px;color:⟦c30:100⟧;text-shadow:1px 1px #5d1616;background:linear-gradient(90deg,rgba(78,29,30,0.79),rgba(131,68,61,0.62) 42%,rgba(249,219,199,0.48)), url(\"⟦i1⟧\") center 36% / cover no-repeat;box-shadow:inset 0 0 0 2px #ffe5c9;}\n.site-header::before{display:none;}\n.site-header .logo img{width:145px;height:auto;filter:drop-shadow(0 1px 2px #39140c);}\n.site-header a,.site-header .top-theme-view button{color:⟦c38:100⟧;font-size:10px;text-shadow:1px 1px #691e17;}\n.site-header .search-aero-field input{border:1px solid #a75b4c;color:#542c25;background:#fff6e6;padding:3px 5px;font:11px Arial,sans-serif;border-radius:0;}\n.site-header .search-area{gap:3px;}\n.site-header .search-aero-submit{border:1px solid #995344;color:#77221b;background:var(--archive-tab);box-shadow:inset 0 0 0 1px #fff4e6;border-radius:1px;padding:3px 6px;font:11px Arial,sans-serif;}\n.site-navigation > .links{grid-column:1;grid-row:1 / span 3;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;flex-wrap:nowrap;gap:5px;margin:0;padding:3px;width:100%;min-width:0;background:⟦c46:100⟧;border:1px solid #d6a378;border-radius:0;position:sticky;top:5px;}\n.site-navigation > .links::before{content:\"SpaceTen\";display:block;padding:9px 3px 8px;background:linear-gradient(#f8b25e,#ce5621);color:⟦c30:100⟧;text-align:center;font:bold 13px Georgia,\"MS Mincho\",serif;text-shadow:1px 1px #833419;border:1px solid #a7441e;box-shadow:inset 0 0 0 2px #ffe6ab;}\n.site-navigation > .links li{display:block;flex:none;min-width:0;width:100%;}\n.site-navigation > .links li::after{content:none;}\n.site-navigation > .links li > a{position:relative;display:flex;align-items:center;justify-content:center;min-height:32px;width:100%;margin:0;padding:4px 5px;border:1px solid #932f2b;outline:1px solid #e4a383;border-radius:1px;background:var(--archive-tab);box-shadow:inset 0 0 0 2px ⟦c55:100⟧,inset 0 -3px 3px rgba(171,87,80,0.29);color:#742b25;font:bold 14px Georgia,\"MS UI Gothic\",serif;text-align:center;text-shadow:1px 1px ⟦c30:100⟧,0 1px ⟦c30:100⟧;text-decoration:none;overflow-wrap:anywhere;}\n.site-navigation > .links li > a::before{content:\"\";width:3px;height:3px;position:absolute;top:3px;left:3px;background:#a54f45;border:1px solid #f4c4ae;}\n.site-navigation > .links li:first-child > a{background:linear-gradient(#fff0fb,#e5bae9 46%,#c18fc8 50%,#f3d2ed);border-color:#87538e;outline-color:#c68ac4;color:#603463;}\n.site-navigation > .links li > a:hover, .site-navigation > .links li > a:focus-visible{background:linear-gradient(#fff4d8,#ffc46e 46%,#d97929 50%,#ffdc9d);color:#6e2018;text-decoration:none;outline-color:#b23d25;}\n.site-navigation > .links .aero-nav-icon{display:inline-block;width:13px;height:13px;}\nmain.st-profile-page{position:relative;grid-column:2;grid-row:2;margin:0;padding:0;width:100%;min-width:0;background:#fff0d9;border:1px solid #dda677;background-image:linear-gradient(90deg,transparent 19px,var(--archive-grid) 19px), linear-gradient(180deg,transparent 19px,var(--archive-grid) 19px);background-size:20px 20px;}\n.profile{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,30%);align-items:start;gap:7px;width:100%;min-width:0;padding:211px 6px 7px;color:#3a2924;font:12px/1.5 \"MS PGothic\",\"MS UI Gothic\",Arial,sans-serif;text-shadow:none;}\n.profile > .col{width:auto;display:block;min-width:0;padding:0;}\n.profile > .left{grid-column:2;grid-row:1;}\n.profile > .right{grid-column:1;grid-row:1;}\n.profile > .left > span{position:absolute;display:block;top:0;left:0;right:0;height:27px;z-index:2;}\n.profile h1{height:27px;margin:0;padding:3px 6px;display:flex;justify-content:center;align-items:center;gap:4px;color:#fff7dc;background:linear-gradient(90deg,#cd5b26,#eea143,#c85621);border-top:1px solid #fff7d7;border-bottom:1px solid #a15027;font:bold 16px Georgia,\"MS Mincho\",serif;line-height:20px;text-shadow:1px 1px #9b4520;overflow-wrap:anywhere;}\n.profile .general-about{position:absolute;top:31px;left:5px;right:5px;height:174px;display:grid;grid-template-columns:minmax(0,43%) minmax(0,1fr);align-items:center;gap:0;margin:0;padding:0;border:1px solid #bd6e59;border-radius:0;background:linear-gradient( 115deg,#f0cab3 0%,#ead9d2 30%,⟦c30:100⟧ 58%,#fff6e9 100% );box-shadow:inset 0 0 0 2px ⟦c14:100⟧;overflow:hidden;}\n.profile .profile-pic{float:none;width:100%;height:100%;max-width:none;margin:0;overflow:hidden;display:flex;align-items:stretch;justify-content:center;background:linear-gradient(145deg,#713e38,#e7b3a1);}\n.profile .profile-pic > a{display:block;width:100%;height:100%;}\n.profile .profile-pic img{display:block;width:100%;height:100%;max-width:100%;max-height:none;object-fit:cover;object-position:center 28%;border:0;border-radius:0;box-shadow:none;}\n.profile .profile-pic .st-profile-photo-placeholder{width:100%;height:174px;background:#a8766d;color:#fff4e8;}\n.profile .details{padding:10px 13px;margin:0;overflow:auto;max-height:172px;color:#652f27;text-align:center;font-family:Georgia,\"MS Mincho\",serif;font-size:14px;}\n.profile .details p{margin:4px 0;}\n.profile .details p:first-child{font-weight:bold;color:#893c2f;font-size:21px;line-height:1.2;}\n.profile .details .edit-link{font:10px Arial,sans-serif;}\n.profile .details a{color:#a53226;text-decoration:underline;}\n.profile .verified-badge, .profile .support-badge, .profile .verified-badge:hover, .profile .support-badge:hover{display:inline-block;flex:none;appearance:none;inline-size:1.25em;block-size:1.25em;width:1.25em;height:1.25em;min-width:0;min-height:0;padding:.1em;margin:0 .1em 0 .15em;border:0;border-radius:50%;background:none;box-shadow:none;font:inherit;line-height:0;vertical-align:middle;cursor:var(--st-cursor-pointer);}\n.profile .verified-badge svg,.profile .support-badge svg{display:block;width:100%;height:100%;overflow:visible;}\n.profile h1 .verified-badge,.profile h1 .support-badge{width:16px;height:16px;inline-size:16px;block-size:16px;}\n.profile > .left > :is(.mood,.url-info,.contact,.table-section,.st-profile-box){border:1px solid #d99b76;border-radius:0;background:#fff7e4;margin:0 0 7px;box-shadow:inset 0 0 0 1px ⟦c29:100⟧;overflow:hidden;}\n.profile .mood,.profile .url-info,.profile .st-profile-box{padding:7px;font-size:11px;overflow-wrap:anywhere;}\n.profile .contact .inner,.profile .table-section .inner{padding:5px;}\n.profile .contact .f-col{min-width:0;font-size:10px;padding:4px 0;}\n.profile .contact .f-col:hover{background:#ffe1c3;}\n.profile .contact a{color:#a02d1f;}\n.profile .details-table{border-spacing:2px;font-size:11px;}\n.profile .details-table td{padding:4px;border:1px solid #e6bb90;color:#51332a;background:⟦c100:100⟧;}\n.profile .details-table td:first-child{width:39%;color:#8d3c2c;background:#fbd4ae;font-weight:bold;}\n.profile > .right{display:flex;flex-direction:column;gap:6px;}\n.profile > .right > *{width:100%;margin:0;min-width:0;}\n.profile > .right > .profile-info{order:0;}\n.profile > .right > .blog-preview{order:1;}\n.profile > .right > .profile-bulletins{order:2;}\n.profile > .right > .blurbs{order:3;}\n.profile > .right > .friends:not(#comments){order:4;}\n.profile > .right > #comments{order:5;}\n.profile > .right > :is(.blog-preview,.profile-bulletins,.blurbs,.friends,.profile-info){border:1px solid #ce8b62;border-radius:0;color:⟦c11:100⟧;background:⟦c104:85⟧;box-shadow:inset 0 0 0 1px ⟦c105:100⟧;overflow:hidden;}\n.profile .heading,.profile .section-header{background:linear-gradient(90deg,#da6d3e,#f7ae65);border:0;border-top:1px solid #ffdfb4;border-bottom:1px solid #c66a43;border-radius:0;color:#fff9e8;padding:5px 6px;margin:0;font:bold 12px Georgia,\"MS Mincho\",serif;letter-spacing:.2px;text-shadow:1px 1px #9b4928;}\n.profile .heading h4{color:inherit;font:inherit;margin:0;}\n.profile .heading h4::before{content:\"◆ \";}\n.profile .heading a{color:#fff7df;text-decoration:underline;}\n.profile .inner{padding:7px;}\n.profile-info .inner{padding:5px;text-align:center;background:linear-gradient(⟦c113:100⟧,#f8d1a4);}\n.profile-info h2{font:bold 12px Georgia,serif;margin:0;}\n.profile-info a{color:#9c2a20;}\n.blog-preview{padding:8px;}\n.blog-preview h4{font:bold 13px Georgia,\"MS Mincho\",serif;color:#9c2921;border-bottom:1px solid #d99570;padding:0 0 5px;margin:0 0 6px;}\n.blog-preview > p{font-size:12px;padding:5px 0;margin:0;border-bottom:1px dashed #e0ad86;}\n.blog-preview > p::before{content:\"◆ \";color:#223abf;}\n.profile-bulletins table{width:100%;}\n.profile-bulletins th{background:#f0b783;color:#6c2b22;border:1px solid #d89971;padding:4px;}\n.profile-bulletins td{color:#433329;background:⟦c38:100⟧;border:1px solid #e8bf96;padding:5px;overflow-wrap:anywhere;}\n.profile-bulletins a{color:#2237bb;text-decoration:underline;}\n.blurbs .section{margin:0 0 8px;padding:6px;background:#fff7e8;border:1px solid #e5bd93;}\n.blurbs .section h4{color:#a93b20;font:bold 13px Georgia,serif;border-bottom:1px dashed #e09571;padding-bottom:4px;margin:0 0 5px;}\n.blurbs .section h4::before{content:\"◆ \";color:#223bbf;}\n.friends-grid{grid-template-columns:repeat(auto-fit,minmax(69px,1fr));gap:4px;}\n.friends-grid .person{background:⟦c131:100⟧;border:1px solid #e3b991;padding:4px;min-width:0;}\n.friends-grid .person img{border:1px solid #ba795d;border-radius:0;padding:1px;background:⟦c30:100⟧;max-width:100%;}\n.friends-grid .person p{font-size:10px;margin:2px 0 4px;overflow-wrap:anywhere;}\n#comments{--st-comment-background:#fff4df;}\n#comments .comments-table{width:100%;table-layout:fixed;border-spacing:2px;}\n#comments .comments-table td{background:⟦c100:100⟧;border:1px solid #e5b48c;padding:5px;color:#4e3328;min-width:0;}\n#comments .comments-table td:first-child{background:#f9d8b5;width:25%;font-size:11px;}\n#comments .comments-table td:first-child img{border:1px solid #c08b6c;border-radius:0;max-width:100%;}\n#comments .st-comment-main,#comments .st-comment-reply{background:none;color:#4b3228;}\n#comments .st-comment-actions,#comments .st-comment-interactions{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0;}\n#comments .st-comment-actions button{white-space:nowrap;overflow-wrap:normal;width:auto;min-width:0;}\n#comments .st-comment-reaction-trigger, #comments .st-comment-reaction-pill{color:#753820;}\n#comments .st-comment-reactions{background:⟦c113:100⟧;border-color:#d9a57f;}\n.profile .st-classic-button{color:#912c21;background:var(--archive-tab);border:1px solid #ad5c47;border-radius:1px;box-shadow:inset 0 0 0 1px ⟦c55:100⟧;padding:4px 8px;font:11px Arial,sans-serif;}\n.profile .st-classic-button:hover{background:#ffd09d;}\ntextarea,input[type=\"text\"],input[type=\"search\"],select{color:#50372d;background:#fffdf4;border:1px solid #bc896e;border-radius:0;}\nfooter{grid-column:2;grid-row:3;margin:0;padding:10px;background:⟦c46:100⟧;border:1px solid #d99c73;font:10px Arial,sans-serif;color:#90684a;}\nfooter a{color:#9e3928;}\n@media(max-width:820px){body{padding:3px 0;}\n.container{display:block;width:100%;max-width:100%;border:0;padding:4px;}\n.site-navigation{display:block;}\n.site-header,nav .top{min-height:60px;padding:5px;}\n.site-navigation > .links{position:static;display:none;flex-direction:row;flex-wrap:wrap;align-items:stretch;width:auto;padding:4px;gap:4px;}\n.site-navigation > .links[data-open=\"true\"]{display:flex;}\n.site-navigation > .links::before{display:none;}\n.site-navigation > .links li{width:auto;flex:1 1 86px;}\n.site-navigation > .links li > a{font-size:11px;min-height:28px;}\n.profile{display:block;padding:0 5px 5px;}\n.profile > .col{display:block;padding:0;margin:0;width:100%;}\n.profile > .left > span{position:static;display:block;height:auto;margin:5px 0;}\n.profile h1{height:auto;min-height:27px;}\n.profile .general-about{position:static;height:150px;margin:0 0 7px;}\n.profile .details{max-height:148px;padding:5px;font-size:12px;}\n.profile .details p:first-child{font-size:16px;}\n.profile .profile-pic .st-profile-photo-placeholder{height:150px;}\n.profile > .right{display:flex;}\n.profile > .left > .mood{margin-bottom:5px;}\n#comments .comments-table td{padding:4px;}\n}\nbody{font:11px \"MS PGothic\",\"MS UI Gothic\",Arial,sans-serif;background:⟦c30:100⟧;padding:1px 0 8px;}\n.container{width:790px;max-width:calc(100% - 8px);padding:3px;border:0;gap:4px 6px;grid-template-columns:116px minmax(0,1fr);background:⟦c30:100⟧;}\na{color:#1618bd;text-decoration:underline;}\n.profile{font:11px/1.35 \"MS PMincho\",Georgia,serif;}\n.profile .heading,.profile .section-header{padding:2px 4px;font:bold 11px/1.4 \"MS PMincho\",Georgia,serif;background:linear-gradient(90deg,#f2913a,#eeae53);color:⟦c30:100⟧;text-shadow:1px 1px #b85c29;}\n.profile .inner{padding:4px;}\n@media(min-width:821px){.site-header,nav .top{display:grid;grid-template-columns:92px minmax(0,1fr) 126px;grid-template-rows:35px 20px;min-height:63px;padding:3px 4px;gap:0 4px;border-color:#736b63;background:linear-gradient(90deg,rgba(244,233,228,0.69),rgba(253,244,227,0.85) 50%,rgba(243,228,213,0.64)),url(\"⟦i1⟧\") center 35% / cover no-repeat;box-shadow:inset 0 0 0 2px #fff9ef;}\n.site-header .logo-area{grid-column:1;grid-row:1/3;align-self:center;padding:4px 2px;background:#963a2d;}\n.site-header .logo img{width:86px;max-width:100%;height:auto;}\n.site-header::before{content:\"記憶ノ断片\";display:block;position:static;inset:auto;grid-column:2;grid-row:1;width:auto;height:auto;background:none;color:#87211a;font:900 30px/1 \"MS PMincho\",Georgia,serif;letter-spacing:-2px;text-align:center;text-shadow:1px 1px ⟦c30:100⟧,-1px -1px ⟦c30:100⟧,2px 2px #8e4d3e;z-index:auto;}\n.site-header .search-area{grid-column:2;grid-row:2;justify-self:center;align-self:center;gap:2px;}\n.site-header .search-aero-field input{width:112px;height:19px;font-size:10px;}\n.site-header .search-aero-submit{padding:2px 4px;font-size:10px;}\n.site-header .top-links{grid-column:3;grid-row:1/3;align-self:center;color:#7c2f27;}\n.site-header a,.site-header .top-theme-view button{color:#7f241d;text-shadow:0 1px ⟦c30:100⟧;font-size:9px;}\n.site-navigation > .links{position:static;gap:3px;border:1px solid #d6a67f;background:⟦c30:100⟧;padding:2px;}\n.site-navigation > .links::before{content:\"個人サイト\";font:bold 12px/1.4 \"MS PGothic\",Arial,sans-serif;padding:7px 2px;background:linear-gradient(#ffcd81,#df702f);}\n.site-navigation > .links li > a{min-height:26px;padding:2px 3px;border:1px solid #9c3d2b;outline:1px solid #eab791;background:linear-gradient(#fff2dc,#f7bba4 45%,#c89184 51%,#ffe1be);box-shadow:inset 0 0 0 2px ⟦c105:100⟧;font-size:0;line-height:1;}\n.site-navigation > .links li > a .aero-nav-icon{display:none;}\n.site-navigation > .links li > a::after{font:bold 16px/1.15 \"MS PMincho\",Georgia,serif;color:#79372d;}\n#site-nav li:nth-child(1) > a::after{content:\"トップページ\";}\n#site-nav li:nth-child(2) > a::after{content:\"ユーザー一覧\";}\n#site-nav li:nth-child(3) > a::after{content:\"メッセージ\";}\n#site-nav li:nth-child(4) > a::after{content:\"日 記\";}\n#site-nav li:nth-child(5) > a::after{content:\"更新情報\";}\n#site-nav li:nth-child(6) > a::after{content:\"掲 示 板\";}\n#site-nav li:nth-child(7) > a::after{content:\"レイアウト\";}\n#site-nav li:nth-child(8) > a::after{content:\"お気に入り\";}\n#site-nav li:nth-child(9) > a::after{content:\"新着通知\";}\n#site-nav .notification-badge{font:9px Arial,sans-serif;padding:1px 3px;min-width:12px;color:⟦c30:100⟧;}\n.site-navigation > .links li:first-child > a{background:linear-gradient(#fff2fb,#ddb0e5 46%,#b47fbc 50%,#f7d9f0);border-color:#914b94;outline-color:#c385bc;}\n.site-navigation > .links li > a:hover{background:linear-gradient(#fff5d9,#f7a963,#ffe3a8);}\n.site-navigation > .links::after{content:\"\";display:block;width:100%;height:99px;margin:4px 0 1px;border:1px solid #98694f;background:url(\"⟦i2⟧\") center / cover no-repeat;}\n.profile{padding:191px 3px 3px;gap:3px;grid-template-columns:minmax(0,1fr) 196px;}\n.profile > .left > span{height:18px;}\n.profile h1{height:18px;padding:0 5px;font:bold 11px/18px \"MS PMincho\",Georgia,serif;background:linear-gradient(90deg,#f18b3d,#eeb358);color:⟦c30:100⟧;text-shadow:0 1px #ac5929;}\n.profile h1::before{content:\"◇◆ PROFILE NEWS ◆◇\";font:bold italic 9px Georgia,serif;margin-right:5px;}\n.profile h1 .verified-badge,.profile h1 .support-badge{inline-size:15px;block-size:15px;width:15px;height:15px;}\n.profile .general-about{top:21px;left:3px;right:3px;height:166px;grid-template-columns:minmax(0,1.6fr) 75px minmax(0,1fr);background:linear-gradient(110deg,#f9ede0,⟦c30:100⟧ 65%,⟦c131:100⟧);border-color:#cb7e54;}\n.profile .general-about::before{content:\"\";display:block;height:100%;background:#130c0c url(\"⟦i3⟧\") center / cover no-repeat;border-right:1px solid #7c4c40;}\n.profile .profile-pic{margin:0 4px;width:67px;height:83px;border:1px solid #b97664;background:⟦c30:100⟧;}\n.profile .profile-pic img{object-fit:cover;object-position:center;}\n.profile .profile-pic .st-profile-photo-placeholder{height:80px;font-size:9px;}\n.profile .details{max-height:162px;padding:5px 6px 5px 3px;color:#603127;font:11px/1.35 \"MS PMincho\",Georgia,serif;}\n.profile .details::before{content:\"管理人紹介\";display:block;font:bold 15px \"MS PMincho\",Georgia,serif;color:#a22b20;text-align:center;border-bottom:1px dotted #be7771;}\n.profile .details p:first-child{font-size:13px;}\n.profile .details .edit-link{font-size:9px;}\n.profile > .left{padding-top:264px;}\n.jp-promo-rail{position:absolute;top:191px;right:3px;width:196px;height:261px;overflow:hidden;background:#fff9e5;border:1px solid #cb845f;z-index:2;}\n.jp-promo-rail .jp-poster{display:block;width:100%;height:153px;overflow:hidden;position:relative;}\n.jp-promo-rail .jp-poster img{width:100%;height:153px;object-fit:cover;object-position:center;}\n.jp-promo-rail .jp-poster strong{position:absolute;inset:auto 0 0;padding:4px;color:#fff6e1;font:bold 18px \"MS PMincho\",Georgia,serif;text-align:center;text-shadow:1px 1px ⟦c199:100⟧,-1px -1px ⟦c199:100⟧;background:linear-gradient(transparent,rgba(98,36,31,0.82));}\n.jp-promo-rail .jp-partner-banner{display:block;margin:3px;border:1px solid #b26c4b;}\n.jp-promo-rail .jp-partner-banner img{display:block;width:100%;height:auto;}\n.jp-promo-rail p{font:9px Arial,sans-serif;margin:2px 3px;color:#773c2d;text-align:center;}\n.profile > .right{gap:3px;}\n.profile-info .inner{padding:2px;}\n.profile-info h2{font:bold 10px Arial,sans-serif;}\n.profile .blog-preview{min-height:137px;padding:4px;display:grid;grid-template-columns:minmax(0,1fr) 143px;gap:2px 4px;align-content:start;}\n.profile .blog-preview h4{grid-column:1/-1;padding:1px 2px;margin:0 0 3px;font-size:11px;}\n.profile .blog-preview h4::before{content:\"◆ 更新履歴 / \";color:#1c20ab;}\n.profile .blog-preview > p{grid-column:1;padding:4px 0;font-size:11px;}\n.profile .blog-preview::after{content:\"\";grid-column:2;grid-row:2 / span 6;height:103px;border:1px solid #c8765d;background:url(\"⟦i4⟧\") center 3px / 100% auto no-repeat,url(\"⟦i5⟧\") center 36px / 100% auto no-repeat,url(\"⟦i6⟧\") center 69px / 100% auto no-repeat,#ffdfba;}\n.profile-bulletins > .heading::before{content:\"新着情報・\";}\n.profile .blurbs > .heading h4::before{content:\"◆ 自己紹介 / \";}\n.profile .friends:not(#comments) > .heading h4::before{content:\"◆ お友達 / \";}\n#comments > .heading h4::before{content:\"◆ 掲示板 / \";}\n.profile .contact > .heading h4::before{content:\"◆ 連絡先 / \";}\n.profile > .left > :is(.mood,.url-info,.contact,.table-section,.st-profile-box){margin-bottom:3px;}\n.profile .mood,.profile .url-info,.profile .st-profile-box{padding:4px;font-size:10px;}\n.profile .details-table td,.profile-bulletins td,.profile-bulletins th{padding:2px;font-size:10px;}\n.blurbs .section{padding:4px;margin:0 0 3px;font-size:11px;}\n.blurbs .section h4{font-size:11px;padding:2px;}\n.friends-grid{gap:3px;grid-template-columns:repeat(4,minmax(0,1fr));}\n.friends-grid .person{padding:3px;}\n}\n@media(max-width:820px){.container{width:100%;max-width:100%;}\n.jp-promo-rail{width:100%;padding:4px;border:1px solid #ce8a62;background:⟦c104:100⟧;margin:6px 0;}\n.jp-promo-rail .jp-poster{display:block;text-align:center;}\n.jp-promo-rail .jp-poster img{width:190px;max-width:100%;height:auto;}\n.jp-promo-rail .jp-poster strong{display:block;color:#9a2a20;}\n.jp-promo-rail .jp-partner-banner{display:inline-block;max-width:48%;padding:2px;}\n.jp-promo-rail .jp-partner-banner img{max-width:100%;height:auto;}\n.jp-promo-rail p{font-size:9px;margin:4px;}\n}\n",
+  "fields": [
+    {
+      "key": "c11",
+      "label": "st theme text",
+      "type": "color",
+      "value": "#352622"
+    },
+    {
+      "key": "c13",
+      "label": "st theme link",
+      "type": "color",
+      "value": "#2039bd"
+    },
+    {
+      "key": "c14",
+      "label": "st theme surface",
+      "type": "color",
+      "value": "#fff9ea"
+    },
+    {
+      "key": "c29",
+      "label": "страница: фон",
+      "type": "color",
+      "value": "#fffdf7"
+    },
+    {
+      "key": "c30",
+      "label": "страница: свечение",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c38",
+      "label": "шапка: текст",
+      "type": "color",
+      "value": "#fff3de"
+    },
+    {
+      "key": "c46",
+      "label": "меню: фон",
+      "type": "color",
+      "value": "#fff9e9"
+    },
+    {
+      "key": "c55",
+      "label": "меню: свечение",
+      "type": "color",
+      "value": "#fff0df"
+    },
+    {
+      "key": "c100",
+      "label": "таблицы: фон",
+      "type": "color",
+      "value": "#fff8eb"
+    },
+    {
+      "key": "c104",
+      "label": "друзья: фон",
+      "type": "color",
+      "value": "#fff1d9"
+    },
+    {
+      "key": "c105",
+      "label": "друзья: свечение",
+      "type": "color",
+      "value": "#fff5df"
+    },
+    {
+      "key": "c113",
+      "label": "страница: фон 2",
+      "type": "color",
+      "value": "#fff0d7"
+    },
+    {
+      "key": "c131",
+      "label": "друзья: фон 2",
+      "type": "color",
+      "value": "#fff9ee"
+    },
+    {
+      "key": "c199",
+      "label": "jp promo rail: свечение",
+      "type": "color",
+      "value": "#a72420"
+    },
+    {
+      "key": "i1",
+      "label": "меню: картинка",
+      "type": "image",
+      "value": "https://images.unsplash.com/photo-1760042770809-2e7c359ddd8b?auto=format&fit=crop&w=1600&q=80"
+    },
+    {
+      "key": "i2",
+      "label": "меню: картинка 2",
+      "type": "image",
+      "value": "https://higurashianime.com/images/special/001/higurashi_icon007.png"
+    },
+    {
+      "key": "i3",
+      "label": "страница: картинка",
+      "type": "image",
+      "value": "https://www.bs11.jp/anime/img/higurashi.jpg"
+    },
+    {
+      "key": "i4",
+      "label": "страница: картинка 2",
+      "type": "image",
+      "value": "https://07th-expansion.net/Graphic/bn/bnr_rena.jpg"
+    },
+    {
+      "key": "i5",
+      "label": "страница: картинка 3",
+      "type": "image",
+      "value": "https://07th-expansion.net/Graphic/bn/bnr_ber.jpg"
+    },
+    {
+      "key": "i6",
+      "label": "страница: картинка 4",
+      "type": "image",
+      "value": "https://07th-expansion.net/Graphic/bn/bnr_rika.jpg"
+    },
+    {
+      "key": "l1",
+      "label": "ссылка",
+      "type": "link",
+      "value": "https://07th-expansion.net/archives/1215"
+    },
+    {
+      "key": "i7",
+      "label": "картинка",
+      "type": "image",
+      "value": "https://07th-expansion.net/wp-content/uploads/2017/08/higu_anime01.jpg"
+    },
+    {
+      "key": "t1",
+      "label": "текст",
+      "type": "text",
+      "value": "作品情報"
+    },
+    {
+      "key": "l2",
+      "label": "ссылка 2",
+      "type": "link",
+      "value": "https://07th-expansion.net/"
+    },
+    {
+      "key": "t2",
+      "label": "текст 2",
+      "type": "text",
+      "value": "応援バナー・© 07th Expansion"
+    }
+  ],
+  "fonts": [],
+  "html": "<div class=\"jp-promo-rail\"><a class=\"jp-poster\" href=\"⟦l1⟧\"><img alt=\"ひぐらしのなく頃に\" src=\"⟦i7⟧\"><strong>⟦t1⟧</strong></a><a class=\"jp-partner-banner\" href=\"⟦l2⟧\"><img alt=\"07th Expansion\" src=\"⟦i4⟧\"></a><a class=\"jp-partner-banner\" href=\"⟦l2⟧\"><img alt=\"07th Expansion\" src=\"⟦i5⟧\"></a><p>⟦t2⟧</p></div>",
+  "id": "6cbcaf3a-cff6-44d6-a30d-2ec3f538eab7",
+  "source": "https://144.31.192.138/layouts/6cbcaf3a-cff6-44d6-a30d-2ec3f538eab7",
+  "title": "記憶ノ断片 — JP Portal 2005",
+  "type": "theme"
+}

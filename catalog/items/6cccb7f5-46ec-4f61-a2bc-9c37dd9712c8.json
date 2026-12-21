@@ -1,0 +1,112 @@
+{
+  "author": "morvyn",
+  "css": ":root{--wood-dark:⟦c1:100⟧;--wood:⟦c2:100⟧;--leather:⟦c3:100⟧;--sand:⟦c4:100⟧;--dust:⟦c5:100⟧;--rust:⟦c6:100⟧;--gold:⟦c7:100⟧;--ink:⟦c8:100⟧;--text-color:⟦c9:100⟧;--glow:⟦c7:55⟧;}\nhtml, body{background:linear-gradient(⟦c10:55⟧, ⟦c11:75⟧), url(\"⟦i1⟧\") center center / cover no-repeat fixed !important;background-color:⟦c8:100⟧ !important;color:var(--text-color);font-family:'Cormorant Garamond', 'Special Elite', serif;font-size:19px;letter-spacing:0.3px;}\nnav .top{background:linear-gradient(180deg, ⟦c12:100⟧, ⟦c8:100⟧) !important;color:var(--gold) !important;border:2px solid var(--leather);border-bottom:4px solid var(--rust);font-family:'Rye', cursive;font-size:15px;letter-spacing:2px;border-radius:3px 3px 0 0;text-shadow:0 0 8px var(--glow), 1px 1px 0 ⟦c13:100⟧;box-shadow:inset 0 0 20px ⟦c13:60⟧;}\nnav .links{background:⟦c14:92⟧ !important;backdrop-filter:blur(4px);border:2px solid var(--leather);border-top:none;border-radius:0 0 3px 3px;}\nnav a{color:var(--sand) !important;font-family:'Special Elite', monospace;font-weight:bold;letter-spacing:1px;transition:0.3s;}\nnav a:hover{color:var(--gold) !important;text-shadow:0 0 10px var(--gold);}\nmain{background:radial-gradient(ellipse at center, rgba(60,40,20,0.55), rgba(15,10,5,0.88)), url(\"⟦i1⟧\") center center / cover no-repeat fixed !important;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);border:2px solid var(--leather);border-left:6px solid var(--rust);border-radius:4px 14px 14px 4px;box-shadow:0 10px 30px ⟦c13:80⟧, inset 0 0 30px rgba(60,30,10,0.60);color:var(--text-color);padding:18px;text-shadow:1px 1px 2px ⟦c13:95⟧;}\nmain::before{display:none !important;}\n.profile .blurbs .heading, .profile .friends .heading, .profile .contact .heading, .profile .table-section .heading, .home-actions .heading{background:linear-gradient(90deg, ⟦c2:100⟧, ⟦c1:100⟧) !important;color:var(--gold) !important;font-family:'Rye', cursive;font-size:14px;letter-spacing:2px;border-bottom:3px double var(--rust);padding:10px 14px;border-radius:3px 3px 0 0;text-shadow:1px 1px 0 ⟦c13:100⟧, 0 0 8px var(--glow);}\n.profile .contact, .profile .url-info, .profile .table-section, .home-actions, .profile .blurbs .section, .profile .friends .person, .comments-table td, .details-table td{background:linear-gradient(rgba(50,32,16,0.65), ⟦c10:85⟧), url(\"⟦i1⟧\") center center / cover no-repeat fixed !important;border:1px solid var(--leather) !important;color:var(--text-color) !important;border-radius:0 0 4px 4px;text-shadow:1px 1px 2px ⟦c13:95⟧;}\n.details-table td:first-child, .comments-table td:first-child{background:linear-gradient(90deg, ⟦c2:100⟧, ⟦c1:100⟧) !important;color:var(--gold) !important;font-family:'Special Elite', monospace;font-weight:bold;border-right:1px solid var(--rust) !important;text-shadow:1px 1px 0 ⟦c13:100⟧;}\n.profile-pic{position:relative;display:inline-block;padding:6px;background:linear-gradient(135deg, ⟦c12:100⟧, ⟦c8:100⟧);border:3px double var(--gold);border-radius:6px;box-shadow:0 0 12px var(--glow), inset 0 0 10px ⟦c13:90⟧;transition:0.3s;}\n.profile-pic:hover{transform:scale(1.04) rotate(-1deg);border-color:var(--rust);box-shadow:0 0 25px var(--gold);}\n.profile-pic img{border-radius:4px !important;display:block;filter:sepia(0.55) contrast(1.1) brightness(0.95);}\na{color:var(--gold) !important;text-decoration:none;font-weight:bold;transition:0.2s;text-shadow:0 0 4px ⟦c7:50⟧;}\na:hover{color:var(--rust) !important;text-shadow:0 0 10px var(--gold);text-decoration:underline wavy;}\nbutton, input[type=\"submit\"], .btn, .home-actions a{background:linear-gradient(180deg, ⟦c2:100⟧, ⟦c1:100⟧) !important;color:var(--dust) !important;border:2px solid var(--leather) !important;border-radius:4px !important;font-family:'Rye', cursive;font-size:11px;letter-spacing:1px;padding:6px 12px;box-shadow:0 3px 0 ⟦c8:100⟧, 0 0 10px ⟦c13:60⟧;transition:all 0.2s ease;}\nbutton:hover, input[type=\"submit\"]:hover, .btn:hover, .home-actions a:hover{background:linear-gradient(180deg, var(--rust), #7a2f0e) !important;color:#ffffff !important;box-shadow:0 3px 0 #4a1a05, 0 0 20px var(--glow);transform:translateY(-1px);}\nfooter{background:linear-gradient(180deg, ⟦c1:100⟧, ⟦c8:100⟧) !important;color:var(--sand) !important;font-family:'Special Elite', monospace;border-top:3px double var(--rust);border-bottom:3px solid var(--wood-dark);margin-top:20px;padding:12px;text-shadow:1px 1px 2px ⟦c13:100⟧;}\n*{cursor:url(\"⟦i2⟧\"), auto !important;}\n#vinyl-gallery *{all:unset;}\n#vinyl-gallery{all:initial;width:100%;height:230px;margin:30px 0;display:flex;flex-direction:row;position:relative;margin-left:-6px;}\n#vinyl-gallery .vinyl{perspective:500px !important;width:25px;transition:width 0.5s;cursor:pointer;}\n#vinyl-gallery .vinyl:hover{width:148px;}\n#vinyl-gallery img{image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;backface-visibility:hidden;-webkit-transform-style:preserve-3d;transition:transform 0.5s, width 0.5s, height 0.5s, margin-top 0.5s;width:180px;height:180px;transform:rotateX(0deg) rotateY(25deg);border-radius:4px;border:4px solid var(--dust);outline:2px solid var(--leather);box-shadow:-5px 0 15px ⟦c13:90⟧;}\n#vinyl-gallery .vinyl:hover img{transform:rotateX(0deg) rotateY(10deg) translateZ(1px) rotate(-2deg);width:188px;height:188px;margin-top:-2px;border-color:var(--gold);box-shadow:-5px 0 25px var(--glow);}\n#vinyl-gallery .title{display:block;visibility:hidden;position:absolute;bottom:0px;text-align:center;width:100%;padding-left:6px;font-family:'Rye', cursive;font-size:15px;color:var(--gold);pointer-events:none;text-shadow:1px 1px 3px ⟦c13:100⟧, 0 0 10px var(--glow);}\n#vinyl-gallery .vinyl:hover + .title{visibility:visible;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "wood dark",
+      "type": "color",
+      "value": "#2b1a0e"
+    },
+    {
+      "key": "c2",
+      "label": "wood",
+      "type": "color",
+      "value": "#4a2c17"
+    },
+    {
+      "key": "c3",
+      "label": "leather",
+      "type": "color",
+      "value": "#6b3f1d"
+    },
+    {
+      "key": "c4",
+      "label": "sand",
+      "type": "color",
+      "value": "#c9a876"
+    },
+    {
+      "key": "c5",
+      "label": "dust",
+      "type": "color",
+      "value": "#e8d5b0"
+    },
+    {
+      "key": "c6",
+      "label": "rust",
+      "type": "color",
+      "value": "#a8461a"
+    },
+    {
+      "key": "c7",
+      "label": "gold",
+      "type": "color",
+      "value": "#d4a017"
+    },
+    {
+      "key": "c8",
+      "label": "ink",
+      "type": "color",
+      "value": "#1a0f08"
+    },
+    {
+      "key": "c9",
+      "label": "текст",
+      "type": "color",
+      "value": "#f0e2c8"
+    },
+    {
+      "key": "c10",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#140c06"
+    },
+    {
+      "key": "c11",
+      "label": "фон страницы 2",
+      "type": "color",
+      "value": "#0a0603"
+    },
+    {
+      "key": "c12",
+      "label": "меню: фон",
+      "type": "color",
+      "value": "#3a2212"
+    },
+    {
+      "key": "c13",
+      "label": "меню: свечение",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c14",
+      "label": "меню: фон 2",
+      "type": "color",
+      "value": "#1e120a"
+    },
+    {
+      "key": "i1",
+      "label": "фон: картинка",
+      "type": "image",
+      "value": "https://i.imgur.com/l5tfQdh.jpeg"
+    },
+    {
+      "key": "i2",
+      "label": "курсор",
+      "type": "image",
+      "value": "https://cur.cursors-4u.net/nature/nat-10/nat975.cur"
+    }
+  ],
+  "fonts": [
+    "Rye",
+    "Special Elite",
+    "Cormorant Garamond"
+  ],
+  "html": "",
+  "id": "6cccb7f5-46ec-4f61-a2bc-9c37dd9712c8",
+  "source": "https://144.31.192.138/layouts/6cccb7f5-46ec-4f61-a2bc-9c37dd9712c8",
+  "title": "cowboy",
+  "type": "theme"
+}
