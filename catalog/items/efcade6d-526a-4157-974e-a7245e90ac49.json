@@ -1,0 +1,114 @@
+{
+  "author": "bonbibonko",
+  "css": "html, body, .container{--st-theme-text:⟦c1:100⟧;--st-theme-link:⟦c2:100⟧;--st-theme-muted:⟦c3:100⟧;--st-theme-surface:⟦c4:100⟧;--st-theme-panel:⟦c5:100⟧;--st-theme-border:#c3cbd4;--st-theme-blue-panel:⟦c7:100⟧;--st-theme-blue-border:#d3dce6;--st-theme-blue-subtle:#f5f7fa;--st-theme-warm-panel:#edf1f5;--st-theme-danger:#9c4238;--st-comment-background:⟦c4:100⟧;color-scheme:light;color:⟦c1:100⟧;background:⟦c4:100⟧;font:12px/1.45 Tahoma, Arial, sans-serif;}\nbody{min-height:100vh;}\n.container{width:850px;max-width:100%;margin:0 auto;}\n.profile{overflow-wrap:anywhere;}\na, .link-button, .count{color:⟦c2:100⟧;text-decoration:none;}\na:hover, .link-button:hover{text-decoration:underline;}\n:focus-visible{outline:2px solid #6898c8;outline-offset:2px;}\n::selection{background:#c3d8ed;color:#122e4b;}\nmain, .profile, .profile .details, .profile .mood, .profile .inner, .st-profile-blogs p{font:inherit;}\nmain{padding:12px;background:⟦c4:100⟧;}\n.site-header{height:46px;padding:0 14px;border:1px solid #46688d;border-top:0;border-radius:0 0 6px 6px;background:linear-gradient(⟦c16:100⟧, #4c6f96);box-shadow:inset 0 -1px 0 ⟦c4:14⟧;text-shadow:0 1px #36587d;}\n.site-header::before{display:none;}\n.logo{display:flex;align-items:center;font:bold 22px/1 Arial, sans-serif;letter-spacing:-1px;}\n.logo-img{position:absolute;width:1px;height:1px;clip-path:inset(50%);}\n.logo::before{content:\"S\";display:inline-grid;place-items:center;width:25px;height:25px;margin-right:2px;border-radius:5px;background:⟦c4:100⟧;color:#517399;box-shadow:0 1px 1px ⟦c20:100⟧;text-shadow:none;font-size:22px;}\n.logo::after{content:\"paceTen\";color:⟦c4:100⟧;}\n.logo:hover, .logo-area a:hover{text-decoration:none;}\n.top-links, .top-links a, .top-theme-view button{font:bold 11px/1.6 Tahoma, Arial, sans-serif;color:⟦c4:100⟧;}\n.search-area .search-aero-form{padding:0 5px;background:⟦c4:100⟧;border:1px solid #3e6187;border-radius:4px;box-shadow:inset 0 1px 2px ⟦c22:13⟧, 0 1px ⟦c4:27⟧;}\n.search-area .search-aero-field input[type=\"text\"]{font:12px Tahoma, Arial, sans-serif;background:transparent;border:0;padding:4px;}\n.search-area .search-aero-submit{background:transparent;border:0;padding:3px;}\n.search-area .search-aero-submit::after{display:none;}\n.search-area .search-aero-submit svg{display:block;width:15px;height:15px;filter:grayscale(1);}\n.search-area .search-aero-form:focus-within{outline:2px solid #c9e0f6;}\n.site-navigation > .links{background:#f3f6f9;border:0;}\n.site-navigation > .links li > a{color:⟦c2:100⟧;font:12px/1.45 Tahoma, Arial, sans-serif;}\n.site-navigation > .links li > a:hover{background:⟦c25:100⟧;color:⟦c2:100⟧;text-decoration:none;}\n.site-navigation .links .aero-nav-icon{display:none;}\n@media (min-width: 821px){body > .container:not(.st-app-embed){display:grid;grid-template-columns:139px minmax(0, 1fr);align-items:start;}\nnav.site-navigation{display:contents;}\n.site-header, .container > footer, .container > .st-error{grid-column:1/-1;}\n.site-header{justify-content:flex-start;gap:25px;}\n.logo-area{width:112px;}\n.search-area{width:210px;}\n.search-aero-form{width:100%;}\n.top-links{margin-left:auto;}\n.site-navigation > .links{display:block;padding:10px 8px 0 0;margin:0;background:⟦c4:100⟧;}\n#site-nav li{display:block;margin-bottom:1px;}\n#site-nav li::after{display:none;}\n#site-nav li > a{display:flex;align-items:center;font-size:0;gap:6px;padding:5px 6px;border-radius:2px;min-height:26px;}\n#site-nav li > a::after{content:var(--label);font-size:12px;}\n#site-nav .notification-badge{order:1;font-size:10px;margin:0 0 0 auto;padding:1px 3px;border-radius:3px;background:#dae3ed;color:⟦c20:100⟧;}\n#site-nav li:nth-child(3), #site-nav li:nth-child(7){margin-bottom:4px;padding-bottom:4px;border-bottom:1px solid #e7eaed;}\n#site-nav li > a::before{content:\"\";width:15px;height:15px;flex:none;background:#7894af;mask:var(--sign) center/contain no-repeat;}\n#site-nav a[href=\"/\"]{--label:\"Главная\";--sign:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M1%2011%2012%202l11%209-2%202-2-1v10h-5v-7h-4v7H5V12l-2%201z%22%2F%3E%3C%2Fsvg%3E\");}\n#site-nav a[href=\"/browse\"]{--label:\"Люди\";--sign:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M10%203a5%205%200%201%200%20.1%200zM1%2021v-3Q1%2014%2010%2014T19%2018v3zM16%203q8%205%200%2010%203-5%200-10M18%2014q6%200%205%207h-2q1-5-3-7%22%2F%3E%3C%2Fsvg%3E\");}\n#site-nav a[href=\"/messenger\"]{--label:\"Сообщения\";--sign:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M2%205h20l-10%208zM2%207.5l10%208%2010-8V20H2z%22%2F%3E%3C%2Fsvg%3E\");}\n#site-nav a[href=\"/blog\"]{--label:\"Блоги\";--sign:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M2%2022l1-6L16%203l5%205L8%2021zM17%202l2-2%205%205-2%202z%22%2F%3E%3C%2Fsvg%3E\");}\n#site-nav a[href=\"/bulletins\"]{--label:\"Объявления\";--sign:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M2%208h6l13-5v16L8%2014H7l2%207H5l-2-7H2z%22%2F%3E%3C%2Fsvg%3E\");}\n#site-nav a[href=\"/forum\"]{--label:\"Форум\";--sign:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M2%203h20v14H10l-6%205v-5H2zM6%207v2h12V7zM6%2011v2h8v-2z%22%2F%3E%3C%2Fsvg%3E\");}\n#site-nav a[href=\"/clubs\"]{--label:\"Группы\";--sign:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M1%204h22v17H1zM5%208h4v3H5zM5%2014h4v3H5zM12%208h7v2h-7zM12%2014h7v2h-7z%22%2F%3E%3C%2Fsvg%3E\");}\n#site-nav a[href=\"/layouts\"]{--label:\"Оформление\";--sign:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M2%202h9v9H2zM13%202h9v9h-9zM2%2013h9v9H2zM13%2013h9v9h-9z%22%2F%3E%3C%2Fsvg%3E\");}\n#site-nav a[href=\"/favs\"]{--label:\"Избранное\";--sign:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M12%201l3.3%207%207.7%201-5.5%205.5%201.3%207.6L12%2018.5l-6.8%203.6%201.3-7.6L1%209l7.7-1z%22%2F%3E%3C%2Fsvg%3E\");}\n#site-nav a[href=\"/activity\"]{--label:\"События\";--sign:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M3%2018l2-4V9q0-5%205-6V1h4v2q5%201%205%206v5l2%204zM9%2020h6q-3%206-6%200%22%2F%3E%3C%2Fsvg%3E\");}\n.container:not(.st-app-embed) > main{grid-column:2;min-width:0;border:1px solid #d9e0e7;border-top:0;box-shadow:1px 1px 2px ⟦c22:4⟧;}\n}\n.profile{position:relative;display:grid;grid-template-columns:200px minmax(0, 1fr);gap:15px;align-items:start;}\n.profile > .col{display:flex;flex-direction:column;padding:0;min-width:0;width:auto;}\n.profile h1{font:bold 15px/1.4 Tahoma, Arial, sans-serif;margin:0 0 9px;padding-bottom:5px;color:⟦c2:100⟧;border-bottom:1px solid ⟦c30:100⟧;}\n@media (min-width: 821px){.profile:not([data-app-profile-compact]) .st-profile-name{position:absolute;top:0;left:215px;right:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;}\n.profile:not([data-app-profile-compact]) .right{padding-top:37px;}\n}\n.profile .profile-pic{float:none;width:100%;max-width:100%;margin:0 0 8px;}\n.profile-pic a, .profile-pic img{display:block;width:100%;height:auto;}\n.profile-pic img{max-height:380px;object-fit:contain;background:#f1f4f7;}\n.st-avatar-placeholder, .st-comment-placeholder{font-size:0;background:radial-gradient(circle at 50% 36%, ⟦c4:100⟧ 0 18%, transparent 18.7%), radial-gradient(ellipse 47% 39% at 50% 94%, ⟦c4:100⟧ 0 75%, transparent 77%), #dae3ec;}\n.profile-pic .st-avatar-placeholder{display:block;width:100% !important;height:auto !important;aspect-ratio:1/1.12;}\n.details{color:#555555;}\n.details b, .mood b, .url-info b, .profile .label-col{color:⟦c34:100⟧;font-weight:normal;}\n.mood{margin:0 0 10px;font-size:11px;}\n.profile .contact{border:0;margin:0 0 12px;clear:both;}\n.profile .contact > .heading{display:none;}\n.contact .inner, .contact .f-row, .contact .f-col{padding:0;margin:0;gap:0;}\n.contact .f-row{display:block;}\n.contact .f-col:empty{display:none;}\n.contact .f-col a{display:flex;align-items:center;gap:7px;padding:5px 7px;font-size:12px;font-weight:normal;border-bottom:1px solid ⟦c35:100⟧;}\n.contact .f-col a:hover{background:⟦c25:100⟧;text-decoration:none;}\n.contact .f-col img{width:14px;height:14px;margin:0;filter:grayscale(.7);}\n.profile .contact .f-col a:has(img[src$=\"/email.png\"]){justify-content:center;margin:6px 0;}\n.contact a img[src$=\"/email.png\"]{display:none;}\n@media (min-width: 821px){.contact .inner{display:flex;flex-direction:column;}\n.contact .f-row{display:contents;}\n.contact .f-col:has(img[src$=\"/email.png\"]){order:-1;}\n}\n.st-profile-url, .st-profile-box{padding:7px;background:#f5f7f9;border:1px solid #e4e8ed;font-size:11px;}\n.profile .url-info p{margin:0;}\n.profile .table-section{border:0;margin-bottom:12px;}\n.profile .table-section .inner{padding:4px 0;}\n.details-table, .comments-table{border-collapse:collapse;}\n.details-table td{padding:4px 3px;background:⟦c4:100⟧;border-bottom:1px solid #eef0f2;font-size:11px;}\n.details-table td:first-child{width:36%;background:⟦c4:100⟧;font-weight:normal;color:⟦c34:100⟧;}\n.interests-table tr:has(.data-col > p:only-child:empty), .interests-section:not(:has(.data-col:not(:empty) > :not(p:empty))){display:none;}\n.profile .heading, .blog-preview h4, .profile-bulletins > .section-header{display:flow-root;color:⟦c39:100⟧;font:bold 12px/1.45 Tahoma, Arial, sans-serif;background:⟦c7:100⟧;border:0;border-top:1px solid ⟦c30:100⟧;padding:4px 7px;margin:0;}\n.heading .more, .blog-preview h4 a, .profile-bulletins h4 a{font-weight:normal;font-size:11px;}\n.profile .heading h4, .blog-preview h4{font-size:0;}\n.heading h4::before, .blog-preview h4::before{font:bold 12px/1.45 Tahoma, Arial, sans-serif;}\n.blurbs .heading h4::before{content:\"Информация\";}\n.table-section .heading h4::before{content:\"Ссылки\";}\n.interests-section .heading h4::before{content:\"Интересы\";}\n.friends .heading h4::before{content:\"Друзья\";}\n#comments .heading h4::before{content:\"Стена\";}\n.blog-preview h4::before{content:\"Заметки\";}\n.blog-preview h4 a{float:right;}\n.profile .inner{padding:8px 6px;}\n.profile .contact .inner{padding:0;}\n.profile .blurbs{order:-2;margin-bottom:10px;}\n.blurbs .section{display:grid;grid-template-columns:116px minmax(0,1fr);padding:4px 0;margin:0;gap:6px;}\n.blurbs .section > *{grid-column:2;min-width:0;}\n.blurbs .section .blurb-header{grid-column:1;color:⟦c34:100⟧;font-weight:normal;margin:0;}\n.blurbs .section p{margin:0;}\n.blurbs .section:has(> .st-layout-text:empty:last-child){display:none;}\n.blurbs:has(.section:first-child > .st-layout-text:empty):has(.section:last-child > .st-layout-text:empty){display:none;}\n.blurbs .section .blurb-header{font-size:0;}\n.blurbs .section .blurb-header::before{content:\"О себе\";font-size:12px;}\n.blurbs .section + .section .blurb-header::before{content:\"Кого ищу\";}\n.st-profile-edit-box{order:-3;border:0;padding:0;text-align:right;margin:0 0 8px;}\n.st-profile-edit-box .inner{padding:0;}\n.st-profile-edit-box h2{font-size:11px;font-weight:normal;}\n.profile .right > .friends:not(#comments){order:-1;}\n.profile .friends, .profile .blog-preview{margin:0 0 12px;}\n.friends .inner > p:not(.st-profile-comment-nav){margin:0 0 8px;color:⟦c34:100⟧;font-size:11px;}\n.friends .inner > p b{font-weight:normal;}\n.friends-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px;}\n.friends-grid .person{display:flex;flex-direction:column-reverse;justify-content:end;align-items:center;font:11px Tahoma, Arial, sans-serif;}\n.friends-grid .person p{margin:4px 0 0;max-width:100%;}\n.friends-grid .person :is(img,.st-avatar-placeholder){display:block;width:70px !important;height:70px !important;object-fit:cover;}\n.blog-preview p{margin:0;padding:6px;border-bottom:1px solid #edf0f3;}\n.blog-preview p a{font-size:11px;}\n.profile-bulletins th, .profile-bulletins td{border:1px solid ⟦c35:100⟧;font-size:11px;padding:5px;}\n#comments .inner{padding:0;}\n.st-profile-comment-nav{margin:0;padding:7px 6px;font-size:11px;font-weight:normal;background:#f7f8fa;color:#6c7885;}\n.st-profile-comment-nav b, .profile .friends .count{color:⟦c39:100⟧;font-weight:bold;}\n.st-profile-comment-nav .st-comment-sort{min-height:23px;font:11px Tahoma, Arial, sans-serif;color:⟦c2:100⟧;border-color:#bdc9d7;}\n.comments-table tr{position:relative;border-top:1px solid ⟦c30:100⟧;}\n.comments-table td{vertical-align:top;padding:10px 3px 10px 0;background:⟦c4:100⟧;}\n.comments-table td:first-child{width:64px;padding:10px 7px 10px 2px;text-align:left;background:⟦c4:100⟧;}\n.comments-table td:first-child > p{margin:0;position:absolute;top:9px;left:64px;right:3px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:bold;}\n.comments-table td:first-child > :is(img,.st-comment-placeholder){width:50px;height:50px;object-fit:cover;margin:0;}\n.comments-table td:nth-child(2){padding-top:28px;}\n.st-comment-main{min-width:0;display:flex;flex-direction:column;}\n.st-comment-main > .st-body{margin:0 0 4px;font:12px/1.5 Tahoma, Arial, sans-serif;}\n.comments-table td > .st-comment-main > .st-byline{order:1;margin:3px 0 0;}\n.st-byline time, .st-byline > span:not([role]){color:⟦c34:100⟧;font-size:11px;}\n.st-comment-footer{order:2;margin:0;font-size:11px;}\n.st-comment-report{color:#6b8299;font-size:11px;}\n.st-comment-report img{display:none;}\n.st-comment-reactions{--st-reaction-menu:⟦c4:100⟧;--st-reaction-text:⟦c2:100⟧;--st-reaction-selected:#dae5ef;--st-reaction-fill:#e9eff5;--st-reaction-border:#d1dbe5;}\n.st-reply-branch{padding:0;margin:6px 0 0;border:0;}\n.st-reply-list{gap:0;}\n.st-comment-reply{padding:7px 0;border:0;border-top:1px solid #e7ebee;background:⟦c4:100⟧;}\n.st-reply-context{font-size:11px;color:⟦c34:100⟧;}\n.st-reply-toggle{font-size:11px;color:⟦c39:100⟧;}\n.st-comment-reply .st-byline > a{font-weight:bold;}\n.st-comments > .st-actions{border-top:1px solid ⟦c30:100⟧;padding:9px 0;margin:0;justify-content:center;}\n.st-comments .st-classic-button, .st-comments > .st-actions button, .st-reply-pages button, .profile .contact .f-col a:has(img[src$=\"/email.png\"]){background:linear-gradient(#6b8bad, #52759c);color:⟦c4:100⟧;border:1px solid #49688b;box-shadow:inset 0 1px ⟦c4:22⟧;text-shadow:0 1px #405e7d;border-radius:2px;padding:4px 11px;font:11px/1.45 Tahoma, Arial, sans-serif;}\n.st-comments .st-classic-button:hover, .st-comments > .st-actions button:hover, .st-reply-pages button:hover, .profile .contact .f-col a:has(img[src$=\"/email.png\"]):hover{color:⟦c4:100⟧;background:⟦c16:100⟧;text-decoration:none;}\n.st-comments button:disabled{opacity:.48;}\n.st-comments textarea{background:⟦c4:100⟧;border:1px solid #c0cad5;color:⟦c1:100⟧;padding:7px;}\nfooter{background:⟦c4:100⟧;font:11px/1.5 Tahoma, Arial, sans-serif;color:#8193a7;padding:15px 4px 25px;}\nfooter .links li:not(:last-child)::after{content:\" · \";padding:0 3px;color:#95a3b3;}\n@media (max-width: 820px){.site-header{height:auto;min-height:45px;padding:6px 9px;border-radius:0;}\n.top-links, .top-theme-view button, .top-links a{font-size:11px;}\n.site-header.has-theme-view .top-links{text-align:left;}\n.top-links br{display:none;}\n.top-links .support-link{margin-left:6px;}\n.site-navigation > .links li > a{font-size:12px;min-height:35px;}\n.profile .profile-pic{float:left;width:min(34%, 160px);margin:0 12px 9px 0;}\n.profile .general-about{display:contents;}\n.profile .left{display:flow-root;}\n.profile .left > :is(.url-info,.table-section,.section-header){clear:both;}\n.profile .details{font-size:13px;}\n.profile .contact .inner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6px;}\n.profile .contact .f-row{display:contents;}\n.profile .contact .f-col a{padding:7px 3px;font-size:11px;min-height:33px;}\n.profile .contact .f-col a:has(img[src$=\"/email.png\"]){margin:0;}\n.profile .contact .st-profile-feedback{grid-column:1/-1;}\n.profile .details-table td, .st-comment-main > .st-body{font-size:13px;}\n.profile .heading, .heading h4::before, .blog-preview h4::before{font-size:13px;}\n.profile .heading h4{font-size:0;}\n.st-comments > .st-actions button, .st-profile-comment-nav .st-comment-sort{min-height:32px;}\n.st-profile-comment-nav > span:first-child{text-wrap:wrap;}\n.blurbs .section{display:block;}\n.blurbs .section .blurb-header{margin-bottom:2px;}\n.friends-grid .person :is(img,.st-avatar-placeholder){width:60px !important;height:60px !important;}\n}\n@media (max-width: 420px){main{padding:9px;}\n.comments-table td:first-child{width:47px;padding-left:0;}\n.comments-table td:first-child > p{left:47px;}\n.comments-table td:first-child > :is(img,.st-comment-placeholder){width:39px;height:39px;}\n.st-comment-reply{grid-template-columns:24px minmax(0,1fr);gap:5px;}\n.st-reply-avatar{width:24px;height:24px;}\n}\n.vk-audio{background:⟦c4:100⟧;color:⟦c39:100⟧;margin:0 0 12px;min-width:0;}\n.vk-audio .vk-audio-title{font:bold 12px/17px Tahoma, Arial, sans-serif;height:26px;padding:4px 7px;background:⟦c7:100⟧;border-top:1px solid ⟦c30:100⟧;}\n.vk-audio-title a{float:right;font-weight:normal;font-size:11px;color:⟦c2:100⟧;}\n.vk-audio iframe{display:block;margin:0;border:0;width:100%;height:42px;}\n.st-profile-page:has(#code > .vk-audio){position:relative;display:flex;flex-direction:column;}\n#code:has(> .vk-audio){display:contents;}\n#code > .vk-audio{order:-1;}\n@supports (anchor-name: --vk-wall) and (left: anchor(left)) and (width: anchor-size(width)){.st-profile-page:has(#code > .vk-audio) #comments{anchor-name:--vk-wall;padding-top:80px;}\n.st-profile-page:has(#comments) #code > .vk-audio{position:absolute;position-anchor:--vk-wall;left:anchor(left);top:anchor(top);width:anchor-size(width);margin:0;}\n}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "st theme text",
+      "type": "color",
+      "value": "#222222"
+    },
+    {
+      "key": "c2",
+      "label": "st theme link",
+      "type": "color",
+      "value": "#2b587a"
+    },
+    {
+      "key": "c3",
+      "label": "st theme muted",
+      "type": "color",
+      "value": "#708499"
+    },
+    {
+      "key": "c4",
+      "label": "st theme surface",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c5",
+      "label": "st theme panel",
+      "type": "color",
+      "value": "#f1f3f5"
+    },
+    {
+      "key": "c7",
+      "label": "st theme blue panel",
+      "type": "color",
+      "value": "#e9edf1"
+    },
+    {
+      "key": "c16",
+      "label": "шапка: фон",
+      "type": "color",
+      "value": "#6486aa"
+    },
+    {
+      "key": "c20",
+      "label": "logo: свечение",
+      "type": "color",
+      "value": "#34577b"
+    },
+    {
+      "key": "c22",
+      "label": "поиск: свечение",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c25",
+      "label": "меню: фон",
+      "type": "color",
+      "value": "#e1e7ed"
+    },
+    {
+      "key": "c30",
+      "label": "имя: рамка",
+      "type": "color",
+      "value": "#dae1e8"
+    },
+    {
+      "key": "c34",
+      "label": "настроение: текст",
+      "type": "color",
+      "value": "#777777"
+    },
+    {
+      "key": "c35",
+      "label": "блок контактов: рамка",
+      "type": "color",
+      "value": "#e7ebef"
+    },
+    {
+      "key": "c39",
+      "label": "заголовки: текст",
+      "type": "color",
+      "value": "#45688e"
+    },
+    {
+      "key": "l1",
+      "label": "ссылка",
+      "type": "link",
+      "value": "https://twelvety9.bandcamp.com/track/memories"
+    },
+    {
+      "key": "t1",
+      "label": "текст",
+      "type": "text",
+      "value": "Bandcamp ↗"
+    },
+    {
+      "key": "t2",
+      "label": "текст 2",
+      "type": "text",
+      "value": "Аудиозаписи"
+    }
+  ],
+  "fonts": [],
+  "html": "<div class=\"vk-audio\"><div class=\"vk-audio-title\"><a href=\"⟦l1⟧\">⟦t1⟧</a>⟦t2⟧</div></div>",
+  "id": "efcade6d-526a-4157-974e-a7245e90ac49",
+  "source": "https://144.31.192.138/layouts/efcade6d-526a-4157-974e-a7245e90ac49",
+  "title": "ВКонтакте 2011 года",
+  "type": "theme"
+}

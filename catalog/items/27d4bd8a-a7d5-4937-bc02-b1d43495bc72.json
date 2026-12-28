@@ -1,0 +1,148 @@
+{
+  "author": "bonbibonko",
+  "css": ":root{--st-theme-text:⟦c1:100⟧;--st-theme-muted:⟦c2:100⟧;--st-theme-link:⟦c3:100⟧;--st-theme-surface:⟦c4:100⟧;--st-theme-panel:⟦c5:100⟧;--st-theme-raised:⟦c6:100⟧;--st-theme-border:⟦c7:100⟧;--st-theme-blue-panel:⟦c8:100⟧;--st-theme-blue-border:⟦c9:100⟧;--st-theme-blue-strong:#988969;--st-theme-blue-subtle:#272b23;--st-theme-warm-panel:#403b2d;--st-theme-warm-border:#b09b66;--metal:linear-gradient(145deg,#b7a475,#453d2a 14%,#11120e 32%,#8f7d52 46%,#2a291e 72%,#af9b6d 88%,#302b20);--head:linear-gradient(#6f6751,#393a33 38%,#171b19 49%,#23241e 80%,#796c4c);--gold:#c7b17a;--panel:linear-gradient(140deg,rgba(46,48,40,0.93),rgba(17,22,18,0.93));}\nhtml,body{margin:0;padding:0;display:flow-root;min-height:100%;color:#e5dfca;background:#111712;}\nbody{font:12px/1.35 Tahoma,Verdana,Arial,sans-serif;background-image:linear-gradient(180deg,rgba(4,10,4,0.65) 0%,rgba(23,30,16,0.27) 36%,rgba(9,13,9,0.75) 100%),url(\"⟦i1⟧\");background-size:cover;background-position:center top;background-attachment:scroll;}\na{color:#efcf94;text-decoration:none;}\na:hover{color:#fff2c3;text-decoration:underline;}\n.container{width:1180px;max-width:100%;padding:5px 5px 0;margin:0 auto;box-sizing:border-box;}\n.site-navigation{display:flex;flex-direction:column;gap:1px;padding:4px;margin:0 0 6px;border:3px solid #786441;border-top-color:#c1ab75;border-radius:4px;background:var(--metal);box-shadow:inset 0 0 0 1px #171713,0 3px 7px ⟦c39:67⟧;}\n.site-header,nav .top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 7px;color:⟦c40:100⟧;background:var(--head);border:1px solid #9c8b63;}\n.site-header a,.site-header .top-links a{color:⟦c40:100⟧;}\n.site-header .logo img{max-width:138px;filter:drop-shadow(0 1px 2px #dbc17d);}\n.site-header input,.site-header .search-area input{border:1px solid #8f7e55;border-radius:2px;background:#111711;color:#f1e4ca;padding:4px 6px;}\n.site-header button,.site-header .search-area button{background:var(--head);border:1px solid #ab996a;border-radius:2px;color:#f3e1b8;}\n.site-navigation>.links{display:flex;justify-content:center;flex-wrap:wrap;gap:3px;margin:0;padding:0;list-style:none;}\n.site-navigation>.links li{min-width:0;flex:1 1 auto;margin:0;padding:0;}\n.site-navigation>.links li>a{display:flex;align-items:center;justify-content:center;min-height:30px;padding:4px;border:1px solid #9e895a;border-radius:2px;color:#f4e8ce;background:var(--head);font:bold 11px Tahoma,Arial;text-shadow:0 1px ⟦c39:100⟧;box-shadow:inset 0 0 0 1px #191a14;}\n.site-navigation>.links li>a:hover{background:linear-gradient(#887548,#3a3523,#70603b);color:#fff3c5;}\nmain.st-profile-page{position:relative;display:grid;grid-template-columns:22% minmax(0,1fr) 20%;grid-template-rows:auto auto auto auto auto;gap:7px;align-items:start;min-width:0;padding:0 0 9px;background:transparent;}\n#code,.realm,.profile,.profile>.right{display:contents;}\n.realm-hotbar{grid-column:2;grid-row:1;display:flex;flex-wrap:wrap;justify-content:center;gap:3px;min-width:0;padding:4px;border:3px ridge #9c8d63;background:linear-gradient(#272922,#0a0c08);box-shadow:0 2px 5px rgba(9,12,8,0.74);}\n.realm-slot{position:relative;display:block;width:41px;height:41px;border:2px ridge #988967;border-radius:3px;background-image:url(\"data:image/webp;base64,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\");background-size:300% 300%;background-color:#262620;box-shadow:inset 0 0 0 1px #0c0e08,0 1px 3px ⟦c39:100⟧;overflow:hidden;}\n.realm-slot b{position:absolute;bottom:0;right:0;background:rgba(23,25,15,0.85);padding:1px 3px;color:#f5e7aa;font:bold 10px Tahoma;text-shadow:0 1px ⟦c39:100⟧;}\n.realm-slot:hover{filter:brightness(1.25);border-color:#e0bf6e;}\n.realm-mapbox{grid-column:3;grid-row:1/3;position:relative;align-self:start;padding:7px 4px;text-align:center;}\n.realm-map{position:relative;width:142px;max-width:100%;aspect-ratio:1;margin:auto;border:7px ridge #958767;border-radius:50%;background:radial-gradient(ellipse at 38% 42%,#aaa081 3%,transparent 4%),repeating-linear-gradient(37deg,transparent 0 26px,rgba(131,112,78,0.40) 27px 29px,transparent 30px 57px),repeating-radial-gradient(ellipse at 28% 25%,#c1b48a 0 16px,#c9b993 17px 25px,#a5936c 26px 27px,#d1c8a7 28px 47px);box-shadow:0 0 0 1px #161b12,inset 0 0 12px #4d4631,0 4px 9px ⟦c39:73⟧;overflow:hidden;}\n.realm-map:before{content:\"\";position:absolute;left:15%;top:-15%;width:45%;height:140%;border-right:9px solid #e4d5a9;border-bottom:6px solid #cabc96;border-radius:50%;transform:rotate(-42deg);box-shadow:2px 0 #806b49;}\n.realm-map:after{content:\"\";position:absolute;left:57%;top:44%;width:12px;height:12px;border:2px solid #e0eec0;background:#51a748;box-shadow:0 1px 3px #142c0c;transform:rotate(45deg);}\n.realm-map b{position:absolute;z-index:1;left:0;right:0;top:4%;font:bold 13px Georgia;color:#45371f;text-shadow:0 1px #eee0b6;}\n.realm-mapname{display:block;margin:-3px auto 0;max-width:170px;padding:4px 7px;position:relative;border:2px ridge #8e7e54;background:var(--head);font:11px Tahoma;color:#eadfbd;text-shadow:0 1px ⟦c39:100⟧;}\n.realm-mapstats{display:flex;justify-content:center;gap:4px;margin-top:6px;}\n.realm-mapstats span{width:28px;height:28px;border:2px ridge #8d805b;display:grid;place-items:center;background:var(--head);color:#e8d5a0;font:bold 17px Georgia;}\n.realm-world{grid-column:2;grid-row:2/4;position:relative;min-height:480px;border:3px ridge #a59469;background:linear-gradient(0deg,rgba(16,23,8,0.65),transparent 45%),url(\"⟦i1⟧\") center center/cover;box-shadow:inset 0 0 0 1px #171a11,0 2px 7px ⟦c39:73⟧;overflow:hidden;}\n.realm-landscape{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.88) saturate(1.1);}\n.realm-world:before{z-index:1;content:\"\";position:absolute;inset:5px;border:1px solid rgba(188,165,121,0.50);pointer-events:none;}\n.realm-location{position:absolute;z-index:2;top:15px;left:0;right:0;text-align:center;font:bold 22px Georgia,serif;color:#f3df9e;text-shadow:0 2px 2px #171b0c,0 0 7px ⟦c39:100⟧;letter-spacing:.4px;}\n.realm-location small{display:block;font:11px Tahoma;color:#d6eab4;letter-spacing:1px;margin-top:4px;}\n.realm-video{position:absolute;z-index:2;right:13px;bottom:15px;width:47%;max-width:295px;background:#161b13;border:3px ridge #af9c69;padding:3px;box-shadow:0 2px 6px ⟦c39:73⟧;}\n.realm-video summary{cursor:pointer;list-style:none;position:relative;display:block;}\n.realm-video summary::-webkit-details-marker{display:none;}\n.realm-video summary img{width:100%;aspect-ratio:16/9;object-fit:cover;}\n.realm-video summary:after{content:\"\";position:absolute;top:58%;left:48%;width:0;height:0;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:14px solid #fff7dd;filter:drop-shadow(0 1px 3px ⟦c39:100⟧);}\n.realm-video[open] summary img,.realm-video[open] summary:after{display:none;}\n.realm-video h3{font:bold 11px Tahoma;text-align:center;color:#f2dca5;background:var(--head);margin:0 0 3px;padding:4px;border:1px solid #82744f;}\n.realm-video iframe{display:block;width:100%!important;height:auto!important;aspect-ratio:16/9;max-width:100%;border:0;background:⟦c98:100⟧;}\n.realm-bottom{grid-column:2;grid-row:5;display:flex;align-items:center;gap:5px;min-width:0;border:3px ridge #89794d;background:linear-gradient(#35352a,#11130d);padding:4px;box-shadow:0 3px 7px ⟦c39:73⟧;}\n.realm-bottom .realm-slot{width:32px;height:32px;flex:0 0 32px;}\n.realm-xp{min-width:50px;flex:1;height:13px;margin:0 4px;background:linear-gradient(#aabd39,#516c21 46%,#2a3a15 48%,#769238);border:2px inset #a59163;box-shadow:inset 0 1px #f3e68b;position:relative;}\n.realm-xp:after{content:\"Realm\";position:absolute;inset:0;text-align:center;color:#f8f0c8;font:9px Tahoma;text-shadow:0 1px #222222;}\n.realm-medallion{position:relative;display:grid;place-items:center;flex:0 0 38px;height:38px;border:3px ridge #ae9351;background:radial-gradient(circle at 41% 35%,#fff4a0,#a08b43 43%,#362b15 63%,#a19660);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);color:#fff3b0;font:bold 22px Georgia;}\n.realm-credits{grid-column:1/-1;grid-row:7;text-align:right;font:9px Tahoma;color:#e3dabc;text-shadow:0 1px ⟦c39:100⟧;margin:0;}\n.profile>.col{min-width:0;max-width:100%;width:auto;padding:0;margin:0;}\n.profile>.left{grid-column:1;grid-row:1/6;display:flex;flex-direction:column;gap:5px;}\n.profile>.col>*{min-width:0;max-width:100%;width:100%;margin:0;box-sizing:border-box;}\n.profile :is(.general-about,.mood,.url-info,.contact,.table-section,.blurbs,.friends,.profile-info,.blog-preview,.profile-bulletins,.st-profile-box){border:2px ridge #968861;background:var(--panel);color:#e9dfc7;box-shadow:inset 0 0 0 1px #11160e,0 2px 5px rgba(7,10,6,0.70);border-radius:3px;overflow:hidden;}\n.profile :is(.heading,.section-header){display:flex;align-items:center;flex-wrap:wrap;gap:3px;margin:0;padding:4px 6px;min-height:24px;border:1px solid ⟦c121:100⟧;color:⟦c122:100⟧;background:var(--head);font:bold 11px Tahoma,Arial;text-shadow:0 1px ⟦c39:100⟧;overflow-wrap:anywhere;}\n.profile .heading h4{margin:0;font:inherit;color:inherit;}\n.profile :is(.heading,.section-header) a{color:#e8cf92;font:10px Tahoma;text-shadow:0 1px ⟦c39:100⟧;}\n.profile .st-profile-name,.profile h1{display:block;text-align:center;margin:0;padding:7px 5px;border:2px ridge #b3a174;border-radius:3px;color:#f3e6c5;background:var(--head);font:bold 15px/1.3 Tahoma,Arial;text-shadow:0 1px ⟦c39:100⟧;overflow-wrap:anywhere;}\n.profile :is(.verified-badge,.support-badge),.profile :is(.verified-badge,.support-badge):hover{appearance:none;display:inline-block;flex:none;width:1.25em;height:1.25em;inline-size:1.25em;block-size:1.25em;min-width:0;min-height:0;padding:.08em;margin:0 .12em;background:transparent;border:0;box-shadow:none;border-radius:50%;line-height:0;vertical-align:-.18em;overflow:visible;}\n.profile :is(.verified-badge,.support-badge) svg{display:block;width:100%;height:100%;overflow:visible;}\n.profile>.left>.general-about{position:relative;display:flex;flex-direction:column;align-items:center;margin:0;padding:8px 5px 55px;text-align:center;background:linear-gradient(150deg,#39372b,#171b15);border:3px ridge #b09a64;min-height:162px;}\n.profile .profile-pic{float:none;width:104px;max-width:100%;margin:0 auto 5px;flex:0 0 auto;}\n.profile .profile-pic img,.profile .profile-pic .pfp-fallback{display:block;width:104px!important;height:104px!important;max-width:100%;border:5px ridge #b3a274;border-radius:50%;object-fit:cover;background:radial-gradient(circle,#5a5542,#20261d);box-shadow:0 0 0 1px ⟦c98:100⟧,0 3px 6px rgba(0,34,0,0.33);}\n.profile .details{color:#e5d8bc;overflow-wrap:anywhere;font:11px/1.4 Tahoma;}\n.profile .details p{margin:3px 0;}\n.profile>.left>.general-about:after{content:\"HP • MP • SP\";position:absolute;inset:auto 7px 6px;height:46px;padding:1px;text-align:center;color:#f5e4c7;font:bold 9px/1.3 Tahoma;letter-spacing:1px;background:linear-gradient(#a11936,#f34557 48%,#7d162c 55%,#b5293a) left 0 top 0/100% 13px no-repeat,linear-gradient(#155aa4,#52d3ff 48%,#17537f 55%,#2877b3) left 0 top 16px/100% 13px no-repeat,linear-gradient(#a38a14,#f5d647 48%,#92740e 55%,#a59c29) left 0 top 32px/100% 13px no-repeat;border:1px solid #8e7953;box-shadow:inset 0 0 0 1px #17170d;text-shadow:0 1px #2b1b0b;pointer-events:none;}\n.profile :is(.mood,.url-info,.st-profile-box){padding:6px 7px;overflow-wrap:anywhere;}\n.profile .mood p,.profile .url-info p{margin:3px 0;}\n.profile .inner{padding:6px;}\n.profile .contact .f-row{display:flex;gap:3px;margin:3px 0;}\n.profile .contact .f-col{display:flex;flex:1 1 0;min-width:0;padding:0;font-size:10px;}\n.profile .contact .f-col:empty{display:none;}\n.profile .contact .f-col>a,.profile .contact .f-col>button{display:inline-flex;align-items:center;gap:3px;padding:3px 2px;max-width:100%;width:auto;min-width:0;line-height:1.3;text-align:left;overflow-wrap:anywhere;color:#eee0ba;}\n.profile .contact .f-col .icon{width:13px;height:13px;flex:0 0 13px;margin:0;}\n.profile .contact .f-col>a:hover,.profile .contact .f-col>button:hover{background:#4d5536;color:#fff3cf;}\n.profile .contact .f-col:hover{background:transparent;outline:none;box-shadow:none;}\n.profile .details-table{width:100%;table-layout:fixed;border-collapse:collapse;}\n.profile .details-table td{padding:4px;border-bottom:1px solid #59563d;background:#1e241b;color:#e3d9c0;font-size:11px;overflow-wrap:anywhere;}\n.profile .details-table td:first-child{width:42%;font-weight:bold;background:#3c3d2d;color:#e8d6a4;}\n.profile .details-table p{margin:0;}\n.profile>.right>.profile-info{grid-column:3;grid-row:4;align-self:start;}\n.profile .profile-info .inner{text-align:center;padding:5px;}\n.profile .profile-info h2{margin:0;font:11px Tahoma;}\n.profile .profile-info a{display:block;border:1px solid #ac9969;background:var(--head);color:#f1dfb4;padding:5px;}\n.profile>.right>.blog-preview{grid-column:3;grid-row:5;align-self:start;}\n.profile .blog-preview h4{padding:5px;margin:0;color:⟦c122:100⟧;background:var(--head);font:bold 11px Tahoma;border-bottom:1px solid ⟦c121:100⟧;}\n.profile .blog-preview h4 a{color:#f2db9d;font-size:10px;}\n.profile .blog-preview p{margin:0;padding:6px;border-bottom:1px solid #645c45;}\n.profile>.right>.friends:not(#comments){grid-column:3;grid-row:3;}\n.profile>.right>.blurbs{grid-column:2;grid-row:4;}\n.profile .blurbs .section{margin:0 0 7px;overflow-wrap:anywhere;}\n.profile .blurbs .section h4{margin:0 0 4px;color:#e6c86e;font:bold 11px Tahoma;padding:2px 0;border-bottom:1px solid #786a47;}\n.profile>.right>.profile-bulletins{grid-column:1;grid-row:6;}\n.profile .profile-bulletins :is(td,th){padding:4px;border-bottom:1px solid #746948;background:#243021;color:#eee1bd;}\n.profile .friends-grid{display:flex;flex-direction:column;gap:5px;}\n.profile .friends-grid .person{position:relative;min-width:0;padding:3px 4px 18px 42px;min-height:50px;background:linear-gradient(#4b4a3c,#151a13);border:2px ridge #93855f;border-radius:3px;box-shadow:0 1px 3px ⟦c39:100⟧;}\n.profile .friends-grid .person:after{content:\"\";position:absolute;left:40px;right:5px;bottom:4px;height:11px;border:1px solid #776a49;background:linear-gradient(#e6374b,#8d1830) left top/100% 4px no-repeat,linear-gradient(#4ab6e6,#145087) left bottom/100% 4px no-repeat;}\n.profile .friends-grid .person p{margin:1px 0;font-size:10px;text-align:left;overflow-wrap:anywhere;}\n.profile .friends-grid .person img,.profile .friends-grid .pfp-fallback{position:absolute;left:3px;top:3px;width:34px!important;height:34px!important;border:2px ridge #b7a16b;border-radius:50%;object-fit:cover;}\n.profile>.right>#comments{grid-column:2/-1;grid-row:6;min-width:0;background:rgba(17,25,16,0.85);}\n#comments .comments-table{width:100%;table-layout:fixed;border-collapse:collapse;}\n#comments .comments-table td{padding:4px;background:rgba(22,32,20,0.85);color:#d6e5ad;border-bottom:1px solid #595a37;overflow-wrap:anywhere;}\n#comments .comments-table td:first-child{width:22%;background:#2f3927;border-right:1px solid #655b38;}\n#comments .comments-table img{max-width:100%;border-radius:3px;}\n#comments :is(.st-comment-main,.st-comment-reply){background:#152014;color:#d6e4ad;}\n#comments :is(.st-comment-actions,.st-comment-interactions){display:flex;flex-wrap:wrap;gap:3px;min-width:0;}\n#comments .st-comment-actions button{min-width:0;width:auto;}\n.profile .st-classic-button{border:1px solid #a99a6b;border-radius:2px;background:var(--head);color:#f1e3bc;padding:4px 6px;font:11px Tahoma;}\n.profile .st-classic-button:hover{background:#555332;}\n.profile :is(input,textarea,select){border:1px solid #a29265;border-radius:2px;background:#121a11;color:#f2e4c4;font:11px Tahoma;}\nfooter{background:rgba(14,21,14,0.91);color:#d8c9a2;padding:13px 4px;margin:7px 0 0;border-top:2px ridge #9a865d;font:10px Tahoma;text-align:center;}\nfooter a{color:#ddc888;}\n@media(max-width:820px){.container{width:auto;max-width:100%;padding:0 3px;margin:0;}\n.site-navigation,.site-header{border-radius:0;}\n.site-header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:3px;}\n.site-header .logo-area{grid-area:1/1;justify-self:start;margin:0;}\n.site-header .logo img{max-width:105px;}\n.site-header .mobile-search-toggle{grid-area:1/2;}\n.site-header .mobile-nav-toggle{grid-area:1/3;}\n.site-header :is(.mobile-search-toggle,.mobile-nav-toggle){display:inline-flex;}\n.site-header .top-links{grid-area:2/1/3/-1;width:100%;text-align:center;}\n.site-header .search-area{display:none;grid-area:3/1/4/-1;width:100%;}\n.site-header .search-area[data-open=true]{display:block;}\n.site-navigation>.links{display:none;grid-template-columns:repeat(3,1fr);}\n.site-navigation>.links[data-open=true]{display:grid;}\nmain.st-profile-page{display:flex;flex-direction:column;gap:5px;}\n#code,.realm,.profile,.profile>.right{display:contents;}\n.profile>.left,.profile>.right>*,.realm-hotbar,.realm-mapbox,.realm-world,.realm-bottom,.realm-credits{width:100%;min-width:0;}\n.profile>.left>.general-about{padding:6px 6px 45px;min-height:100px;flex-direction:row;gap:9px;text-align:left;}\n.profile>.left>.general-about:after{height:34px;background-size:100% 9px,100% 9px,100% 9px;background-position:left top 0,left top 12px,left top 24px;}\n.profile .profile-pic{width:82px;margin:0;}\n.profile .profile-pic img,.profile .profile-pic .pfp-fallback{width:82px!important;height:82px!important;border-radius:0;}\n.profile :is(.general-about,.mood,.url-info,.contact,.table-section,.blurbs,.friends,.profile-info,.blog-preview,.profile-bulletins,.st-profile-box,.heading,.section-header,h1,input,textarea,select,.st-classic-button){border-radius:0;box-shadow:none;}\n.realm-slot{width:34px;height:34px;border-radius:0;}\n.realm-mapbox{display:flex;align-items:center;justify-content:center;gap:7px;}\n.realm-map{width:82px;margin:0;border-width:4px;}\n.realm-mapname{margin:0;max-width:none;}\n.realm-mapstats{margin:0;}\n.realm-world{min-height:330px;}\n.realm-location{font-size:18px;}\n.realm-video{width:67%;max-width:265px;bottom:10px;right:10px;}\n.realm-bottom .realm-slot{width:25px;height:25px;flex-basis:25px;}\n.realm-bottom{gap:3px;}\n.realm-medallion{height:29px;flex-basis:29px;}\n.realm-credits{text-align:center;}\n}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "st theme text",
+      "type": "color",
+      "value": "#eee4ce"
+    },
+    {
+      "key": "c2",
+      "label": "st theme muted",
+      "type": "color",
+      "value": "#b9aa8c"
+    },
+    {
+      "key": "c3",
+      "label": "st theme link",
+      "type": "color",
+      "value": "#f0d59b"
+    },
+    {
+      "key": "c4",
+      "label": "st theme surface",
+      "type": "color",
+      "value": "#181916"
+    },
+    {
+      "key": "c5",
+      "label": "st theme panel",
+      "type": "color",
+      "value": "#282923"
+    },
+    {
+      "key": "c6",
+      "label": "st theme raised",
+      "type": "color",
+      "value": "#35352c"
+    },
+    {
+      "key": "c7",
+      "label": "st theme border",
+      "type": "color",
+      "value": "#97855d"
+    },
+    {
+      "key": "c8",
+      "label": "st theme blue panel",
+      "type": "color",
+      "value": "#252923"
+    },
+    {
+      "key": "c9",
+      "label": "st theme blue border",
+      "type": "color",
+      "value": "#9b906e"
+    },
+    {
+      "key": "c39",
+      "label": "меню: свечение",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c40",
+      "label": "меню: текст",
+      "type": "color",
+      "value": "#eee2cb"
+    },
+    {
+      "key": "c98",
+      "label": "realm video: фон",
+      "type": "color",
+      "value": "#10130e"
+    },
+    {
+      "key": "c121",
+      "label": "заголовки: рамка",
+      "type": "color",
+      "value": "#9a865a"
+    },
+    {
+      "key": "c122",
+      "label": "заголовки: текст",
+      "type": "color",
+      "value": "#e4d6b0"
+    },
+    {
+      "key": "i1",
+      "label": "фон: картинка",
+      "type": "image",
+      "value": "https://images.pexels.com/photos/29347336/pexels-photo-29347336.jpeg?auto=compress&cs=tinysrgb&w=900&q=55"
+    },
+    {
+      "key": "t1",
+      "label": "текст",
+      "type": "text",
+      "value": "Verdant Crossing"
+    },
+    {
+      "key": "t2",
+      "label": "текст 2",
+      "type": "text",
+      "value": "THE OLD REALM"
+    },
+    {
+      "key": "t3",
+      "label": "текст 3",
+      "type": "text",
+      "value": "Realm Theatre · Shaiya (2008)"
+    },
+    {
+      "key": "i2",
+      "label": "картинка",
+      "type": "image",
+      "value": "https://i.ytimg.com/vi/iG6u2sHO-4k/hqdefault.jpg"
+    },
+    {
+      "auto": false,
+      "key": "m1",
+      "label": "трек",
+      "loop": false,
+      "type": "music",
+      "value": "https://www.youtube.com/watch?v=iG6u2sHO-4k"
+    },
+    {
+      "key": "t4",
+      "label": "текст 4",
+      "type": "text",
+      "value": "Forest photo: Adam Rozanski / Pexels · Icons: drummyfish (CC0, OpenGameArt)"
+    },
+    {
+      "auto": true,
+      "key": "m2",
+      "label": "трек 2",
+      "loop": true,
+      "type": "music",
+      "value": "https://www.youtube.com/watch?v=KFQ4RgP7wr4"
+    }
+  ],
+  "fonts": [],
+  "html": "<div class=\"realm\"><div class=\"realm-hotbar\"><a class=\"realm-slot\" title=\"Party\" style=\"background-position:0% 0%;\"><b>1</b></a><a class=\"realm-slot\" title=\"Journal\" style=\"background-position:50% 100%;\"><b>2</b></a><a class=\"realm-slot\" title=\"Guild\" style=\"background-position:0% 100%;\"><b>3</b></a><a class=\"realm-slot\" title=\"Messages\" style=\"background-position:100% 50%;\"><b>4</b></a><a class=\"realm-slot\" title=\"Equipment\" style=\"background-position:0% 50%;\"><b>5</b></a><a class=\"realm-slot\" title=\"Quests\" style=\"background-position:50% 50%;\"><b>6</b></a><a class=\"realm-slot\" title=\"Treasures\" style=\"background-position:0% 0%;\"><b>7</b></a><a class=\"realm-slot\" title=\"Character\" style=\"background-position:100% 100%;\"><b>8</b></a><a class=\"realm-slot\" title=\"Activity\" style=\"background-position:100% 0%;\"><b>9</b></a></div><div class=\"realm-mapbox\"><div class=\"realm-map\"><b>N</b></div><strong class=\"realm-mapname\">⟦t1⟧</strong><div class=\"realm-mapstats\"><span>+</span><span>−</span></div></div><div class=\"realm-world\"><img class=\"realm-landscape\" alt=\"\" src=\"⟦i1⟧\"><div class=\"realm-location\">⟦t1⟧<small>⟦t2⟧</small></div><details class=\"realm-video\"><summary><h3>⟦t3⟧</h3><img alt=\"Open embedded player\" src=\"⟦i2⟧\"></summary><iframe width=\"280\" height=\"158\" title=\"Shaiya cinematic trailer\" src=\"⟦m1⟧\"></iframe></details></div><div class=\"realm-bottom\"><span class=\"realm-medallion\">✦</span><span class=\"realm-xp\"></span><a class=\"realm-slot\" title=\"Party\" style=\"background-position:0% 0%;\"><b>1</b></a><a class=\"realm-slot\" title=\"Journal\" style=\"background-position:50% 100%;\"><b>2</b></a><a class=\"realm-slot\" title=\"Guild\" style=\"background-position:0% 100%;\"><b>3</b></a><a class=\"realm-slot\" title=\"Messages\" style=\"background-position:100% 50%;\"><b>4</b></a><a class=\"realm-slot\" title=\"Equipment\" style=\"background-position:0% 50%;\"><b>5</b></a><a class=\"realm-slot\" title=\"Quests\" style=\"background-position:50% 50%;\"><b>6</b></a></div><p class=\"realm-credits\">⟦t4⟧</p></div><iframe width=\"0\" height=\"0\" title=\"Shaiya Main Theme\" src=\"⟦m2⟧\"></iframe>",
+  "id": "27d4bd8a-a7d5-4937-bc02-b1d43495bc72",
+  "source": "https://144.31.192.138/layouts/27d4bd8a-a7d5-4937-bc02-b1d43495bc72",
+  "title": "Verdant Realm",
+  "type": "theme"
+}

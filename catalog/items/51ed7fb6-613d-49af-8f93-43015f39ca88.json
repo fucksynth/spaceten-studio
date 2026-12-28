@@ -1,0 +1,11 @@
+{
+  "author": "lentav",
+  "css": "body::after{content:\"\";position:fixed;right:30px;bottom:34px;width:368px;max-width:calc(100vw - 24px);height:66px;z-index:99999;pointer-events:none;background:url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='368' height='66' viewBox='0 0 368 66'><text x='0' y='21' font-family='Segoe UI,Tahoma,Arial,sans-serif' font-size='20' font-weight='400' fill='rgb(130,130,130)' fill-opacity='0.42'>Активация Windows</text><text x='0' y='40' font-family='Segoe UI,Tahoma,Arial,sans-serif' font-size='14.8' font-weight='400' fill='rgb(130,130,130)' fill-opacity='0.42'>Чтобы активировать Windows, перейдите в раздел</text><text x='0' y='57' font-family='Segoe UI,Tahoma,Arial,sans-serif' font-size='14.8' font-weight='400' fill='rgb(130,130,130)' fill-opacity='0.42'>&quot;Параметры&quot;.</text></svg>\") right bottom/contain no-repeat;}\n",
+  "fields": [],
+  "fonts": [],
+  "html": "",
+  "id": "51ed7fb6-613d-49af-8f93-43015f39ca88",
+  "source": "https://144.31.192.138/layouts/51ed7fb6-613d-49af-8f93-43015f39ca88",
+  "title": "активация windows",
+  "type": "widget"
+}

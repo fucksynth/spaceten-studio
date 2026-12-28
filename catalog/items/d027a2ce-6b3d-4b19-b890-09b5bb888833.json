@@ -1,0 +1,104 @@
+{
+  "author": "Pandik",
+  "css": "html, body{background:⟦c1:100⟧ !important;color:⟦c2:100⟧ !important;font-family:'Roboto', -apple-system, BlinkMacSystemFont, sans-serif !important;font-size:13px !important;line-height:1.5 !important;min-height:100vh !important;}\nbody::before{content:\"\";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:url(\"⟦i1⟧\"), url(\"⟦i2⟧\"), url(\"⟦i3⟧\"), url(\"⟦i2⟧\"), url(\"⟦i4⟧\"), url(\"⟦i5⟧\");background-position:0% 0%, 50% 0%, 100% 0%, 0% 100%, 50% 100%, 100% 100%;background-size:34% 51%;background-repeat:no-repeat;}\nbody > *{position:relative;z-index:1;}\nnav{background:transparent !important;}\nnav .top{background:⟦c1:100⟧ !important;position:relative !important;padding:8px 20px 8px 85px !important;display:flex !important;align-items:center !important;justify-content:space-between !important;min-height:46px !important;max-width:1000px !important;margin-left:auto !important;margin-right:auto !important;box-sizing:border-box !important;border:none !important;border-radius:0 !important;box-shadow:0 1px 3px ⟦c2:20⟧ !important;}\nnav .top::before{content:\"VK\" !important;position:absolute !important;left:22px !important;top:50% !important;transform:translateY(-50%) !important;color:⟦c3:100⟧ !important;font-family:'Roboto', sans-serif !important;font-size:28px !important;font-weight:700 !important;letter-spacing:-2px !important;line-height:1 !important;z-index:5 !important;}\nnav .top .logo, nav .top a:first-of-type{opacity:0 !important;width:0 !important;overflow:hidden !important;pointer-events:none !important;position:absolute !important;}\nnav .top input[type=\"text\"], nav .top input[type=\"search\"]{background:⟦c3:18⟧ !important;border:none !important;border-radius:20px !important;color:⟦c3:100⟧ !important;padding:7px 16px !important;width:260px !important;max-width:100% !important;font-size:13px !important;outline:none !important;box-sizing:border-box !important;}\nnav .top input::placeholder{color:⟦c3:75⟧ !important;}\nnav .top input:focus{background:⟦c3:28⟧ !important;}\nnav .top button, nav .top input[type=\"submit\"]{background:⟦c3:100⟧ !important;color:⟦c4:100⟧ !important;border:none !important;padding:6px 14px !important;border-radius:3px !important;font-size:12px !important;font-weight:500 !important;margin-left:8px !important;cursor:pointer !important;}\nnav .top a{color:⟦c3:100⟧ !important;font-size:12px !important;padding:4px 8px !important;text-decoration:none !important;text-shadow:0 1px 1px ⟦c2:15⟧ !important;white-space:nowrap !important;}\nnav .top a:hover{text-decoration:underline !important;color:⟦c3:100⟧ !important;}\nnav .links{background:⟦c3:100⟧ !important;border-bottom:1px solid ⟦c5:100⟧ !important;border-top:none !important;padding:0 12px !important;border-radius:0 !important;display:flex !important;justify-content:flex-start !important;overflow-x:auto !important;white-space:nowrap !important;max-width:1000px !important;margin-left:auto !important;margin-right:auto !important;box-sizing:border-box !important;}\nnav .links a{color:⟦c4:100⟧ !important;padding:10px 14px !important;font-size:13px !important;font-weight:500 !important;text-decoration:none !important;border-bottom:2px solid transparent !important;display:inline-block !important;}\nnav .links a:hover{background:⟦c6:100⟧ !important;border-bottom-color:⟦c7:100⟧ !important;}\nmain{background:⟦c8:100⟧ !important;border:none !important;box-shadow:none !important;padding:15px !important;max-width:1000px !important;margin:0 auto !important;box-sizing:border-box !important;}\nmain::before{display:none !important;}\n.row{display:flex !important;gap:15px !important;align-items:flex-start !important;}\n.col.w-40{width:240px !important;flex-shrink:0 !important;}\n.col.w-60{width:auto !important;flex-grow:1 !important;}\n.profile-pic, .general-about, .profile .blurbs .section, .profile .friends, .profile .contact, .profile .table-section, .comments-table, .details-table{background:⟦c3:100⟧ !important;border:1px solid ⟦c5:100⟧ !important;border-radius:0px !important;box-shadow:0 1px 0 0 ⟦c2:4⟧ !important;padding:15px !important;margin-bottom:12px !important;display:block !important;}\n.profile .blurbs .heading, .profile .friends .heading, .profile .contact .heading, .profile .table-section .heading{background:transparent !important;color:⟦c2:100⟧ !important;font-weight:500 !important;font-size:15px !important;border:none !important;border-bottom:1px solid ⟦c9:100⟧ !important;border-radius:0 !important;padding:0 0 8px 0 !important;margin-bottom:12px !important;}\n.details-table td{border:none !important;border-bottom:1px solid ⟦c9:100⟧ !important;padding:6px 0 !important;background:transparent !important;}\n.details-table tr:last-child td{border-bottom:none !important;}\n.details-table td:first-child{color:⟦c10:100⟧ !important;width:40% !important;}\n.details-table td:last-child{color:⟦c2:100⟧ !important;}\n.profile-pic{padding:0 !important;border:none !important;box-shadow:none !important;background:transparent !important;}\n.profile-pic img{width:100% !important;height:auto !important;border-radius:0px !important;border:none !important;display:block !important;}\n.contact .inner{display:flex !important;flex-direction:column !important;gap:8px !important;margin-top:10px !important;}\n.contact .inner a{display:flex !important;align-items:center !important;justify-content:center !important;background:⟦c7:100⟧ !important;color:⟦c3:100⟧ !important;border:none !important;border-radius:4px !important;font-family:'Roboto', sans-serif !important;font-size:13px !important;font-weight:500 !important;padding:7px 16px !important;margin:0 !important;text-decoration:none !important;text-align:center !important;width:100% !important;box-sizing:border-box !important;transition:background 0.1s !important;}\n.contact .inner a:hover{background:⟦c1:100⟧ !important;color:⟦c3:100⟧ !important;}\n.contact .inner a img, .contact .inner a::before{display:none !important;}\na{color:⟦c4:100⟧ !important;text-decoration:none !important;}\na:hover{text-decoration:underline !important;}\n.profile .blog-entries, .home-actions, .url-info{display:none !important;}\n.profile .friends .person{margin-bottom:10px !important;}\n.profile .friends .person img{border-radius:50% !important;}\n.comments-table td{border:none !important;border-bottom:1px solid ⟦c9:100⟧ !important;padding:10px 0 !important;background:transparent !important;}\n.comments-table td:first-child img{border-radius:50% !important;}\nfooter{background:⟦c3:100⟧ !important;color:⟦c10:100⟧ !important;border:1px solid ⟦c5:100⟧ !important;border-radius:0 !important;padding:10px !important;max-width:1000px !important;margin:0 auto 15px !important;box-sizing:border-box !important;}\n*{cursor:auto !important;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#4a76a8"
+    },
+    {
+      "key": "c2",
+      "label": "фон: текст",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c3",
+      "label": "меню: текст",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c4",
+      "label": "меню: текст 2",
+      "type": "color",
+      "value": "#2a5885"
+    },
+    {
+      "key": "c5",
+      "label": "меню: рамка",
+      "type": "color",
+      "value": "#d3d9de"
+    },
+    {
+      "key": "c6",
+      "label": "меню: фон",
+      "type": "color",
+      "value": "#f0f2f5"
+    },
+    {
+      "key": "c7",
+      "label": "меню: рамка 2",
+      "type": "color",
+      "value": "#5181b8"
+    },
+    {
+      "key": "c8",
+      "label": "страница: фон",
+      "type": "color",
+      "value": "#edeef0"
+    },
+    {
+      "key": "c9",
+      "label": "заголовки: рамка",
+      "type": "color",
+      "value": "#e5ebf1"
+    },
+    {
+      "key": "c10",
+      "label": "таблицы: текст",
+      "type": "color",
+      "value": "#656565"
+    },
+    {
+      "key": "i1",
+      "label": "фон: картинка",
+      "type": "image",
+      "value": "https://144.31.192.138/api/v1/media/4795cbac-4c92-4fb6-8014-9d0773a698c4"
+    },
+    {
+      "key": "i2",
+      "label": "фон: картинка 2",
+      "type": "image",
+      "value": "https://144.31.192.138/api/v1/media/1f4f5b42-f17d-474d-ae8b-e65309a44a90"
+    },
+    {
+      "key": "i3",
+      "label": "фон: картинка 3",
+      "type": "image",
+      "value": "https://144.31.192.138/api/v1/media/03973ea2-5534-480e-b043-11f2b846c56a"
+    },
+    {
+      "key": "i4",
+      "label": "фон: картинка 4",
+      "type": "image",
+      "value": "https://144.31.192.138/api/v1/media/04c5dbe7-faa8-4e7a-8589-b8335a05b3e5"
+    },
+    {
+      "key": "i5",
+      "label": "фон: картинка 5",
+      "type": "image",
+      "value": "https://144.31.192.138/api/v1/media/7a824d4a-b0ac-4292-8199-0479f331ac56"
+    }
+  ],
+  "fonts": [
+    "Roboto"
+  ],
+  "html": "",
+  "id": "d027a2ce-6b3d-4b19-b890-09b5bb888833",
+  "source": "https://144.31.192.138/layouts/d027a2ce-6b3d-4b19-b890-09b5bb888833",
+  "title": "старый вк + вайб 2к17",
+  "type": "theme"
+}

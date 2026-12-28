@@ -1,0 +1,360 @@
+{
+  "author": "bonbibonko",
+  "css": ":root{--st-theme-text:⟦c1:100⟧;--st-theme-muted:#505050;--st-theme-link:⟦c3:100⟧;--st-theme-surface:#d9d9d9;--st-theme-panel:⟦c5:100⟧;--st-theme-raised:⟦c6:100⟧;--st-theme-border:#858585;--st-theme-blue-panel:#c3cae3;--st-theme-blue-border:#8e8e9d;--st-theme-blue-strong:#b8c7dd;--st-theme-blue-subtle:#d2e1f2;--st-theme-warm-panel:#eeebd8;--st-theme-warm-border:#928b76;--st-theme-danger:#a00000;--st-theme-success:#075b08;--classic:⟦c16:100⟧;--ridge:2px ridge #ebebeb;--outset:2px outset #ededed;}\nhtml,body{display:flow-root;min-height:100%;margin:0;padding:0;background:#d0d0cd;color:⟦c1:100⟧;}\nbody{font:13px/1.35 \"Times New Roman\",Times,serif;background-image:repeating-linear-gradient(132deg,rgba(238,238,235,0.50) 0 1px,transparent 1px 14px,rgba(164,164,163,0.26) 15px 17px,transparent 18px 32px),radial-gradient(ellipse at 42% 26%,rgba(246,246,243,0.63),rgba(184,184,184,0.63) 49%,transparent 52%),linear-gradient(130deg,#ececea,#c7c8c7);background-size:115px 95px,181px 142px,auto;}\na{color:#0000bb;text-decoration:underline;}\na:visited{color:#551a8b;}\na:hover{color:#d32222;}\n.container{width:1020px;max-width:calc(100% - 12px);margin:0 auto;padding:5px 3px 0;box-sizing:border-box;}\n.site-navigation{display:flex;flex-direction:column;gap:2px;padding:3px;margin:0 0 5px;border:2px outset ⟦c6:100⟧;background:#c6c6c6;box-shadow:1px 1px 0 #555555;}\n.site-header,nav .top{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:4px 5px;border:2px inset #ececec;background:#d4d4d4;color:⟦c33:100⟧;font:11px Arial,sans-serif;}\n.site-header a,.site-header .top-links a{color:#0000a0;}\n.site-header .logo-area{background:⟦c35:100⟧;padding:3px 4px;border:2px outset ⟦c36:100⟧;}\n.site-header .logo img{max-width:125px;filter:drop-shadow(1px 1px ⟦c37:100⟧);}\n.site-header .search-area input,.site-header input{padding:3px 4px;border:2px inset ⟦c36:100⟧;background:⟦c38:100⟧;color:⟦c33:100⟧;border-radius:0;font:11px Arial;}\n.site-header button,.site-header .search-area button{background:⟦c16:100⟧;border:2px outset ⟦c39:100⟧;color:⟦c1:100⟧;border-radius:0;font:11px Arial;}\n.site-navigation>.links{display:flex;flex-wrap:wrap;gap:2px;padding:0;margin:0;list-style:none;background:linear-gradient(⟦c35:100⟧,#1647b5);border:2px inset #d3d3d3;}\n.site-navigation>.links li{min-width:0;flex:0 0 auto!important;width:auto!important;margin:0!important;padding:0!important;}\n.site-navigation>.links li>a{display:flex;align-items:center;justify-content:center;min-height:25px;padding:3px 7px;border:2px outset ⟦c36:100⟧;background:⟦c16:100⟧;color:⟦c33:100⟧;font:bold 11px Arial,Tahoma;text-shadow:none;}\n.site-navigation>.links li>a:active{border-style:inset;}\n.site-navigation>.links li>a:hover{color:⟦c3:100⟧;background:#e0e0e0;}\nmain.st-profile-page{display:grid;grid-template-columns:25% minmax(0,1fr) 27%;grid-template-rows:auto auto auto auto auto auto auto;gap:5px;align-items:start;padding:0 0 7px;min-width:0;background:transparent;}\n#code,.dialup,.profile,.profile>.right{display:contents;}\n.profile>.col{min-width:0;width:auto;padding:0;margin:0;}\n.profile>.left{grid-column:1;grid-row:1/7;display:flex;flex-direction:column;gap:5px;}\n.profile>.col>*{min-width:0;max-width:100%;width:100%;box-sizing:border-box;margin:0;}\n.retro-welcome{grid-column:2;grid-row:1;min-width:0;text-align:center;border:3px ridge #dce7f6;background-color:#98c7eb;background-image:linear-gradient(rgba(189,229,255,0.50),rgba(189,229,255,0.50)),url(\"data:image/webp;base64,UklGRnABAABXRUJQVlA4IGQBAABQDwCdASqbAHQAPxmMwVisqiejpHXYeZAjCWdu3V3SqcBdwGg6d82WqSm1ZNvB/oeXaa7jbDfNdhOb7+NRsgk1ZfdNs7LWOG3RApwmLD5/KTelPCwxc3xEuztTeEjwdYwHqZwMBP1u7ix9bxR2YkIBMaH8gibWCHmD4SeHhFdEGAc0AAD+7NGwqKKP1TLsmqeF63L650DKSdEFxuUzuFcqCwli7HThrc1RdFMha456v9nSzahLP1/bDjD7Tf7gs0uOep3rEQ8XCpND74xVeNRRILX7FPV/x6ROa3q+JKNXUmkSuLwR6lJeKl570bcaUlQC17W3JMhUyqCoDLtBMkITPnnJkOUOHxPrjknTsbBoDxOMJs8CV6EH+icsdE42gjHd9w3MG7DAGzzi5Z4sJ2i5kUPOF/kQoCJbI7gtIeCvKnmueD1i2cmXyOngXygZRQjacIyEroVHwYYSg2vi9xAShgAAAA==\");background-size:155px 116px;padding:9px 5px;color:#251a8c;min-height:180px;}\n.retro-welcome h2{color:#160c88;text-shadow:1px 1px ⟦c38:100⟧;margin:7px 0 5px;font:bold 24px/1.05 \"Times New Roman\",serif;letter-spacing:-.3px;}\n.retro-welcome h4{font:bold 13px Times New Roman;color:#3948ac;margin:3px 0;}\n.retro-dogrow{display:grid;grid-template-columns:56px 1fr 56px;align-items:center;gap:5px;}\n.retro-dogrow img:last-child{transform:scaleX(-1);}\n.retro-dogrow img{display:block;width:56px;height:59px;object-fit:cover;border:2px ridge #e5edf7;background:#eef6fa;}\n.retro-welcome p{font:bold 12px Times New Roman;margin:7px 0;color:#32249e;}\n.retro-heart{color:#dd002c;text-shadow:1px 1px #ff8b95,-1px -1px ⟦c38:100⟧;font:bold 19px Georgia;letter-spacing:8px;}\n.retro-divider{height:7px;margin:8px auto;background:repeating-linear-gradient(90deg,#00469f 0 15px,#e8d746 15px 29px,#e54634 29px 44px,#479a48 44px 59px);border:2px ridge ⟦c39:100⟧;max-width:90%;}\n.retro-sign{display:inline-block;background:linear-gradient(#fff7a8,#f3d836 48%,#c9960c);color:#8b3000;font:bold 11px Arial;border:2px outset #ffe36d;padding:4px 10px;text-decoration:none;text-shadow:0 1px ⟦c38:100⟧;}\n.retro-sign:hover{color:#a50000;}\n.retro-sign:active{border-style:inset;}\n.retro-directory{grid-column:2;grid-row:3;background:#b9d9d1;border:3px ridge #e0e9e7;padding:5px;color:#183c32;font:13px \"Times New Roman\",serif;}\n.retro-title{display:block;margin:0 0 5px;padding:3px 5px;border:2px outset #e7e7e7;background:linear-gradient(90deg,⟦c35:100⟧,#1460cf);color:⟦c38:100⟧;font:bold 12px Arial;text-align:left;}\n.retro-directory ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px;margin:6px 0;padding-left:19px;list-style:square;}\n.retro-directory li{color:#173f36;font:bold 13px Times New Roman;overflow-wrap:anywhere;}\n.retro-directory li:nth-child(2n):after{content:\" NEW\";background:#f8fa70;color:#8c3400;font:bold italic 9px Arial;margin-left:4px;padding:0 2px;}\n.retro-directory a{color:#0000bb;}\n.retro-media{grid-column:3;grid-row:1/3;min-width:0;background:#c7c7c7;border:3px ridge #efefef;padding:4px;}\n.retro-media .retro-title{background:linear-gradient(90deg,#8e0e0e,#c8482c);font:bold 12px Georgia;text-align:center;}\n.retro-media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;}\n.retro-film{min-width:0;border:2px ridge ⟦c36:100⟧;background:#dcdcdc;padding:2px;color:⟦c33:100⟧;text-align:center;}\n.retro-film summary{list-style:none;cursor:pointer;font:bold 11px/1.15 \"Times New Roman\",serif;text-align:center;}\n.retro-film summary::-webkit-details-marker{display:none;}\n.retro-film summary img,.retro-still img{display:block;width:100%;aspect-ratio:1.32;object-fit:cover;border:2px inset ⟦c36:100⟧;background:⟦c38:100⟧;}\n.retro-film summary b,.retro-still b{display:block;margin-top:2px;padding:2px;background:⟦c5:100⟧;border:1px solid #999999;color:⟦c3:100⟧;text-decoration:underline;}\n.retro-film[open]{grid-column:1/-1;}\n.retro-film[open] summary img{display:none;}\n.retro-film iframe{display:block;width:100%!important;height:auto!important;aspect-ratio:16/9;border:1px solid #555555;background:⟦c1:100⟧;margin:3px 0;}\n.retro-music{margin:5px 0 0;border:2px inset #ececec;background:#b9b9b9;padding:3px;font:10px Arial,sans-serif;}\n.retro-music>summary{cursor:pointer;color:⟦c35:100⟧;font-weight:bold;list-style:none;}\n.retro-music>summary::-webkit-details-marker{display:none;}\n.retro-music iframe{display:block;width:100%!important;height:auto!important;aspect-ratio:16/9;margin-top:4px;border:1px solid #777777;}\n.retro-badges{grid-column:2/-1;grid-row:6;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:6px;background:#c5c5c5;border:3px ridge ⟦c37:100⟧;}\n.retro-badge{display:grid;place-items:center;width:88px;height:31px;border:2px outset #e1e1e1;text-decoration:none;font:bold 10px/1.05 Arial,sans-serif;text-align:center;color:#ffed61;text-shadow:1px 1px ⟦c33:100⟧;background:repeating-linear-gradient(135deg,#253d9b 0 5px,#3f6ece 5px 10px);}\n.retro-badge:visited{color:#ffed61;}\n.retro-badge:nth-child(2){font:bold italic 11px Georgia;background:linear-gradient(#fed66a,#e95a32);color:#7f0000;text-shadow:0 1px ⟦c38:100⟧;}\n.retro-badge:nth-child(3){background:linear-gradient(90deg,#ff1818,#ffe34c,#19c369,#529dff);font:bold italic 12px Arial;color:#1a1a61;text-shadow:0 1px ⟦c38:100⟧;}\n.retro-badge:nth-child(4){background:repeating-linear-gradient(135deg,⟦c33:100⟧ 0 7px,#e5d82c 7px 14px);color:⟦c38:100⟧;text-shadow:1px 1px ⟦c33:100⟧;}\n.retro-badge:nth-child(5){background:linear-gradient(#a5ebdd,#247c81);color:⟦c38:100⟧;font:bold 10px Verdana;}\n.retro-badge:nth-child(6){background:linear-gradient(#ae9cf6,#6244b3);color:⟦c38:100⟧;border-color:#d9ccff;}\n.retro-badge:hover{filter:brightness(1.15);color:⟦c38:100⟧;}\n.retro-badge:active{border-style:inset;}\n.retro-tag{display:inline-flex;align-items:center;padding:2px 6px;font:bold 10px Arial;border:2px inset ⟦c39:100⟧;background:⟦c36:100⟧;color:⟦c1:100⟧;}\n.retro-credits{grid-column:1/-1;grid-row:8;padding:4px;text-align:center;color:#414141;font:10px \"Times New Roman\";background:#dbdbdb;border:1px solid #aaaaaa;margin:0;}\n.profile :is(.general-about,.mood,.url-info,.contact,.table-section,.blurbs,.friends,.profile-info,.blog-preview,.profile-bulletins,.st-profile-box){background:#e1e1e1;border:3px ridge ⟦c102:100⟧;color:⟦c1:100⟧;box-shadow:none;border-radius:0;overflow:hidden;font:13px \"Times New Roman\",Times,serif;}\n.profile :is(.heading,.section-header){display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:0;padding:3px 5px;min-height:22px;background:linear-gradient(90deg,⟦c35:100⟧,#164fc1);color:⟦c38:100⟧;font:bold 11px Arial,Tahoma;border:2px outset #e2e2e2;text-shadow:none;overflow-wrap:anywhere;}\n.profile .heading h4{font:inherit;color:inherit;margin:0;}\n.profile :is(.heading,.section-header) a{color:⟦c38:100⟧;text-decoration:underline;font:bold 10px Arial;}\n.profile .st-profile-name,.profile h1{margin:0;padding:5px 3px;text-align:center;border:3px ridge ⟦c102:100⟧;background:⟦c37:100⟧;color:#ba1010;font:bold 20px/1.2 \"Times New Roman\",serif;text-shadow:1px 1px ⟦c38:100⟧;overflow-wrap:anywhere;}\n.profile :is(.verified-badge,.support-badge),.profile :is(.verified-badge,.support-badge):hover{appearance:none;display:inline-block;flex:none;width:1.15em;height:1.15em;inline-size:1.15em;block-size:1.15em;min-width:0;min-height:0;padding:.06em;margin:0 .09em;border:0;background:transparent;box-shadow:none;border-radius:50%;font:inherit;line-height:0;vertical-align:-.12em;overflow:visible;}\n.profile :is(.verified-badge,.support-badge) svg{display:block;width:100%;height:100%;overflow:visible;}\n.profile>.left>.general-about{margin:0;padding:7px 5px;text-align:center;background:⟦c6:100⟧;border:3px ridge ⟦c106:100⟧;}\n.profile .profile-pic{float:none;width:140px;max-width:100%;margin:0 auto 5px;}\n.profile .profile-pic img,.profile .profile-pic .pfp-fallback{width:140px!important;height:140px!important;max-width:100%;border:3px ridge ⟦c106:100⟧;background:#d4d4d4;object-fit:cover;}\n.profile .details{color:⟦c1:100⟧;font:12px \"Times New Roman\";overflow-wrap:anywhere;}\n.profile .details p{margin:3px 0;}\n.profile .details a{color:⟦c3:100⟧;}\n.profile :is(.mood,.url-info,.st-profile-box){padding:5px 6px;overflow-wrap:anywhere;}\n.profile .mood p,.profile .url-info p{margin:3px 0;}\n.profile .inner{padding:5px;}\n.profile .contact .f-row{display:flex;gap:3px;margin:3px 0;}\n.profile .contact .f-col{display:flex;min-width:0;flex:1 1 0;padding:0;font:11px Arial;}\n.profile .contact .f-col:empty{display:none;}\n.profile .contact .f-col>a,.profile .contact .f-col>button{display:inline-flex;align-items:center;gap:3px;padding:3px 4px;max-width:100%;width:auto;min-width:0;font:11px Arial;line-height:1.2;text-align:left;overflow-wrap:anywhere;background:#c7c7c7;border:2px outset ⟦c36:100⟧;color:#0000a0;text-decoration:none;}\n.profile .contact .f-col .icon{width:13px;height:13px;flex:0 0 13px;margin:0;}\n.profile .contact .f-col>a:hover,.profile .contact .f-col>button:hover{background:⟦c102:100⟧;color:#a00000;}\n.profile .contact .f-col>a:active,.profile .contact .f-col>button:active{border-style:inset;}\n.profile .contact .f-col:hover{background:transparent;outline:none;box-shadow:none;}\n.profile .details-table{table-layout:fixed;width:100%;border-collapse:separate;border-spacing:2px;}\n.profile .details-table td{padding:4px;background:#e3e3e3;border:1px inset ⟦c39:100⟧;color:⟦c1:100⟧;overflow-wrap:anywhere;font:12px Times New Roman;}\n.profile .details-table td:first-child{width:43%;background:#c3c3c3;font-weight:bold;color:#293168;}\n.profile .details-table p{margin:0;}\n.profile>.right>.profile-info{grid-column:3;grid-row:5;align-self:start;}\n.profile .profile-info .inner{text-align:center;padding:4px;}\n.profile .profile-info h2{margin:0;font:bold 11px Arial;}\n.profile .profile-info a{display:block;border:2px outset ⟦c36:100⟧;padding:5px;background:⟦c16:100⟧;color:⟦c3:100⟧;font:bold 11px Arial;}\n.profile>.right>.blog-preview{grid-column:3;grid-row:3;align-self:start;background:#b6d5cb;}\n.profile .blog-preview h4{margin:0;padding:4px;color:⟦c38:100⟧;background:linear-gradient(90deg,#1c6345,#759482);border:2px outset #e4f0e6;font:bold 11px Arial;}\n.profile .blog-preview h4 a{color:⟦c38:100⟧;font:10px Arial;}\n.profile .blog-preview p{margin:0;padding:6px;font:12px Times New Roman;border-bottom:1px solid #81a19a;}\n.profile>.right>.blurbs{grid-column:2;grid-row:2;background-color:#98c7eb;background-image:radial-gradient(ellipse at 22% 22%,⟦c115:100⟧ 0 13%,transparent 14%),radial-gradient(ellipse at 36% 30%,⟦c115:100⟧ 0 19%,transparent 20%),radial-gradient(ellipse at 49% 24%,⟦c115:100⟧ 0 11%,transparent 12%),radial-gradient(ellipse at 79% 75%,⟦c115:100⟧ 0 15%,transparent 16%),radial-gradient(ellipse at 91% 78%,⟦c115:100⟧ 0 12%,transparent 13%);background-size:195px 100px;color:#252070;}\n.profile .blurbs .heading{background:linear-gradient(90deg,#708fc5,#c6ddec);color:#202e95;text-shadow:1px 1px ⟦c38:100⟧;}\n.profile .blurbs .section{margin:0 0 5px;overflow-wrap:anywhere;font:bold 13px Times New Roman;}\n.profile .blurbs .section h4{margin:0 0 3px;padding:2px 0;color:#167139;font:bold italic 15px \"Times New Roman\";border-bottom:1px solid #82a8d4;}\n.profile .blurbs .section p{margin:3px 0;}\n.profile>.right>.friends:not(#comments){grid-column:3;grid-row:4;background:#e2e2e2;}\n.profile .friends-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;}\n.profile .friends-grid .person{min-width:0;padding:3px;border:2px ridge ⟦c37:100⟧;background:#d3d3d3;}\n.profile .friends-grid .person img,.profile .friends-grid .pfp-fallback{width:100%!important;height:auto!important;aspect-ratio:1;object-fit:cover;display:grid;place-items:center;border:2px inset ⟦c36:100⟧;background:⟦c37:100⟧;}\n.profile .friends-grid .person p{margin:2px 0;font:bold 10px Arial;overflow-wrap:anywhere;}\n.profile>.right>.profile-bulletins{grid-column:2/-1;grid-row:7;}\n.profile .profile-bulletins :is(td,th){padding:4px;background:⟦c39:100⟧;border:1px inset ⟦c36:100⟧;font:11px Arial;color:#222222;}\n.profile>.right>#comments{grid-column:2;grid-row:4/6;min-width:0;background:radial-gradient(ellipse at 50% 35%,#3934ac,#231079 65%,#1c0960);color:#fff8cd;border:3px ridge #b1a9dc;}\n.profile #comments{grid-column:2;grid-row:4/6;}\n.profile #comments>.heading{background:linear-gradient(90deg,#39099b,#6056cf);border-color:#b8a5e9;color:#fff7ca;}\n.profile #comments>.inner{color:#fff6ca;}\n.profile #comments a{color:#ffe85c;}\n.profile #comments a:visited{color:#ffd593;}\n#comments .comments-table{width:100%;table-layout:fixed;border-collapse:collapse;}\n#comments .comments-table td{padding:5px;color:#fff3d5;background:#302084;border-bottom:1px solid #8376c2;overflow-wrap:anywhere;}\n#comments .comments-table td:first-child{width:24%;background:#443895;border-right:1px solid #a49bd8;}\n#comments .comments-table img{max-width:100%;border:2px ridge #b9b1dc;}\n#comments :is(.st-comment-main,.st-comment-reply){background:#312382;color:#f6ebcf;}\n#comments :is(.st-comment-actions,.st-comment-interactions){display:flex;flex-wrap:wrap;gap:3px;min-width:0;}\n#comments .st-comment-actions button{min-width:0;width:auto;}\n.profile .st-classic-button{border:2px outset ⟦c39:100⟧;background:⟦c16:100⟧;color:⟦c1:100⟧;border-radius:0;padding:3px 6px;font:11px Arial;}\n.profile .st-classic-button:active{border-style:inset;}\n.profile :is(input,textarea,select){border:2px inset ⟦c39:100⟧;border-radius:0;background:⟦c38:100⟧;color:⟦c1:100⟧;font:12px Arial;}\nfooter{background:#bfbfbf;color:#333333;border:3px ridge #e8e8e8;margin:5px 0 0;padding:7px 3px;text-align:center;font:11px \"Times New Roman\";}\nfooter a{color:⟦c3:100⟧;text-decoration:underline;}\n@media(max-width:820px){.container{width:auto;max-width:100%;margin:0;padding:0 2px;}\n.site-header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:3px;}\n.site-header .logo-area{grid-area:1/1;justify-self:start;margin:0;}\n.site-header .logo img{max-width:100px;}\n.site-header .mobile-search-toggle{grid-area:1/2;}\n.site-header .mobile-nav-toggle{grid-area:1/3;}\n.site-header :is(.mobile-search-toggle,.mobile-nav-toggle){display:inline-flex;}\n.site-header .top-links{grid-area:2/1/3/-1;width:100%;text-align:center;}\n.site-header .search-area{display:none;grid-area:3/1/4/-1;width:100%;}\n.site-header .search-area[data-open=true]{display:block;}\n.site-navigation>.links{display:none;grid-template-columns:repeat(3,1fr);}\n.site-navigation>.links[data-open=true]{display:grid;}\nmain.st-profile-page{display:flex;flex-direction:column;gap:4px;}\n#code,.dialup,.profile,.profile>.right{display:contents;}\n.profile>.left,.profile>.right>*,.retro-welcome,.retro-media,.retro-directory,.retro-badges,.retro-credits{width:100%;min-width:0;}\n.profile>.left>.general-about{display:flex;align-items:center;gap:8px;text-align:left;padding:5px;}\n.profile .profile-pic{width:90px;flex:0 0 90px;margin:0;}\n.profile .profile-pic img,.profile .profile-pic .pfp-fallback{width:90px!important;height:90px!important;}\n.retro-welcome h2{font-size:21px;}\n.retro-media-grid{grid-template-columns:repeat(2,minmax(0,1fr));}\n.retro-film summary img,.retro-still img{aspect-ratio:1.6;}\n.retro-badge{width:88px;height:31px;}\n}\n.site-navigation{padding:2px;margin-bottom:4px;border:2px outset #ededed;}\n.site-navigation:before{content:\"SpaceTen - Personal Home Page\";display:block;background:linear-gradient(90deg,⟦c35:100⟧,#2049b8);color:⟦c38:100⟧;font:bold 11px/14px Arial,Tahoma;padding:1px 4px;text-shadow:none;}\n.site-navigation .site-header{background:⟦c5:100⟧;padding:3px 4px;min-height:34px;gap:4px;border-width:1px;}\n.site-header .logo-area{margin:0;padding:1px 3px;background:⟦c35:100⟧;border:1px inset ⟦c36:100⟧;}\n.site-header .logo img{max-width:112px;}\n.site-navigation>.links{justify-content:flex-start!important;align-items:stretch!important;gap:0!important;padding:1px!important;background:⟦c16:100⟧;border:2px inset ⟦c36:100⟧;}\n.site-navigation>.links li>a{display:inline-flex!important;width:auto!important;min-width:0!important;max-width:none;gap:3px;padding:3px 7px;white-space:nowrap;font:bold 11px Arial;background:linear-gradient(#e7e7e7,#bcbcbc);border:2px outset #efefef;}\n.site-navigation>.links li>a:active{border-style:inset;}\n.site-navigation>.links li:not(:first-child)>a:before{content:\"\";display:inline-block;width:11px;height:11px;flex:0 0 11px;box-sizing:border-box;border:1px solid #424b56;background:linear-gradient(135deg,#e8f3ff 0 34%,#4181a4 35% 52%,⟦c106:100⟧ 53% 85%,#65737c 86%);box-shadow:1px 1px ⟦c38:100⟧;}\n.site-navigation>.links li:nth-child(3)>a:before{background:linear-gradient(147deg,transparent 44%,#687a99 45% 51%,#eef4ff 52%) ,linear-gradient(33deg,#e8edff 42%,#657da7 43% 49%,#f5f5ff 50%);}\n.site-navigation>.links li:nth-child(4)>a:before,.site-navigation>.links li:nth-child(5)>a:before{background:repeating-linear-gradient(0deg,#fafafa 0 2px,#5a6a86 2px 3px);border-left:3px solid #a03c35;}\n.site-navigation>.links li:nth-child(6)>a:before{background:linear-gradient(135deg,#fff7a8,#6f9fd1);border:1px solid #495a77;}\n.site-navigation>.links li:nth-child(7)>a:before{background:linear-gradient(90deg,#70aada 50%,#f4c34c 50%);border:1px solid #6d6973;}\n.site-navigation>.links li:nth-child(8)>a:before{background:#ffe43a;border:0;clip-path:polygon(50% 0,64% 35%,100% 40%,73% 65%,81% 100%,50% 80%,19% 100%,27% 65%,0 40%,36% 35%);}\n.site-navigation>.links li:nth-child(9)>a:before{background:linear-gradient(135deg,#dbffc6,#4b9e4b);border:1px solid #4d6c3b;}\n.retro-welcome{border:3px ridge ⟦c102:100⟧;padding-top:8px;}\n.retro-welcome h4,.retro-welcome p{color:#231b86;text-shadow:0 1px #d6e9f8;}\n@media(max-width:820px){.site-navigation .site-header{display:grid;}\n.site-navigation>.links[data-open=true]{display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;}\n.site-navigation>.links:not([data-open=true]){display:none!important;}\n.site-navigation>.links li>a{padding:3px 6px;}\n.site-header .logo img{max-width:95px;}\n}\n.retro-music[open] .profile-player-background{position:static!important;opacity:1!important;pointer-events:auto!important;width:100%!important;height:auto!important;aspect-ratio:16/9;clip-path:none!important;z-index:auto!important;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "st theme text",
+      "type": "color",
+      "value": "#111111"
+    },
+    {
+      "key": "c3",
+      "label": "st theme link",
+      "type": "color",
+      "value": "#0000aa"
+    },
+    {
+      "key": "c5",
+      "label": "st theme panel",
+      "type": "color",
+      "value": "#c4c4c4"
+    },
+    {
+      "key": "c6",
+      "label": "st theme raised",
+      "type": "color",
+      "value": "#e9e9e9"
+    },
+    {
+      "key": "c16",
+      "label": "classic",
+      "type": "color",
+      "value": "#c0c0c0"
+    },
+    {
+      "key": "c33",
+      "label": "меню: текст",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c35",
+      "label": "шапка: фон",
+      "type": "color",
+      "value": "#000080"
+    },
+    {
+      "key": "c36",
+      "label": "шапка: рамка",
+      "type": "color",
+      "value": "#eeeeee"
+    },
+    {
+      "key": "c37",
+      "label": "шапка: свечение",
+      "type": "color",
+      "value": "#e5e5e5"
+    },
+    {
+      "key": "c38",
+      "label": "шапка: фон 2",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c39",
+      "label": "шапка: рамка 2",
+      "type": "color",
+      "value": "#dddddd"
+    },
+    {
+      "key": "c102",
+      "label": "друзья: рамка",
+      "type": "color",
+      "value": "#dedede"
+    },
+    {
+      "key": "c106",
+      "label": "страница: рамка",
+      "type": "color",
+      "value": "#d5d5d5"
+    },
+    {
+      "key": "c115",
+      "label": "о себе: фон",
+      "type": "color",
+      "value": "#fffbea"
+    },
+    {
+      "key": "i1",
+      "label": "картинка",
+      "type": "image",
+      "value": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Black-and-tan_smooth_Dachshund.jpg/250px-Black-and-tan_smooth_Dachshund.jpg"
+    },
+    {
+      "key": "t1",
+      "label": "текст",
+      "type": "text",
+      "value": "Welcome to my"
+    },
+    {
+      "key": "t2",
+      "label": "текст 2",
+      "type": "text",
+      "value": "little web corner!"
+    },
+    {
+      "key": "t3",
+      "label": "текст 3",
+      "type": "text",
+      "value": "Where the old web lives on forever"
+    },
+    {
+      "key": "t4",
+      "label": "текст 4",
+      "type": "text",
+      "value": "Thanks for stopping by. Please sign the guestbook!"
+    },
+    {
+      "key": "t5",
+      "label": "текст 5",
+      "type": "text",
+      "value": "SIGN GUESTBOOK"
+    },
+    {
+      "key": "t6",
+      "label": "текст 6",
+      "type": "text",
+      "value": "CARTOON / VIDEO GALLERY"
+    },
+    {
+      "key": "i2",
+      "label": "картинка 2",
+      "type": "image",
+      "value": "https://i.ytimg.com/vi/uynMyztqIiA/hqdefault.jpg"
+    },
+    {
+      "key": "t7",
+      "label": "текст 7",
+      "type": "text",
+      "value": "Ren & Stimpy"
+    },
+    {
+      "auto": false,
+      "key": "m1",
+      "label": "трек",
+      "loop": false,
+      "type": "music",
+      "value": "https://www.youtube.com/watch?v=uynMyztqIiA"
+    },
+    {
+      "key": "i3",
+      "label": "картинка 3",
+      "type": "image",
+      "value": "https://i.ytimg.com/vi/kZu5iDTtNg0/hqdefault.jpg"
+    },
+    {
+      "key": "t8",
+      "label": "текст 8",
+      "type": "text",
+      "value": "Simpsons"
+    },
+    {
+      "auto": false,
+      "key": "m2",
+      "label": "трек 2",
+      "loop": false,
+      "type": "music",
+      "value": "https://www.youtube.com/watch?v=kZu5iDTtNg0"
+    },
+    {
+      "key": "i4",
+      "label": "картинка 4",
+      "type": "image",
+      "value": "https://i.ytimg.com/vi/Wog-z_Esnw4/hqdefault.jpg"
+    },
+    {
+      "key": "t9",
+      "label": "текст 9",
+      "type": "text",
+      "value": "Happy Happy Joy Joy"
+    },
+    {
+      "key": "i5",
+      "label": "картинка 5",
+      "type": "image",
+      "value": "https://i.ytimg.com/vi/6Zbi0XmGtMw/hqdefault.jpg"
+    },
+    {
+      "key": "t10",
+      "label": "текст 10",
+      "type": "text",
+      "value": "Vengaboys"
+    },
+    {
+      "key": "t11",
+      "label": "текст 11",
+      "type": "text",
+      "value": "♫ Vengaboys — We Like To Party (open player)"
+    },
+    {
+      "auto": true,
+      "key": "m3",
+      "label": "трек 3",
+      "loop": true,
+      "type": "music",
+      "value": "https://www.youtube.com/watch?v=6Zbi0XmGtMw"
+    },
+    {
+      "key": "t12",
+      "label": "текст 12",
+      "type": "text",
+      "value": "The Web Directory"
+    },
+    {
+      "key": "t13",
+      "label": "текст 13",
+      "type": "text",
+      "value": "Member directory"
+    },
+    {
+      "key": "t14",
+      "label": "текст 14",
+      "type": "text",
+      "value": "Weblogs"
+    },
+    {
+      "key": "t15",
+      "label": "текст 15",
+      "type": "text",
+      "value": "Guestbook"
+    },
+    {
+      "key": "t16",
+      "label": "текст 16",
+      "type": "text",
+      "value": "Message board"
+    },
+    {
+      "key": "t17",
+      "label": "текст 17",
+      "type": "text",
+      "value": "Bulletins"
+    },
+    {
+      "key": "t18",
+      "label": "текст 18",
+      "type": "text",
+      "value": "Layout archive"
+    },
+    {
+      "key": "t19",
+      "label": "текст 19",
+      "type": "text",
+      "value": "Favorites"
+    },
+    {
+      "key": "t20",
+      "label": "текст 20",
+      "type": "text",
+      "value": "Mail center"
+    },
+    {
+      "key": "t21",
+      "label": "текст 21",
+      "type": "text",
+      "value": "800×600 / 2000s WEB CLUB"
+    },
+    {
+      "key": "t22",
+      "label": "текст 22",
+      "type": "text",
+      "value": "HOME PAGE"
+    },
+    {
+      "key": "t23",
+      "label": "текст 23",
+      "type": "text",
+      "value": "Sign my"
+    },
+    {
+      "key": "t24",
+      "label": "текст 24",
+      "type": "text",
+      "value": "SURF THE WEB"
+    },
+    {
+      "key": "t25",
+      "label": "текст 25",
+      "type": "text",
+      "value": "WEB RING"
+    },
+    {
+      "key": "t26",
+      "label": "текст 26",
+      "type": "text",
+      "value": "WEBLOGS"
+    },
+    {
+      "key": "t27",
+      "label": "текст 27",
+      "type": "text",
+      "value": "ONLINE"
+    },
+    {
+      "key": "t28",
+      "label": "текст 28",
+      "type": "text",
+      "value": "SPACE"
+    },
+    {
+      "key": "t29",
+      "label": "текст 29",
+      "type": "text",
+      "value": "TEN"
+    },
+    {
+      "key": "t30",
+      "label": "текст 30",
+      "type": "text",
+      "value": "Dog photo:"
+    },
+    {
+      "key": "l1",
+      "label": "ссылка",
+      "type": "link",
+      "value": "https://commons.wikimedia.org/wiki/File:Black-and-tan_smooth_Dachshund.jpg"
+    },
+    {
+      "key": "t31",
+      "label": "текст 31",
+      "type": "text",
+      "value": "Ben Record"
+    },
+    {
+      "key": "l2",
+      "label": "ссылка 2",
+      "type": "link",
+      "value": "https://creativecommons.org/licenses/by-sa/2.0/"
+    },
+    {
+      "key": "t32",
+      "label": "текст 32",
+      "type": "text",
+      "value": "CC BY-SA 2.0"
+    },
+    {
+      "key": "t33",
+      "label": "текст 33",
+      "type": "text",
+      "value": ") · Cloud photo: public domain, Wikimedia Commons · Cartoon clips via official channels"
+    }
+  ],
+  "fonts": [],
+  "html": "<div class=\"dialup\"><div class=\"retro-welcome\"><div class=\"retro-dogrow\"><img alt=\"Dachshund\" src=\"⟦i1⟧\"><h2>⟦t1⟧<br>⟦t2⟧</h2><img alt=\"Dachshund\" src=\"⟦i1⟧\"></div><h4>⟦t3⟧</h4><div class=\"retro-heart\">♥ ♥ ♥</div><p>⟦t4⟧</p><div class=\"retro-divider\"></div><a class=\"retro-sign\">⟦t5⟧</a></div><div class=\"retro-media\"><h3 class=\"retro-title\">⟦t6⟧</h3><div class=\"retro-media-grid\"><details class=\"retro-film\"><summary><img alt=\"Ren &amp; Stimpy\" src=\"⟦i2⟧\"><b>⟦t7⟧</b></summary><iframe width=\"236\" height=\"133\" title=\"Ren &amp; Stimpy\" src=\"⟦m1⟧\"></iframe></details><details class=\"retro-film\"><summary><img alt=\"Simpsons\" src=\"⟦i3⟧\"><b>⟦t8⟧</b></summary><iframe width=\"236\" height=\"133\" title=\"Simpsons\" src=\"⟦m2⟧\"></iframe></details><div class=\"retro-film retro-still\"><img alt=\"Happy Happy Joy Joy\" src=\"⟦i4⟧\"><b>⟦t9⟧</b></div><div class=\"retro-film retro-still\"><img alt=\"Vengaboys\" src=\"⟦i5⟧\"><b>⟦t10⟧</b></div></div><details class=\"retro-music\"><summary>⟦t11⟧</summary><iframe width=\"0\" height=\"0\" title=\"Vengaboys - We Like To Party\" src=\"⟦m3⟧\"></iframe></details></div><div class=\"retro-directory\"><h3 class=\"retro-title\">⟦t12⟧</h3><ul><li><a>⟦t13⟧</a></li><li><a>⟦t14⟧</a></li><li><a>⟦t15⟧</a></li><li><a>⟦t16⟧</a></li><li><a>⟦t17⟧</a></li><li><a>⟦t18⟧</a></li><li><a>⟦t19⟧</a></li><li><a>⟦t20⟧</a></li></ul><span class=\"retro-tag\">⟦t21⟧</span></div><div class=\"retro-badges\"><a class=\"retro-badge\">⟦t22⟧</a><a class=\"retro-badge\">⟦t23⟧<br>⟦t15⟧</a><a class=\"retro-badge\">⟦t24⟧</a><a class=\"retro-badge\">⟦t25⟧</a><a class=\"retro-badge\">⟦t26⟧<br>⟦t27⟧</a><a class=\"retro-badge\">⟦t28⟧<br>⟦t29⟧</a></div><p class=\"retro-credits\">⟦t30⟧ <a href=\"⟦l1⟧\">⟦t31⟧</a> (<a href=\"⟦l2⟧\">⟦t32⟧</a>⟦t33⟧</p></div>",
+  "id": "bed36290-fb5a-453d-bbba-79dc3f06280d",
+  "source": "https://144.31.192.138/layouts/bed36290-fb5a-453d-bbba-79dc3f06280d",
+  "title": "Dial-up Web Club",
+  "type": "theme"
+}

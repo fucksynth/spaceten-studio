@@ -1,0 +1,18 @@
+{
+  "author": "lentav",
+  "css": ":root{--w:240px;--s:url(\"⟦i1⟧\");}\nhtml::before,body::before,body::after{content:\"\";position:fixed;left:105vw;z-index:9997;width:calc(var(--w)*var(--k));aspect-ratio:107/190;background:var(--s) center/contain no-repeat;filter:url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='k' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'><feColorMatrix values='1 0 0 0 0 .5 0 .5 0 0 0 0 1 0 0 1.25 -2.5 1.25 0 1'/><feComposite in2='SourceGraphic' operator='in'/></filter></svg>#k\");pointer-events:none;}\nhtml::before{--k:1;--a:8vh;--b:32vh;--c:18vh;animation:r 40s linear 3s infinite;}\nbody::before{--k:.75;--a:24vh;--b:4vh;--c:36vh;animation:r 50s linear 11s infinite;}\nbody::after{--k:1.25;--a:10vh;--b:38vh;--c:2vh;animation:r 60s linear 24s infinite;}\n@keyframes r{0%{left:105vw;top:var(--a);}\n2%{left:-330px;top:var(--a);}\n2.01%,34%{left:105vw;top:var(--b);}\n36%{left:-330px;top:var(--b);}\n36.01%,67%{left:105vw;top:var(--c);}\n69%{left:-330px;top:var(--c);}\n69.01%,100%{left:105vw;top:var(--a);}\n}\n@media(max-width:600px){:root{--w:130px;}\n}\n@media(prefers-reduced-motion:reduce){html::before,body::before,body::after{display:none!important;}\n}\n",
+  "fields": [
+    {
+      "key": "i1",
+      "label": "тема: картинка",
+      "type": "image",
+      "value": "https://i.postimg.cc/kg7pqq2N/1221%281%29.gif"
+    }
+  ],
+  "fonts": [],
+  "html": "",
+  "id": "228b4fa5-2e11-4567-a869-eaa574521218",
+  "source": "https://144.31.192.138/layouts/228b4fa5-2e11-4567-a869-eaa574521218",
+  "title": "БЕГУЩИЙ СКЕЛЕТ",
+  "type": "widget"
+}

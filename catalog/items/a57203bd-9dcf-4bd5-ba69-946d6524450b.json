@@ -1,0 +1,48 @@
+{
+  "author": "masynz",
+  "css": "html, body{background:⟦c1:100⟧ url(\"⟦i1⟧\") center center / contain no-repeat fixed !important;color:⟦c2:100⟧ !important;}\nmain, .profile, .left, .right, .blurbs, .friends, .contact, .table-section, .profile-info, .url-info, footer{background:transparent !important;}\nmain{background:⟦c1:30⟧ !important;border:1px solid ⟦c3:100⟧ !important;}\nnav .top, nav .links, .heading{background:⟦c4:85⟧ !important;color:⟦c2:100⟧ !important;}\n*{color:⟦c2:100⟧ !important;text-shadow:0 0 4px ⟦c1:100⟧, 1px 1px 2px ⟦c1:100⟧ !important;}\n",
+  "fields": [
+    {
+      "key": "c1",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c2",
+      "label": "фон: текст",
+      "type": "color",
+      "value": "#ffffff"
+    },
+    {
+      "key": "c3",
+      "label": "страница: рамка",
+      "type": "color",
+      "value": "#333333"
+    },
+    {
+      "key": "c4",
+      "label": "заголовки: фон",
+      "type": "color",
+      "value": "#191919"
+    },
+    {
+      "key": "c5",
+      "label": "картинки: рамка",
+      "type": "color",
+      "value": "#444444"
+    },
+    {
+      "key": "i1",
+      "label": "фон: картинка",
+      "type": "image",
+      "value": "https://sun9-38.vkuserphoto.ru/s/v1/ig2/nrLnfY7QIekeetuSV0QxSVhavrhAgSaf-TuzLOQ0IwcGv00iDktUoRPs8R7u6umReyGa3PBmYX5vfYu9tbXSLeH_.jpg?quality=95&as=32x18,48x27,72x40,108x61,160x90,240x135,360x202,480x270,540x304,640x360,720x405,736x414&from=bu&u=q5itH6l0uw2bR3gj1yd9BCvDxvqXOzWzudZEpkf-3JA&cs=736x0"
+    }
+  ],
+  "fonts": [],
+  "html": "<div style=\"text-align:center;margin:15px 0;\"><img style=\"width:100%;max-width:720px;border:2px solid ⟦c5:100⟧;\" src=\"⟦i1⟧\"></div>",
+  "id": "a57203bd-9dcf-4bd5-ba69-946d6524450b",
+  "source": "https://144.31.192.138/layouts/a57203bd-9dcf-4bd5-ba69-946d6524450b",
+  "title": "коты анонимусы",
+  "type": "theme"
+}

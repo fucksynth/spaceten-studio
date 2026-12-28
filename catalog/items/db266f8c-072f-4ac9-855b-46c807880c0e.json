@@ -1,0 +1,106 @@
+{
+  "author": "suicide",
+  "css": "html, body{background-color:#040101 !important;background-image:url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='300'><g fill='%23ff1a1a' fill-opacity='.18' font-size='30' font-family='Segoe UI Historic,serif'><text x='20' y='50'>ᚠ</text><text x='150' y='90' font-size='46'>ᛟ</text><text x='80' y='160'>ᚱ</text><text x='210' y='200'>ᛉ</text><text x='30' y='250' font-size='40'>ᚦ</text><text x='140' y='280'>ᛞ</text></g></svg>\"), radial-gradient(ellipse at 50% -10%, rgba(140,0,0,0.30), transparent 55%), radial-gradient(circle at 0% 100%, ⟦c3:55⟧, transparent 35%), radial-gradient(circle at 100% 100%, ⟦c3:55⟧, transparent 35%), url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .22 0 0 0 0 .05 0 0 0 0 .03 0 0 0 .6 0'/></filter><rect width='320' height='320' filter='url(%23n)'/></svg>\") !important;font-family:\"Cormorant Garamond\", \"Palatino Linotype\", Georgia, serif !important;}\nbody{color:⟦c4:100⟧ !important;text-shadow:0 0 5px ⟦c5:60⟧;animation:textglow 5s ease-in-out infinite;}\nbody, p, span, td, li, div, b, strong, label, small, font, i, em{color:⟦c4:100⟧ !important;font-family:\"Cormorant Garamond\", \"Palatino Linotype\", Georgia, serif;}\n@keyframes textglow{0%,100%{text-shadow:0 0 4px ⟦c5:50⟧;}\n50%{text-shadow:0 0 9px rgba(255,40,40,0.95), 0 0 20px ⟦c7:60⟧;}\n}\n@keyframes torch{0%,100%{filter:brightness(1);}\n40%{filter:brightness(.93);}\n47%{filter:brightness(1.06);}\n52%{filter:brightness(.9);}\n58%{filter:brightness(1.03);}\n}\nmain, .container, #container, .wrapper, #main{background-color:#0b0404 !important;background-image:url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='320'><g fill='%23ff1a1a' fill-opacity='.13' font-size='34' font-family='Segoe UI Historic,serif'><text x='30' y='60'>ᛗ</text><text x='160' y='130'>ᚨ</text><text x='60' y='220' font-size='48'>ᛉ</text><text x='180' y='290'>ᛒ</text></g></svg>\"), linear-gradient(90deg, ⟦c9:70⟧, transparent 12%, transparent 88%, ⟦c9:70⟧), url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280'><filter id='s'><feTurbulence type='turbulence' baseFrequency='.03 .12' numOctaves='4'/><feColorMatrix values='0 0 0 0 .25 0 0 0 0 .01 0 0 0 0 .01 0 0 0 .35 0'/></filter><rect width='280' height='280' filter='url(%23s)'/></svg>\") !important;border:2px solid ⟦c10:100⟧ !important;box-shadow:0 0 0 1px ⟦c3:100⟧, 0 0 60px 8px ⟦c11:40⟧, inset 0 0 140px ⟦c9:100⟧ !important;}\n@keyframes runeglow{0%,100%{opacity:.15;text-shadow:none;}\n50%{opacity:1;text-shadow:0 0 8px ⟦c5:100⟧, 0 0 24px ⟦c12:100⟧, 0 0 44px ⟦c13:100⟧;}\n}\n@keyframes runesbottom{0%,100%{opacity:.6;text-shadow:0 0 6px ⟦c13:100⟧;}\n50%{opacity:1;text-shadow:0 0 10px ⟦c5:100⟧, 0 0 26px ⟦c12:100⟧;}\n}\na, a:link, a:visited{color:#ff2a2a !important;text-decoration:none !important;text-shadow:0 0 7px ⟦c5:80⟧;transition:all .9s ease;}\na:hover{color:#ffd6d6 !important;text-shadow:0 0 10px ⟦c5:100⟧, 0 0 26px ⟦c5:100⟧;animation:glitch 2s steps(1) infinite;}\nh1, h2, .profile-name{font-family:\"Rubik Wet Paint\", \"Rubik Distressed\", Georgia, serif !important;color:#ff1414 !important;letter-spacing:3px;text-transform:uppercase;animation:glow 5s ease-in-out infinite, glitch 8s steps(1) infinite;}\n@keyframes glow{0%,100%{text-shadow:0 0 4px #770000, 0 0 12px #440000;}\n50%{text-shadow:0 0 10px ⟦c5:100⟧, 0 0 30px ⟦c12:100⟧, 0 0 55px ⟦c13:100⟧;}\n}\n@keyframes glitch{0%, 89%, 100%{transform:translate(0,0);opacity:1;}\n90%{transform:translate(-3px,1px);text-shadow:4px 0 ⟦c5:100⟧, -4px 0 ⟦c19:100⟧;}\n92%{transform:translate(3px,-1px);text-shadow:-4px 0 ⟦c5:100⟧, 4px 0 ⟦c19:100⟧;opacity:.5;}\n94%{transform:translate(-1px,2px);opacity:1;}\n96%{transform:translate(2px,0);text-shadow:0 0 20px ⟦c5:100⟧;}\n}\n*:not(img):not(svg){border-color:#7a0000 !important;}\n[bgcolor], [style*=\"background\"], [style*=\"white\"], [style*=\"#fff\"], [style*=\"rgb(255\"], [style*=\"#eef\"], [style*=\"#e\"]{background-color:#0d0505 !important;color:⟦c4:100⟧ !important;}\n[class*=\"edit\"], .relationships, [class*=\"relationship\"]{background:#0d0505 !important;border:2px solid ⟦c22:100⟧ !important;border-radius:8px !important;box-shadow:0 0 16px ⟦c5:50⟧, inset 0 0 20px ⟦c9:100⟧ !important;}\ntable, tbody, tr{background:transparent !important;}\ntd, th{border:1px solid ⟦c23:100⟧ !important;}\nth{background:⟦c24:100⟧ !important;color:#ff3a3a !important;letter-spacing:1px;}\n.details-table td, .interests td{background:linear-gradient(135deg, rgba(110,0,0,0.28), ⟦c9:60⟧) !important;border-radius:4px;}\n.details-table td:first-child, .interests td:first-child{color:#ff2a2a !important;font-weight:bold;text-shadow:0 0 8px ⟦c5:100⟧;}\n.contact, .url-info, .interests, .links, .blurbs, .friends, .friend-space, .comments, .blog-preview, .bulletins, .general-about, .table-section{background-color:#0d0505 !important;background-image:radial-gradient(ellipse at 50% 100%, rgba(120,0,0,0.35), transparent 70%), url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2'/><feColorMatrix values='0 0 0 0 .2 0 0 0 0 .04 0 0 0 0 .02 0 0 0 .55 0'/></filter><rect width='220' height='220' filter='url(%23g)'/></svg>\") !important;border:2px solid ⟦c23:100⟧ !important;border-radius:12px !important;box-shadow:inset 0 0 40px ⟦c9:100⟧, 0 0 16px rgba(170,0,0,0.45) !important;position:relative;transition:box-shadow 1.2s ease, border-color 1.2s ease;animation:heartbeat 7s ease-in-out infinite;}\n.contact:hover, .url-info:hover, .interests:hover, .links:hover, .blurbs:hover, .friends:hover, .friend-space:hover, .comments:hover, .blog-preview:hover, .bulletins:hover{border-color:#a00000 !important;box-shadow:inset 0 0 40px ⟦c9:100⟧, 0 0 30px ⟦c5:65⟧ !important;}\n@keyframes heartbeat{0%, 100%{filter:brightness(1);}\n8%{filter:brightness(1.25);}\n14%{filter:brightness(.95);}\n20%{filter:brightness(1.18);}\n30%{filter:brightness(1);}\n}\n.contact::after, .url-info::after, .interests::after, .links::after, .blurbs::after, .comments::after, .blog-preview::after, .bulletins::after{content:\"ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ\";position:absolute;right:12px;bottom:4px;pointer-events:none;font-size:14px;letter-spacing:6px;color:⟦c30:100⟧;animation:runeglow 6s ease-in-out infinite;}\n.heading{font-family:\"Rubik Distressed\", \"Cormorant Garamond\", Georgia, serif !important;background:linear-gradient(180deg, ⟦c10:100⟧, #0a0000) !important;color:#ff3a3a !important;border:none !important;border-bottom:2px solid ⟦c22:100⟧ !important;border-radius:10px 10px 0 0 !important;letter-spacing:2px;text-transform:uppercase;position:relative;overflow:visible !important;animation:glow 6s ease-in-out infinite;}\n.heading::before{content:\"† ᛟ ᚱ \";color:#ff2020;text-shadow:0 0 10px ⟦c5:100⟧;}\n.heading::after{content:\"\";position:absolute;left:0;right:0;top:100%;height:20px;pointer-events:none;z-index:1;opacity:.6;background:url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='46'><path fill='%23800000' d='M0 0H180V4C170 4 168 6 166 14 165 30 164 38 160 38 156 38 156 28 155 14 154 6 150 4 140 4 120 4 118 8 116 24 115 36 114 44 109 44 104 44 104 30 103 14 102 6 98 4 88 4 60 4 58 7 56 12 55 18 54 22 51 22 48 22 48 18 47 12 46 6 42 4 30 4 14 4 10 6 8 20 7 28 5 30 3 30 1 30 0 28 0 20Z'/></svg>\") repeat-x top left / 180px 46px;transform-origin:top;animation:drip 11s ease-in-out infinite;filter:drop-shadow(0 0 4px ⟦c5:100⟧);}\n@keyframes drip{0%,100%{transform:scaleY(.5);}\n50%{transform:scaleY(1.05);}\n}\n.heading h4, .heading h3, .heading span{background:none !important;border:none !important;color:inherit !important;margin:0;animation:none;}\n.heading h4::before, .heading h4::after, .heading h3::before, .heading h3::after{content:none !important;}\nh3, h4{font-family:\"Rubik Distressed\", \"Cormorant Garamond\", Georgia, serif !important;background:transparent !important;color:#ff3030 !important;border:none !important;border-bottom:1px solid ⟦c3:100⟧ !important;letter-spacing:2px;text-transform:uppercase;text-shadow:0 0 10px ⟦c5:80⟧;}\n.friends, .friend-space{border-color:⟦c22:100⟧ !important;box-shadow:inset 0 -60px 60px -30px rgba(140,0,0,0.70), inset 0 0 40px ⟦c9:100⟧, 0 0 24px ⟦c7:60⟧ !important;}\n.profile-pic{position:relative;display:inline-block;padding:26px 8px;}\n.profile-pic::before, .profile-pic::after{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;overflow:hidden;font-size:15px;letter-spacing:9px;color:⟦c30:100⟧;pointer-events:none;animation:runeglow 5s ease-in-out infinite;}\n.profile-pic::before{content:\"ᛟ ᚦ ᛉ ᚱ ᛞ ᛟ\";top:3px;}\n.profile-pic::after{content:\"ᛞ ᛟ ᚱ ᛉ ᚦ ᛟ\";bottom:3px;animation-delay:2.5s;}\n.profile-pic img{border:4px double ⟦c22:100⟧ !important;padding:3px;background:#100000;filter:contrast(1.2) saturate(.7);animation:photoPulse 6s ease-in-out infinite, ghost 14s steps(1) infinite;}\n@keyframes photoPulse{0%,100%{box-shadow:0 0 0 4px ⟦c24:100⟧, 0 0 0 6px #770000, 0 0 0 10px #140000, 0 0 0 11px #990000, 0 0 20px 12px rgba(100,0,0,0.50);}\n50%{box-shadow:0 0 0 4px ⟦c24:100⟧, 0 0 0 6px ⟦c5:100⟧, 0 0 0 10px #140000, 0 0 0 11px #ff3333, 0 0 40px 18px ⟦c5:70⟧;}\n}\n@keyframes ghost{0%, 90%, 100%{transform:none;}\n91%{transform:translate(-2px,0) skewX(2deg);filter:contrast(1.6) hue-rotate(-20deg);}\n93%{transform:translate(2px,1px);filter:invert(.15) contrast(1.4);}\n95%{transform:none;}\n}\n.blurbs p, .blurbs div, .blurbs span, .general-about{animation:whisper 12s steps(1) infinite;}\n@keyframes whisper{0%, 93%, 100%{transform:none;}\n94%{text-shadow:3px 0 ⟦c5:60⟧, -3px 0 ⟦c3:80⟧;transform:translateX(-1px);}\n96%{text-shadow:-2px 1px ⟦c5:50⟧;transform:translateX(1px);}\n98%{text-shadow:0 0 12px ⟦c5:100⟧;}\n}\n.friends, .friend-space{counter-reset:victim;}\n.friends .friends-grid, .friend-space .friends-grid, .friends-grid, .friend-grid{display:flex !important;flex-wrap:wrap !important;justify-content:center !important;gap:24px 14px !important;width:100% !important;box-sizing:border-box !important;padding:16px 8px !important;}\n.friends .person, .friend-space .friend, .friends-grid > div, .friend-grid > div{counter-increment:victim;position:relative;display:inline-block;vertical-align:top;text-align:center;flex:0 0 29% !important;width:29% !important;min-width:115px !important;max-width:150px !important;margin:0 !important;padding:44px 8px 46px !important;box-sizing:border-box !important;background:radial-gradient(circle at 50% 12px, ⟦c12:100⟧ 4px, #550000 6px, transparent 7px), radial-gradient(ellipse 34px 22px at 88% 90%, ⟦c11:85⟧, transparent 72%), radial-gradient(ellipse 18px 40px at 8% 4%, rgba(120,0,0,0.70), transparent 70%), linear-gradient(160deg, #35211a, #160a07);border:3px double ⟦c22:100⟧;border-radius:4px;box-shadow:0 0 20px ⟦c7:55⟧, inset 0 0 26px ⟦c9:100⟧;transform:rotate(-2deg);transition:transform 1s ease, box-shadow 1s ease;}\n.friends .person:nth-child(even), .friends-grid > div:nth-child(even), .friend-grid > div:nth-child(even){transform:rotate(2deg);}\n.friends .person:hover, .friends-grid > div:hover, .friend-grid > div:hover{transform:rotate(0) scale(1.06);box-shadow:0 0 40px ⟦c5:100⟧, inset 0 0 26px ⟦c9:100⟧;animation:shake .6s steps(2) 2;z-index:3;}\n@keyframes shake{0%,100%{translate:0 0;}\n25%{translate:-2px 1px;}\n75%{translate:2px -1px;}\n}\n.friends .person::before, .friends-grid > div::before, .friend-grid > div::before{content:\"РАЗЫСКИВАЕТСЯ\";position:absolute;top:20px;left:0;right:0;text-align:center;white-space:nowrap;font-family:\"Rubik Distressed\", serif;font-size:11px;letter-spacing:0;color:#ff2020;text-shadow:0 0 8px ⟦c5:100⟧;}\n.friends .person::after, .friends-grid > div::after, .friend-grid > div::after{content:\"ЖЕРТВА №\" counter(victim, decimal-leading-zero);position:absolute;bottom:12px;left:8px;right:8px;text-align:center;white-space:nowrap;font-family:\"Rubik Distressed\", serif;font-size:12px;letter-spacing:0;color:#d41a1a;text-shadow:0 0 6px ⟦c13:100⟧;border-top:1px dashed #6a0000;padding-top:6px;}\n.friends .person a, .friends-grid > div a, .friend-grid > div a{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:\"Rubik Distressed\", serif;margin-bottom:6px;}\n.friends .person img, .friend-space img, .friends-grid img, .friend-grid img{max-width:100% !important;height:auto !important;box-sizing:border-box !important;border:3px solid ⟦c3:100⟧ !important;border-radius:4px !important;filter:grayscale(.5) contrast(1.2) sepia(.5) hue-rotate(-30deg) brightness(.85);box-shadow:0 0 14px ⟦c5:60⟧, inset 0 0 18px ⟦c19:100⟧;transition:all 1.2s ease;}\n.friends .person:hover img, .friends-grid > div:hover img, .friend-grid > div:hover img{filter:grayscale(.8) contrast(1.4) brightness(.8) sepia(.6) hue-rotate(-40deg);border-color:⟦c30:100⟧ !important;box-shadow:0 0 34px ⟦c5:100⟧;}\n.comments td, .comments-table td, #comments td{background:linear-gradient(135deg, #2a0505, #0d0202) !important;border:1px solid ⟦c22:100⟧ !important;box-shadow:inset 0 0 25px ⟦c9:100⟧;}\n.comments td:first-child, .comments-table td:first-child, #comments td:first-child{background:linear-gradient(160deg, #4a0808, #170303) !important;}\n.comments td p, .comments td small, .comments-table td p, #comments td p{background:transparent !important;color:#ff5a5a !important;}\n.comments img, .comments-table img, #comments img{border:2px solid ⟦c3:100⟧ !important;box-shadow:0 0 10px ⟦c5:50⟧;}\n.top, header, nav, .navbar, .nav, .top-nav{background:linear-gradient(#3a0000, #0a0000) !important;border-bottom:2px solid #9a0000 !important;box-shadow:0 4px 22px ⟦c7:50⟧;}\nnav a, .navbar a, header a{color:#ffb0b0 !important;letter-spacing:0;font-weight:700;}\nfooter, .footer, body > div:last-child, main + div{background:#050101 !important;border-top:2px solid ⟦c3:100⟧ !important;}\nfooter::before{content:\"ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ ᚹ ᚺ ᚾ ᛁ ᛃ ᛇ ᛈ ᛉ ᛊ ᛏ ᛒ\";display:block;text-align:center;white-space:nowrap;overflow:hidden;font-size:22px;letter-spacing:12px;padding:10px 0 46px;animation:runesbottom 5s ease-in-out infinite;}\ninput, textarea, select, button{background:#120303 !important;color:#ff5a5a !important;border:1px solid #700000 !important;border-radius:6px !important;box-shadow:inset 0 0 10px ⟦c9:100⟧, 0 0 8px ⟦c5:30⟧;}\ninput:focus, textarea:focus{box-shadow:0 0 14px ⟦c5:100⟧, inset 0 0 10px ⟦c9:100⟧;outline:none;}\nbutton:hover{background:⟦c23:100⟧ !important;color:#ffffff !important;}\n::-webkit-scrollbar{width:12px;background:#050000;}\n::-webkit-scrollbar-thumb{background:linear-gradient(#900000, #300000);border-radius:6px;}\n::selection{background:#a00000;color:⟦c9:100⟧;}\nhtml::before, html::after{display:block !important;position:fixed !important;left:0 !important;right:0 !important;height:46px !important;line-height:46px;z-index:2147483647 !important;pointer-events:none;text-align:center;white-space:nowrap;overflow:hidden;font-family:\"Segoe UI Historic\", serif;font-size:24px;letter-spacing:16px;color:⟦c30:100⟧;animation:runesbottom 5s ease-in-out infinite;}\nhtml::before{content:\"ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ ᚹ ᚺ ᚾ ᛁ ᛃ ᛇ ᛈ ᛉ ᛊ ᛏ ᛒ ᛖ ᛗ ᛚ ᛜ ᛞ ᛟ ᚠ ᚢ ᚦ ᚨ ᚱ ᚲ ᚷ ᚹ ᚺ ᚾ ᛁ ᛃ\";top:0 !important;bottom:auto !important;background:linear-gradient(180deg, ⟦c9:100⟧ 0%, ⟦c10:100⟧ 60%, transparent 100%) !important;}\nhtml::after{content:\"ᛟ ᛞ ᛜ ᛚ ᛗ ᛖ ᛒ ᛏ ᛊ ᛉ ᛈ ᛇ ᛃ ᛁ ᚾ ᚺ ᚹ ᚷ ᚲ ᚱ ᚨ ᚦ ᚢ ᚠ ᛟ ᛞ ᛜ ᛚ ᛗ ᛖ ᛒ ᛏ ᛊ ᛉ ᛈ ᛇ\";bottom:0 !important;top:auto !important;background:linear-gradient(0deg, ⟦c9:100⟧ 0%, ⟦c10:100⟧ 60%, transparent 100%) !important;}\nbody::before{content:\"\" !important;position:fixed !important;inset:0;pointer-events:none;z-index:9980;background:radial-gradient(ellipse at center, transparent 35%, ⟦c9:88⟧ 100%), linear-gradient(90deg, rgba(60,0,0,0.65), transparent 22%, transparent 78%, rgba(60,0,0,0.65)), linear-gradient(180deg, ⟦c9:70⟧, transparent 25%, transparent 65%, rgba(80,0,0,0.55));}\n.contact, .url-info, .interests, .links, .blurbs, .friends, .friend-space, .comments, .blog-preview, .bulletins, .general-about, .table-section{background-image:linear-gradient(165deg, ⟦c9:100⟧ 0%, #220202 35%, #070000 65%, #3a0303 100%) !important;}\n.heading{background:linear-gradient(90deg, ⟦c9:100⟧, ⟦c23:100⟧ 45%, #0a0000) !important;}\n.friends .friends-grid, .friends-grid, .friend-grid{gap:14px 8px !important;padding:10px 6px !important;}\n.friends .person, .friend-space .friend, .friends-grid > div, .friend-grid > div{flex:0 0 22% !important;width:22% !important;min-width:88px !important;max-width:108px !important;padding:32px 5px 30px !important;}\n.friends .person img, .friends-grid > div img, .friend-grid > div img{width:64px !important;height:64px !important;object-fit:cover;}\n.friends .person a, .friends-grid > div a{font-size:12px;letter-spacing:0;}\n.friends .person::before, .friends-grid > div::before, .friend-grid > div::before{top:17px;font-size:8px !important;}\n.friends .person::after, .friends-grid > div::after, .friend-grid > div::after{bottom:6px;left:4px;right:4px;font-size:9px;padding-top:4px;}\nhtml, body{background-color:#050001 !important;background-image:url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='340'><defs><filter id='g' x='-100%' y='-100%' width='300%' height='300%'><feGaussianBlur stdDeviation='4' result='b'/><feMerge><feMergeNode in='b'/><feMergeNode in='b'/><feMergeNode in='SourceGraphic'/></feMerge></filter></defs><g fill='%23ff2020' fill-opacity='.45' filter='url(%23g)' font-size='30' font-family='Segoe UI Historic,serif'><text x='30' y='60'>ᚠ</text><text x='190' y='110' font-size='44'>ᛟ</text><text x='100' y='200'>ᚱ</text><text x='240' y='260'>ᛉ</text><text x='40' y='300' font-size='38'>ᚦ</text></g></svg>\"), radial-gradient(ellipse at center, ⟦c24:100⟧ 0%, #050001 75%) !important;background-attachment:fixed !important;}\nmain, .container, #container, .wrapper, #main{background:rgba(8,0,0,0.55) !important;box-shadow:0 0 0 1px ⟦c23:100⟧, 0 0 50px ⟦c11:35⟧ !important;}\n.contact, .url-info, .interests, .links, .blurbs, .friends, .friend-space, .comments, .blog-preview, .bulletins, .general-about, .table-section, .relationships{background-color:transparent !important;background-image:linear-gradient(165deg, ⟦c9:65⟧, rgba(50,0,0,0.45) 55%, ⟦c9:65⟧) !important;}\n.comments td, .comments-table td, #comments td{background:rgba(35,2,2,0.60) !important;}\n.details-table td, .interests td{background:rgba(60,0,0,0.35) !important;}\n.heading{background:linear-gradient(90deg, ⟦c9:75⟧, ⟦c3:60⟧, ⟦c9:75⟧) !important;}\nbody{background-image:url(\"⟦i1⟧\") !important;background-size:cover !important;background-position:center center !important;background-repeat:no-repeat !important;background-attachment:fixed !important;}\n",
+  "fields": [
+    {
+      "key": "c3",
+      "label": "фон страницы",
+      "type": "color",
+      "value": "#5a0000"
+    },
+    {
+      "key": "c4",
+      "label": "фон: текст",
+      "type": "color",
+      "value": "#e03a3a"
+    },
+    {
+      "key": "c5",
+      "label": "фон: свечение",
+      "type": "color",
+      "value": "#ff0000"
+    },
+    {
+      "key": "c7",
+      "label": "keyframes: свечение",
+      "type": "color",
+      "value": "#c80000"
+    },
+    {
+      "key": "c9",
+      "label": "страница: фон",
+      "type": "color",
+      "value": "#000000"
+    },
+    {
+      "key": "c10",
+      "label": "страница: рамка",
+      "type": "color",
+      "value": "#2a0000"
+    },
+    {
+      "key": "c11",
+      "label": "страница: свечение",
+      "type": "color",
+      "value": "#960000"
+    },
+    {
+      "key": "c12",
+      "label": "keyframes: свечение 2",
+      "type": "color",
+      "value": "#cc0000"
+    },
+    {
+      "key": "c13",
+      "label": "keyframes: свечение 3",
+      "type": "color",
+      "value": "#880000"
+    },
+    {
+      "key": "c19",
+      "label": "keyframes: свечение 4",
+      "type": "color",
+      "value": "#330000"
+    },
+    {
+      "key": "c22",
+      "label": "classedit: рамка",
+      "type": "color",
+      "value": "#8a0000"
+    },
+    {
+      "key": "c23",
+      "label": "таблицы: рамка",
+      "type": "color",
+      "value": "#4a0000"
+    },
+    {
+      "key": "c24",
+      "label": "th: фон",
+      "type": "color",
+      "value": "#1a0000"
+    },
+    {
+      "key": "c30",
+      "label": "комментарии: текст",
+      "type": "color",
+      "value": "#ff1a1a"
+    },
+    {
+      "key": "i1",
+      "label": "фон: картинка",
+      "type": "image",
+      "value": "https://cdn.corenexis.com/f/xoeD54dG.gif"
+    }
+  ],
+  "fonts": [
+    "Rubik Distressed",
+    "Rubik Wet Paint",
+    "Cormorant Garamond"
+  ],
+  "html": "",
+  "id": "db266f8c-072f-4ac9-855b-46c807880c0e",
+  "source": "https://144.31.192.138/layouts/db266f8c-072f-4ac9-855b-46c807880c0e",
+  "title": "ᛝ Ashen Rune ᛝ",
+  "type": "theme"
+}
